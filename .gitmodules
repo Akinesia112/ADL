@@ -1,0 +1,3 @@
+[submodule "external/VWFA-Localization"]
+	path = external/VWFA-Localization
+	url = https://github.com/epflneuroailab/VWFA-Localization
