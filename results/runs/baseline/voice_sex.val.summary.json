@@ -1,0 +1,21 @@
+{
+ "n": 600,
+ "accuracy": 0.9133333333333333,
+ "balanced_accuracy": 0.9133333333333333,
+ "per_class": {
+  "Female": 0.9966666666666667,
+  "Male": 0.83
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 9.859196752402631e-106,
+ "sec_per_item": 0.16667153278986613,
+ "peak_mem_gb": 16.73,
+ "logit_accuracy": 0.9133333333333333,
+ "task": "voice_sex",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}

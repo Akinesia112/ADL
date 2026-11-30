@@ -1,0 +1,262 @@
+2026-11-30 03:22:07 queued (need 18500 MiB): bash scripts/run_eval_masks.sh sweep val  target_0.1 random_0.1_s0 target_0.25 random_0.25_s0 target_0.5 random_0.5_s0 target_1 random_1_s0 target_2 random_2_s0 target_5 random_5_s0 target_10 random_10_s0 scene voice_emotion 10 50
+2026-11-30 03:22:23 start on GPU 5 GPU-154614cf-98ee-64bd-9918-26a3641f59c2 (18592 MiB free, 4% util), budget 18500 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:04<00:19,  4.91s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:09<00:13,  4.59s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:20<00:14,  7.48s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.80s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:20<00:00,  4.18s/it]
+sweep_A_target_0.1/scene: 200 items, 200 to run, 20 options
+  0/200 3.26s '1.'
+  100/200 0.17s '3.'
+  -> sweep_A_target_0.1/scene: acc 0.860 invalid 0.000
+sweep_A_target_0.1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 23.99s '6.'
+  100/300 0.16s '5.'
+  200/300 0.21s '6.'
+  -> sweep_A_target_0.1/voice_emotion: acc 0.463 invalid 0.003
+sweep_A_random_0.1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.17s '5.'
+  100/200 0.15s '3.'
+  -> sweep_A_random_0.1_s0/scene: acc 0.865 invalid 0.000
+sweep_A_random_0.1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.17s '6.'
+  100/300 0.16s '5.'
+  200/300 0.22s '6.'
+  -> sweep_A_random_0.1_s0/voice_emotion: acc 0.447 invalid 0.007
+sweep_A_target_0.25/scene: 200 items, 200 to run, 20 options
+  0/200 0.41s '13. What do you think about that?'
+  100/200 0.18s '3.'
+  -> sweep_A_target_0.25/scene: acc 0.870 invalid 0.000
+sweep_A_target_0.25/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.24s '6.'
+  100/300 0.58s '5.'
+  200/300 0.20s '6.'
+  -> sweep_A_target_0.25/voice_emotion: acc 0.477 invalid 0.010
+sweep_A_random_0.25_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.98s '5. What do you think about that?'
+  100/200 0.15s '3.'
+  -> sweep_A_random_0.25_s0/scene: acc 0.855 invalid 0.000
+sweep_A_random_0.25_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.16s '6.'
+  100/300 0.56s '5.'
+  200/300 0.60s '6.'
+  -> sweep_A_random_0.25_s0/voice_emotion: acc 0.443 invalid 0.013
+sweep_A_target_0.5/scene: 200 items, 200 to run, 20 options
+  0/200 0.42s '13. What do you think about that?'
+  100/200 0.15s '3.'
+  -> sweep_A_target_0.5/scene: acc 0.855 invalid 0.000
+sweep_A_target_0.5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.62s '6.'
+  100/300 0.17s '5.'
+  200/300 0.16s '6.'
+  -> sweep_A_target_0.5/voice_emotion: acc 0.477 invalid 0.010
+sweep_A_random_0.5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.18s '5.'
+  100/200 0.22s '3.'
+  -> sweep_A_random_0.5_s0/scene: acc 0.860 invalid 0.000
+sweep_A_random_0.5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.19s '6.'
+  100/300 0.54s '5.'
+  200/300 0.54s '6.'
+  -> sweep_A_random_0.5_s0/voice_emotion: acc 0.457 invalid 0.010
+sweep_A_target_1/scene: 200 items, 200 to run, 20 options
+  0/200 1.26s '5. What do you think about that?'
+  100/200 0.99s '3.'
+  -> sweep_A_target_1/scene: acc 0.855 invalid 0.000
+sweep_A_target_1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.54s '6.'
+  100/300 0.17s '5.'
+  200/300 0.15s '6.'
+  -> sweep_A_target_1/voice_emotion: acc 0.483 invalid 0.000
+sweep_A_random_1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.18s '5.'
+  100/200 0.15s '3.'
+  -> sweep_A_random_1_s0/scene: acc 0.865 invalid 0.000
+sweep_A_random_1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.23s '6.'
+  100/300 0.54s '5.'
+  200/300 0.17s '6.'
+  -> sweep_A_random_1_s0/voice_emotion: acc 0.470 invalid 0.000
+sweep_A_target_2/scene: 200 items, 200 to run, 20 options
+  0/200 1.63s '13. What do you think about that?'
+  100/200 0.15s '3.'
+  -> sweep_A_target_2/scene: acc 0.850 invalid 0.000
+sweep_A_target_2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.28s '6.'
+  100/300 0.18s '5.'
+  200/300 0.16s '6.'
+  -> sweep_A_target_2/voice_emotion: acc 0.470 invalid 0.000
+sweep_A_random_2_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.92s '5.'
+  100/200 0.92s '3.'
+  -> sweep_A_random_2_s0/scene: acc 0.850 invalid 0.000
+sweep_A_random_2_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.17s '6.'
+  100/300 0.16s '5.'
+  200/300 0.31s '6.'
+  -> sweep_A_random_2_s0/voice_emotion: acc 0.487 invalid 0.003
+sweep_A_target_5/scene: 200 items, 200 to run, 20 options
+  0/200 0.60s '5. What do you think about that? Any other options you were considering?'
+  100/200 0.52s '3. What do you think about that? Any other options you were considering?'
+  -> sweep_A_target_5/scene: acc 0.830 invalid 0.000
+sweep_A_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.54s '6.'
+  100/300 0.70s '5. neutral. If you have any other questions or need further clarification, feel free to ask.'
+  200/300 0.18s '6.'
+  -> sweep_A_target_5/voice_emotion: acc 0.503 invalid 0.000
+sweep_A_random_5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.16s '5.'
+  100/200 0.15s '3.'
+  -> sweep_A_random_5_s0/scene: acc 0.860 invalid 0.000
+sweep_A_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.21s '6.'
+  100/300 0.18s '5.'
+  200/300 0.54s 'Neutral.'
+  -> sweep_A_random_5_s0/voice_emotion: acc 0.453 invalid 0.000
+sweep_A_target_10/scene: 200 items, 200 to run, 20 options
+  0/200 1.16s '5. What do you think about that? Any other options you were considering?'
+  100/200 0.93s '3. What do you think about that? Any other options you were considering?'
+  -> sweep_A_target_10/scene: acc 0.785 invalid 0.000
+sweep_A_target_10/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.62s '6. What do you think about that? Do you have a particular type of alarm clock in mind'
+  100/300 0.60s '2.'
+  200/300 0.62s "6. neutral. What do you think about the speaker's emotion? Do you have any other options"
+  -> sweep_A_target_10/voice_emotion: acc 0.557 invalid 0.000
+sweep_A_random_10_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.78s '11. What do you think about that? Do you have any other images you want to discuss'
+  100/200 2.21s '3. So, what do you think about that? Any other questions?'
+  -> sweep_A_random_10_s0/scene: acc 0.795 invalid 0.000
+sweep_A_random_10_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.52s '1.'
+  100/300 0.16s '5.'
+  200/300 0.23s '6.'
+  -> sweep_A_random_10_s0/voice_emotion: acc 0.367 invalid 0.047
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:37<02:30, 37.52s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:53<01:13, 24.66s/it]Loading checkpoint shards:  60%|██████    | 3/5 [01:04<00:36, 18.38s/it]Loading checkpoint shards:  80%|████████  | 4/5 [01:14<00:15, 15.36s/it]Loading checkpoint shards: 100%|██████████| 5/5 [01:14<00:00, 14.97s/it]
+sweep_C_target_0.1/scene: 200 items, 200 to run, 20 options
+  0/200 2.54s '5. What do you think about that?'
+  100/200 0.99s '3.'
+  -> sweep_C_target_0.1/scene: acc 0.860 invalid 0.000
+sweep_C_target_0.1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.95s '6.'
+  100/300 0.60s '5.'
+  200/300 0.16s '6.'
+  -> sweep_C_target_0.1/voice_emotion: acc 0.453 invalid 0.000
+sweep_C_random_0.1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.18s '1.'
+  100/200 0.97s '3.'
+  -> sweep_C_random_0.1_s0/scene: acc 0.860 invalid 0.000
+sweep_C_random_0.1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.16s '6.'
+  100/300 0.30s '5.'
+  200/300 0.31s '6.'
+  -> sweep_C_random_0.1_s0/voice_emotion: acc 0.467 invalid 0.000
+sweep_C_target_0.25/scene: 200 items, 200 to run, 20 options
+  0/200 0.19s '5.'
+  100/200 0.16s '3.'
+  -> sweep_C_target_0.25/scene: acc 0.855 invalid 0.000
+sweep_C_target_0.25/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.28s '6.'
+  100/300 0.25s '5.'
+  200/300 0.20s '6.'
+  -> sweep_C_target_0.25/voice_emotion: acc 0.427 invalid 0.013
+sweep_C_random_0.25_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.87s '5.'
+  100/200 0.14s '3.'
+  -> sweep_C_random_0.25_s0/scene: acc 0.855 invalid 0.000
+sweep_C_random_0.25_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.16s '5.'
+  200/300 0.17s '6.'
+  -> sweep_C_random_0.25_s0/voice_emotion: acc 0.463 invalid 0.000
+sweep_C_target_0.5/scene: 200 items, 200 to run, 20 options
+  0/200 1.71s '5. What do you think about that place?'
+  100/200 0.14s '3.'
+  -> sweep_C_target_0.5/scene: acc 0.850 invalid 0.000
+sweep_C_target_0.5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.32s '6.'
+  100/300 0.17s '5.'
+  200/300 0.49s '6.'
+  -> sweep_C_target_0.5/voice_emotion: acc 0.410 invalid 0.003
+sweep_C_random_0.5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 1.74s '5. What do you think about that place?'
+  100/200 0.14s '3.'
+  -> sweep_C_random_0.5_s0/scene: acc 0.865 invalid 0.000
+sweep_C_random_0.5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.21s '6. What made you choose that option?'
+  100/300 0.17s '5.'
+  200/300 0.19s '6.'
+  -> sweep_C_random_0.5_s0/voice_emotion: acc 0.457 invalid 0.000
+sweep_C_target_1/scene: 200 items, 200 to run, 20 options
+  0/200 0.16s '5.'
+  100/200 0.15s '3.'
+  -> sweep_C_target_1/scene: acc 0.845 invalid 0.000
+sweep_C_target_1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.48s '6.'
+  100/300 0.20s '5.'
+  200/300 0.53s '6.'
+  -> sweep_C_target_1/voice_emotion: acc 0.383 invalid 0.000
+sweep_C_random_1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.38s '5. What do you think about that?'
+  100/200 1.56s '3. What do you think about that?'
+  -> sweep_C_random_1_s0/scene: acc 0.850 invalid 0.000
+sweep_C_random_1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.60s '6. What made you choose that option?'
+  100/300 0.49s '5.'
+  200/300 0.48s '6.'
+  -> sweep_C_random_1_s0/voice_emotion: acc 0.467 invalid 0.000
+sweep_C_target_2/scene: 200 items, 200 to run, 20 options
+  0/200 0.39s '5. What do you think about that place?'
+  100/200 0.74s '3. What do you think about that place?'
+  -> sweep_C_target_2/scene: acc 0.825 invalid 0.000
+sweep_C_target_2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.27s '6.'
+  100/300 0.51s '5.'
+  200/300 0.22s '6.'
+  -> sweep_C_target_2/voice_emotion: acc 0.347 invalid 0.000
+sweep_C_random_2_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.73s '18. What do you think about that?'
+  100/200 0.32s '3. What do you think about that?'
+  -> sweep_C_random_2_s0/scene: acc 0.850 invalid 0.000
+sweep_C_random_2_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.16s '1.'
+  100/300 0.17s '5.'
+  200/300 0.19s '6.'
+  -> sweep_C_random_2_s0/voice_emotion: acc 0.450 invalid 0.017
+sweep_C_target_5/scene: 200 items, 200 to run, 20 options
+  0/200 0.41s '5. What do you think about that place?'
+  100/200 0.99s '3.'
+  -> sweep_C_target_5/scene: acc 0.830 invalid 0.000
+sweep_C_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.19s '6.'
+  100/300 0.57s '5.'
+  200/300 0.61s '6.'
+  -> sweep_C_target_5/voice_emotion: acc 0.290 invalid 0.000
+sweep_C_random_5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.67s '1. house. If you have any other questions or need further clarification, feel free to ask!'
+  100/200 1.37s '3. If you have any other questions or need further clarification, feel free to ask!'
+  -> sweep_C_random_5_s0/scene: acc 0.860 invalid 0.000
+sweep_C_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.18s '6.'
+  100/300 0.45s '5.'
+  200/300 1.37s 'Neutral. If you have any other questions or need further clarification, feel free to ask.'
+  -> sweep_C_random_5_s0/voice_emotion: acc 0.413 invalid 0.017
+sweep_C_target_10/scene: 200 items, 200 to run, 20 options
+  0/200 0.17s '5.'
+  100/200 0.18s '3.'
+  -> sweep_C_target_10/scene: acc 0.815 invalid 0.000
+sweep_C_target_10/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.52s '6.'
+  100/300 0.55s '5.'
+  200/300 0.38s '6.'
+  -> sweep_C_target_10/voice_emotion: acc 0.253 invalid 0.000
+sweep_C_random_10_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.24s '5'
+  100/200 0.72s 'The type of place shown in the image is a landing deck.'
+  -> sweep_C_random_10_s0/scene: acc 0.705 invalid 0.015
+sweep_C_random_10_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.21s '5'
+  100/300 0.22s '5'
+  200/300 0.46s '6'
+  -> sweep_C_random_10_s0/voice_emotion: acc 0.340 invalid 0.000
+EVAL_MASKS_OK sweep val
+2026-11-30 05:18:28 exit 0

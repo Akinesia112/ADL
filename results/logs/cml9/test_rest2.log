@@ -1,0 +1,237 @@
+2026-11-30 08:20:25 queued (need 18500 MiB): bash scripts/run_test.sh rest A:5 B:0.1
+2026-11-30 08:20:40 start on GPU 1 GPU-be572001-196c-e0b9-1866-b107bafa44a0 (19980 MiB free, 0% util), budget 18500 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [01:02<04:08, 62.22s/it]Loading checkpoint shards:  40%|████      | 2/5 [02:39<04:09, 83.03s/it]Loading checkpoint shards:  60%|██████    | 3/5 [03:54<02:38, 79.07s/it]Loading checkpoint shards:  80%|████████  | 4/5 [04:57<01:12, 72.76s/it]Loading checkpoint shards: 100%|██████████| 5/5 [04:57<00:00, 59.45s/it]
+test_A_target_5/scene: 300 items, 0 to run, 20 options
+  -> test_A_target_5/scene: acc 0.827 invalid 0.000
+test_A_target_5/object: 200 items, 0 to run, 20 options
+  -> test_A_target_5/object: acc 1.000 invalid 0.000
+test_A_target_5/voice_emotion: 600 items, 552 to run, 6 options
+  0/552 12.59s "1. neutral. What do you think about the speaker's emotion?"
+  100/552 0.60s '4.'
+  200/552 0.54s '6.'
+  300/552 0.62s '5.'
+  400/552 0.82s "1. neutral. What do you think about the speaker's emotion? Do you have any other questions"
+  500/552 0.20s '2.'
+  -> test_A_target_5/voice_emotion: acc 0.455 invalid 0.002
+test_A_target_5/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.18s '2.'
+  100/150 0.32s '2.'
+  -> test_A_target_5/voice_sex: acc 0.993 invalid 0.000
+test_A_target_5/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.27s '9.'
+  100/120 0.23s '3.'
+  -> test_A_target_5/voice_sentence: acc 1.000 invalid 0.000
+test_A_target_5/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.19s '2.'
+  100/150 0.33s '1.'
+  -> test_A_target_5/voice_age: acc 0.460 invalid 0.007
+test_A_random_5_s0/scene: 300 items, 300 to run, 20 options
+  0/300 1.17s '10.'
+  100/300 0.31s '3.'
+  200/300 0.23s '7.'
+  -> test_A_random_5_s0/scene: acc 0.827 invalid 0.000
+test_A_random_5_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.24s '7.'
+  100/200 0.23s '1.'
+  -> test_A_random_5_s0/object: acc 1.000 invalid 0.000
+test_A_random_5_s0/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.22s '5.'
+  100/600 0.19s '1.'
+  200/600 0.18s '4.'
+  300/600 0.23s '6.'
+  400/600 0.18s 'Neutral.'
+  500/600 0.33s '1.'
+  -> test_A_random_5_s0/voice_emotion: acc 0.412 invalid 0.005
+test_A_random_5_s0/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.19s '2.'
+  100/150 0.28s '2.'
+  -> test_A_random_5_s0/voice_sex: acc 0.940 invalid 0.000
+test_A_random_5_s0/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.28s '9.'
+  100/120 0.23s '3.'
+  -> test_A_random_5_s0/voice_sentence: acc 1.000 invalid 0.000
+test_A_random_5_s0/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.18s '2.'
+  100/150 0.26s '1.'
+  -> test_A_random_5_s0/voice_age: acc 0.433 invalid 0.013
+test_A_random_5_s1/scene: 300 items, 300 to run, 20 options
+  0/300 0.49s '18. What do you think about that?'
+  100/300 0.19s '3.'
+  200/300 0.22s '7.'
+  -> test_A_random_5_s1/scene: acc 0.840 invalid 0.000
+test_A_random_5_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.17s '7.'
+  100/200 0.17s '1.'
+  -> test_A_random_5_s1/object: acc 1.000 invalid 0.000
+test_A_random_5_s1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.27s '5.'
+  100/600 0.26s '1.'
+  200/600 0.20s '4.'
+  300/600 0.18s '6.'
+  400/600 0.19s '6.'
+  500/600 0.27s '1.'
+  -> test_A_random_5_s1/voice_emotion: acc 0.485 invalid 0.000
+test_A_random_5_s1/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.24s '2.'
+  100/150 0.18s '2.'
+  -> test_A_random_5_s1/voice_sex: acc 0.953 invalid 0.000
+test_A_random_5_s1/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.23s '9.'
+  100/120 0.19s '3.'
+  -> test_A_random_5_s1/voice_sentence: acc 1.000 invalid 0.000
+test_A_random_5_s1/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.19s '2.'
+  100/150 0.18s '1.'
+  -> test_A_random_5_s1/voice_age: acc 0.380 invalid 0.000
+test_A_random_5_s2/scene: 300 items, 300 to run, 20 options
+  0/300 0.62s '18. What do you think about that choice?'
+  100/300 0.60s "3. So, what do you think about that? Any other places you're curious about?"
+  200/300 0.33s '7. What do you think about that?'
+  -> test_A_random_5_s2/scene: acc 0.853 invalid 0.000
+test_A_random_5_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.18s '7.'
+  100/200 0.17s '1.'
+  -> test_A_random_5_s2/object: acc 1.000 invalid 0.000
+test_A_random_5_s2/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.25s '5.'
+  100/600 0.20s '2.'
+  200/600 0.54s '4. So, what do you think about the speech clip?'
+  300/600 0.21s '6.'
+  400/600 0.27s '6.'
+  500/600 0.28s '2.'
+  -> test_A_random_5_s2/voice_emotion: acc 0.408 invalid 0.008
+test_A_random_5_s2/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.23s '2.'
+  100/150 0.20s '2.'
+  -> test_A_random_5_s2/voice_sex: acc 0.993 invalid 0.000
+test_A_random_5_s2/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.19s '9.'
+  100/120 0.19s '3.'
+  -> test_A_random_5_s2/voice_sentence: acc 1.000 invalid 0.000
+test_A_random_5_s2/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.19s '2.'
+  100/150 0.25s '1.'
+  -> test_A_random_5_s2/voice_age: acc 0.380 invalid 0.013
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:10<00:41, 10.37s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:29<00:46, 15.39s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:46<00:32, 16.08s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:54<00:12, 12.88s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:54<00:00, 10.83s/it]
+test_B_target_0.1/scene: 300 items, 300 to run, 20 options
+  0/300 1.86s '18. What do you think about that?'
+  100/300 0.18s '3.'
+  200/300 0.19s '7.'
+  -> test_B_target_0.1/scene: acc 0.857 invalid 0.000
+test_B_target_0.1/object: 200 items, 200 to run, 20 options
+  0/200 0.16s '7.'
+  100/200 0.16s '1.'
+  -> test_B_target_0.1/object: acc 1.000 invalid 0.000
+test_B_target_0.1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 8.09s '2.'
+  100/600 0.18s '1.'
+  200/600 0.50s '4. What made you wonder about this?'
+  300/600 0.18s '6.'
+  400/600 0.17s '6.'
+  500/600 0.18s '1.'
+  -> test_B_target_0.1/voice_emotion: acc 0.410 invalid 0.007
+test_B_target_0.1/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.18s '2.'
+  100/150 0.18s '2.'
+  -> test_B_target_0.1/voice_sex: acc 0.940 invalid 0.000
+test_B_target_0.1/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.36s '9.'
+  100/120 0.28s '3.'
+  -> test_B_target_0.1/voice_sentence: acc 1.000 invalid 0.000
+test_B_target_0.1/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.19s '2.'
+  100/150 0.27s '1.'
+  -> test_B_target_0.1/voice_age: acc 0.433 invalid 0.007
+test_B_random_0.1_s0/scene: 300 items, 300 to run, 20 options
+  0/300 0.53s '18. What do you think about that place?'
+  100/300 0.17s '3.'
+  200/300 0.18s '7.'
+  -> test_B_random_0.1_s0/scene: acc 0.853 invalid 0.000
+test_B_random_0.1_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.17s '7.'
+  100/200 0.17s '1.'
+  -> test_B_random_0.1_s0/object: acc 1.000 invalid 0.000
+test_B_random_0.1_s0/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.23s '2.'
+  100/600 0.29s '1.'
+  200/600 0.41s '4. What made you wonder about this?'
+  300/600 0.18s '6.'
+  400/600 0.19s '6.'
+  500/600 0.22s '1.'
+  -> test_B_random_0.1_s0/voice_emotion: acc 0.422 invalid 0.002
+test_B_random_0.1_s0/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.20s '2.'
+  100/150 0.19s '2.'
+  -> test_B_random_0.1_s0/voice_sex: acc 0.940 invalid 0.000
+test_B_random_0.1_s0/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.30s '9.'
+  100/120 0.18s '3.'
+  -> test_B_random_0.1_s0/voice_sentence: acc 1.000 invalid 0.000
+test_B_random_0.1_s0/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.18s '2.'
+  100/150 0.18s '1.'
+  -> test_B_random_0.1_s0/voice_age: acc 0.447 invalid 0.007
+test_B_random_0.1_s1/scene: 300 items, 300 to run, 20 options
+  0/300 0.43s '18. What do you think about that?'
+  100/300 0.39s '3. What do you think about that?'
+  200/300 0.17s '7.'
+  -> test_B_random_0.1_s1/scene: acc 0.853 invalid 0.000
+test_B_random_0.1_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.16s '7.'
+  100/200 0.18s '1.'
+  -> test_B_random_0.1_s1/object: acc 1.000 invalid 0.000
+test_B_random_0.1_s1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.23s '2.'
+  100/600 0.20s '1.'
+  200/600 0.23s '4.'
+  300/600 0.20s '6.'
+  400/600 0.18s '6.'
+  500/600 0.27s '1.'
+  -> test_B_random_0.1_s1/voice_emotion: acc 0.427 invalid 0.003
+test_B_random_0.1_s1/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.17s '2.'
+  100/150 0.29s '2.'
+  -> test_B_random_0.1_s1/voice_sex: acc 0.940 invalid 0.000
+test_B_random_0.1_s1/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.29s '9.'
+  100/120 0.17s '3.'
+  -> test_B_random_0.1_s1/voice_sentence: acc 1.000 invalid 0.000
+test_B_random_0.1_s1/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.26s '2.'
+  100/150 0.20s '1.'
+  -> test_B_random_0.1_s1/voice_age: acc 0.433 invalid 0.007
+test_B_random_0.1_s2/scene: 300 items, 300 to run, 20 options
+  0/300 0.46s '18. What do you think about that place?'
+  100/300 0.39s '3. What do you think about that?'
+  200/300 0.18s '7.'
+  -> test_B_random_0.1_s2/scene: acc 0.853 invalid 0.000
+test_B_random_0.1_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.15s '7.'
+  100/200 0.18s '1.'
+  -> test_B_random_0.1_s2/object: acc 1.000 invalid 0.000
+test_B_random_0.1_s2/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.21s '2.'
+  100/600 0.20s '1.'
+  200/600 0.19s '4.'
+  300/600 0.28s '6.'
+  400/600 0.15s '6.'
+  500/600 0.16s '1.'
+  -> test_B_random_0.1_s2/voice_emotion: acc 0.417 invalid 0.003
+test_B_random_0.1_s2/voice_sex: 150 items, 150 to run, 2 options
+  0/150 0.18s '2.'
+  100/150 0.19s '2.'
+  -> test_B_random_0.1_s2/voice_sex: acc 0.940 invalid 0.000
+test_B_random_0.1_s2/voice_sentence: 120 items, 120 to run, 12 options
+  0/120 0.17s '9.'
+  100/120 0.22s '3.'
+  -> test_B_random_0.1_s2/voice_sentence: acc 1.000 invalid 0.000
+test_B_random_0.1_s2/voice_age: 150 items, 150 to run, 3 options
+  0/150 0.20s '2.'
+  100/150 0.19s '1.'
+  -> test_B_random_0.1_s2/voice_age: acc 0.447 invalid 0.007
+TEST_OK A:5 B:0.1
+2026-11-30 09:20:50 exit 0

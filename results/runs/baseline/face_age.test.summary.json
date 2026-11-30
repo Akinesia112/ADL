@@ -1,0 +1,22 @@
+{
+ "n": 300,
+ "accuracy": 0.75,
+ "balanced_accuracy": 0.75,
+ "per_class": {
+  "20-29": 0.86,
+  "30-44": 0.54,
+  "45+": 0.85
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 3.2389983384796396e-49,
+ "sec_per_item": 0.682431833744049,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.75,
+ "task": "face_age",
+ "split": "test",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}

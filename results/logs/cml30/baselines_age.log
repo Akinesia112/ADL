@@ -1,0 +1,849 @@
+2026-11-30 02:08:35 queued (need 24000 MiB): bash scripts/run_baselines.sh
+2026-11-30 02:45:19 start on GPU 4 GPU-2af6bb9c-de1f-820f-2ffa-b0888104a600 (48931 MiB free, 0% util), budget 24000 MiB
+voice_emotion val: 600 items, 0 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.71s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.70s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+{
+ "n": 600,
+ "accuracy": 0.43666666666666665,
+ "balanced_accuracy": 0.4366666666666667,
+ "per_class": {
+  "ANG": 0.43,
+  "DIS": 0.14,
+  "FEA": 0.53,
+  "HAP": 0.38,
+  "NEU": 0.94,
+  "SAD": 0.2
+ },
+ "invalid_rate": 0.008333333333333333,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 3.3725200406324825e-54,
+ "sec_per_item": 0.19803518215815227,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.43833333333333335,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+face_emotion val: 600 items, 0 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.67s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.69s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.68s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:05<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:05<00:00,  1.20s/it]
+{
+ "n": 600,
+ "accuracy": 0.42333333333333334,
+ "balanced_accuracy": 0.42333333333333334,
+ "per_class": {
+  "ANG": 0.12,
+  "DIS": 0.39,
+  "FEA": 0.17,
+  "HAP": 0.78,
+  "NEU": 0.99,
+  "SAD": 0.09
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 1.414038249564925e-49,
+ "sec_per_item": 0.6979784679412842,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.42333333333333334,
+ "task": "face_emotion",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion_hba val: 600 items, 0 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.66s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.67s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.69s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:05<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:05<00:00,  1.20s/it]
+{
+ "n": 600,
+ "accuracy": 0.3233333333333333,
+ "balanced_accuracy": 0.3233333333333333,
+ "per_class": {
+  "ANG": 0.1,
+  "DIS": 0.01,
+  "FEA": 0.45,
+  "HAP": 0.14,
+  "NEU": 0.99,
+  "SAD": 0.25
+ },
+ "invalid_rate": 0.023333333333333334,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 4.577087617675394e-21,
+ "sec_per_item": 0.6512543145815531,
+ "peak_mem_gb": 16.74,
+ "task": "voice_emotion_hba",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_sex val: 600 items, 0 to run, 2 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.71s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.72s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.22s/it]
+{
+ "n": 600,
+ "accuracy": 0.9133333333333333,
+ "balanced_accuracy": 0.9133333333333333,
+ "per_class": {
+  "Female": 0.9966666666666667,
+  "Male": 0.83
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 9.859196752402631e-106,
+ "sec_per_item": 0.16667153278986613,
+ "peak_mem_gb": 16.73,
+ "logit_accuracy": 0.9133333333333333,
+ "task": "voice_sex",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+face_sex val: 600 items, 0 to run, 2 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.75s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.73s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.72s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.22s/it]
+{
+ "n": 600,
+ "accuracy": 1.0,
+ "balanced_accuracy": 1.0,
+ "per_class": {
+  "Female": 1.0,
+  "Male": 1.0
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 2.409919865102884e-181,
+ "sec_per_item": 0.6193574229876201,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 1.0,
+ "task": "face_sex",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_sentence val: 600 items, 0 to run, 12 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.70s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.70s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+{
+ "n": 600,
+ "accuracy": 1.0,
+ "balanced_accuracy": 1.0,
+ "per_class": {
+  "DFA": 1.0,
+  "IEO": 1.0,
+  "IOM": 1.0,
+  "ITH": 1.0,
+  "ITS": 1.0,
+  "IWL": 1.0,
+  "IWW": 1.0,
+  "MTI": 1.0,
+  "TAI": 1.0,
+  "TIE": 1.0,
+  "TSI": 1.0,
+  "WSI": 1.0
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.08333333333333333,
+ "p_above_chance": 0.0,
+ "sec_per_item": 0.22647673686345418,
+ "peak_mem_gb": 16.77,
+ "task": "voice_sentence",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+face_age val: 557 items, 557 to run, 3 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.68s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.70s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.70s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+Unused or unrecognized kwargs: return_tensors, images.
+0/557 1.61s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+50/557 0.61s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+100/557 0.79s '3. What do you think about that?'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+150/557 0.40s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+200/557 0.59s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+250/557 0.95s '2.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+300/557 0.84s '3. What do you think about that?'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+350/557 0.63s '2.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+400/557 0.71s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+450/557 0.62s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+500/557 0.59s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+550/557 0.90s '1.'
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+Unused or unrecognized kwargs: return_tensors, images.
+{
+ "n": 557,
+ "accuracy": 0.6570915619389587,
+ "balanced_accuracy": 0.6460615711252654,
+ "per_class": {
+  "20-29": 0.86,
+  "30-44": 0.575,
+  "45+": 0.5031847133757962
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 8.951884335643467e-55,
+ "sec_per_item": 0.6787907606395399,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.6570915619389587,
+ "task": "face_age",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_age val: 557 items, 557 to run, 3 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.74s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.74s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.43s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.23s/it]
+0/557 2.64s '2.'
+50/557 0.21s '1.'
+100/557 0.19s '1.'
+150/557 0.46s "3. What made you ask about the speaker's age?"
+200/557 0.19s '3.'
+250/557 0.20s '1.'
+300/557 0.18s '1.'
+350/557 0.22s '1.'
+400/557 0.18s '1.'
+450/557 0.17s '2.'
+500/557 0.19s '3.'
+550/557 0.19s '2.'
+{
+ "n": 557,
+ "accuracy": 0.42190305206463197,
+ "balanced_accuracy": 0.4500955414012739,
+ "per_class": {
+  "20-29": 0.395,
+  "30-44": 0.14,
+  "45+": 0.8152866242038217
+ },
+ "invalid_rate": 0.017953321364452424,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 8.033498851167042e-06,
+ "sec_per_item": 0.24588687201590684,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.43447037701974867,
+ "task": "voice_age",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+scene val: 500 items, 0 to run, 20 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.70s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.71s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+{
+ "n": 500,
+ "accuracy": 0.836,
+ "balanced_accuracy": 0.8360000000000001,
+ "per_class": {
+  "/a/art_school": 0.6,
+  "/b/beach": 1.0,
+  "/b/bus_station/indoor": 0.88,
+  "/c/crevasse": 1.0,
+  "/d/drugstore": 0.88,
+  "/e/embassy": 0.32,
+  "/f/fire_station": 0.92,
+  "/g/galley": 0.88,
+  "/h/house": 0.92,
+  "/j/japanese_garden": 0.84,
+  "/l/landing_deck": 0.96,
+  "/l/living_room": 0.88,
+  "/o/office": 0.92,
+  "/o/operating_room": 0.96,
+  "/p/pasture": 0.92,
+  "/p/pet_shop": 0.52,
+  "/p/porch": 0.64,
+  "/s/server_room": 0.76,
+  "/s/stage/outdoor": 0.96,
+  "/w/windmill": 0.96
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.05,
+ "p_above_chance": 0.0,
+ "sec_per_item": 0.3019908242225647,
+ "peak_mem_gb": 16.75,
+ "task": "scene",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+BASELINES_OK
+2026-11-30 02:55:52 exit 0

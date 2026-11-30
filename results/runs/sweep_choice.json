@@ -1,0 +1,32 @@
+{
+ "A": {
+  "size_pct": "5",
+  "own_G": 3.0,
+  "G": {
+   "scene": 3.0,
+   "face_emotion": 1.0,
+   "voice_emotion": -5.0
+  },
+  "rule": "largest own G among sizes with constraint |G| <= 5.0"
+ },
+ "B": {
+  "size_pct": "0.1",
+  "own_G": 2.3333333333333335,
+  "G": {
+   "scene": 0.0,
+   "face_emotion": 2.3333333333333335,
+   "voice_emotion": 1.3333333333333333
+  },
+  "rule": "largest own G among sizes with constraint |G| <= 5.0"
+ },
+ "C": {
+  "size_pct": "5",
+  "own_G": 12.333333333333336,
+  "G": {
+   "scene": 3.0,
+   "face_emotion": 2.3333333333333335,
+   "voice_emotion": 12.333333333333336
+  },
+  "rule": "largest own G among sizes with constraint |G| <= 5.0"
+ }
+}

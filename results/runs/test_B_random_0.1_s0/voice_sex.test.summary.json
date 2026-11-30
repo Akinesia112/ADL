@@ -1,0 +1,21 @@
+{
+ "n": 150,
+ "accuracy": 0.94,
+ "balanced_accuracy": 0.94,
+ "per_class": {
+  "Female": 1.0,
+  "Male": 0.88
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 6.201680644765381e-32,
+ "sec_per_item": 0.21156097253163655,
+ "peak_mem_gb": 16.76,
+ "logit_accuracy": 0.94,
+ "task": "voice_sex",
+ "split": "test",
+ "tag": "test_B_random_0.1_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B/random_0.1_s0.npy",
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

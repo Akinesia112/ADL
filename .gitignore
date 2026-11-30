@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# masks and t-maps (bool / float .npy, ~55 MB); rebuild with adl.select or pull from the server
+results/runs/**/*.npy

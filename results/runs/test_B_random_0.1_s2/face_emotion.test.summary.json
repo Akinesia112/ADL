@@ -1,0 +1,25 @@
+{
+ "n": 600,
+ "accuracy": 0.37333333333333335,
+ "balanced_accuracy": 0.37333333333333335,
+ "per_class": {
+  "ANG": 0.09,
+  "DIS": 0.34,
+  "FEA": 0.13,
+  "HAP": 0.72,
+  "NEU": 0.92,
+  "SAD": 0.04
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 6.159064189115897e-34,
+ "sec_per_item": 0.7125652798016866,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.37333333333333335,
+ "task": "face_emotion",
+ "split": "test",
+ "tag": "test_B_random_0.1_s2",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B/random_0.1_s2.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}

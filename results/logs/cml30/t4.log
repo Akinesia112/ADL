@@ -1,0 +1,615 @@
+2026-11-30 01:37:06 queued (need 24000 MiB): bash scripts/run_t4.sh
+2026-11-30 02:07:17 start on GPU 4 GPU-2af6bb9c-de1f-820f-2ffa-b0888104a600 (48931 MiB free, 0% util), budget 24000 MiB
+voice_emotion loc: 1800 items, 1800 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.73s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.74s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.73s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.23s/it]
+0/1800 8.16s '2.'
+50/1800 0.16s '3.'
+100/1800 0.17s '5.'
+150/1800 0.16s '5.'
+200/1800 0.34s '6. What made you wonder about this?'
+250/1800 0.19s '3.'
+300/1800 0.16s '2.'
+350/1800 0.15s '1.'
+400/1800 0.15s '4.'
+450/1800 0.16s '2.'
+500/1800 0.15s '4.'
+550/1800 0.16s '3.'
+600/1800 0.19s '2.'
+650/1800 0.28s '4.'
+700/1800 0.16s '4.'
+750/1800 0.16s '1.'
+800/1800 0.16s '3.'
+850/1800 0.19s '3.'
+900/1800 0.16s '4.'
+950/1800 0.16s '2.'
+1000/1800 0.19s '3.'
+1050/1800 0.15s '6.'
+1100/1800 0.16s '4.'
+1150/1800 0.15s '2.'
+1200/1800 0.16s '5.'
+1250/1800 0.39s '3. So, what made you choose that option?'
+1300/1800 0.16s '3.'
+1350/1800 0.19s '3.'
+1400/1800 0.16s '2.'
+1450/1800 0.16s '6.'
+1500/1800 0.16s '3.'
+1550/1800 0.16s '3.'
+1600/1800 0.16s '3.'
+1650/1800 0.15s '5.'
+1700/1800 0.20s '4.'
+1750/1800 0.17s '5.'
+{
+ "n": 1800,
+ "accuracy": 0.42944444444444446,
+ "balanced_accuracy": 0.42944444444444446,
+ "per_class": {
+  "ANG": 0.3933333333333333,
+  "DIS": 0.14,
+  "FEA": 0.6033333333333334,
+  "HAP": 0.31,
+  "NEU": 0.9333333333333333,
+  "SAD": 0.19666666666666666
+ },
+ "invalid_rate": 0.006111111111111111,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 4.239105854702451e-151,
+ "sec_per_item": 0.20297481536865233,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.43166666666666664,
+ "task": "voice_emotion",
+ "split": "loc",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion loc: 773 items, 0 done
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.70s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.72s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.72s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.22s/it]
+1/773 n_input=154 modal=59
+101/773 n_input=146 modal=51
+201/773 n_input=184 modal=89
+301/773 n_input=162 modal=67
+401/773 n_input=162 modal=67
+501/773 n_input=160 modal=65
+601/773 n_input=143 modal=48
+701/773 n_input=153 modal=58
+773/773 n_input=136 modal=41
+{
+ "items_per_label": {
+  "ANG": {
+   "available": 118,
+   "used": 42
+  },
+  "DIS": {
+   "available": 42,
+   "used": 42
+  },
+  "FEA": {
+   "available": 181,
+   "used": 42
+  },
+  "HAP": {
+   "available": 93,
+   "used": 42
+  },
+  "NEU": {
+   "available": 280,
+   "used": 42
+  },
+  "SAD": {
+   "available": 59,
+   "used": 42
+  }
+ },
+ "frac": 0.005
+}
+conact_ANG 2652 [707, 0, 9, 0, 5, 1, 93, 123, 112, 44, 137, 154, 83, 114, 139, 78, 91, 54, 76, 84, 77, 79, 73, 29, 52, 51, 132, 55]
+random_ANG_s0 2652 [707, 0, 9, 0, 5, 1, 93, 123, 112, 44, 137, 154, 83, 114, 139, 78, 91, 54, 76, 84, 77, 79, 73, 29, 52, 51, 132, 55]
+conact_DIS 2652 [126, 2, 1, 0, 1, 0, 91, 166, 219, 44, 227, 239, 183, 196, 147, 80, 78, 72, 85, 73, 93, 88, 90, 48, 59, 73, 119, 52]
+random_DIS_s0 2652 [126, 2, 1, 0, 1, 0, 91, 166, 219, 44, 227, 239, 183, 196, 147, 80, 78, 72, 85, 73, 93, 88, 90, 48, 59, 73, 119, 52]
+conact_FEA 2652 [194, 0, 0, 0, 1, 0, 104, 135, 119, 40, 197, 213, 175, 161, 159, 115, 104, 93, 82, 97, 97, 137, 91, 47, 66, 55, 116, 54]
+random_FEA_s0 2652 [194, 0, 0, 0, 1, 0, 104, 135, 119, 40, 197, 213, 175, 161, 159, 115, 104, 93, 82, 97, 97, 137, 91, 47, 66, 55, 116, 54]
+conact_HAP 2652 [103, 1, 2, 0, 0, 0, 70, 124, 132, 32, 117, 121, 147, 134, 136, 130, 94, 109, 87, 106, 121, 141, 143, 91, 130, 131, 195, 55]
+random_HAP_s0 2652 [103, 1, 2, 0, 0, 0, 70, 124, 132, 32, 117, 121, 147, 134, 136, 130, 94, 109, 87, 106, 121, 141, 143, 91, 130, 131, 195, 55]
+conact_NEU 2652 [204, 0, 0, 0, 6, 3, 30, 35, 91, 145, 82, 112, 100, 87, 118, 124, 123, 138, 160, 197, 196, 168, 136, 75, 84, 75, 114, 49]
+random_NEU_s0 2652 [204, 0, 0, 0, 6, 3, 30, 35, 91, 145, 82, 112, 100, 87, 118, 124, 123, 138, 160, 197, 196, 168, 136, 75, 84, 75, 114, 49]
+conact_SAD 2652 [651, 0, 2, 0, 3, 0, 173, 176, 219, 50, 140, 159, 107, 98, 59, 44, 48, 59, 61, 53, 62, 109, 84, 38, 48, 67, 101, 41]
+random_SAD_s0 2652 [651, 0, 2, 0, 3, 0, 173, 176, 219, 50, 140, 159, 107, 98, 59, 44, 48, 59, 61, 53, 62, 109, 84, 38, 48, 67, 101, 41]
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.66s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.69s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.69s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:05<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.20s/it]
+0/600 2.24s '6. What made you choose that option?'
+50/600 0.38s '5. What do you think about that?'
+100/600 0.21s '2.'
+150/600 0.20s '4.'
+200/600 0.17s '5.'
+250/600 0.17s '3.'
+300/600 0.17s '5.'
+350/600 0.18s '3.'
+400/600 0.17s '6.'
+450/600 0.18s '2.'
+500/600 0.17s '3.'
+550/600 0.21s '1.'
+{
+ "n": 600,
+ "accuracy": 0.445,
+ "balanced_accuracy": 0.445,
+ "per_class": {
+  "ANG": 0.4,
+  "DIS": 0.14,
+  "FEA": 0.58,
+  "HAP": 0.41,
+  "NEU": 0.9,
+  "SAD": 0.24
+ },
+ "invalid_rate": 0.021666666666666667,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 3.4966998814347265e-57,
+ "sec_per_item": 0.2370528535048167,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.45166666666666666,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_conact_ANG",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/conact_ANG.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.70s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.69s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:05<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.20s/it]
+0/600 2.09s '6.'
+50/600 0.17s '5.'
+100/600 0.17s '2.'
+150/600 0.17s '6.'
+200/600 0.17s '5.'
+250/600 0.17s '3.'
+300/600 0.20s '5.'
+350/600 0.18s '3.'
+400/600 0.18s '6.'
+450/600 0.30s '2.'
+500/600 0.18s '3.'
+550/600 0.17s '1.'
+{
+ "n": 600,
+ "accuracy": 0.415,
+ "balanced_accuracy": 0.41500000000000004,
+ "per_class": {
+  "ANG": 0.4,
+  "DIS": 0.11,
+  "FEA": 0.53,
+  "HAP": 0.33,
+  "NEU": 0.94,
+  "SAD": 0.18
+ },
+ "invalid_rate": 0.0033333333333333335,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 8.785856636807764e-47,
+ "sec_per_item": 0.20280798753102622,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.41833333333333333,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_conact_DIS",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/conact_DIS.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.69s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.69s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+0/600 3.03s "6. So, you're looking for a new alarm clock? What kind of features are you interested"
+50/600 0.39s '5. What do you think about that?'
+100/600 0.18s '2.'
+150/600 0.18s '6.'
+200/600 0.18s '5.'
+250/600 0.18s '3.'
+300/600 0.18s '5.'
+350/600 0.18s '5.'
+400/600 0.18s '6.'
+450/600 0.17s '2.'
+500/600 0.17s '3.'
+550/600 0.17s '1.'
+{
+ "n": 600,
+ "accuracy": 0.435,
+ "balanced_accuracy": 0.43500000000000005,
+ "per_class": {
+  "ANG": 0.44,
+  "DIS": 0.12,
+  "FEA": 0.43,
+  "HAP": 0.38,
+  "NEU": 0.96,
+  "SAD": 0.28
+ },
+ "invalid_rate": 0.005,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 1.306292325870141e-53,
+ "sec_per_item": 0.2304030414422353,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.43666666666666665,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_conact_FEA",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/conact_FEA.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.71s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.73s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.72s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.42s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.22s/it]
+0/600 2.05s '6.'
+50/600 0.39s '5. What do you think about that?'
+100/600 0.18s '2.'
+150/600 0.19s '6.'
+200/600 0.20s '5.'
+250/600 0.18s '3.'
+300/600 0.17s '5.'
+350/600 0.17s '3.'
+400/600 0.18s '6.'
+450/600 0.18s '2.'
+500/600 0.21s '3.'
+550/600 0.22s '1.'
+{
+ "n": 600,
+ "accuracy": 0.44,
+ "balanced_accuracy": 0.44,
+ "per_class": {
+  "ANG": 0.49,
+  "DIS": 0.12,
+  "FEA": 0.5,
+  "HAP": 0.34,
+  "NEU": 0.96,
+  "SAD": 0.23
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 2.2029400510590795e-55,
+ "sec_per_item": 0.21152520457903545,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.44,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_conact_HAP",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/conact_HAP.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.72s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.74s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.73s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.43s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.23s/it]
+0/600 2.34s '6. What made you want a new alarm clock?'
+50/600 0.42s '5. What do you think about that?'
+100/600 0.18s '2.'
+150/600 0.18s '6.'
+200/600 0.39s '5. What made you think of this?'
+250/600 0.47s '3. Neutral. What do you think about that?'
+300/600 0.18s '5.'
+350/600 0.73s "5. So, what's the context of this speech clip? It'd be great if you could"
+400/600 0.51s "6. What made you ask about the speaker's emotion?"
+450/600 0.18s '2.'
+500/600 0.19s '3.'
+550/600 0.47s '1. neutral. What do you think about that?'
+{
+ "n": 600,
+ "accuracy": 0.45166666666666666,
+ "balanced_accuracy": 0.45166666666666666,
+ "per_class": {
+  "ANG": 0.49,
+  "DIS": 0.18,
+  "FEA": 0.52,
+  "HAP": 0.38,
+  "NEU": 0.94,
+  "SAD": 0.2
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 1.269725313192164e-59,
+ "sec_per_item": 0.3356744718551636,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.455,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_conact_NEU",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/conact_NEU.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.98s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.80s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.75s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.45s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.27s/it]
+0/600 2.23s '6. What made you choose that option?'
+50/600 0.41s '5. What do you think about that?'
+100/600 0.17s '2.'
+150/600 0.18s '6.'
+200/600 0.18s '5.'
+250/600 0.18s '3.'
+300/600 0.18s '5.'
+350/600 0.18s '5.'
+400/600 0.17s '6.'
+450/600 0.19s '2.'
+500/600 0.20s '3.'
+550/600 0.17s '1.'
+{
+ "n": 600,
+ "accuracy": 0.43833333333333335,
+ "balanced_accuracy": 0.4383333333333334,
+ "per_class": {
+  "ANG": 0.44,
+  "DIS": 0.12,
+  "FEA": 0.53,
+  "HAP": 0.42,
+  "NEU": 0.94,
+  "SAD": 0.18
+ },
+ "invalid_rate": 0.01,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 8.648508109183269e-55,
+ "sec_per_item": 0.21428488810857138,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.44166666666666665,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_conact_SAD",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/conact_SAD.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.87s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.79s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.76s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.46s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.27s/it]
+0/600 2.25s '6.'
+50/600 0.18s '5.'
+100/600 0.17s '2.'
+150/600 0.17s '6.'
+200/600 0.19s '5.'
+250/600 0.17s '3.'
+300/600 0.22s '5.'
+350/600 0.22s '3.'
+400/600 0.17s '6.'
+450/600 0.20s '2.'
+500/600 0.17s '3.'
+550/600 0.17s '1.'
+{
+ "n": 600,
+ "accuracy": 0.445,
+ "balanced_accuracy": 0.445,
+ "per_class": {
+  "ANG": 0.46,
+  "DIS": 0.16,
+  "FEA": 0.53,
+  "HAP": 0.38,
+  "NEU": 0.93,
+  "SAD": 0.21
+ },
+ "invalid_rate": 0.006666666666666667,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 3.4966998814347265e-57,
+ "sec_per_item": 0.19169275959332785,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.44666666666666666,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_random_ANG_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/random_ANG_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.73s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.73s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.73s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.42s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.23s/it]
+0/600 2.14s '6.'
+50/600 0.40s '5. What do you think about that?'
+100/600 0.16s '2.'
+150/600 0.21s '6.'
+200/600 0.16s '5.'
+250/600 0.20s '3.'
+300/600 0.19s '5.'
+350/600 0.45s '5. So, what do you think about that?'
+400/600 0.16s '6.'
+450/600 0.16s '2.'
+500/600 0.16s '3.'
+550/600 0.16s '1.'
+{
+ "n": 600,
+ "accuracy": 0.45166666666666666,
+ "balanced_accuracy": 0.45166666666666666,
+ "per_class": {
+  "ANG": 0.48,
+  "DIS": 0.14,
+  "FEA": 0.53,
+  "HAP": 0.42,
+  "NEU": 0.91,
+  "SAD": 0.23
+ },
+ "invalid_rate": 0.011666666666666667,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 1.269725313192164e-59,
+ "sec_per_item": 0.24823156674702962,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.45666666666666667,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_random_DIS_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/random_DIS_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.70s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.71s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.71s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+0/600 1.95s '6.'
+50/600 0.18s '5.'
+100/600 0.20s '2.'
+150/600 0.17s '6.'
+200/600 0.17s '5.'
+250/600 0.17s '3.'
+300/600 0.17s '5.'
+350/600 0.17s '3.'
+400/600 0.17s '6.'
+450/600 0.17s '2.'
+500/600 0.17s '3.'
+550/600 0.17s '1.'
+{
+ "n": 600,
+ "accuracy": 0.43333333333333335,
+ "balanced_accuracy": 0.43333333333333335,
+ "per_class": {
+  "ANG": 0.45,
+  "DIS": 0.14,
+  "FEA": 0.51,
+  "HAP": 0.39,
+  "NEU": 0.94,
+  "SAD": 0.17
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 5.025697090452665e-53,
+ "sec_per_item": 0.1814913280804952,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.43333333333333335,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_random_FEA_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/random_FEA_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.79s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.76s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.74s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.43s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.24s/it]
+0/600 2.05s '6.'
+50/600 0.16s '5.'
+100/600 0.22s '2.'
+150/600 0.17s '6.'
+200/600 0.23s '5.'
+250/600 0.17s '3.'
+300/600 0.17s '5.'
+350/600 0.17s '3.'
+400/600 0.16s '6.'
+450/600 0.17s '2.'
+500/600 0.17s '3.'
+550/600 0.17s '1.'
+{
+ "n": 600,
+ "accuracy": 0.44666666666666666,
+ "balanced_accuracy": 0.4466666666666667,
+ "per_class": {
+  "ANG": 0.49,
+  "DIS": 0.14,
+  "FEA": 0.54,
+  "HAP": 0.39,
+  "NEU": 0.91,
+  "SAD": 0.21
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 8.670439136269316e-58,
+ "sec_per_item": 0.18837316751480102,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.44666666666666666,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_random_HAP_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/random_HAP_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.71s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.72s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.71s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.22s/it]
+0/600 2.19s '6.'
+50/600 0.23s '5.'
+100/600 0.17s '2.'
+150/600 0.17s '6.'
+200/600 0.17s '5.'
+250/600 0.17s '3.'
+300/600 0.16s '5.'
+350/600 0.17s '3.'
+400/600 0.17s '6.'
+450/600 0.17s '2.'
+500/600 0.17s '3.'
+550/600 0.19s '1.'
+{
+ "n": 600,
+ "accuracy": 0.44166666666666665,
+ "balanced_accuracy": 0.44166666666666665,
+ "per_class": {
+  "ANG": 0.48,
+  "DIS": 0.14,
+  "FEA": 0.52,
+  "HAP": 0.38,
+  "NEU": 0.95,
+  "SAD": 0.18
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 5.573669937955013e-56,
+ "sec_per_item": 0.17846107800801594,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.44166666666666665,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_random_NEU_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/random_NEU_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+voice_emotion val: 600 items, 600 to run, 6 options
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.69s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.71s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.70s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.21s/it]
+0/600 1.96s '6.'
+50/600 0.17s '5.'
+100/600 0.17s '2.'
+150/600 0.17s '6.'
+200/600 0.17s '5.'
+250/600 0.17s '3.'
+300/600 0.17s '5.'
+350/600 0.28s '3.'
+400/600 0.17s '6.'
+450/600 0.17s '2.'
+500/600 0.17s '3.'
+550/600 0.18s '1.'
+{
+ "n": 600,
+ "accuracy": 0.4266666666666667,
+ "balanced_accuracy": 0.4266666666666667,
+ "per_class": {
+  "ANG": 0.43,
+  "DIS": 0.11,
+  "FEA": 0.51,
+  "HAP": 0.34,
+  "NEU": 0.95,
+  "SAD": 0.22
+ },
+ "invalid_rate": 0.008333333333333333,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 1.0291310976148742e-50,
+ "sec_per_item": 0.19008840759595236,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.4266666666666667,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t4_random_SAD_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/t4/masks/random_SAD_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}
+T4_OK
+2026-11-30 02:45:04 exit 0

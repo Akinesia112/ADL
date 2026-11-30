@@ -1,0 +1,24 @@
+{
+ "n": 600,
+ "accuracy": 0.3233333333333333,
+ "balanced_accuracy": 0.3233333333333333,
+ "per_class": {
+  "ANG": 0.1,
+  "DIS": 0.01,
+  "FEA": 0.45,
+  "HAP": 0.14,
+  "NEU": 0.99,
+  "SAD": 0.25
+ },
+ "invalid_rate": 0.023333333333333334,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 4.577087617675394e-21,
+ "sec_per_item": 0.6512543145815531,
+ "peak_mem_gb": 16.74,
+ "task": "voice_emotion_hba",
+ "split": "val",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}

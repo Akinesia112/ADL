@@ -1,0 +1,21 @@
+{
+ "n": 150,
+ "accuracy": 1.0,
+ "balanced_accuracy": 1.0,
+ "per_class": {
+  "Female": 1.0,
+  "Male": 1.0
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 7.006492321624085e-46,
+ "sec_per_item": 0.642241694132487,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 1.0,
+ "task": "face_sex",
+ "split": "test",
+ "tag": "test_C_random_5_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/C/random_5_s0.npy",
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell"
+}

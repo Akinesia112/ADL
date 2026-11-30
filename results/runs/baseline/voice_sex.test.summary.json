@@ -1,0 +1,21 @@
+{
+ "n": 300,
+ "accuracy": 0.9566666666666667,
+ "balanced_accuracy": 0.9566666666666667,
+ "per_class": {
+  "Female": 0.9933333333333333,
+  "Male": 0.92
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 1.0110244646060895e-68,
+ "sec_per_item": 0.31162671724955243,
+ "peak_mem_gb": 16.76,
+ "logit_accuracy": 0.9566666666666667,
+ "task": "voice_sex",
+ "split": "test",
+ "tag": "baseline",
+ "mask": null,
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

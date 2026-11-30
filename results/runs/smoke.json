@@ -1,0 +1,50 @@
+{
+ "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+ "load_sec": 8.0,
+ "n_layers": 28,
+ "gate_width": 18944,
+ "weights_gb": 16.64,
+ "t0": {
+  "scene": {
+   "id": "places/Places365_val_00005452.jpg",
+   "answer": "13. What do you think about that?",
+   "n_input": 261,
+   "sec": 1.91,
+   "peak_gb": 16.74
+  },
+  "voice_emotion": {
+   "id": "cremad/1002_IEO_NEU_XX",
+   "answer": "1.",
+   "n_input": 159,
+   "sec": 4.59,
+   "peak_gb": 16.72
+  },
+  "face_emotion": {
+   "id": "cremad/1002_IEO_NEU_XX",
+   "answer": "6.",
+   "n_input": 746,
+   "sec": 0.63,
+   "peak_gb": 17.67
+  }
+ },
+ "t1": {
+  "answer": "1.",
+  "hook_calls_per_layer": [
+   3
+  ],
+  "new_tokens": 3,
+  "layer14_zeroed_answer": "4.",
+  "layer14_max_logit_change": 2.8125
+ },
+ "checks": {
+  "layout": true,
+  "t0_scene_answers": true,
+  "t0_voice_emotion_answers": true,
+  "t0_face_emotion_answers": true,
+  "t1_repeat_identical": true,
+  "t1a_empty_mask_identical": true,
+  "t1c_every_layer_every_step": true,
+  "t1b_zeroing_changes_logits": true
+ },
+ "pass": true
+}

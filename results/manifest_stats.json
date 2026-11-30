@@ -1,0 +1,393 @@
+{
+ "cremad": {
+  "missing_files": [],
+  "av_duration_mismatch": [
+   [
+    "1003_IWW_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1003_TAI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1003_MTI_ANG_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1004_IOM_HAP_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1004_IWL_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1004_ITS_NEU_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1004_TSI_NEU_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1005_IWL_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1005_ITS_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1005_WSI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1006_IWL_ANG_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1006_ITS_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1006_TSI_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1007_IWW_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1007_IWL_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1007_ITS_HAP_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1008_IWW_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1008_ITH_HAP_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1013_WSI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1013_WSI_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1014_TAI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1018_IEO_DIS_MD",
+    3.34,
+    2.24
+   ],
+   [
+    "1018_TIE_HAP_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1021_TIE_DIS_XX",
+    4.44,
+    3.33
+   ],
+   [
+    "1021_WSI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1022_WSI_ANG_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1028_ITS_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1028_WSI_NEU_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1038_TIE_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1047_IEO_SAD_LO",
+    5.64,
+    1.9
+   ],
+   [
+    "1049_WSI_ANG_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1050_ITS_DIS_XX",
+    4.44,
+    3.33
+   ],
+   [
+    "1057_IEO_ANG_HI",
+    3.34,
+    2.24
+   ],
+   [
+    "1059_WSI_NEU_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1064_IEO_ANG_HI",
+    3.34,
+    2.24
+   ],
+   [
+    "1064_IEO_DIS_MD",
+    61.76,
+    4.1
+   ],
+   [
+    "1064_TIE_SAD_XX",
+    0.57,
+    3.34
+   ],
+   [
+    "1064_DFA_HAP_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1064_ITS_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1064_WSI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1064_WSI_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1065_TIE_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1067_MTI_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1067_IWL_HAP_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1072_IEO_DIS_MD",
+    4.44,
+    3.33
+   ],
+   [
+    "1072_TIE_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1072_MTI_ANG_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1074_TAI_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1076_MTI_NEU_XX",
+    0.07,
+    2.39
+   ],
+   [
+    "1080_TSI_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1083_MTI_SAD_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1084_IEO_FEA_HI",
+    3.34,
+    2.24
+   ],
+   [
+    "1084_TAI_FEA_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1084_ITS_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1085_IWL_DIS_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1086_IEO_SAD_HI",
+    3.34,
+    2.24
+   ],
+   [
+    "1090_MTI_ANG_XX",
+    3.34,
+    2.24
+   ],
+   [
+    "1091_TIE_SAD_XX",
+    3.34,
+    2.24
+   ]
+  ],
+  "actors": {
+   "test": 22,
+   "val": 23,
+   "loc": 46
+  },
+  "clips": {
+   "test": 1781,
+   "val": 1870,
+   "loc": 3733
+  },
+  "emotion_by_split": {
+   "loc/ANG": 639,
+   "loc/DIS": 635,
+   "loc/FEA": 639,
+   "loc/HAP": 638,
+   "loc/NEU": 545,
+   "loc/SAD": 637,
+   "test/ANG": 306,
+   "test/DIS": 301,
+   "test/FEA": 305,
+   "test/HAP": 306,
+   "test/NEU": 263,
+   "test/SAD": 300,
+   "val/ANG": 318,
+   "val/DIS": 320,
+   "val/FEA": 319,
+   "val/HAP": 321,
+   "val/NEU": 274,
+   "val/SAD": 318
+  },
+  "sex_by_split": {
+   "loc/Female": 1776,
+   "loc/Male": 1957,
+   "test/Female": 805,
+   "test/Male": 976,
+   "val/Female": 897,
+   "val/Male": 973
+  }
+ },
+ "places": {
+  "classes": [
+   "/a/art_school",
+   "/b/beach",
+   "/b/bus_station/indoor",
+   "/c/crevasse",
+   "/d/drugstore",
+   "/e/embassy",
+   "/f/fire_station",
+   "/g/galley",
+   "/h/house",
+   "/j/japanese_garden",
+   "/l/landing_deck",
+   "/l/living_room",
+   "/o/office",
+   "/o/operating_room",
+   "/p/pasture",
+   "/p/pet_shop",
+   "/p/porch",
+   "/s/server_room",
+   "/s/stage/outdoor",
+   "/w/windmill"
+  ],
+  "images": {
+   "test": 500,
+   "loc": 1000,
+   "val": 500
+  }
+ },
+ "objects": {
+  "classes": [
+   "Motorbikes",
+   "airplanes",
+   "buddha",
+   "car_side",
+   "chair",
+   "chandelier",
+   "electric_guitar",
+   "euphonium",
+   "ewer",
+   "grand_piano",
+   "helicopter",
+   "lamp",
+   "laptop",
+   "menorah",
+   "revolver",
+   "soccer_ball",
+   "stop_sign",
+   "umbrella",
+   "watch",
+   "yin_yang"
+  ],
+  "images": {
+   "test": 370,
+   "val": 372,
+   "loc": 743
+  }
+ }
+}
