@@ -1,0 +1,94 @@
+2026-11-30 15:43:01 queued (need 19000 MiB): bash scripts/run_logit.sh voice_emotion 50 100
+2026-11-30 15:43:16 start on GPU 1 GPU-be572001-196c-e0b9-1866-b107bafa44a0 (21450 MiB free, 9% util), budget 19000 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:04<00:17,  4.27s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:07<00:10,  3.41s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:16<00:12,  6.13s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:17<00:03,  3.97s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:17<00:00,  3.42s/it]
+logit_val_baseline/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 3.82s '6.'
+  100/300 0.23s '5.'
+  200/300 0.27s '6.'
+  -> logit_val_baseline/voice_emotion: acc 0.460 invalid 0.007
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.44s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.28s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.21s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.13it/s]
+logit_test_baseline/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 1.86s '2.'
+  100/600 0.18s '1.'
+  200/600 0.29s '4. What made you wonder about this?'
+  300/600 0.25s '6.'
+  400/600 0.15s '6.'
+  500/600 0.17s '1.'
+  -> logit_test_baseline/voice_emotion: acc 0.423 invalid 0.003
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.48s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:04,  1.34s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.20s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.14it/s]
+logit_test_B_target_5/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 1.90s '2.'
+  100/600 0.18s '3.'
+  200/600 0.28s '4.'
+  300/600 0.25s '3.'
+  400/600 0.19s '6.'
+  500/600 0.25s '2.'
+  -> logit_test_B_target_5/voice_emotion: acc 0.317 invalid 0.000
+logit_test_B_random_5_s0/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.19s '2.'
+  100/600 0.26s '1.'
+  200/600 0.48s '4. What made you wonder about the emotion?'
+  300/600 0.20s '6.'
+  400/600 0.43s '6. What do you think about that?'
+  500/600 0.21s '1.'
+  -> logit_test_B_random_5_s0/voice_emotion: acc 0.430 invalid 0.000
+logit_test_B_random_5_s1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.17s '2.'
+  100/600 0.26s '1.'
+  200/600 0.23s '4.'
+  300/600 0.18s '1.'
+  400/600 0.18s '6.'
+  500/600 0.19s '1.'
+  -> logit_test_B_random_5_s1/voice_emotion: acc 0.382 invalid 0.000
+logit_test_B_random_5_s2/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.77s '2. What do you think about the speech? Is it something specific that made you feel neutral?'
+  100/600 0.19s '1.'
+  200/600 0.43s '4. What made you wonder about the emotion?'
+  300/600 0.57s '6. What do you think about the speech clip?'
+  400/600 0.58s '6. What do you think about the speech clip?'
+  500/600 0.67s "2. What made you think you've seen it before?"
+  -> logit_test_B_random_5_s2/voice_emotion: acc 0.418 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.23s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.11s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.10s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.25it/s]
+logit_test_C_target_5/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 2.02s '2.'
+  100/600 0.20s '6.'
+  200/600 0.44s '4. What made you wonder about this?'
+  300/600 0.19s '6.'
+  400/600 0.19s '6.'
+  500/600 0.27s '2.'
+  -> logit_test_C_target_5/voice_emotion: acc 0.288 invalid 0.008
+logit_test_C_random_5_s0/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.21s '2.'
+  100/600 0.20s '6.'
+  200/600 0.18s '4.'
+  300/600 0.25s '6.'
+  400/600 0.28s '6.'
+  500/600 0.27s '1.'
+  -> logit_test_C_random_5_s0/voice_emotion: acc 0.360 invalid 0.018
+logit_test_C_random_5_s1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.18s '5.'
+  100/600 0.17s '1.'
+  200/600 0.24s '4.'
+  300/600 0.20s '6.'
+  400/600 0.24s '6.'
+  500/600 0.17s '1.'
+  -> logit_test_C_random_5_s1/voice_emotion: acc 0.400 invalid 0.000
+logit_test_C_random_5_s2/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.16s '2.'
+  100/600 0.19s '6.'
+  200/600 0.19s '4.'
+  300/600 0.19s '6.'
+  400/600 0.18s '6.'
+  500/600 0.25s '2.'
+  -> logit_test_C_random_5_s2/voice_emotion: acc 0.415 invalid 0.000
+EVAL_MASKS_OK logit_test test
+LOGIT_OK voice_emotion
+2026-11-30 16:09:57 exit 0

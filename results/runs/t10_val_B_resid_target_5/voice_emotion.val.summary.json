@@ -1,0 +1,25 @@
+{
+ "n": 300,
+ "accuracy": 0.37333333333333335,
+ "balanced_accuracy": 0.37333333333333335,
+ "per_class": {
+  "ANG": 0.2,
+  "DIS": 0.12,
+  "FEA": 0.48,
+  "HAP": 0.3,
+  "NEU": 0.92,
+  "SAD": 0.22
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 7.850384532187808e-18,
+ "sec_per_item": 0.28351991256078085,
+ "peak_mem_gb": 16.74,
+ "logit_accuracy": 0.37333333333333335,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t10_val_B_resid_target_5",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B_resid/target_5.npy",
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

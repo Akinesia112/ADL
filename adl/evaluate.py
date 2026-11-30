@@ -83,7 +83,9 @@ def run_task(thinker, processor, task, rows, options, out, digit_ids):
                            n_input=batch["input_ids"].shape[1], sec=time.time() - t0,
                            peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
                 if task.numbered and len(order) <= 9:
-                    rec["logit_pred"] = order[int(logits[digit_ids[:len(order)]].argmax())]
+                    opt = logits[digit_ids[:len(order)]]
+                    rec["logit_pred"] = order[int(opt.argmax())]
+                    rec["option_logits"] = {v: round(float(x), 4) for v, x in zip(order, opt)}
             f.write(json.dumps(rec) + "\n")
             f.flush()
             if i % 100 == 0:

@@ -1,0 +1,74 @@
+2026-11-30 18:00:35 queued (need 19000 MiB): env ABILITIES=B_resid B_modal bash scripts/run_eval_masks.sh test test target_5 random_5_s0 random_5_s1 random_5_s2 voice_emotion 100
+2026-11-30 18:00:50 start on GPU 1 GPU-be572001-196c-e0b9-1866-b107bafa44a0 (21450 MiB free, 10% util), budget 19000 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.14s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:08<00:11,  3.90s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:10<00:06,  3.17s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:11<00:02,  2.21s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:11<00:00,  2.24s/it]
+test_B_resid_target_5/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 4.02s '2.'
+  100/600 0.21s '1.'
+  200/600 0.29s '4.'
+  300/600 0.87s '3. Neutral. If you have any other questions or need further clarification, feel free to ask.'
+  400/600 0.31s '6.'
+  500/600 0.21s '2.'
+  -> test_B_resid_target_5/voice_emotion: acc 0.348 invalid 0.000
+test_B_resid_random_5_s0/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.22s '2.'
+  100/600 0.18s '1.'
+  200/600 0.42s '4. What do you think about that?'
+  300/600 0.50s '6. What do you think about the speech clip?'
+  400/600 0.18s '6.'
+  500/600 0.18s '1.'
+  -> test_B_resid_random_5_s0/voice_emotion: acc 0.392 invalid 0.005
+test_B_resid_random_5_s1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.69s '5. What do you think about that?'
+  100/600 0.44s '6. What do you think about that?'
+  200/600 0.52s '4. What do you think about this?'
+  300/600 0.51s '6. What do you think about that?'
+  400/600 0.46s '6. What do you think about that?'
+  500/600 0.46s '2. What do you think about that?'
+  -> test_B_resid_random_5_s1/voice_emotion: acc 0.377 invalid 0.000
+test_B_resid_random_5_s2/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.19s '5.'
+  100/600 0.19s '1.'
+  200/600 0.20s '4.'
+  300/600 0.26s '6.'
+  400/600 0.24s '6.'
+  500/600 0.26s '1.'
+  -> test_B_resid_random_5_s2/voice_emotion: acc 0.450 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.95s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:04,  1.43s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:04<00:02,  1.25s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.08it/s]
+test_B_modal_target_5/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 2.23s '2.'
+  100/600 0.19s '3.'
+  200/600 0.20s '4.'
+  300/600 0.31s '3.'
+  400/600 0.19s '6.'
+  500/600 0.20s '2.'
+  -> test_B_modal_target_5/voice_emotion: acc 0.323 invalid 0.000
+test_B_modal_random_5_s0/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.18s '2.'
+  100/600 0.17s '6.'
+  200/600 0.61s '4. So, what do you think about the speech?'
+  300/600 0.19s '6.'
+  400/600 0.24s '6.'
+  500/600 0.26s '2.'
+  -> test_B_modal_random_5_s0/voice_emotion: acc 0.390 invalid 0.088
+test_B_modal_random_5_s1/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.19s '5.'
+  100/600 0.19s '1.'
+  200/600 0.26s '4.'
+  300/600 0.34s '6.'
+  400/600 0.20s '6.'
+  500/600 0.20s '2.'
+  -> test_B_modal_random_5_s1/voice_emotion: acc 0.378 invalid 0.043
+test_B_modal_random_5_s2/voice_emotion: 600 items, 600 to run, 6 options
+  0/600 0.53s '5. So, what do you think about that?'
+  100/600 0.25s '1.'
+  200/600 0.47s '4. What made you wonder about this?'
+  300/600 0.20s '6.'
+  400/600 0.18s '6.'
+  500/600 0.34s '1.'
+  -> test_B_modal_random_5_s2/voice_emotion: acc 0.430 invalid 0.005
+EVAL_MASKS_OK test test
+2026-11-30 18:26:10 exit 0

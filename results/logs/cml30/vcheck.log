@@ -1,0 +1,69 @@
+2026-11-30 15:44:53 queued (need 21000 MiB): bash -c HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1 /tmp2/rayhuang/adl/venv/bin/python -m adl.capture --task describe_face --split loc --per-class 5 --tag vcheck && /tmp2/rayhuang/adl/venv/bin/python /tmp2/rayhuang/adl/vcheck_compare.py
+2026-11-30 17:13:06 start on GPU 1 GPU-5dfdefc0-eb6d-291b-b4fe-ff1d09581c27 (49136 MiB free, 0% util), budget 21000 MiB
+describe_face loc: 30 items, 0 done
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.72s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:04,  1.58s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:04<00:03,  1.53s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:05<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:05<00:00,  1.11s/it]
+Unused or unrecognized kwargs: images, return_tensors.
+1/30 n_input=702 modal=648
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+30/30 n_input=702 modal=648
+cremad/1035_IOM_ANG_XX orig_idx 0 run1 max|diff| 0.6406 rel 0.00265
+cremad/1048_ITS_ANG_XX orig_idx 1 run1 max|diff| 0.1367 rel 0.00209
+cremad/1036_IEO_ANG_LO orig_idx 2 run1 max|diff| 0.2188 rel 0.00209
+cremad/1014_IEO_ANG_MD orig_idx 3 run1 max|diff| 0.1719 rel 0.00196
+cremad/1034_TIE_ANG_XX orig_idx 4 run1 max|diff| 0.2578 rel 0.00227
+cremad/1032_MTI_DIS_XX orig_idx 300 run2 max|diff| 0.3906 rel 0.00255
+cremad/1076_MTI_DIS_XX orig_idx 301 run2 max|diff| 0.4375 rel 0.00245
+cremad/1012_DFA_DIS_XX orig_idx 302 run2 max|diff| 0.2109 rel 0.00217
+cremad/1084_IEO_DIS_LO orig_idx 303 run2 max|diff| 0.0781 rel 0.00184
+cremad/1037_ITH_DIS_XX orig_idx 304 run2 max|diff| 0.1680 rel 0.00222
+cremad/1028_ITH_FEA_XX orig_idx 600 run3 max|diff| 0.1328 rel 0.00226
+cremad/1084_IEO_FEA_LO orig_idx 601 run3 max|diff| 0.2344 rel 0.00269
+cremad/1066_TSI_FEA_XX orig_idx 602 run3 max|diff| 0.3672 rel 0.00224
+cremad/1087_TIE_FEA_XX orig_idx 603 run3 max|diff| 0.4922 rel 0.00261
+cremad/1019_TAI_FEA_XX orig_idx 604 run3 max|diff| 0.3828 rel 0.00321
+cremad/1057_MTI_HAP_XX orig_idx 900 run3 max|diff| 0.6328 rel 0.00272
+cremad/1051_DFA_HAP_XX orig_idx 901 run3 max|diff| 0.8516 rel 0.00352
+cremad/1057_IEO_HAP_LO orig_idx 902 run3 max|diff| 0.1758 rel 0.00236
+cremad/1080_DFA_HAP_XX orig_idx 903 run3 max|diff| 0.3828 rel 0.00271
+cremad/1091_IOM_HAP_XX orig_idx 904 run3 max|diff| 0.0918 rel 0.00158
+cremad/1004_WSI_NEU_XX orig_idx 1200 run3 max|diff| 0.1924 rel 0.00234
+cremad/1053_ITH_NEU_XX orig_idx 1201 run3 max|diff| 0.0723 rel 0.00176
+cremad/1012_MTI_NEU_XX orig_idx 1202 run3 max|diff| 0.3984 rel 0.00192
+cremad/1012_IEO_NEU_XX orig_idx 1203 run3 max|diff| 0.2188 rel 0.00206
+cremad/1078_TAI_NEU_XX orig_idx 1204 run3 max|diff| 0.2188 rel 0.00228
+cremad/1031_MTI_SAD_XX orig_idx 1500 run3 max|diff| 0.4805 rel 0.00260
+cremad/1012_DFA_SAD_XX orig_idx 1501 run3 max|diff| 0.8438 rel 0.00293
+cremad/1057_IEO_SAD_MD orig_idx 1502 run3 max|diff| 0.1836 rel 0.00188
+cremad/1048_DFA_SAD_XX orig_idx 1503 run3 max|diff| 0.3281 rel 0.00221
+cremad/1040_WSI_SAD_XX orig_idx 1504 run3 max|diff| 0.6953 rel 0.00226
+2026-11-30 17:13:46 exit 0

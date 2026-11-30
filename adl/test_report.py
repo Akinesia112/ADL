@@ -5,7 +5,8 @@
 Uses runs/sweep_choice.json for each ability's mask size, runs/baseline/<task>.test.jsonl,
 runs/test_<X>_target_<r>/ and runs/test_<X>_random_<r>_s{0,1,2}/.
 drop = 100 * (baseline - masked) accuracy on shared items; G = target drop - mean random drop.
-Resampling unit: actor for CREMA-D items, image for Places / Caltech items.
+Resampling unit: actor for CREMA-D items, image for Places / Caltech items. G_ci (pre-registered,
+used for the verdicts) resamples units only; G_ci_seed also resamples the 3 random-mask seeds.
 """
 import json
 import sys
@@ -41,22 +42,29 @@ def cell(runs, X, r, task, rng):
     ids = sorted(set(base).intersection(*map(set, runs_c)))
     b = np.array([base[i] for i in ids])
     t = np.array([runs_c[0][i] for i in ids])
-    rnd = np.array([[c[i] for i in ids] for c in runs_c[1:]]).mean(0)
+    rnd = np.array([[c[i] for i in ids] for c in runs_c[1:]])  # (seed, item)
     units = np.array([unit(i) for i in ids])
     uniq = np.unique(units)
     index = {u: np.flatnonzero(units == u) for u in uniq}
 
-    def stats(sel):
+    def stats(sel, seeds=slice(None)):
         dt = 100 * (b[sel] - t[sel]).mean()
-        dr = 100 * (b[sel] - rnd[sel]).mean()
+        dr = 100 * (b[sel] - rnd[seeds][:, sel].mean(0)).mean()
         return dt, dr, dt - dr
 
+    def draw(g):
+        return np.concatenate([index[u] for u in g.choice(uniq, len(uniq))])
+
     dt, dr, g = stats(np.arange(len(ids)))
-    boots = np.array([stats(np.concatenate([index[u] for u in rng.choice(uniq, len(uniq))]))[2]
-                      for _ in range(N_BOOT)])
-    lo, hi = np.percentile(boots, [2.5, 97.5])
+    # G_ci: actors only (pre-registered). G_ci_seed: actors and random-mask seeds, both resampled;
+    # its own generator keeps G_ci identical to the T8 numbers.
+    boots = np.array([stats(draw(rng))[2] for _ in range(N_BOOT)])
+    srng = np.random.default_rng(1)
+    boots_s = np.array([stats(draw(srng), srng.integers(SEEDS, size=SEEDS))[2] for _ in range(N_BOOT)])
     return {"n": len(ids), "units": len(uniq), "base_acc": float(b.mean()), "drop_target": dt,
-            "drop_random": dr, "G": g, "G_ci": [float(lo), float(hi)]}
+            "drop_random": dr, "G": g, "G_ci": np.percentile(boots, [2.5, 97.5]).tolist(),
+            "G_ci_seed": np.percentile(boots_s, [2.5, 97.5]).tolist(),
+            "G_per_seed": (100 * (rnd.mean(1) - t.mean())).tolist()}
 
 
 def jaccard(a, b):
@@ -80,8 +88,12 @@ def main(runs, *extra):
         txt = [("-" if v is None else f"{v['drop_target']:+.1f} / {v['drop_random']:+.1f} / **{v['G']:+.1f}** "
                 f"[{v['G_ci'][0]:+.1f}, {v['G_ci'][1]:+.1f}]") for v in row.values()]
         print(f"| {X} | {r} | {kind} | " + " | ".join(txt) + " |")
-        own = row[OWN[X]]
-        off = {t: v for t, v in row.items() if v and t != OWN[X] and t != CROSS.get(X)}
+        print("|  | | with seed resampling | " + " | ".join(
+            "-" if v is None else f"[{v['G_ci_seed'][0]:+.1f}, {v['G_ci_seed'][1]:+.1f}] seeds "
+            + "/".join(f"{x:+.1f}" for x in v["G_per_seed"]) for v in row.values()) + " |")
+        ability = X.split("_")[0]  # B_resid, B_modal: the B mask re-selected (T10)
+        own = row[OWN[ability]]
+        off = {t: v for t, v in row.items() if v and t != OWN[ability] and t != CROSS.get(ability)}
         meaningful = bool(own and own["G"] >= LIMIT and own["G_ci"][0] > 0)
         bad_off = [t for t, v in off.items() if abs(v["G"]) > LIMIT and not (v["G_ci"][0] <= 0 <= v["G_ci"][1])]
         result["verdicts"][key] = {"kind": kind, "meaningful_own_drop": meaningful,

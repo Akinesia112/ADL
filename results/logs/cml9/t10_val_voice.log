@@ -1,0 +1,142 @@
+2026-11-30 15:53:19 queued (need 19000 MiB): bash scripts/run_eval_masks.sh t10_val val target_5 random_5_s0 random_5_s1 random_5_s2 voice_emotion 50
+2026-11-30 16:10:12 start on GPU 1 GPU-be572001-196c-e0b9-1866-b107bafa44a0 (21450 MiB free, 12% util), budget 19000 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.26s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.17s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.12s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.23it/s]
+t10_val_B_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 2.27s '6.'
+  100/300 0.24s '5.'
+  200/300 0.29s '6.'
+  -> t10_val_B_target_5/voice_emotion: acc 0.353 invalid 0.000
+t10_val_B_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.55s '6. What made you choose that?'
+  100/300 0.20s '5.'
+  200/300 0.53s '6. What do you think about the speech?'
+  -> t10_val_B_random_5_s0/voice_emotion: acc 0.473 invalid 0.000
+t10_val_B_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.20s '6.'
+  100/300 0.29s '5.'
+  200/300 0.20s '6.'
+  -> t10_val_B_random_5_s1/voice_emotion: acc 0.413 invalid 0.000
+t10_val_B_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.49s '6. What made you choose happiness?'
+  100/300 0.26s '5.'
+  200/300 0.65s "6. What made you ask about the speaker's emotion?"
+  -> t10_val_B_random_5_s2/voice_emotion: acc 0.463 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.58s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:04,  1.39s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:04<00:02,  1.29s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:01,  1.03s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.07it/s]
+t10_val_C_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.74s '6.'
+  100/300 0.18s '5.'
+  200/300 0.20s '6.'
+  -> t10_val_C_target_5/voice_emotion: acc 0.290 invalid 0.000
+t10_val_C_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.18s '6.'
+  100/300 0.18s '5.'
+  200/300 0.83s 'Neutral. If you have any other questions or need further clarification, feel free to ask.'
+  -> t10_val_C_random_5_s0/voice_emotion: acc 0.413 invalid 0.017
+t10_val_C_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.17s '6.'
+  100/300 0.25s '5.'
+  200/300 0.18s '6.'
+  -> t10_val_C_random_5_s1/voice_emotion: acc 0.427 invalid 0.000
+t10_val_C_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.20s '6.'
+  100/300 0.28s '5.'
+  200/300 0.21s '6.'
+  -> t10_val_C_random_5_s2/voice_emotion: acc 0.440 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.34s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.21s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.19s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.16it/s]
+t10_val_B_resid_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 2.11s '6.'
+  100/300 0.25s '5.'
+  200/300 0.19s '6.'
+  -> t10_val_B_resid_target_5/voice_emotion: acc 0.373 invalid 0.000
+t10_val_B_resid_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.44s '6. What do you think about this?'
+  100/300 0.21s '5.'
+  200/300 0.19s '6.'
+  -> t10_val_B_resid_random_5_s0/voice_emotion: acc 0.430 invalid 0.000
+t10_val_B_resid_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.44s '5. What made you choose that option?'
+  100/300 0.46s '5. What do you think about that?'
+  200/300 0.50s '6. What do you think about that?'
+  -> t10_val_B_resid_random_5_s1/voice_emotion: acc 0.393 invalid 0.000
+t10_val_B_resid_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.20s '6.'
+  100/300 0.29s '5.'
+  200/300 0.25s 'Neutral.'
+  -> t10_val_B_resid_random_5_s2/voice_emotion: acc 0.507 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.24s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.10s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.04s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.18it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.32it/s]
+t10_val_C_resid_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.98s '6'
+  100/300 0.24s '5'
+  200/300 0.19s '6'
+  -> t10_val_C_resid_target_5/voice_emotion: acc 0.257 invalid 0.000
+t10_val_C_resid_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.16s '6.'
+  100/300 0.25s '5.'
+  200/300 0.24s '6.'
+  -> t10_val_C_resid_random_5_s0/voice_emotion: acc 0.507 invalid 0.003
+t10_val_C_resid_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.19s '1.'
+  100/300 0.19s '5.'
+  200/300 0.25s '6.'
+  -> t10_val_C_resid_random_5_s1/voice_emotion: acc 0.433 invalid 0.000
+t10_val_C_resid_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.19s '1.'
+  100/300 0.20s '5.'
+  200/300 0.21s '6.'
+  -> t10_val_C_resid_random_5_s2/voice_emotion: acc 0.427 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.33s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.19s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.14s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.21it/s]
+t10_val_B_modal_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.70s '6.'
+  100/300 0.27s '5.'
+  200/300 0.20s '6.'
+  -> t10_val_B_modal_target_5/voice_emotion: acc 0.360 invalid 0.000
+t10_val_B_modal_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.92s "6. So, you're looking for a new alarm clock? What kind of features are you thinking"
+  100/300 0.68s "Well, I can't really answer that without actually hearing the speech clip. But if you tell me"
+  200/300 0.19s '6.'
+  -> t10_val_B_modal_random_5_s0/voice_emotion: acc 0.413 invalid 0.093
+t10_val_B_modal_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.20s '6.'
+  100/300 0.25s '5.'
+  200/300 0.26s '6.'
+  -> t10_val_B_modal_random_5_s1/voice_emotion: acc 0.427 invalid 0.043
+t10_val_B_modal_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.66s '5. So, what do you think about getting a new alarm clock?'
+  100/300 0.26s '5.'
+  200/300 0.26s '6.'
+  -> t10_val_B_modal_random_5_s2/voice_emotion: acc 0.497 invalid 0.000
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.41s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.24s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.17s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.17it/s]
+t10_val_C_modal_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 2.25s '6.'
+  100/300 0.23s '5.'
+  200/300 0.33s '6.'
+  -> t10_val_C_modal_target_5/voice_emotion: acc 0.263 invalid 0.000
+t10_val_C_modal_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.53s '6. What made you choose that option?'
+  100/300 0.33s '5.'
+  200/300 0.21s '6.'
+  -> t10_val_C_modal_random_5_s0/voice_emotion: acc 0.460 invalid 0.003
+t10_val_C_modal_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.19s '1.'
+  100/300 0.26s '5.'
+  200/300 0.29s '6.'
+  -> t10_val_C_modal_random_5_s1/voice_emotion: acc 0.450 invalid 0.000
+t10_val_C_modal_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.89s "6. So, you're looking for a new alarm clock, huh? What kind of features are"
+  100/300 0.49s '5. What made you think of that?'
+  200/300 0.68s '6. What made you ask about this speech clip?'
+  -> t10_val_C_modal_random_5_s2/voice_emotion: acc 0.450 invalid 0.000
+EVAL_MASKS_OK t10_val val
+2026-11-30 16:46:25 exit 0

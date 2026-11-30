@@ -1,0 +1,115 @@
+== 1. test G_AUROC, B and C 5%
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  logit_test_B_target_5 (n=1): AUROC drop +1.22 pts [+0.10, +2.54]  logp drop -0.152
+  logit_test_B_random_5_s* (n=3): AUROC drop +0.95 pts [+0.44, +1.52]  logp drop -0.132
+  G_AUROC logit_test_B_target_5 - logit_test_B_random_5_s*: +0.27 pts [-0.97, +1.64]
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  logit_test_C_target_5 (n=1): AUROC drop +1.72 pts [+0.26, +3.40]  logp drop +0.266
+  logit_test_C_random_5_s* (n=3): AUROC drop +0.45 pts [-0.02, +0.93]  logp drop +0.027
+  G_AUROC logit_test_C_target_5 - logit_test_C_random_5_s*: +1.26 pts [-0.26, +2.96]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  logit_test_B_target_5 (n=1): AUROC drop +6.28 pts [+4.87, +7.69]  logp drop +0.297
+  logit_test_B_random_5_s* (n=3): AUROC drop +1.68 pts [+1.17, +2.32]  logp drop -0.009
+  G_AUROC logit_test_B_target_5 - logit_test_B_random_5_s*: +4.60 pts [+3.17, +6.06]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  logit_test_C_target_5 (n=1): AUROC drop +9.97 pts [+7.92, +11.93]  logp drop +0.847
+  logit_test_C_random_5_s* (n=3): AUROC drop +1.59 pts [+0.85, +2.28]  logp drop +0.088
+  G_AUROC logit_test_C_target_5 - logit_test_C_random_5_s*: +8.38 pts [+6.05, +10.53]
+
+== 2. val G of re-selected masks (5%, 3 seeds)
+  voice_emotion B        G  +9.7  per seed [12.  6. 11.]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_B_target_5 (n=1): AUROC drop +8.54 pts [+6.58, +10.79]  logp drop +0.368
+  t10_val_B_random_5_s* (n=3): AUROC drop +1.61 pts [+1.00, +2.21]  logp drop +0.009
+  G_AUROC t10_val_B_target_5 - t10_val_B_random_5_s*: +6.93 pts [+4.85, +9.35]
+  voice_emotion B_resid  G  +7.0  per seed [ 5.7  2.  13.3]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_B_resid_target_5 (n=1): AUROC drop +6.32 pts [+4.58, +8.35]  logp drop +0.298
+  t10_val_B_resid_random_5_s* (n=3): AUROC drop +1.35 pts [+0.52, +2.32]  logp drop +0.027
+  G_AUROC t10_val_B_resid_target_5 - t10_val_B_resid_random_5_s*: +4.97 pts [+2.93, +7.13]
+  voice_emotion B_modal  G  +8.6  per seed [ 5.3  6.7 13.7]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_B_modal_target_5 (n=1): AUROC drop +7.31 pts [+5.43, +9.42]  logp drop +0.445
+  t10_val_B_modal_random_5_s* (n=3): AUROC drop +0.22 pts [-0.59, +1.02]  logp drop +0.002
+  G_AUROC t10_val_B_modal_target_5 - t10_val_B_modal_random_5_s*: +7.10 pts [+5.21, +9.19]
+  voice_emotion C        G +13.7  per seed [12.3 13.7 15. ]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_C_target_5 (n=1): AUROC drop +11.32 pts [+8.79, +13.65]  logp drop +0.918
+  t10_val_C_random_5_s* (n=3): AUROC drop +1.88 pts [+1.05, +2.82]  logp drop +0.088
+  G_AUROC t10_val_C_target_5 - t10_val_C_random_5_s*: +9.44 pts [+6.74, +11.81]
+  voice_emotion C_resid  G +19.9  per seed [25.  17.7 17. ]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_C_resid_target_5 (n=1): AUROC drop +19.50 pts [+15.97, +22.85]  logp drop +1.077
+  t10_val_C_resid_random_5_s* (n=3): AUROC drop +1.77 pts [+0.97, +2.65]  logp drop +0.005
+  G_AUROC t10_val_C_resid_target_5 - t10_val_C_resid_random_5_s*: +17.74 pts [+13.79, +21.46]
+  voice_emotion C_modal  G +19.0  per seed [19.7 18.7 18.7]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_C_modal_target_5 (n=1): AUROC drop +10.26 pts [+8.15, +12.53]  logp drop +1.095
+  t10_val_C_modal_random_5_s* (n=3): AUROC drop +2.50 pts [+1.57, +3.56]  logp drop +0.041
+  G_AUROC t10_val_C_modal_target_5 - t10_val_C_modal_random_5_s*: +7.76 pts [+5.22, +10.11]
+  face_emotion B        G  -2.0  per seed [-2.  -1.7 -2.3]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_B_target_5 (n=1): AUROC drop -0.68 pts [-2.33, +1.07]  logp drop -0.186
+  t10_val_B_random_5_s* (n=3): AUROC drop +0.44 pts [-0.72, +1.60]  logp drop -0.135
+  G_AUROC t10_val_B_target_5 - t10_val_B_random_5_s*: -1.13 pts [-2.56, +0.30]
+  face_emotion B_resid  G  -3.8  per seed [-1.3 -8.  -2. ]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_B_resid_target_5 (n=1): AUROC drop -1.14 pts [-2.86, +0.57]  logp drop -0.151
+  t10_val_B_resid_random_5_s* (n=3): AUROC drop +1.62 pts [+0.85, +2.54]  logp drop -0.026
+  G_AUROC t10_val_B_resid_target_5 - t10_val_B_resid_random_5_s*: -2.75 pts [-4.65, -0.91]
+  face_emotion B_modal  G  -2.0  per seed [-0.3 -1.7 -4. ]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_B_modal_target_5 (n=1): AUROC drop -0.96 pts [-2.83, +0.94]  logp drop -0.086
+  t10_val_B_modal_random_5_s* (n=3): AUROC drop +0.32 pts [-0.57, +1.21]  logp drop +0.060
+  G_AUROC t10_val_B_modal_target_5 - t10_val_B_modal_random_5_s*: -1.27 pts [-2.88, +0.32]
+  face_emotion C        G  +1.0  per seed [ 1.7  2.  -0.7]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_C_target_5 (n=1): AUROC drop +2.05 pts [+0.35, +3.86]  logp drop +0.362
+  t10_val_C_random_5_s* (n=3): AUROC drop +0.79 pts [-0.08, +1.60]  logp drop +0.031
+  G_AUROC t10_val_C_target_5 - t10_val_C_random_5_s*: +1.26 pts [-0.56, +2.98]
+  face_emotion C_resid  G  +2.2  per seed [2.3 3.3 1. ]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_C_resid_target_5 (n=1): AUROC drop +5.34 pts [+1.55, +8.97]  logp drop +0.366
+  t10_val_C_resid_random_5_s* (n=3): AUROC drop +0.00 pts [-0.74, +0.80]  logp drop -0.086
+  G_AUROC t10_val_C_resid_target_5 - t10_val_C_resid_random_5_s*: +5.33 pts [+1.48, +9.08]
+  face_emotion C_modal  G  +2.1  per seed [1.7 3.  1.7]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_C_modal_target_5 (n=1): AUROC drop +1.93 pts [+0.26, +3.66]  logp drop +0.480
+  t10_val_C_modal_random_5_s* (n=3): AUROC drop +0.88 pts [+0.09, +1.65]  logp drop +0.042
+  G_AUROC t10_val_C_modal_target_5 - t10_val_C_modal_random_5_s*: +1.05 pts [-0.71, +2.83]
+
+== 2b. test G_AUROC on voice_emotion of the re-selected B masks (accuracy G: adl.test_report)
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  test_B_modal_target_5 (n=1): AUROC drop +5.13 pts [+3.78, +6.53]  logp drop +0.384
+  test_B_modal_random_5_s* (n=3): AUROC drop +0.38 pts [-0.35, +1.02]  logp drop +0.017
+  G_AUROC test_B_modal_target_5 - test_B_modal_random_5_s*: +4.75 pts [+3.45, +6.15]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  test_B_resid_target_5 (n=1): AUROC drop +3.86 pts [+2.73, +4.95]  logp drop +0.235
+  test_B_resid_random_5_s* (n=3): AUROC drop +1.39 pts [+0.78, +1.99]  logp drop +0.020
+  G_AUROC test_B_resid_target_5 - test_B_resid_random_5_s*: +2.47 pts [+1.25, +3.71]
+
+== 3. voice_age, test, 50 per class: parsed answer vs first-step option logit
+  A 5% pred       G  -6.2  per seed [-2.7 -8.  -8. ]
+  A 5% logit_pred G  -6.7  per seed [-2.7 -8.7 -8.7]
+  B 5% pred       G  +0.4  per seed [ 1.3  5.3 -5.3]
+  B 5% logit_pred G  +0.4  per seed [ 1.3  5.3 -5.3]
+  C 5% pred       G  +9.3  per seed [ 4.7 11.3 12. ]
+  C 5% logit_pred G  -0.7  per seed [-5.3  1.3  2. ]
