@@ -1,0 +1,100 @@
+== 1. masks
+  A_attr 1%: split-half J 0.264 (random 0.007) layers [16, 23, 23, 29, 79, 107, 48, 106, 83, 138, 198, 249, 318, 343, 381, 388, 395, 353, 298, 239, 253, 211, 185, 108, 98, 120, 194, 321]
+  A_attr 5%: split-half J 0.257 (random 0.034) layers [66, 251, 271, 476, 789, 856, 543, 627, 663, 1454, 979, 1335, 1632, 1706, 1768, 1754, 1794, 1680, 1201, 967, 1000, 796, 715, 573, 454, 608, 671, 893]
+  A_attr: mean m -0.750; top-5% attribution by position {'pre': 0.01979999989271164, 'media': 0.0544000007212162, 'post': 0.9258000254631042}
+  A_last_desc 1%: split-half J 0.772 (random 0.009) layers [150, 25, 37, 106, 257, 31, 362, 420, 120, 428, 908, 395, 322, 337, 261, 325, 202, 179, 58, 77, 75, 96, 46, 33, 23, 14, 13, 4]
+  A_last_desc 5%: split-half J 0.837 (random 0.035) layers [747, 226, 282, 678, 1237, 273, 1556, 1703, 803, 1274, 2778, 1519, 1384, 1405, 1249, 1529, 1226, 1147, 721, 790, 798, 789, 624, 524, 403, 332, 332, 193]
+  A_spec 1%: split-half J 0.335 (random 0.006) layers [10, 20, 27, 27, 64, 87, 30, 83, 69, 113, 141, 210, 261, 285, 364, 350, 376, 390, 303, 275, 300, 242, 214, 147, 136, 156, 246, 378]
+  A_spec 5%: split-half J 0.315 (random 0.032) layers [66, 237, 243, 475, 683, 823, 454, 575, 613, 1206, 884, 1152, 1456, 1537, 1656, 1752, 1792, 1829, 1345, 1115, 1168, 919, 864, 751, 586, 706, 777, 858]
+  A_spec: mean m -0.750; top-5% attribution by position {'pre': 0.023000000044703484, 'media': 0.04659999907016754, 'post': 0.930400013923645}
+
+== 2. G on test: target drop - mean random drop, points [unit CI] [unit+seed CI] seeds
+  A             5% scene          n=300 G  +1.3 [ -1.2,  +3.8] [ -1.7,  +4.1] seeds +0.0/+1.3/+2.7
+  A             5% object         n=200 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  A             5% face_emotion   n=600 G  +1.5 [ +0.1,  +3.0] [ -0.8,  +3.7] seeds +0.0/+3.3/+1.2
+  A             5% voice_emotion  n=600 G  -2.0 [ -4.6,  +0.4] [ -6.2,  +2.9] seeds -4.3/+3.0/-4.7
+  A_attr        1% scene          n=300 G +56.7 [+50.8, +62.2] [+50.7, +62.7] seeds +56.0/+57.0/+57.0
+  A_attr        1% object         n=200 G +30.0 [+24.0, +37.0] [+23.5, +37.0] seeds +30.0/+30.0/+30.0
+  A_attr        1% face_emotion   n=600 G  +2.6 [ -0.5,  +5.5] [ -0.5,  +5.5] seeds +2.8/+2.2/+2.7
+  A_attr        1% voice_emotion  n=600 G  +1.3 [ -2.2,  +5.3] [ -2.4,  +5.3] seeds +1.3/+2.0/+0.7
+  A_attr        5% scene          n=300 G +65.0 [+59.6, +70.2] [+59.3, +70.3] seeds +64.0/+66.0/+65.0
+  A_attr        5% object         n=200 G +21.8 [+15.8, +27.8] [+16.3, +27.5] seeds +21.5/+22.0/+22.0
+  A_attr        5% face_emotion   n=600 G  +5.1 [ +2.6,  +7.5] [ +2.5,  +7.7] seeds +4.7/+4.8/+5.7
+  A_attr        5% voice_emotion  n=600 G  +0.1 [ -2.9,  +2.9] [ -5.3,  +5.4] seeds -5.0/+0.5/+4.8
+  A_spec        1% scene          n=300 G +22.8 [+18.2, +27.2] [+18.3, +27.6] seeds +23.3/+22.3/+22.7
+  A_spec        1% object         n=200 G  +0.5 [ +0.0,  +1.5] [ +0.0,  +1.5] seeds +0.5/+0.5/+0.5
+  A_spec        1% face_emotion   n=600 G  -1.4 [ -4.4,  +1.6] [ -4.5,  +1.7] seeds -2.0/-2.0/-0.3
+  A_spec        1% voice_emotion  n=600 G  -3.3 [ -6.1,  -0.5] [ -6.2,  -0.2] seeds -3.3/-4.2/-2.3
+  A_spec        5% scene          n=300 G +53.3 [+47.9, +59.1] [+47.7, +59.0] seeds +52.3/+53.7/+54.0
+  A_spec        5% object         n=200 G  +5.0 [ +2.0,  +8.0] [ +2.0,  +8.0] seeds +5.0/+5.0/+5.0
+  A_spec        5% face_emotion   n=600 G  -0.6 [ -3.9,  +2.8] [ -4.4,  +3.5] seeds -3.2/-0.3/+1.7
+  A_spec        5% voice_emotion  n=600 G  +1.1 [ -1.7,  +4.0] [ -2.7,  +4.9] seeds +4.0/-0.7/+0.0
+  A_last_desc   1% scene          not run
+  A_last_desc   1% object         not run
+  A_last_desc   1% face_emotion   not run
+  A_last_desc   1% voice_emotion  not run
+  A_last_desc   5% scene          not run
+  A_last_desc   5% object         not run
+  A_last_desc   5% face_emotion   not run
+  A_last_desc   5% voice_emotion  not run
+
+== 3. G_AUROC on test (tasks with option logits)
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  t11_test_A_attr_target_1 (n=1): AUROC drop +7.99 pts [+4.82, +11.55]  logp drop +5.497
+  t11_test_A_attr_random_1_s* (n=3): AUROC drop +0.26 pts [-0.06, +0.61]  logp drop +0.065
+  G_AUROC t11_test_A_attr_target_1 - t11_test_A_attr_random_1_s*: +7.73 pts [+4.47, +11.20]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  t11_test_A_attr_target_1 (n=1): AUROC drop +8.98 pts [+5.96, +12.13]  logp drop +3.575
+  t11_test_A_attr_random_1_s* (n=3): AUROC drop +0.48 pts [+0.26, +0.75]  logp drop +0.040
+  G_AUROC t11_test_A_attr_target_1 - t11_test_A_attr_random_1_s*: +8.50 pts [+5.40, +11.64]
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  t11_test_A_attr_target_5 (n=1): AUROC drop +9.00 pts [+5.28, +12.94]  logp drop +7.035
+  t11_test_A_attr_random_5_s* (n=3): AUROC drop +1.28 pts [+0.62, +2.01]  logp drop -0.016
+  G_AUROC t11_test_A_attr_target_5 - t11_test_A_attr_random_5_s*: +7.72 pts [+3.68, +11.61]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  t11_test_A_attr_target_5 (n=1): AUROC drop +9.42 pts [+5.94, +12.92]  logp drop +4.189
+  t11_test_A_attr_random_5_s* (n=3): AUROC drop +1.03 pts [+0.41, +1.76]  logp drop -0.019
+  G_AUROC t11_test_A_attr_target_5 - t11_test_A_attr_random_5_s*: +8.39 pts [+4.60, +12.02]
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  t11_test_A_spec_target_1 (n=1): AUROC drop +4.57 pts [+1.84, +7.51]  logp drop +6.359
+  t11_test_A_spec_random_1_s* (n=3): AUROC drop +0.33 pts [+0.13, +0.57]  logp drop +0.014
+  G_AUROC t11_test_A_spec_target_1 - t11_test_A_spec_random_1_s*: +4.25 pts [+1.49, +7.20]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  t11_test_A_spec_target_1 (n=1): AUROC drop +5.64 pts [+3.23, +8.46]  logp drop +3.344
+  t11_test_A_spec_random_1_s* (n=3): AUROC drop +0.74 pts [+0.46, +1.04]  logp drop +0.016
+  G_AUROC t11_test_A_spec_target_1 - t11_test_A_spec_random_1_s*: +4.91 pts [+2.45, +7.73]
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  t11_test_A_spec_target_5 (n=1): AUROC drop +6.88 pts [+3.92, +10.12]  logp drop +3.595
+  t11_test_A_spec_random_5_s* (n=3): AUROC drop -0.12 pts [-0.62, +0.44]  logp drop -0.059
+  G_AUROC t11_test_A_spec_target_5 - t11_test_A_spec_random_5_s*: +7.00 pts [+4.19, +10.05]
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  t11_test_A_spec_target_5 (n=1): AUROC drop +6.10 pts [+4.01, +8.15]  logp drop +2.230
+  t11_test_A_spec_random_5_s* (n=3): AUROC drop +0.88 pts [+0.46, +1.33]  logp drop -0.035
+  G_AUROC t11_test_A_spec_target_5 - t11_test_A_spec_random_5_s*: +5.22 pts [+3.26, +7.03]
+
+== 4. attribution masks vs the original t-test masks (5%)
+  J(A_attr, A) = 0.041; layer-matched random pair 0.029
+  J(A_spec, A_attr) = 0.547; layer-matched random pair 0.036
+  J(A_last_desc, A_attr) = 0.031; layer-matched random pair 0.029
+  J(A_attr, B_attr) = 0.168; layer-matched random pair 0.034
+  J(A_attr, C_attr) = 0.127; layer-matched random pair 0.033
+  correlation of scene and face attribution over all neurons: r = 0.520
+  A_attr 5% neurons sit at median percentile 56.6 of A's t (top 5% = 95-100); 7.8% of them are in A's top 5%
+
+== 4b. first-order predicted drop of mean log p(correct): attribution summed over a mask's neurons
+  mask                 scene target / random   face target / random
+  A            5%         +0.031 /  +0.011        +0.119 /  +0.078
+  A_attr       5%         +4.145 /  +0.021        +5.730 /  +0.077
+  A_last_desc  5%         +0.012 /  +0.014        -0.077 /  -0.031
+  A_spec       5%         +3.671 /  +0.012        +6.762 /  +0.038
+  B_attr       5%         +1.301 /  +0.014       +16.310 /  -0.022
+
+== 5. pre-registered verdicts (test)

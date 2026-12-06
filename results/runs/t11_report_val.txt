@@ -1,0 +1,233 @@
+== 1. masks
+  B_attr 1%: split-half J 0.701 (random 0.007) layers [10, 15, 15, 28, 51, 87, 47, 73, 89, 100, 141, 227, 259, 335, 378, 373, 397, 393, 352, 285, 301, 231, 226, 127, 119, 134, 197, 314]
+  B_attr 5%: split-half J 0.683 (random 0.034) layers [70, 214, 236, 476, 696, 838, 429, 461, 561, 1417, 762, 1240, 1555, 1630, 1779, 1852, 1928, 1797, 1446, 1156, 1099, 906, 898, 684, 516, 615, 663, 598]
+  B_attr: mean m -2.017; top-5% attribution by position {'pre': 0.025299999862909317, 'media': 0.06319999694824219, 'post': 0.9114999771118164}
+  C_attr 1%: split-half J 0.508 (random 0.008) layers [18, 24, 22, 76, 102, 155, 87, 106, 122, 143, 207, 295, 399, 405, 435, 353, 365, 331, 287, 198, 238, 173, 169, 91, 60, 80, 128, 235]
+  C_attr 5%: split-half J 0.509 (random 0.034) layers [107, 334, 333, 722, 871, 1136, 745, 775, 839, 1828, 1060, 1527, 1797, 1857, 1824, 1613, 1654, 1476, 1091, 870, 800, 638, 619, 408, 286, 378, 381, 553]
+  C_attr: mean m -1.577; top-5% attribution by position {'pre': 0.043299999088048935, 'media': 0.13740000128746033, 'post': 0.8194000124931335}
+  B_last_desc 1%: split-half J 0.390 (random 0.013) layers [35, 1, 15, 0, 0, 1, 0, 0, 2, 5, 6, 10, 17, 23, 54, 78, 181, 214, 409, 585, 656, 723, 571, 444, 328, 329, 451, 166]
+  B_last_desc 5%: split-half J 0.493 (random 0.047) layers [376, 140, 538, 83, 69, 74, 21, 16, 69, 182, 153, 195, 263, 434, 551, 851, 1270, 1317, 1867, 2163, 2355, 2474, 2260, 1822, 1698, 1905, 2360, 1016]
+  B_last_task 1%: split-half J 0.492 (random 0.021) layers [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 27, 170, 513, 996, 962, 1097, 599, 545, 121, 56, 68, 122]
+  B_last_task 5%: split-half J 0.614 (random 0.074) layers [25, 1, 1, 0, 0, 0, 0, 0, 1, 0, 3, 5, 10, 53, 89, 491, 844, 1725, 2696, 3331, 3540, 3773, 2653, 2745, 1235, 787, 1035, 1479]
+  B_spec 1%: split-half J 0.442 (random 0.008) layers [18, 58, 37, 44, 73, 173, 69, 122, 163, 168, 246, 354, 417, 443, 462, 386, 330, 328, 264, 202, 196, 143, 117, 72, 68, 66, 111, 174]
+  B_spec 5%: split-half J 0.450 (random 0.036) layers [93, 391, 346, 585, 837, 1199, 637, 790, 913, 1904, 1179, 1631, 1936, 1986, 1837, 1728, 1643, 1458, 990, 812, 690, 581, 522, 356, 273, 313, 331, 561]
+  B_spec: mean m -2.017; top-5% attribution by position {'pre': 0.026599999517202377, 'media': 0.11810000240802765, 'post': 0.8553000092506409}
+  C_spec 1%: split-half J 0.425 (random 0.007) layers [19, 33, 26, 62, 97, 152, 97, 122, 137, 158, 251, 345, 427, 441, 461, 360, 338, 303, 262, 211, 223, 152, 135, 83, 72, 73, 118, 146]
+  C_spec 5%: split-half J 0.446 (random 0.036) layers [119, 340, 319, 676, 846, 1121, 732, 820, 882, 1959, 1244, 1666, 1943, 1957, 1921, 1660, 1577, 1350, 939, 757, 767, 569, 519, 371, 279, 317, 316, 556]
+  C_spec: mean m -1.577; top-5% attribution by position {'pre': 0.05999999865889549, 'media': 0.20600000023841858, 'post': 0.734000027179718}
+
+== 2. G on val: target drop - mean random drop, points [unit CI] [unit+seed CI] seeds
+  B             5% face_emotion   n=300 G  -2.0 [ -5.2,  +1.6] [ -5.5,  +1.9] seeds -2.0/-1.7/-2.3
+  B             5% voice_emotion  n=300 G  +9.7 [ +5.7, +14.3] [ +4.1, +15.2] seeds +12.0/+6.0/+11.0
+  B             5% scene          not run
+  C             5% face_emotion   n=300 G  +1.0 [ -2.5,  +4.7] [ -2.9,  +5.0] seeds +1.7/+2.0/-0.7
+  C             5% voice_emotion  n=300 G +13.7 [ +9.0, +18.7] [ +8.6, +19.1] seeds +12.3/+13.7/+15.0
+  C             5% scene          not run
+  B_attr        1% face_emotion   n=300 G +26.2 [+19.7, +33.2] [+19.8, +32.6] seeds +26.3/+26.0/+26.3
+  B_attr        1% voice_emotion  n=300 G +30.1 [+23.5, +36.8] [+23.6, +37.2] seeds +29.3/+29.3/+31.7
+  B_attr        1% scene          n=200 G  +9.0 [ +5.2, +13.0] [ +4.8, +13.2] seeds +9.5/+9.5/+8.0
+  B_attr        5% face_emotion   n=300 G +26.7 [+20.4, +32.9] [+19.9, +33.3] seeds +23.3/+28.0/+28.7
+  B_attr        5% voice_emotion  n=300 G +31.6 [+25.8, +37.8] [+25.4, +38.3] seeds +32.0/+29.0/+33.7
+  B_attr        5% scene          n=200 G +14.5 [ +9.2, +19.8] [ +9.0, +20.0] seeds +14.0/+14.5/+15.0
+  C_attr        1% face_emotion   n=300 G +26.6 [+19.6, +33.4] [+19.9, +33.1] seeds +26.3/+27.0/+26.3
+  C_attr        1% voice_emotion  n=300 G +29.7 [+24.0, +36.3] [+23.9, +36.0] seeds +29.3/+30.7/+29.0
+  C_attr        1% scene          n=200 G  +4.2 [ +1.5,  +7.7] [ +1.0,  +7.5] seeds +4.0/+3.5/+5.0
+  C_attr        5% face_emotion   n=300 G +24.2 [+18.3, +30.7] [+17.9, +30.7] seeds +25.7/+23.3/+23.7
+  C_attr        5% voice_emotion  n=300 G +33.6 [+28.2, +39.1] [+27.3, +39.4] seeds +30.3/+34.7/+35.7
+  C_attr        5% scene          n=200 G  +7.0 [ +3.0, +11.3] [ +2.8, +11.3] seeds +8.0/+6.5/+6.5
+  B_last_desc   1% face_emotion   n=300 G  -0.4 [ -2.1,  +1.0] [ -2.1,  +1.1] seeds -0.7/+0.0/-0.7
+  B_last_desc   1% voice_emotion  n=300 G  +0.4 [ -1.2,  +2.2] [ -1.5,  +2.3] seeds +1.0/-0.7/+1.0
+  B_last_desc   1% scene          n=200 G  +0.0 [ -1.3,  +1.5] [ -1.8,  +2.0] seeds +0.5/-1.0/+0.5
+  B_last_desc   5% face_emotion   n=300 G  -1.3 [ -3.4,  +0.6] [ -4.4,  +1.5] seeds +0.3/-3.7/-0.7
+  B_last_desc   5% voice_emotion  n=300 G  -0.3 [ -2.4,  +1.8] [ -3.7,  +2.8] seeds +1.7/+0.0/-2.7
+  B_last_desc   5% scene          n=200 G  -3.0 [ -5.5,  -0.5] [ -6.0,  -0.3] seeds -4.0/-2.5/-2.5
+  B_last_task   1% face_emotion   n=300 G  -0.7 [ -1.6,  +0.1] [ -1.8,  +0.3] seeds -0.7/-0.7/-0.7
+  B_last_task   1% voice_emotion  n=300 G  +1.6 [ -0.5,  +3.4] [ -0.8,  +3.8] seeds +1.0/+1.3/+2.3
+  B_last_task   1% scene          n=200 G  -0.7 [ -2.5,  +1.0] [ -2.7,  +1.2] seeds -1.0/-1.0/+0.0
+  B_last_task   5% face_emotion   n=300 G  -1.2 [ -3.3,  +0.8] [ -3.7,  +1.0] seeds -0.3/-2.0/-1.3
+  B_last_task   5% voice_emotion  n=300 G  +1.0 [ -1.7,  +3.9] [ -2.3,  +4.7] seeds +2.7/+0.7/-0.3
+  B_last_task   5% scene          n=200 G  -1.3 [ -3.2,  +0.5] [ -4.0,  +1.0] seeds -1.5/-2.5/+0.0
+  B_spec        1% face_emotion   n=300 G +22.0 [+16.5, +27.0] [+16.6, +27.3] seeds +21.7/+22.0/+22.3
+  B_spec        1% voice_emotion  n=300 G +19.8 [+14.7, +25.7] [+14.8, +25.5] seeds +19.7/+19.7/+20.0
+  B_spec        1% scene          n=200 G +22.7 [+17.0, +29.0] [+16.7, +28.7] seeds +23.0/+22.0/+23.0
+  B_spec        5% face_emotion   n=300 G +23.8 [+17.0, +29.8] [+16.7, +30.3] seeds +21.7/+27.0/+22.7
+  B_spec        5% voice_emotion  n=300 G +21.9 [+15.4, +27.8] [+15.1, +28.8] seeds +23.7/+23.0/+19.0
+  B_spec        5% scene          n=200 G +33.5 [+26.8, +40.3] [+26.7, +40.3] seeds +33.5/+33.0/+34.0
+  C_spec        1% face_emotion   n=300 G +30.4 [+22.3, +38.1] [+22.7, +38.2] seeds +30.0/+30.7/+30.7
+  C_spec        1% voice_emotion  n=300 G +29.6 [+24.1, +35.8] [+23.8, +35.8] seeds +29.0/+31.3/+28.3
+  C_spec        1% scene          n=200 G +25.5 [+19.2, +31.8] [+19.5, +31.7] seeds +25.0/+25.5/+26.0
+  C_spec        5% face_emotion   n=300 G +43.4 [+37.7, +49.0] [+37.8, +49.3] seeds +43.0/+45.0/+42.3
+  C_spec        5% voice_emotion  n=300 G +48.3 [+43.9, +53.0] [+42.6, +54.0] seeds +45.3/+52.0/+47.7
+  C_spec        5% scene          n=200 G +83.2 [+78.3, +87.7] [+77.8, +88.0] seeds +83.0/+84.5/+82.0
+
+== 3. G_AUROC on val (tasks with option logits)
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_B_target_5 (n=1): AUROC drop -0.68 pts [-2.33, +1.07]  logp drop -0.186
+  t10_val_B_random_5_s* (n=3): AUROC drop +0.44 pts [-0.72, +1.60]  logp drop -0.135
+  G_AUROC t10_val_B_target_5 - t10_val_B_random_5_s*: -1.13 pts [-2.56, +0.30]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_B_target_5 (n=1): AUROC drop +8.54 pts [+6.58, +10.79]  logp drop +0.368
+  t10_val_B_random_5_s* (n=3): AUROC drop +1.61 pts [+1.00, +2.21]  logp drop +0.009
+  G_AUROC t10_val_B_target_5 - t10_val_B_random_5_s*: +6.93 pts [+4.85, +9.35]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t10_val_C_target_5 (n=1): AUROC drop +2.05 pts [+0.35, +3.86]  logp drop +0.362
+  t10_val_C_random_5_s* (n=3): AUROC drop +0.79 pts [-0.08, +1.60]  logp drop +0.031
+  G_AUROC t10_val_C_target_5 - t10_val_C_random_5_s*: +1.26 pts [-0.56, +2.98]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t10_val_C_target_5 (n=1): AUROC drop +11.32 pts [+8.79, +13.65]  logp drop +0.918
+  t10_val_C_random_5_s* (n=3): AUROC drop +1.88 pts [+1.05, +2.82]  logp drop +0.088
+  G_AUROC t10_val_C_target_5 - t10_val_C_random_5_s*: +9.44 pts [+6.74, +11.81]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_attr_target_1 (n=1): AUROC drop +24.52 pts [+19.27, +29.47]  logp drop +14.307
+  t11_val_B_attr_random_1_s* (n=3): AUROC drop -0.06 pts [-0.41, +0.25]  logp drop +0.019
+  G_AUROC t11_val_B_attr_target_1 - t11_val_B_attr_random_1_s*: +24.58 pts [+19.18, +29.65]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_attr_target_1 (n=1): AUROC drop +27.91 pts [+24.27, +31.45]  logp drop +14.826
+  t11_val_B_attr_random_1_s* (n=3): AUROC drop -0.41 pts [-0.75, -0.10]  logp drop -0.057
+  G_AUROC t11_val_B_attr_target_1 - t11_val_B_attr_random_1_s*: +28.33 pts [+24.79, +31.76]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_attr_target_5 (n=1): AUROC drop +24.82 pts [+19.41, +30.20]  logp drop +10.998
+  t11_val_B_attr_random_5_s* (n=3): AUROC drop -0.05 pts [-1.31, +1.21]  logp drop -0.077
+  G_AUROC t11_val_B_attr_target_5 - t11_val_B_attr_random_5_s*: +24.87 pts [+18.77, +30.93]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_attr_target_5 (n=1): AUROC drop +30.54 pts [+27.23, +33.61]  logp drop +10.183
+  t11_val_B_attr_random_5_s* (n=3): AUROC drop -0.52 pts [-1.19, +0.10]  logp drop -0.063
+  G_AUROC t11_val_B_attr_target_5 - t11_val_B_attr_random_5_s*: +31.06 pts [+27.62, +34.31]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_C_attr_target_1 (n=1): AUROC drop +21.11 pts [+16.26, +26.03]  logp drop +10.939
+  t11_val_C_attr_random_1_s* (n=3): AUROC drop +0.26 pts [-0.06, +0.57]  logp drop +0.060
+  G_AUROC t11_val_C_attr_target_1 - t11_val_C_attr_random_1_s*: +20.85 pts [+16.04, +25.74]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_C_attr_target_1 (n=1): AUROC drop +28.80 pts [+24.32, +32.96]  logp drop +11.502
+  t11_val_C_attr_random_1_s* (n=3): AUROC drop -0.20 pts [-0.49, +0.06]  logp drop +0.001
+  G_AUROC t11_val_C_attr_target_1 - t11_val_C_attr_random_1_s*: +28.99 pts [+24.54, +33.06]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_C_attr_target_5 (n=1): AUROC drop +24.18 pts [+19.06, +29.42]  logp drop +6.820
+  t11_val_C_attr_random_5_s* (n=3): AUROC drop -0.59 pts [-1.65, +0.55]  logp drop -0.083
+  G_AUROC t11_val_C_attr_target_5 - t11_val_C_attr_random_5_s*: +24.77 pts [+19.86, +29.98]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_C_attr_target_5 (n=1): AUROC drop +30.68 pts [+26.62, +34.95]  logp drop +5.733
+  t11_val_C_attr_random_5_s* (n=3): AUROC drop +0.48 pts [-0.35, +1.25]  logp drop -0.080
+  G_AUROC t11_val_C_attr_target_5 - t11_val_C_attr_random_5_s*: +30.20 pts [+26.08, +34.66]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_last_desc_target_1 (n=1): AUROC drop +0.73 pts [-0.08, +1.60]  logp drop +0.062
+  t11_val_B_last_desc_random_1_s* (n=3): AUROC drop +0.16 pts [-0.28, +0.62]  logp drop +0.023
+  G_AUROC t11_val_B_last_desc_target_1 - t11_val_B_last_desc_random_1_s*: +0.57 pts [-0.20, +1.50]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_last_desc_target_1 (n=1): AUROC drop +0.16 pts [-0.29, +0.67]  logp drop -0.011
+  t11_val_B_last_desc_random_1_s* (n=3): AUROC drop +0.45 pts [-0.06, +1.10]  logp drop +0.015
+  G_AUROC t11_val_B_last_desc_target_1 - t11_val_B_last_desc_random_1_s*: -0.28 pts [-1.00, +0.35]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_last_desc_target_5 (n=1): AUROC drop -1.16 pts [-2.88, +0.72]  logp drop -0.001
+  t11_val_B_last_desc_random_5_s* (n=3): AUROC drop +0.52 pts [-0.43, +1.61]  logp drop -0.003
+  G_AUROC t11_val_B_last_desc_target_5 - t11_val_B_last_desc_random_5_s*: -1.68 pts [-3.35, -0.16]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_last_desc_target_5 (n=1): AUROC drop +1.17 pts [+0.10, +2.22]  logp drop +0.006
+  t11_val_B_last_desc_random_5_s* (n=3): AUROC drop +0.91 pts [+0.21, +1.54]  logp drop -0.040
+  G_AUROC t11_val_B_last_desc_target_5 - t11_val_B_last_desc_random_5_s*: +0.26 pts [-0.76, +1.31]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_last_task_target_1 (n=1): AUROC drop +0.06 pts [-0.48, +0.59]  logp drop -0.022
+  t11_val_B_last_task_random_1_s* (n=3): AUROC drop +0.93 pts [+0.41, +1.40]  logp drop -0.032
+  G_AUROC t11_val_B_last_task_target_1 - t11_val_B_last_task_random_1_s*: -0.87 pts [-1.31, -0.48]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_last_task_target_1 (n=1): AUROC drop +0.69 pts [+0.26, +1.12]  logp drop +0.016
+  t11_val_B_last_task_random_1_s* (n=3): AUROC drop +0.88 pts [+0.40, +1.31]  logp drop -0.015
+  G_AUROC t11_val_B_last_task_target_1 - t11_val_B_last_task_random_1_s*: -0.20 pts [-0.62, +0.20]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_last_task_target_5 (n=1): AUROC drop +1.27 pts [+0.27, +2.34]  logp drop -0.007
+  t11_val_B_last_task_random_5_s* (n=3): AUROC drop +0.60 pts [-0.49, +1.71]  logp drop +0.107
+  G_AUROC t11_val_B_last_task_target_5 - t11_val_B_last_task_random_5_s*: +0.67 pts [-0.60, +1.83]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_last_task_target_5 (n=1): AUROC drop +1.27 pts [+0.13, +2.48]  logp drop -0.011
+  t11_val_B_last_task_random_5_s* (n=3): AUROC drop +0.79 pts [-0.09, +1.69]  logp drop +0.041
+  G_AUROC t11_val_B_last_task_target_5 - t11_val_B_last_task_random_5_s*: +0.48 pts [-1.12, +2.11]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_spec_target_1 (n=1): AUROC drop +18.14 pts [+14.75, +21.79]  logp drop +8.909
+  t11_val_B_spec_random_1_s* (n=3): AUROC drop +0.44 pts [+0.10, +0.74]  logp drop -0.003
+  G_AUROC t11_val_B_spec_target_1 - t11_val_B_spec_random_1_s*: +17.70 pts [+14.38, +21.34]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_spec_target_1 (n=1): AUROC drop +20.90 pts [+18.08, +23.76]  logp drop +5.208
+  t11_val_B_spec_random_1_s* (n=3): AUROC drop -0.09 pts [-0.41, +0.23]  logp drop -0.016
+  G_AUROC t11_val_B_spec_target_1 - t11_val_B_spec_random_1_s*: +20.99 pts [+18.23, +23.87]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_B_spec_target_5 (n=1): AUROC drop +21.76 pts [+18.42, +25.35]  logp drop +10.321
+  t11_val_B_spec_random_5_s* (n=3): AUROC drop -0.41 pts [-1.26, +0.46]  logp drop -0.067
+  G_AUROC t11_val_B_spec_target_5 - t11_val_B_spec_random_5_s*: +22.16 pts [+18.58, +25.86]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_B_spec_target_5 (n=1): AUROC drop +25.56 pts [+22.59, +28.66]  logp drop +5.888
+  t11_val_B_spec_random_5_s* (n=3): AUROC drop +0.25 pts [-0.47, +0.96]  logp drop -0.029
+  G_AUROC t11_val_B_spec_target_5 - t11_val_B_spec_random_5_s*: +25.30 pts [+21.89, +28.78]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_C_spec_target_1 (n=1): AUROC drop +21.19 pts [+15.71, +26.75]  logp drop +1.444
+  t11_val_C_spec_random_1_s* (n=3): AUROC drop +0.23 pts [-0.15, +0.66]  logp drop +0.029
+  G_AUROC t11_val_C_spec_target_1 - t11_val_C_spec_random_1_s*: +20.96 pts [+15.63, +26.64]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_C_spec_target_1 (n=1): AUROC drop +29.49 pts [+24.13, +34.05]  logp drop +2.303
+  t11_val_C_spec_random_1_s* (n=3): AUROC drop +0.06 pts [-0.29, +0.40]  logp drop -0.013
+  G_AUROC t11_val_C_spec_target_1 - t11_val_C_spec_random_1_s*: +29.43 pts [+24.14, +33.95]
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t11_val_C_spec_target_5 (n=1): AUROC drop +25.84 pts [+20.19, +31.99]  logp drop -0.112
+  t11_val_C_spec_random_5_s* (n=3): AUROC drop -0.13 pts [-0.73, +0.55]  logp drop -0.152
+  G_AUROC t11_val_C_spec_target_5 - t11_val_C_spec_random_5_s*: +25.97 pts [+20.48, +32.11]
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t11_val_C_spec_target_5 (n=1): AUROC drop +32.28 pts [+28.34, +36.41]  logp drop +0.488
+  t11_val_C_spec_random_5_s* (n=3): AUROC drop -0.17 pts [-1.19, +0.72]  logp drop -0.084
+  G_AUROC t11_val_C_spec_target_5 - t11_val_C_spec_random_5_s*: +32.45 pts [+28.15, +36.94]
+
+== 4. attribution masks vs the original t-test masks (5%)
+  J(B_attr, B) = 0.039; layer-matched random pair 0.036
+  J(C_attr, C) = 0.024; layer-matched random pair 0.023
+  J(B_attr, C_attr) = 0.231; layer-matched random pair 0.033
+  J(B_last_task, B_attr) = 0.027; layer-matched random pair 0.028
+  correlation of face and voice attribution over all neurons: r = 0.659
+  B_attr 5% neurons sit at median percentile 53.2 of B's t (top 5% = 95-100); 7.4% of them are in B's top 5%
+  C_attr 5% neurons sit at median percentile 49.1 of C's t (top 5% = 95-100); 4.7% of them are in C's top 5%
+
+== 4b. first-order predicted drop of mean log p(correct): attribution summed over a mask's neurons
+  mask                 face target / random   voice target / random
+  B            5%         +0.126 /  -0.047        +0.043 /  -0.024
+  B_modal      5%         +0.124 /  +0.076        +0.040 /  -0.009
+  B_resid      5%         +0.069 /  -0.039        -0.017 /  -0.049
+  C            5%         +0.197 /  +0.024        +0.079 /  -0.010
+  B_attr       5%        +16.310 /  -0.022        +3.948 /  -0.045
+  C_attr       5%         +8.436 /  -0.005        +8.352 /  -0.039
+  B_last_desc  5%         +0.186 /  -0.026        -0.009 /  -0.026
+  B_last_task  5%         +0.044 /  +0.011        -0.030 /  -0.014
+  B_spec       5%         +6.168 /  -0.002        -5.624 /  -0.044
+  C_spec       5%         -5.794 /  +0.041        +5.379 /  +0.000
+
+== 5. pre-registered verdicts (val)
+  calibration (C_attr hurts voice_emotion): True
+  P1 (B_attr hurts face_emotion): True
+  original B 5% passes face_emotion: False
+  position/context localizers passing face_emotion: {'B_last_desc': [], 'B_last_task': []}
+  F1 B_spec: hurts face_emotion while sparing voice_emotion at sizes []
+  F1 C_spec: hurts voice_emotion while sparing face_emotion at sizes []

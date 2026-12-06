@@ -1,0 +1,375 @@
+2026-12-03 07:23:05 queued (need 21000 MiB): bash scripts/run_t11.sh attr_object
+2026-12-03 07:23:20 start on GPU 4 GPU-2b823684-2561-b854-b78d-84181d97eab4 (24562 MiB free, 0% util), budget 21000 MiB
+object loc: 300 items, 0 done
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.22s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.25s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.09s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.17it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.29it/s]
+1/300 m=-0.020 n_input=227 media=54 peak=17.8GB
+51/300 m=-0.029 n_input=250 media=77 peak=18.6GB
+101/300 m=-0.010 n_input=228 media=55 peak=18.6GB
+151/300 m=-0.007 n_input=261 media=88 peak=18.7GB
+201/300 m=-0.013 n_input=261 media=88 peak=18.7GB
+251/300 m=-0.005 n_input=294 media=121 peak=18.7GB
+300/300 m=-0.003 n_input=294 media=121 peak=18.7GB
+T11_OK attr_object
+2026-12-03 07:24:47 exit 0
+{
+ "attr": "/tmp2/rayhuang/adl/runs/t11/attr/scene.loc",
+ "n_items": 300,
+ "n_groups": 300,
+ "mean_m": -0.7502449750900269,
+ "minus": "/tmp2/rayhuang/adl/runs/t11/attr/object.loc",
+ "top5_share_by_position": {
+  "pre": 0.023000000044703484,
+  "media": 0.04659999907016754,
+  "post": 0.930400013923645
+ },
+ "t_quantiles": {
+  "0.5": 0.00030220503685995936,
+  "0.9": 0.40596410632133484,
+  "0.99": 2.2726333141326904,
+  "0.999": 10.448909759521484
+ }
+}
+0.1%: n=530 min=10.5 split-half J=0.364 (random 0.001) layers=[0, 0, 1, 1, 3, 0, 0, 2, 0, 8, 3, 5, 9, 11, 12, 19, 24, 24, 28, 31, 32, 34, 35, 23, 18, 21, 62, 124]
+0.25%: n=1326 min=5.72 split-half J=0.359 (random 0.004) layers=[0, 2, 3, 4, 3, 6, 4, 9, 7, 19, 19, 31, 43, 41, 64, 70, 87, 82, 81, 75, 79, 73, 67, 48, 38, 61, 110, 200]
+0.5%: n=2652 min=3.65 split-half J=0.340 (random 0.004) layers=[2, 9, 12, 7, 16, 20, 13, 30, 22, 50, 57, 83, 110, 122, 162, 167, 174, 187, 167, 141, 154, 135, 115, 77, 80, 100, 164, 276]
+1%: n=5304 min=2.27 split-half J=0.335 (random 0.006) layers=[10, 20, 27, 27, 64, 87, 30, 83, 69, 113, 141, 210, 261, 285, 364, 350, 376, 390, 303, 275, 300, 242, 214, 147, 136, 156, 246, 378]
+2%: n=10609 min=1.38 split-half J=0.319 (random 0.015) layers=[21, 59, 72, 94, 182, 247, 119, 199, 184, 262, 334, 442, 575, 650, 715, 731, 782, 779, 586, 511, 554, 426, 389, 280, 226, 289, 394, 507]
+5%: n=26522 min=0.701 split-half J=0.315 (random 0.032) layers=[66, 237, 243, 475, 683, 823, 454, 575, 613, 1206, 884, 1152, 1456, 1537, 1656, 1752, 1792, 1829, 1345, 1115, 1168, 919, 864, 751, 586, 706, 777, 858]
+10%: n=53043 min=0.406 split-half J=0.319 (random 0.064) layers=[158, 519, 678, 1324, 1773, 2002, 1231, 1230, 1335, 2927, 1862, 2346, 2843, 2952, 3077, 3181, 3347, 3290, 2576, 2141, 1999, 1649, 1643, 1590, 1195, 1399, 1301, 1475]
+T11_OK spec_A
+2026-12-03 07:24:55 queued (need 21000 MiB): bash scripts/run_eval_masks.sh t11_val val target_1 random_1_s0 random_1_s1 random_1_s2 target_5 random_5_s0 random_5_s1 random_5_s2 scene object voice_emotion 10 10 50
+2026-12-03 07:25:10 start on GPU 4 GPU-2b823684-2561-b854-b78d-84181d97eab4 (24562 MiB free, 0% util), budget 21000 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.15s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.04s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.04it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.43it/s]
+t11_val_A_last_desc_target_1/scene: 200 items, 200 to run, 20 options
+  0/200 0.82s '1.'
+  100/200 0.15s '3.'
+  -> t11_val_A_last_desc_target_1/scene: acc 0.855 invalid 0.000
+t11_val_A_last_desc_target_1/object: 200 items, 200 to run, 20 options
+  0/200 0.16s '7.'
+  100/200 0.17s '3.'
+  -> t11_val_A_last_desc_target_1/object: acc 0.995 invalid 0.000
+t11_val_A_last_desc_target_1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.47s '6.'
+  100/300 0.15s '5.'
+  200/300 0.16s '6.'
+  -> t11_val_A_last_desc_target_1/voice_emotion: acc 0.423 invalid 0.013
+t11_val_A_last_desc_random_1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.15s '1.'
+  100/200 0.32s '3. What do you think about that?'
+  -> t11_val_A_last_desc_random_1_s0/scene: acc 0.840 invalid 0.000
+t11_val_A_last_desc_random_1_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.14s '3.'
+  -> t11_val_A_last_desc_random_1_s0/object: acc 1.000 invalid 0.000
+t11_val_A_last_desc_random_1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.16s '6.'
+  100/300 0.16s '5.'
+  200/300 0.16s '6.'
+  -> t11_val_A_last_desc_random_1_s0/voice_emotion: acc 0.467 invalid 0.007
+t11_val_A_last_desc_random_1_s1/scene: 200 items, 200 to run, 20 options
+  0/200 0.15s '1.'
+  100/200 0.32s '3. What do you think about that?'
+  -> t11_val_A_last_desc_random_1_s1/scene: acc 0.845 invalid 0.000
+t11_val_A_last_desc_random_1_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_last_desc_random_1_s1/object: acc 1.000 invalid 0.000
+t11_val_A_last_desc_random_1_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.17s '6.'
+  100/300 0.18s '5.'
+  200/300 0.17s '6.'
+  -> t11_val_A_last_desc_random_1_s1/voice_emotion: acc 0.483 invalid 0.000
+t11_val_A_last_desc_random_1_s2/scene: 200 items, 200 to run, 20 options
+  0/200 0.20s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_last_desc_random_1_s2/scene: acc 0.855 invalid 0.000
+t11_val_A_last_desc_random_1_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_last_desc_random_1_s2/object: acc 1.000 invalid 0.000
+t11_val_A_last_desc_random_1_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.17s '6.'
+  100/300 0.19s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_last_desc_random_1_s2/voice_emotion: acc 0.457 invalid 0.003
+t11_val_A_last_desc_target_5/scene: 200 items, 200 to run, 20 options
+  0/200 0.19s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_last_desc_target_5/scene: acc 0.850 invalid 0.000
+t11_val_A_last_desc_target_5/object: 200 items, 200 to run, 20 options
+  0/200 0.12s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_last_desc_target_5/object: acc 0.995 invalid 0.000
+t11_val_A_last_desc_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.49s '6. So, what kind of alarm clock are you thinking about getting?'
+  100/300 0.37s '5. What do you think about that?'
+  200/300 0.35s '6. What made you ask about the emotion?'
+  -> t11_val_A_last_desc_target_5/voice_emotion: acc 0.453 invalid 0.000
+t11_val_A_last_desc_random_5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.15s '5.'
+  100/200 0.14s '3.'
+  -> t11_val_A_last_desc_random_5_s0/scene: acc 0.855 invalid 0.000
+t11_val_A_last_desc_random_5_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.12s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_last_desc_random_5_s0/object: acc 1.000 invalid 0.000
+t11_val_A_last_desc_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.22s '6.'
+  100/300 0.17s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_last_desc_random_5_s0/voice_emotion: acc 0.423 invalid 0.023
+t11_val_A_last_desc_random_5_s1/scene: 200 items, 200 to run, 20 options
+  0/200 0.36s '10. What do you think about that?'
+  100/200 0.15s '3.'
+  -> t11_val_A_last_desc_random_5_s1/scene: acc 0.855 invalid 0.000
+t11_val_A_last_desc_random_5_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_last_desc_random_5_s1/object: acc 1.000 invalid 0.000
+t11_val_A_last_desc_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '1.'
+  100/300 0.15s '5.'
+  200/300 0.24s '6.'
+  -> t11_val_A_last_desc_random_5_s1/voice_emotion: acc 0.497 invalid 0.000
+t11_val_A_last_desc_random_5_s2/scene: 200 items, 200 to run, 20 options
+  0/200 0.18s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_last_desc_random_5_s2/scene: acc 0.830 invalid 0.000
+t11_val_A_last_desc_random_5_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_last_desc_random_5_s2/object: acc 1.000 invalid 0.000
+t11_val_A_last_desc_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '1.'
+  100/300 0.15s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_last_desc_random_5_s2/voice_emotion: acc 0.470 invalid 0.000
+EVAL_MASKS_OK t11_val val
+2026-12-03 07:44:22 exit 0
+2026-12-03 07:44:22 queued (need 21000 MiB): bash scripts/run_eval_masks.sh t11_val val target_1 random_1_s0 random_1_s1 random_1_s2 target_5 random_5_s0 random_5_s1 random_5_s2 scene object voice_emotion 10 10 50
+2026-12-03 07:44:38 start on GPU 4 GPU-2b823684-2561-b854-b78d-84181d97eab4 (24562 MiB free, 0% util), budget 21000 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.15s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.06s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:01,  1.02it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.27it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.41it/s]
+t11_val_A_attr_target_1/scene: 200 items, 200 to run, 20 options
+  0/200 0.76s '1.'
+  100/200 0.58s '20. What do you think about that? Do you have any other questions about the image?'
+  -> t11_val_A_attr_target_1/scene: acc 0.225 invalid 0.000
+t11_val_A_attr_target_1/object: 200 items, 200 to run, 20 options
+  0/200 0.53s '20. What do you think about that? Do you have any other questions?'
+  100/200 0.13s '2.'
+  -> t11_val_A_attr_target_1/object: acc 0.715 invalid 0.000
+t11_val_A_attr_target_1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.50s "6. So you're looking for a new alarm clock? What kind of features are you interested in"
+  100/300 0.44s "5. So, what's the next question you have for me?"
+  200/300 0.15s '6.'
+  -> t11_val_A_attr_target_1/voice_emotion: acc 0.433 invalid 0.000
+t11_val_A_attr_random_1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.14s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_attr_random_1_s0/scene: acc 0.865 invalid 0.000
+t11_val_A_attr_random_1_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.12s '3.'
+  -> t11_val_A_attr_random_1_s0/object: acc 1.000 invalid 0.000
+t11_val_A_attr_random_1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.18s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_attr_random_1_s0/voice_emotion: acc 0.437 invalid 0.013
+t11_val_A_attr_random_1_s1/scene: 200 items, 200 to run, 20 options
+  0/200 0.34s '5. What do you think about that place?'
+  100/200 0.14s '3.'
+  -> t11_val_A_attr_random_1_s1/scene: acc 0.865 invalid 0.000
+t11_val_A_attr_random_1_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.12s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_attr_random_1_s1/object: acc 1.000 invalid 0.000
+t11_val_A_attr_random_1_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.15s '5.'
+  200/300 0.20s '6.'
+  -> t11_val_A_attr_random_1_s1/voice_emotion: acc 0.453 invalid 0.000
+t11_val_A_attr_random_1_s2/scene: 200 items, 200 to run, 20 options
+  0/200 0.36s '18. What do you think about that?'
+  100/200 0.14s '3.'
+  -> t11_val_A_attr_random_1_s2/scene: acc 0.845 invalid 0.000
+t11_val_A_attr_random_1_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.12s '3.'
+  -> t11_val_A_attr_random_1_s2/object: acc 1.000 invalid 0.000
+t11_val_A_attr_random_1_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.33s '6. What made you choose that option?'
+  100/300 0.15s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_attr_random_1_s2/voice_emotion: acc 0.440 invalid 0.013
+t11_val_A_attr_target_5/scene: 200 items, 200 to run, 20 options
+  0/200 0.17s '20.'
+  100/200 0.17s ' living room.'
+  -> t11_val_A_attr_target_5/scene: acc 0.175 invalid 0.035
+t11_val_A_attr_target_5/object: 200 items, 200 to run, 20 options
+  0/200 0.18s 'Motorbikes.'
+  100/200 0.18s '2. helicopter.'
+  -> t11_val_A_attr_target_5/object: acc 0.780 invalid 0.020
+t11_val_A_attr_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.20s '5. neutral.'
+  200/300 0.20s '6. neutral.'
+  -> t11_val_A_attr_target_5/voice_emotion: acc 0.487 invalid 0.000
+t11_val_A_attr_random_5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.14s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_attr_random_5_s0/scene: acc 0.830 invalid 0.000
+t11_val_A_attr_random_5_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.12s '3.'
+  -> t11_val_A_attr_random_5_s0/object: acc 0.995 invalid 0.000
+t11_val_A_attr_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.38s '1. neutral. What made you think of this?'
+  100/300 0.15s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_attr_random_5_s0/voice_emotion: acc 0.383 invalid 0.003
+t11_val_A_attr_random_5_s1/scene: 200 items, 200 to run, 20 options
+  0/200 0.14s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_attr_random_5_s1/scene: acc 0.845 invalid 0.000
+t11_val_A_attr_random_5_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.12s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_attr_random_5_s1/object: acc 0.995 invalid 0.000
+t11_val_A_attr_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '1.'
+  100/300 0.39s '6. What made you think of this?'
+  200/300 0.15s '6.'
+  -> t11_val_A_attr_random_5_s1/voice_emotion: acc 0.497 invalid 0.000
+t11_val_A_attr_random_5_s2/scene: 200 items, 200 to run, 20 options
+  0/200 0.17s '13.'
+  100/200 0.14s '3.'
+  -> t11_val_A_attr_random_5_s2/scene: acc 0.845 invalid 0.000
+t11_val_A_attr_random_5_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_attr_random_5_s2/object: acc 0.995 invalid 0.000
+t11_val_A_attr_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.23s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_attr_random_5_s2/voice_emotion: acc 0.513 invalid 0.000
+EVAL_MASKS_OK t11_val val
+2026-12-03 08:06:26 exit 0
+2026-12-03 08:06:26 queued (need 21000 MiB): bash scripts/run_eval_masks.sh t11_val val target_1 random_1_s0 random_1_s1 random_1_s2 target_5 random_5_s0 random_5_s1 random_5_s2 scene object voice_emotion 10 10 50
+2026-12-03 08:06:42 start on GPU 4 GPU-2b823684-2561-b854-b78d-84181d97eab4 (24562 MiB free, 0% util), budget 21000 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.17s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.06s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:01,  1.02it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.26it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.41it/s]
+t11_val_A_spec_target_1/scene: 200 items, 200 to run, 20 options
+  0/200 1.15s '18. What do you think about that? Do you have any other images you want to discuss'
+  100/200 0.59s '3. What do you think about that? Do you have any other images you want to discuss?'
+  -> t11_val_A_spec_target_1/scene: acc 0.625 invalid 0.010
+t11_val_A_spec_target_1/object: 200 items, 200 to run, 20 options
+  0/200 0.58s '7. Motorbikes. What do you think about that? Do you have any other questions?'
+  100/200 0.58s '3. What do you think about that? Do you have any other images you want to discuss?'
+  -> t11_val_A_spec_target_1/object: acc 0.980 invalid 0.000
+t11_val_A_spec_target_1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 1.50s '6. What kind of new alarm clock are you thinking about? Maybe I can give you some suggestions'
+  100/300 0.59s ' neutral. What do you think about that? Do you have any other questions related to this?'
+  200/300 0.71s '6. neutral. If you have any other questions or need further clarification, feel free to ask.'
+  -> t11_val_A_spec_target_1/voice_emotion: acc 0.537 invalid 0.000
+t11_val_A_spec_random_1_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.15s '1.'
+  100/200 0.14s '3.'
+  -> t11_val_A_spec_random_1_s0/scene: acc 0.865 invalid 0.000
+t11_val_A_spec_random_1_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_spec_random_1_s0/object: acc 1.000 invalid 0.000
+t11_val_A_spec_random_1_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.16s '6.'
+  100/300 0.15s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_spec_random_1_s0/voice_emotion: acc 0.453 invalid 0.000
+t11_val_A_spec_random_1_s1/scene: 200 items, 200 to run, 20 options
+  0/200 0.19s '5.'
+  100/200 0.14s '3.'
+  -> t11_val_A_spec_random_1_s1/scene: acc 0.850 invalid 0.000
+t11_val_A_spec_random_1_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_spec_random_1_s1/object: acc 1.000 invalid 0.000
+t11_val_A_spec_random_1_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.59s '5. neutral. If you have any other questions or need further clarification, feel free to ask.'
+  200/300 0.42s '6. Neutral. What made you ask about this speech clip?'
+  -> t11_val_A_spec_random_1_s1/voice_emotion: acc 0.457 invalid 0.000
+t11_val_A_spec_random_1_s2/scene: 200 items, 200 to run, 20 options
+  0/200 0.37s '1. house. What do you think about that?'
+  100/200 0.32s '3. What do you think about that?'
+  -> t11_val_A_spec_random_1_s2/scene: acc 0.850 invalid 0.000
+t11_val_A_spec_random_1_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.12s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_spec_random_1_s2/object: acc 1.000 invalid 0.000
+t11_val_A_spec_random_1_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.49s '6. So, what do you think about getting a new alarm clock?'
+  100/300 0.15s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_spec_random_1_s2/voice_emotion: acc 0.483 invalid 0.007
+t11_val_A_spec_target_5/scene: 200 items, 200 to run, 20 options
+  0/200 0.25s '18. living room.'
+  100/200 0.16s '19.'
+  -> t11_val_A_spec_target_5/scene: acc 0.305 invalid 0.050
+t11_val_A_spec_target_5/object: 200 items, 200 to run, 20 options
+  0/200 0.17s 'Motorbikes.'
+  100/200 0.12s ' helicopter.'
+  -> t11_val_A_spec_target_5/object: acc 0.945 invalid 0.010
+t11_val_A_spec_target_5/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.22s '5. anger.'
+  100/300 0.20s '5. neutral.'
+  200/300 0.15s ' neutral.'
+  -> t11_val_A_spec_target_5/voice_emotion: acc 0.433 invalid 0.007
+t11_val_A_spec_random_5_s0/scene: 200 items, 200 to run, 20 options
+  0/200 0.14s '5.'
+  100/200 0.14s '3.'
+  -> t11_val_A_spec_random_5_s0/scene: acc 0.830 invalid 0.000
+t11_val_A_spec_random_5_s0/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_spec_random_5_s0/object: acc 1.000 invalid 0.000
+t11_val_A_spec_random_5_s0/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.21s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_spec_random_5_s0/voice_emotion: acc 0.510 invalid 0.000
+t11_val_A_spec_random_5_s1/scene: 200 items, 200 to run, 20 options
+  0/200 0.41s '5. What made you choose that option?'
+  100/200 0.14s '3.'
+  -> t11_val_A_spec_random_5_s1/scene: acc 0.845 invalid 0.000
+t11_val_A_spec_random_5_s1/object: 200 items, 200 to run, 20 options
+  0/200 0.12s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_spec_random_5_s1/object: acc 1.000 invalid 0.000
+t11_val_A_spec_random_5_s1/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.60s "6. So, you're looking for a new alarm clock? What kind of features are you interested"
+  100/300 0.53s "5. Neutral. Well, that's what I think. What do you think?"
+  200/300 0.52s "6. What made you ask about the emotion? It's an interesting question."
+  -> t11_val_A_spec_random_5_s1/voice_emotion: acc 0.447 invalid 0.067
+t11_val_A_spec_random_5_s2/scene: 200 items, 200 to run, 20 options
+  0/200 0.35s '18. What do you think about that?'
+  100/200 0.14s '3.'
+  -> t11_val_A_spec_random_5_s2/scene: acc 0.850 invalid 0.000
+t11_val_A_spec_random_5_s2/object: 200 items, 200 to run, 20 options
+  0/200 0.13s '7.'
+  100/200 0.13s '3.'
+  -> t11_val_A_spec_random_5_s2/object: acc 1.000 invalid 0.000
+t11_val_A_spec_random_5_s2/voice_emotion: 300 items, 300 to run, 6 options
+  0/300 0.15s '6.'
+  100/300 0.17s '5.'
+  200/300 0.15s '6.'
+  -> t11_val_A_spec_random_5_s2/voice_emotion: acc 0.457 invalid 0.007
+EVAL_MASKS_OK t11_val val
+2026-12-03 08:31:16 exit 0
+T12_Q2_DONE

@@ -31,10 +31,11 @@ def unit(item_id):
     return item_id.split("/")[1].split("_")[0] if item_id.startswith("cremad/") else item_id
 
 
-def cell(runs, X, r, task, rng):
-    paths = [runs / f"test_{X}_target_{r}" / f"{task}.test.jsonl"] + \
-            [runs / f"test_{X}_random_{r}_s{s}" / f"{task}.test.jsonl" for s in range(SEEDS)]
-    base_path = runs / "baseline" / f"{task}.test.jsonl"
+def cell(runs, X, r, task, rng, prefix="test", split="test"):
+    """Runs runs/<prefix>_<X>_target_<r>/ and runs/<prefix>_<X>_random_<r>_s{0,1,2}/ on `split`."""
+    paths = [runs / f"{prefix}_{X}_target_{r}" / f"{task}.{split}.jsonl"] + \
+            [runs / f"{prefix}_{X}_random_{r}_s{s}" / f"{task}.{split}.jsonl" for s in range(SEEDS)]
+    base_path = runs / "baseline" / f"{task}.{split}.jsonl"
     if not base_path.exists() or not all(p.exists() for p in paths):
         return None
     base = correct(base_path)

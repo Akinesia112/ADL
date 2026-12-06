@@ -1,0 +1,26 @@
+2026-12-03 02:47:09 queued (need 26000 MiB): bash -c export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1; ../venv/bin/python -m adl.attribute --task face_emotion --split loc --per-class 1 --tag t11smoke && PYTHONPATH=. ../venv/bin/python ../attr_check.py t11smoke face_emotion.loc
+2026-12-03 02:47:25 start on GPU 1 GPU-5dfdefc0-eb6d-291b-b4fe-ff1d09581c27 (49136 MiB free, 0% util), budget 26000 MiB
+face_emotion loc: 6 items, 0 done
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.82s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.76s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.77s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.50s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.29s/it]
+Unused or unrecognized kwargs: images, return_tensors.
+1/6 m=-4.523 n_input=746 media=648 peak=20.4GB
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+6/6 m=-3.983 n_input=746 media=648 peak=21.7GB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.71s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:04,  1.62s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:04<00:03,  1.60s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:05<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:05<00:00,  1.18s/it]
+Unused or unrecognized kwargs: return_tensors, images.
+cremad/1014_IEO_ANG_MD m0 -4.523 | top: real dm -17.204 predicted -16.006 | bottom: real dm +3.588 predicted +13.608 | random: real dm +0.061 predicted +0.019
+Unused or unrecognized kwargs: return_tensors, images.
+cremad/1053_ITS_DIS_XX m0 -1.764 | top: real dm -14.237 predicted -15.802 | bottom: real dm +1.754 predicted +17.075 | random: real dm -0.096 predicted +0.011
+Unused or unrecognized kwargs: return_tensors, images.
+cremad/1055_IWW_FEA_XX m0 -2.937 | top: real dm -16.407 predicted -16.836 | bottom: real dm +2.658 predicted +15.173 | random: real dm +0.154 predicted +0.032
+Unused or unrecognized kwargs: return_tensors, images.
+cremad/1023_DFA_HAP_XX m0 -0.017 | top: real dm -3.375 predicted -0.236 | bottom: real dm +0.017 predicted +0.272 | random: real dm +0.005 predicted -0.000
+2026-12-03 02:48:07 exit 0

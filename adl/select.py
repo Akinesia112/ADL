@@ -4,6 +4,7 @@ welch   Honarmand et al.: Welch t of target vs control items on the per-item mea
         28 layers ranked together, top `frac` (largest positive t) kept. Also a split-half check:
         the same selection on two disjoint halves of the groups (actors for CREMA-D), and their Jaccard.
 conact  Zhao et al. Sec. 3.1: firing probability per label, ConAct margin to the argmax label.
+attr    T11: mean attribution score from adl.attribute, top `frac` (largest predicted drop) kept.
 
 Every target mask gets layer-matched random masks (same neuron count in each layer).
     python -m adl.select welch --target ACTS[:emotion!=NEU] --control ACTS[:emotion=NEU] --out DIR
@@ -80,6 +81,28 @@ def half_of(*group_lists, seed=0):
     return set(uniq[: len(uniq) // 2])
 
 
+def save_masks(out, score, half1, half2, info, seeds):
+    """Top-fraction target masks of `score`, layer-matched random masks, split-half Jaccard, masks.json.
+    `min_t` is the smallest selected score (a t value for welch, an attribution for attr)."""
+    info["t_quantiles"] = {q: float(np.quantile(score, q)) for q in (0.5, 0.9, 0.99, 0.999)}
+    info["fracs"] = {}
+    for frac in FRACS:
+        name = f"{frac * 100:g}"
+        target = top_fraction(score, frac)
+        np.save(out / f"target_{name}.npy", target)
+        for s in range(seeds):
+            np.save(out / f"random_{name}_s{s}.npy", layer_matched_random(target, s))
+        info["fracs"][name] = {
+            "n": int(target.sum()), "per_layer": target.sum(1).tolist(), "min_t": float(score[target].min()),
+            "split_half_jaccard": jaccard(top_fraction(half1, frac), top_fraction(half2, frac)),
+            "random_jaccard": jaccard(layer_matched_random(target, 100), layer_matched_random(target, 101))}
+    (out / "masks.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps({k: v for k, v in info.items() if k != "fracs"}, indent=1))
+    for name, f in info["fracs"].items():
+        print(f"{name}%: n={f['n']} min={f['min_t']:.3g} split-half J={f['split_half_jaccard']:.3f} "
+              f"(random {f['random_jaccard']:.3f}) layers={f['per_layer']}")
+
+
 def welch_main(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -93,24 +116,50 @@ def welch_main(a):
     t2 = welch_t(x, xi[~hx], y, yi[~hy])
     info = {"target": a.target, "control": a.control, "stat": a.stat,
             "n_target": len(xi), "n_control": len(yi),
-            "n_target_groups": len(set(xg)), "n_control_groups": len(set(yg)),
-            "t_quantiles": {q: float(np.quantile(t, q)) for q in (0.5, 0.9, 0.99, 0.999)},
-            "fracs": {}}
-    for frac in FRACS:
-        name = f"{frac * 100:g}"
-        target = top_fraction(t, frac)
-        np.save(out / f"target_{name}.npy", target)
-        for s in range(a.seeds):
-            np.save(out / f"random_{name}_s{s}.npy", layer_matched_random(target, s))
-        info["fracs"][name] = {
-            "n": int(target.sum()), "per_layer": target.sum(1).tolist(), "min_t": float(t[target].min()),
-            "split_half_jaccard": jaccard(top_fraction(t1, frac), top_fraction(t2, frac)),
-            "random_jaccard": jaccard(layer_matched_random(target, 100), layer_matched_random(target, 101))}
-    (out / "masks.json").write_text(json.dumps(info, indent=1))
-    print(json.dumps({k: v for k, v in info.items() if k != "fracs"}, indent=1))
-    for name, f in info["fracs"].items():
-        print(f"{name}%: n={f['n']} min_t={f['min_t']:.2f} split-half J={f['split_half_jaccard']:.3f} "
-              f"(random {f['random_jaccard']:.3f}) layers={f['per_layer']}")
+            "n_target_groups": len(set(xg)), "n_control_groups": len(set(yg))}
+    save_masks(out, t, t1, t2, info, a.seeds)
+
+
+# ---------- attribution (T11) ----------
+
+def mean_attr(x, items):
+    """Mean over `items` of the attribution summed over position groups; (28, 18944), and the
+    per-group means (3, 28, 18944). Layer by layer to bound memory."""
+    per_group = np.zeros(x.shape[1:], dtype=np.float32)
+    for layer in range(N_LAYERS):
+        per_group[:, layer] = x[items, :, layer].mean(0)
+    return per_group.sum(0), per_group
+
+
+def attr_scores(path):
+    """Mean attribution over all items and over each actor half, plus the per-position means."""
+    meta = json.loads((path / "meta.json").read_text())
+    assert np.load(path / "done.npy").all(), f"attribution unfinished: {path}"
+    x = np.load(path / "attr.npy", mmap_mode="r")
+    groups = np.array([g or i for g, i in zip(meta["actors"], meta["ids"])])
+    score, per_group = mean_attr(x, np.arange(len(groups)))
+    in_half = np.isin(groups, list(half_of(groups)))
+    halves = [mean_attr(x, np.flatnonzero(h))[0] for h in (in_half, ~in_half)]
+    return score, halves, per_group, meta, groups
+
+
+def attr_main(a):
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    path = Path(a.attr)
+    score, (s1, s2), per_group, meta, groups = attr_scores(path)
+    info = {"attr": str(path), "n_items": len(groups), "n_groups": len(set(groups)),
+            "mean_m": float(np.load(path / "m.npy").mean())}
+    if a.minus:  # T11 F1: z(this task) - z(other task), each scaled by its own std over all neurons
+        other, (o1, o2), _, _, _ = attr_scores(Path(a.minus))
+        z = lambda s: s / s.std()
+        score, s1, s2 = z(score) - z(other), z(s1) - z(o1), z(s2) - z(o2)
+        info["minus"] = a.minus
+    top = top_fraction(score, 0.05)
+    share = per_group[:, top].sum(1) / per_group[:, top].sum()  # this task's attribution, by position
+    info["top5_share_by_position"] = dict(zip(meta["groups"], share.round(4).tolist()))
+    np.save(out / "score.npy", score)
+    save_masks(out, score, s1, s2, info, a.seeds)
 
 
 # ---------- ConAct ----------
@@ -163,8 +212,13 @@ def main():
     c.add_argument("--frac", type=float, default=0.005)
     c.add_argument("--seeds", type=int, default=1)
     c.add_argument("--out", required=True)
+    t = sub.add_parser("attr")
+    t.add_argument("--attr", required=True, help="runs/<tag>/attr/<task>.<split> from adl.attribute")
+    t.add_argument("--minus", help="another attribution dir; score = z(attr) - z(minus) (T11 F1)")
+    t.add_argument("--seeds", type=int, default=3)
+    t.add_argument("--out", required=True)
     a = ap.parse_args()
-    welch_main(a) if a.cmd == "welch" else conact_main(a)
+    {"welch": welch_main, "conact": conact_main, "attr": attr_main}[a.cmd](a)
 
 
 if __name__ == "__main__":
