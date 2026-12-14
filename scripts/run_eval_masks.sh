@@ -2,7 +2,8 @@
 # Evaluate a set of masks on one split, ability by ability, in one model load per ability.
 # Usage: run_eval_masks.sh TAG_PREFIX SPLIT "MASK_STEMS" "TASKS" "PER_CLASS"
 #   e.g. run_eval_masks.sh sweep val "target_1 random_1_s0" "scene voice_emotion" "10 50"
-# Masks are read from runs/masks/{A,B,C}/<stem>.npy; results go to runs/<TAG_PREFIX>_<X>_<stem>/.
+# Masks are read from runs/masks/{A,B,C}/<stem>.npy (ABILITIES="B_attr ..." for others);
+# results go to runs/<TAG_PREFIX>_<X>_<stem>/. WHERE=media|post zeroes them only there (adl.lesion).
 # Rerun-safe: finished items are skipped.
 set -euo pipefail
 PREFIX=$1 SPLIT=$2 STEMS=$3 TASKS=$4 PER_CLASS=$5
@@ -14,6 +15,6 @@ for X in ${ABILITIES:-A B C}; do
   for s in $STEMS; do masks+=("$R/masks/$X/$s.npy"); done
   # shellcheck disable=SC2086
   /tmp2/rayhuang/adl/venv/bin/python -m adl.evaluate --split "$SPLIT" --tag "${PREFIX}_$X" \
-    --tasks $TASKS --per-class $PER_CLASS --masks "${masks[@]}"
+    --where "${WHERE:-all}" --tasks $TASKS --per-class $PER_CLASS --masks "${masks[@]}"
 done
 echo "EVAL_MASKS_OK $PREFIX $SPLIT"

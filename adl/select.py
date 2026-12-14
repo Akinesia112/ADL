@@ -5,6 +5,8 @@ welch   Honarmand et al.: Welch t of target vs control items on the per-item mea
         the same selection on two disjoint halves of the groups (actors for CREMA-D), and their Jaccard.
 conact  Zhao et al. Sec. 3.1: firing probability per label, ConAct margin to the argmax label.
 attr    T11: mean attribution score from adl.attribute, top `frac` (largest predicted drop) kept.
+        --group media (T14) scores by the attribution on the media tokens only.
+        --exclude (T16) skips the neurons with the largest |attribution| on another task.
 
 Every target mask gets layer-matched random masks (same neuron count in each layer).
     python -m adl.select welch --target ACTS[:emotion!=NEU] --control ACTS[:emotion=NEU] --out DIR
@@ -123,38 +125,43 @@ def welch_main(a):
 # ---------- attribution (T11) ----------
 
 def mean_attr(x, items):
-    """Mean over `items` of the attribution summed over position groups; (28, 18944), and the
-    per-group means (3, 28, 18944). Layer by layer to bound memory."""
+    """Per-position-group mean over `items`, (3, 28, 18944). Layer by layer to bound memory."""
     per_group = np.zeros(x.shape[1:], dtype=np.float32)
     for layer in range(N_LAYERS):
         per_group[:, layer] = x[items, :, layer].mean(0)
-    return per_group.sum(0), per_group
+    return per_group
 
 
-def attr_scores(path):
-    """Mean attribution over all items and over each actor half, plus the per-position means."""
+def attr_scores(path, group=None):
+    """Mean attribution over all items and over each actor half, plus the per-position means.
+    The score is the sum over position groups, or one group's (pre, media, post) if `group` is set."""
     meta = json.loads((path / "meta.json").read_text())
     assert np.load(path / "done.npy").all(), f"attribution unfinished: {path}"
     x = np.load(path / "attr.npy", mmap_mode="r")
     groups = np.array([g or i for g, i in zip(meta["actors"], meta["ids"])])
-    score, per_group = mean_attr(x, np.arange(len(groups)))
+    pick = (lambda pg: pg.sum(0)) if group is None else (lambda pg: pg[meta["groups"].index(group)])
+    per_group = mean_attr(x, np.arange(len(groups)))
     in_half = np.isin(groups, list(half_of(groups)))
-    halves = [mean_attr(x, np.flatnonzero(h))[0] for h in (in_half, ~in_half)]
-    return score, halves, per_group, meta, groups
+    halves = [pick(mean_attr(x, np.flatnonzero(h))) for h in (in_half, ~in_half)]
+    return pick(per_group), halves, per_group, meta, groups
 
 
 def attr_main(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     path = Path(a.attr)
-    score, (s1, s2), per_group, meta, groups = attr_scores(path)
-    info = {"attr": str(path), "n_items": len(groups), "n_groups": len(set(groups)),
+    score, (s1, s2), per_group, meta, groups = attr_scores(path, a.group)
+    info = {"attr": str(path), "group": a.group, "n_items": len(groups), "n_groups": len(set(groups)),
             "mean_m": float(np.load(path / "m.npy").mean())}
     if a.minus:  # T11 F1: z(this task) - z(other task), each scaled by its own std over all neurons
-        other, (o1, o2), _, _, _ = attr_scores(Path(a.minus))
+        other, (o1, o2), _, _, _ = attr_scores(Path(a.minus), a.group)
         z = lambda s: s / s.std()
         score, s1, s2 = z(score) - z(other), z(s1) - z(o1), z(s2) - z(o2)
         info["minus"] = a.minus
+    if a.exclude:  # T16: never pick a neuron whose |attribution| on another task is in that task's top fraction
+        drop = top_fraction(np.abs(attr_scores(Path(a.exclude), a.group)[0]), a.exclude_top)
+        score, s1, s2 = (np.where(drop, -np.inf, x) for x in (score, s1, s2))
+        info["exclude"], info["exclude_top"] = a.exclude, a.exclude_top
     top = top_fraction(score, 0.05)
     share = per_group[:, top].sum(1) / per_group[:, top].sum()  # this task's attribution, by position
     info["top5_share_by_position"] = dict(zip(meta["groups"], share.round(4).tolist()))
@@ -215,6 +222,9 @@ def main():
     t = sub.add_parser("attr")
     t.add_argument("--attr", required=True, help="runs/<tag>/attr/<task>.<split> from adl.attribute")
     t.add_argument("--minus", help="another attribution dir; score = z(attr) - z(minus) (T11 F1)")
+    t.add_argument("--group", choices=["pre", "media", "post"], help="score one position group only (T14)")
+    t.add_argument("--exclude", help="another attribution dir; its neurons with the largest |attribution| are never picked")
+    t.add_argument("--exclude-top", type=float, default=0.1, help="the fraction --exclude drops (T16)")
     t.add_argument("--seeds", type=int, default=3)
     t.add_argument("--out", required=True)
     a = ap.parse_args()

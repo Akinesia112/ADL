@@ -2,6 +2,7 @@
 
 One process loads the model once and loops over masks x tasks:
     python -m adl.evaluate --tasks scene voice_emotion --split val --tag sweep --masks a.npy b.npy
+--where media zeroes the masks only on the media tokens, --where post only after them (adl.lesion).
 Output: runs/<tag>[_<mask stem>]/<task>.<split>.jsonl and .summary.json.
 Resumable: items already in an output file are skipped, so a crashed run continues where it stopped.
 """
@@ -19,7 +20,7 @@ from scipy.stats import binomtest
 
 from . import omni
 from .answer import AnswerScore
-from .lesion import GateHooks
+from .lesion import WHERE, GateHooks
 from .tasks import TASKS, option_order, parse, prompt
 
 
@@ -63,7 +64,7 @@ def summarize(path, n_options, ids):
     return s
 
 
-def run_task(thinker, processor, task, rows, options, out, digit_ids):
+def run_task(thinker, processor, task, rows, options, out, digit_ids, hooks=None):
     done = {json.loads(line)["id"] for line in open(out)} if out.exists() else set()
     todo = [r for r in rows if r["id"] not in done]
     print(f"{out.parent.name}/{task.name}: {len(rows)} items, {len(todo)} to run, {len(options)} options", flush=True)
@@ -74,8 +75,10 @@ def run_task(thinker, processor, task, rows, options, out, digit_ids):
             t0 = time.time()
             try:
                 batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
+                if hooks is not None:
+                    hooks.locate(batch["input_ids"])
                 text, new, logits = omni.generate(thinker, processor, batch)
-            except torch.OutOfMemoryError:
+            except (torch.OutOfMemoryError, AssertionError):  # a failed hook check is a bug, not a bad file
                 raise
             except Exception as e:  # unreadable media file: record it and keep going
                 rec.update(pred=None, error=repr(e))
@@ -105,6 +108,7 @@ def main():
     ap.add_argument("--per-class", nargs="+", type=int, default=[0],
                     help="balanced subsample size per label, one value or one per task; 0 = all")
     ap.add_argument("--masks", nargs="*", default=[], help=".npy bool arrays (28, 18944); none = intact model")
+    ap.add_argument("--where", default="all", choices=WHERE, help="token positions the masks are zeroed at")
     ap.add_argument("--tag", default="baseline")
     ap.add_argument("--root", default="/tmp2/rayhuang/adl")
     a = ap.parse_args()
@@ -121,14 +125,15 @@ def main():
     digit_ids = [processor.tokenizer.convert_tokens_to_ids(str(i)) for i in range(1, 10)]
     for mask in a.masks or [None]:
         tag = f"{a.tag}_{Path(mask).stem}" if mask else a.tag
-        hooks = GateHooks(thinker, np.load(mask)) if mask else contextlib.nullcontext()
-        with hooks:
+        hooks = GateHooks(thinker, np.load(mask), a.where) if mask else None
+        with hooks or contextlib.nullcontext():
             for task, options, rows in jobs:
                 out = Path(a.root) / "runs" / tag / f"{task.name}.{a.split}.jsonl"
                 out.parent.mkdir(parents=True, exist_ok=True)
-                run_task(thinker, processor, task, rows, options, out, digit_ids)
+                run_task(thinker, processor, task, rows, options, out, digit_ids, hooks)
                 s = summarize(out, len(options), {r["id"] for r in rows})
-                s.update(task=task.name, split=a.split, tag=tag, mask=mask, gpu=torch.cuda.get_device_name(0))
+                s.update(task=task.name, split=a.split, tag=tag, mask=mask, where=a.where if mask else None,
+                         gpu=torch.cuda.get_device_name(0))
                 out.with_suffix(".summary.json").write_text(json.dumps(s, indent=1))
                 print(f"  -> {tag}/{task.name}: acc {s['accuracy']:.3f} invalid {s['invalid_rate']:.3f}", flush=True)
 

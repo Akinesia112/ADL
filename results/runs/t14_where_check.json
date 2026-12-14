@@ -1,0 +1,83 @@
+{
+ "face_emotion": {
+  "n_input": 746,
+  "media": [
+   44,
+   692
+  ],
+  "all_vs_old": 0.0,
+  "media_before_span": 0.0,
+  "media_from_span": 23.7607421875,
+  "post_up_to_span_end": 0.0,
+  "post_after_span": 16.4296875,
+  "last_position_change": {
+   "all": 16.1796875,
+   "media": 1.85546875,
+   "post": 16.4296875
+  }
+ },
+ "voice_emotion": {
+  "n_input": 159,
+  "media": [
+   44,
+   108
+  ],
+  "all_vs_old": 0.0,
+  "media_before_span": 0.0,
+  "media_from_span": 13.5625,
+  "post_up_to_span_end": 0.0,
+  "post_after_span": 19.4033203125,
+  "last_position_change": {
+   "all": 20.7783203125,
+   "media": 0.890625,
+   "post": 19.4033203125
+  }
+ },
+ "scene": {
+  "n_input": 261,
+  "media": [
+   44,
+   125
+  ],
+  "all_vs_old": 0.0,
+  "media_before_span": 0.0,
+  "media_from_span": 9.578125,
+  "post_up_to_span_end": 0.0,
+  "post_after_span": 16.1953125,
+  "last_position_change": {
+   "all": 11.609375,
+   "media": 0.26171875,
+   "post": 12.046875
+  }
+ },
+ "checks": {
+  "face_emotion_all_generate_matches_forward": true,
+  "face_emotion_media_generate_matches_forward": true,
+  "face_emotion_post_generate_matches_forward": true,
+  "face_emotion_all_equals_old_hook": true,
+  "face_emotion_media_spares_before": true,
+  "face_emotion_media_changes_from_span": true,
+  "face_emotion_post_spares_up_to_span_end": true,
+  "face_emotion_post_changes_after": true,
+  "voice_emotion_all_generate_matches_forward": true,
+  "voice_emotion_media_generate_matches_forward": true,
+  "voice_emotion_post_generate_matches_forward": true,
+  "voice_emotion_all_equals_old_hook": true,
+  "voice_emotion_media_spares_before": true,
+  "voice_emotion_media_changes_from_span": true,
+  "voice_emotion_post_spares_up_to_span_end": true,
+  "voice_emotion_post_changes_after": true,
+  "scene_all_option_p_sums_to_1": true,
+  "scene_all_generate_matches_forward": true,
+  "scene_media_option_p_sums_to_1": true,
+  "scene_media_generate_matches_forward": true,
+  "scene_post_option_p_sums_to_1": true,
+  "scene_post_generate_matches_forward": true,
+  "scene_all_equals_old_hook": true,
+  "scene_media_spares_before": true,
+  "scene_media_changes_from_span": true,
+  "scene_post_spares_up_to_span_end": true,
+  "scene_post_changes_after": true
+ },
+ "pass": true
+}

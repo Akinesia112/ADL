@@ -1,5 +1,6 @@
-"""T11 (B), T12 (A) and T13 (A_spec, every T8 task) numbers in one place (docs/test-plan.md).
-    python -m adl.t11_report results/runs [val|test] [B|A|A13]
+"""T11 (B), T12 (A), T13 (A_spec, every T8 task), T14 (B at the video tokens) and T15 (A at the image tokens)
+numbers in one place (docs/test-plan.md).
+    python -m adl.t11_report results/runs [val|test] [B|A|A13|B14|A15]
 1. Mask facts: split-half Jaccard, layers, where the attribution comes from (before / in / after the media).
 2. G with actor- or image-bootstrap CIs (pre-registered) and seed-resampled CIs, per mask family and size.
 3. Bias-robust G_AUROC on every task whose runs saved option scores.
@@ -13,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from . import logit_report
+from .test_report import TASKS as T8_TASKS
 from .test_report import cell
 
 SIZES = ["1", "5"]
@@ -47,7 +49,46 @@ STUDIES = {
                       "voice_sentence", "face_age", "voice_age"],
             "test": {"A_spec": ({"*": "t13_test", "face_emotion": "t11_test", "voice_emotion": "t11_test"}, ["1"])},
             "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
+    # T14: a family label is <mask dir>@<where>: zeroed only on the media tokens, only after them, or
+    # everywhere (adl.lesion). The run prefix carries the where; B_attr@all is T11's run.
+    "B14": {"tasks": ["face_emotion", "voice_emotion", "scene"],
+            "test_tasks": T8_TASKS,
+            "val": {"B_media@media": ("t14_val_media", ["0.1", "0.25", "0.5"] + SIZES),
+                    "C_media@media": ("t14_val_media", SIZES),
+                    "B_attr@media": ("t14_val_media", ["1"]), "B_attr@post": ("t14_val_post", ["1"]),
+                    "B_attr@all": ("t11_val", ["1"]), "B_media@all": ("t14_val_all", SIZES)},
+            "test": {"B_media@media": ("t14_test_media", SIZES), "B_media@all": ("t14_test_all", SIZES)},
+            "masks": ["B_media", "C_media"],
+            "pairs": [("B_media", "C_media"), ("B_media", "B_attr"), ("C_media", "C_attr"), ("B_media", "B"),
+                      ("C_media", "C")],
+            "ranks": [("B_media", "B"), ("C_media", "C")], "scores": [("face", "B_media"), ("voice", "C_media")],
+            "first_order": ["B_media", "C_media", "B_attr", "C_attr"]},
+    # T16: B at the video tokens without the neurons that matter most for voice (excl), or face minus voice (spec).
+    "B16": {"tasks": ["face_emotion", "voice_emotion", "scene"],
+            "test_tasks": T8_TASKS,
+            "val": {"B_media_excl@media": ("t16_val_media", SIZES), "B_media_spec@media": ("t16_val_media", SIZES),
+                    "B_media@media": ("t14_val_media", SIZES)},
+            "test": {"B_media_excl@media": ("t14_test_media", SIZES), "B_media_spec@media": ("t14_test_media", SIZES)},
+            "masks": ["B_media_excl", "B_media_spec"],
+            "pairs": [("B_media_excl", "B_media"), ("B_media_spec", "B_media"), ("B_media_excl", "C_media"),
+                      ("B_media_spec", "C_media")],
+            "ranks": [], "scores": [("face", "B_media"), ("voice", "C_media")],
+            "first_order": ["B_media", "B_media_excl", "B_media_spec", "C_media"]},
+    # T15: A at the image tokens, zeroed only on the media tokens.
+    "A15": {"tasks": ["scene", "object", "voice_emotion", "voice_sentence", "voice_sex"],
+            "test_tasks": T8_TASKS,
+            "val": {"A_media@media": ("t15_val_media", SIZES), "A_media_spec@media": ("t15_val_media", SIZES)},
+            "test": {"A_media@media": ("t14_test_media", SIZES), "A_media_spec@media": ("t14_test_media", SIZES)},
+            "masks": ["A_media", "A_media_spec"],
+            "pairs": [("A_media", "A_media_spec"), ("A_media", "A_spec"), ("A_media", "B_media")],
+            "ranks": [], "scores": [("scene", "A_media"), ("face", "B_media")],
+            "first_order": ["A_media", "A_media_spec", "A_spec", "B_media"]},
 }
+
+
+def mask_of(X):
+    """The mask directory of a family label such as B_media@media."""
+    return X.split("@")[0]
 
 
 def prefix_of(prefix, task):
@@ -68,7 +109,16 @@ def within(res, X, r, task):
     return bool(v and (abs(v["G"]) <= 5 or v["G_ci"][0] <= 0 <= v["G_ci"][1]))
 
 
-def verdicts(study, res):
+def t8_verdict(res, X, r, own_task, tasks):
+    """T8 rule: meaningful own drop, every off-target task within limits."""
+    own = passed(res, X, r, own_task)
+    bad = [t for t in tasks if t != own_task and not within(res, X, r, t)]
+    missing = [t for t in tasks if res.get((X, r, t)) is None]
+    print(f"  {X} {r}%: meaningful {own_task} drop {own}; off-target violations {bad}; not run {missing}")
+    print(f"  {X} {r}%: selective lesion {own and not bad and not missing}")
+
+
+def verdicts(study, res, split="val"):
     if study == "B":
         print(f"  calibration (C_attr hurts voice_emotion): {any(passed(res, 'C_attr', r, 'voice_emotion') for r in SIZES)}")
         print(f"  P1 (B_attr hurts face_emotion): {any(passed(res, 'B_attr', r, 'face_emotion') for r in SIZES)}")
@@ -78,12 +128,37 @@ def verdicts(study, res):
         for X, own, other in [("B_spec", "face_emotion", "voice_emotion"), ("C_spec", "voice_emotion", "face_emotion")]:
             ok = [r for r in SIZES if passed(res, X, r, own) and within(res, X, r, other)]
             print(f"  F1 {X}: hurts {own} while sparing {other} at sizes {ok}")
-    elif study == "A13":  # T8 rule: meaningful own drop, every off-target task within limits
-        own = passed(res, "A_spec", "1", "scene")
-        bad = [t for t in STUDIES["A13"]["tasks"][1:] if not within(res, "A_spec", "1", t)]
-        missing = [t for t in STUDIES["A13"]["tasks"] if res.get(("A_spec", "1", t)) is None]
-        print(f"  A_spec 1%: meaningful scene drop {own}; off-target violations {bad}; not run {missing}")
-        print(f"  selective lesion: {own and not bad and not missing}")
+    elif study == "A13":
+        t8_verdict(res, "A_spec", "1", "scene", STUDIES["A13"]["tasks"])
+    elif study in ("B14", "A15", "B16") and split == "test":
+        own_task = "scene" if study == "A15" else "face_emotion"
+        for X, (_, sizes) in STUDIES[study]["test"].items():
+            for r in sizes:
+                if any(res.get((X, r, t)) for t in T8_TASKS):
+                    t8_verdict(res, X, r, own_task, T8_TASKS)
+    elif study == "A15":
+        for X in STUDIES["A15"]["val"]:
+            exist = [r for r in SIZES if passed(res, X, r, "scene")]
+            only = [r for r in exist if all(within(res, X, r, t) for t in STUDIES["A15"]["tasks"][1:])]
+            print(f"  {X}: existence (hurts scene) at sizes {exist}; scene-only on val at sizes {only}")
+    elif study == "B16":
+        for X in ["B_media_excl@media", "B_media_spec@media"]:
+            exist = [r for r in SIZES if passed(res, X, r, "face_emotion")]
+            only = [r for r in exist if within(res, X, r, "voice_emotion")]
+            print(f"  {X}: existence (hurts face_emotion) at sizes {exist}; face-only on val at sizes {only}")
+    elif study == "B14":
+        cal = [r for r in SIZES if passed(res, "C_media@media", r, "voice_emotion")]
+        exist = [r for r in STUDIES["B14"]["val"]["B_media@media"][1] if passed(res, "B_media@media", r, "face_emotion")]
+        face_only = [r for r in exist if within(res, "B_media@media", r, "voice_emotion")]
+        neuron = [r for r in face_only if passed(res, "B_media@all", r, "face_emotion")
+                  and within(res, "B_media@all", r, "voice_emotion")]
+        print(f"  calibration (C_media@media hurts voice_emotion) at sizes {cal}")
+        print(f"  existence (B_media@media hurts face_emotion) at sizes {exist}")
+        print(f"  face-only (and spares voice_emotion) at sizes {face_only}")
+        print(f"  neuron level (B_media@all hurts face, spares voice) at sizes {neuron}")
+        for X in ["B_attr@all", "B_attr@post", "B_attr@media"]:
+            v = res.get((X, "1", "face_emotion"))
+            print(f"  E3 (descriptive) {X} 1% face_emotion G: " + ("not run" if v is None else f"{v['G']:+.1f}"))
     else:
         print(f"  P1 (A_attr hurts scene): {[r for r in SIZES if passed(res, 'A_attr', r, 'scene')]}")
         print(f"  position (A_last_desc hurts scene): {[r for r in SIZES if passed(res, 'A_last_desc', r, 'scene')]}")
@@ -107,18 +182,19 @@ def main(runs, split="val", study="B"):
         if "top5_share_by_position" in info:
             print(f"  {X}: mean m {info['mean_m']:.3f}; top-5% attribution by position {info['top5_share_by_position']}")
 
+    tasks = S.get(f"{split}_tasks", S["tasks"])
     print(f"\n== 2. G on {split}: target drop - mean random drop, points [unit CI] [unit+seed CI] seeds")
     rng = np.random.default_rng(0)
     res = {}
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
-            for task in S["tasks"]:
-                v = cell(runs, X, r, task, rng, prefix_of(prefix, task), split)
+            for task in tasks:
+                v = cell(runs, mask_of(X), r, task, rng, prefix_of(prefix, task), split)
                 res[X, r, task] = v
                 if v is None:
-                    print(f"  {X:12s} {r:>2s}% {task:14s} not run")
+                    print(f"  {X:14s} {r:>2s}% {task:14s} not run")
                     continue
-                print(f"  {X:12s} {r:>2s}% {task:14s} n={v['n']:3d} G {v['G']:+5.1f} "
+                print(f"  {X:14s} {r:>2s}% {task:14s} n={v['n']:3d} G {v['G']:+5.1f} "
                       f"[{v['G_ci'][0]:+5.1f}, {v['G_ci'][1]:+5.1f}] "
                       f"[{v['G_ci_seed'][0]:+5.1f}, {v['G_ci_seed'][1]:+5.1f}] seeds "
                       + "/".join(f"{x:+.1f}" for x in v["G_per_seed"]))
@@ -127,13 +203,14 @@ def main(runs, split="val", study="B"):
     base = f"logit_{split}_baseline"
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
-            for task in S["tasks"]:
-                pre = prefix_of(prefix, task)
-                target = runs / f"{pre}_{X}_target_{r}" / f"{task}.{split}.jsonl"
+            for task in tasks:
+                pre, M = prefix_of(prefix, task), mask_of(X)
+                target = runs / f"{pre}_{M}_target_{r}" / f"{task}.{split}.jsonl"
                 if res.get((X, r, task)) is None or not (runs / base / f"{task}.{split}.jsonl").exists() \
                         or "option_logits" not in json.loads(open(target).readline()):  # T8 runs saved none
                     continue
-                logit_report.main(runs, task, split, base, f"{pre}_{X}_target_{r}", f"{pre}_{X}_random_{r}_s*")
+                print(f"  -- {X} {r}% {task}")
+                logit_report.main(runs, task, split, base, f"{pre}_{M}_target_{r}", f"{pre}_{M}_random_{r}_s*")
 
     print("\n== 4. attribution masks vs the original t-test masks (5%)")
     for A, T in S["pairs"]:
@@ -167,8 +244,8 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study == "A13":
-        verdicts(study, res)
+    if split == "val" or study in ("A13", "B14", "A15", "B16"):
+        verdicts(study, res, split)
     if study == "A13":  # descriptive: voice_age scored by option scores, which never refuse (T10)
         from .t10_report import g
         G, per = g(runs, "t13_test_A_spec_target_1", [f"t13_test_A_spec_random_1_s{s}" for s in range(3)],

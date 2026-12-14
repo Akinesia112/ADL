@@ -18,6 +18,7 @@ import torch
 from . import omni
 from .answer import AnswerScore
 from .evaluate import load_rows, manifest_rows
+from .lesion import media_span
 from .tasks import TASKS, option_order, prompt
 
 GROUPS = ("pre", "media", "post")
@@ -75,17 +76,13 @@ def main():
     thinker, processor = omni.load()
     thinker.requires_grad_(False)
     score = AnswerScore(processor.tokenizer, len(options), thinker.device)
-    cfg = thinker.config
-    media_ids = torch.tensor([cfg.audio_token_index, cfg.image_token_index, cfg.video_token_index],
-                             device=thinker.device)
     grads = GateGrads(thinker)
     for i, r in enumerate(rows):
         if done[i]:
             continue
         order = option_order(task, r["id"], options)
         batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
-        media = torch.isin(batch["input_ids"][0], media_ids).nonzero().flatten()
-        lo, hi = int(media.min()), int(media.max()) + 1
+        lo, hi = media_span(thinker, batch["input_ids"])
         m = score(thinker, batch, order.index(r["labels"][task.label]) + 1)
         m.backward()
         for layer, g in enumerate(grads.acts):

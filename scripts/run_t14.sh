@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# T14 (docs/test-plan.md): is there a face-only part at the video tokens?
+# Usage: run_t14.sh STEP
+#   masks   B_media / C_media: T11 attribution on the media tokens only (CPU; needs runs/t11/attr on this host)
+#   masks_A A_media / A_media_spec (T15): scene, and scene minus object, on the image tokens (CPU)
+#   masks_B16 B_media_spec / B_media_excl (T16): face minus voice, and face without the neurons that
+#             matter most for voice, each on its own media tokens (CPU)
+#   check   adl.where_check: the media / post hooks touch exactly those positions (GPU)
+#   val_b, val_sweep, val_rest   T14 val runs, one model load per (where, mask family); queue under gpu_run.sh
+#   val_A   T15 val runs (A_media, A_media_spec) and the val baselines with option scores they need
+#   val_B16 T16 val runs (B_media_spec, B_media_excl; 1%, 5%)
+#   test    test confirmation for the families named in $FAMILIES ("B_media:1 ..."), all T8 tasks
+# Every step is rerun-safe: finished items are skipped.
+set -euo pipefail
+cd /tmp2/rayhuang/adl/repo
+export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1
+PY=/tmp2/rayhuang/adl/venv/bin/python
+R=/tmp2/rayhuang/adl/runs
+stems() { for r in "$@"; do echo -n "target_$r random_${r}_s0 random_${r}_s1 random_${r}_s2 "; done; }
+V="face_emotion voice_emotion scene" P="50 50 10"
+case $1 in
+  masks)
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/face_emotion.loc" --out "$R/masks/B_media"
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/voice_emotion.loc" --out "$R/masks/C_media" ;;
+  masks_A)  # T15: A at the image tokens, and scene minus object there
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/scene.loc" --out "$R/masks/A_media"
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/scene.loc" --minus "$R/t11/attr/object.loc" \
+      --out "$R/masks/A_media_spec" ;;
+  masks_B16)  # T16: the T15 recipe for B, face at the video tokens minus voice at the audio tokens
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/face_emotion.loc" \
+      --minus "$R/t11/attr/voice_emotion.loc" --out "$R/masks/B_media_spec"
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/face_emotion.loc" \
+      --exclude "$R/t11/attr/voice_emotion.loc" --exclude-top 0.1 --out "$R/masks/B_media_excl" ;;
+  check)
+    "$PY" -m adl.where_check ;;
+  val_b)  # B_media 1%, 5%
+    WHERE=media ABILITIES=B_media bash scripts/run_eval_masks.sh t14_val_media val "$(stems 1 5)" "$V" "$P" ;;
+  val_sweep)  # the sizes added after B_media 1% (T14 追加項目), face and voice only
+    WHERE=media ABILITIES=B_media bash scripts/run_eval_masks.sh t14_val_media val "$(stems 0.5 0.25 0.1)" "face_emotion voice_emotion" "50 50" ;;
+  val_rest)
+    WHERE=media ABILITIES=C_media bash scripts/run_eval_masks.sh t14_val_media val "$(stems 1 5)" "$V" "$P"
+    WHERE=media ABILITIES=B_attr bash scripts/run_eval_masks.sh t14_val_media val "$(stems 1)" "face_emotion voice_emotion" "50 50"
+    WHERE=post ABILITIES=B_attr bash scripts/run_eval_masks.sh t14_val_post val "$(stems 1)" "face_emotion voice_emotion" "50 50"
+    WHERE=all ABILITIES=B_media bash scripts/run_eval_masks.sh t14_val_all val "$(stems 1 5)" "$V" "$P"
+    "$PY" -m adl.evaluate --split val --tag logit_val_baseline --tasks scene --per-class 10 ;;
+  val_A)  # T15
+    T="scene object voice_emotion voice_sentence voice_sex" PA="10 10 50 10 75"
+    "$PY" -m adl.evaluate --split val --tag logit_val_baseline --tasks scene object voice_sentence voice_sex \
+      --per-class 10 10 10 75
+    for X in A_media A_media_spec; do
+      WHERE=media ABILITIES=$X bash scripts/run_eval_masks.sh t15_val_media val "$(stems 1 5)" "$T" "$PA"
+    done ;;
+  val_B16)
+    for X in B_media_excl B_media_spec; do
+      WHERE=media ABILITIES=$X bash scripts/run_eval_masks.sh t16_val_media val "$(stems 1 5)" "$V" "$P"
+    done ;;
+  test)
+    T="scene object face_emotion voice_emotion face_sex voice_sex voice_sentence face_age voice_age"
+    P="15 10 100 100 75 75 10 50 50"
+    for f in $FAMILIES; do
+      WHERE=media ABILITIES=${f%%:*} bash scripts/run_eval_masks.sh t14_test_media test "$(stems "${f##*:}")" "$T" "$P"
+    done ;;
+  *) echo "unknown step $1" >&2; exit 2 ;;
+esac
+echo "T14_OK $1"
