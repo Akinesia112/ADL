@@ -1,7 +1,7 @@
 """T11 / T12 E1: attribution scores, an estimate of how much zeroing each gate neuron lowers the right answer.
 
 For one item, m is the log probability of the correct option's index among the option indices
-(AnswerScore). Zeroing neuron i changes m by about -sum_t g_it * dm/dg_it to first order, so
+(adl.answer.AnswerScore). Zeroing neuron i changes m by about -sum_t g_it * dm/dg_it to first order, so
 a_i = sum_t g_it * dm/dg_it estimates the drop. It is summed separately over three position groups:
 before the media, the media span, and after it (question, options, answer header).
     python -m adl.attribute --task face_emotion --split loc --per-class 50 --tag t11
@@ -16,47 +16,11 @@ import numpy as np
 import torch
 
 from . import omni
+from .answer import AnswerScore
 from .evaluate import load_rows, manifest_rows
 from .tasks import TASKS, option_order, prompt
 
 GROUPS = ("pre", "media", "post")
-
-
-class AnswerScore:
-    """m = log P(correct option index), restricted to strings that are valid option indices.
-
-    Up to 9 options this is one softmax over the index digits at the answer position (the digits
-    adl.evaluate reads as logit_pred). With 10 or more, the index has up to two digits: the first
-    digit is scored among the possible first digits; then, with that digit teacher-forced, the next
-    token is scored among "end of number" (every non-digit token pooled) and the digits that
-    complete a valid index."""
-
-    def __init__(self, tok, n_options, device):
-        self.n = n_options
-        self.valid = [str(i) for i in range(1, n_options + 1)]
-        self.first = sorted({s[0] for s in self.valid})
-        self.digit = {d: tok.convert_tokens_to_ids(d) for d in "0123456789"}
-        self.device = device
-
-    def _ids(self, digits):
-        return torch.tensor([self.digit[d] for d in digits], dtype=torch.long, device=self.device)
-
-    def __call__(self, thinker, batch, k):
-        ans = str(k)
-        if self.n <= 9:
-            logits = thinker(**batch, use_audio_in_video=False).logits[0, -1].float()
-            return torch.log_softmax(logits[self._ids(self.first)], 0)[self.first.index(ans)]
-        forced = dict(batch)
-        one = torch.ones((1, 1), dtype=batch["input_ids"].dtype, device=self.device)
-        forced["input_ids"] = torch.cat([batch["input_ids"], one * self.digit[ans[0]]], 1)
-        forced["attention_mask"] = torch.cat([batch["attention_mask"], torch.ones_like(one)], 1)
-        logits = thinker(**forced, use_audio_in_video=False).logits[0, -2:].float()
-        m = torch.log_softmax(logits[0, self._ids(self.first)], 0)[self.first.index(ans[0])]
-        seconds = [s[1] for s in self.valid if len(s) == 2 and s[0] == ans[0]]
-        non_digit = torch.ones(logits.shape[1], dtype=torch.bool, device=self.device)
-        non_digit[self._ids("0123456789")] = False
-        cand = torch.cat([torch.logsumexp(logits[1, non_digit], 0)[None], logits[1, self._ids(seconds)]])
-        return m + torch.log_softmax(cand, 0)[0 if len(ans) == 1 else 1 + seconds.index(ans[1])]
 
 
 class GateGrads:

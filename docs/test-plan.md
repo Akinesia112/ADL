@@ -410,6 +410,48 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 
 **執行中遇到的問題。** 6 題的 face_emotion attribution 用來回歸檢查 9 個選項以內的算法，但在 4090 上超出記憶體預算，所以沒有跑。那段程式邏輯沒有改。
 
+### T13 A_spec 1% 的完整非目標檢查（2026-12-13，結果出來之前寫下）
+
+**起因。**
+- T12 只在 scene、object、face_emotion、voice_emotion 四題檢查了 A_spec 1%。
+- 使用者同意先把它檢查完整。
+
+**寫下時已經知道的事。** A_spec 1% 在測試集的 G：scene +22.8，object +0.5，face_emotion −1.4，voice_emotion −3.3。G_AUROC：face +4.3，voice +4.9。
+
+**評測。**
+- 測試集，A_spec 1% 加 3 個同層隨機遮罩。
+- 任務和題數同 T8：face_sex 和 voice_sex 每類 75 題，voice_sentence 每類 10 題，face_age 和 voice_age 每類 50 題。
+- scene（每類 15 題）和 object（每類 10 題）重跑一次，這次存下選項分數。
+- 超過 9 個選項的題（scene、object、voice_sentence）用 T12 的逐位算法，算出每個選項的 log 機率。9 個選項以內的題照舊存選項 logit。
+- 原模型在這些題上也跑一次，存下選項分數，作為 AUROC 的基準。
+
+**判準（同 T8）。**
+- 自身的 scene G ≥ 5 點，而且區間下界 > 0。
+- 所有非目標題都要 |G| ≤ 5 點，或者區間包含 0。非目標題是 object、face_emotion、voice_emotion（沿用 T12 的測試集結果）、face_sex、voice_sex、voice_sentence、face_age、voice_age。
+- 兩者都成立，就判定「A_spec 1% 是選擇性損傷」。
+
+**只描述、不設判準。**
+- 所有題的 G_AUROC。
+- voice_age 另外報告用選項分數計分的 G，因為 T10 發現這題有拒答的問題。
+
+**一致性檢查。** 重跑的 scene 正確率 G 應該接近 T12 的 +22.8。差超過 2 點的話，先查原因再判讀。
+
+### T13 結果（2026-12-13 01:40）
+
+數字可以用 `python -m adl.t11_report results/runs test A13` 重算，輸出另存在 `results/runs/t13_report_test.txt`。這次只在 cml30 用一張卡跑，因為 cml9 的卡都被別人占滿。
+
+1. **一致性檢查：通過。** 重跑的 scene G 是 +23.7 [+19.0, +28.6]，和 T12 的 +22.8 差 0.9 點。
+2. **判定：不算選擇性損傷。** 自身掉分成立，但有兩題違反非目標標準：
+   - voice_sentence：+7.5 [+2.9, +12.1]。
+   - voice_sex：−6.7 [−12.5, −1.9]，也就是變好了。T8 的標準不分方向。
+3. **其他六題都在 ±5 點以內。** object +0.5、face_emotion −1.4、voice_emotion −3.3、face_sex 0.0、face_age +2.7、voice_age +3.8。
+4. **只描述的項目（不改變判定）。**
+   - G_AUROC：scene +13.8 [+11.0, +17.0]、face_age +5.8 [+2.8, +9.0]、voice_emotion +4.9、face_emotion +4.3、voice_age +4.4 [−1.3, +10.2]、voice_sentence +0.5、object、face_sex、voice_sex 都約 0。
+   - voice_age 用選項分數計分的 G 是 +4.4。
+   - 事後判讀：兩個違反項目的 AUROC 幾乎是 0，所以看起來是作答格式或偏誤改變，不是能力本身受損。
+     - voice_sentence 答錯的 9 題裡，有 6 題答不出合法編號，例如回答「D.」，或在只有 12 個選項時回答 13、14。其中 3 題，選項分數最高的仍是正確句子。
+     - 這是看過結果之後的判讀，不改變判定。
+
 ## 指令
 
 以下指令都在 cml30 的 `/tmp2/rayhuang/adl/repo` 底下執行，每一支都可以重跑。

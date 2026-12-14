@@ -1,0 +1,22 @@
+{
+ "n": 150,
+ "accuracy": 0.74,
+ "balanced_accuracy": 0.7400000000000001,
+ "per_class": {
+  "20-29": 0.76,
+  "30-44": 0.56,
+  "45+": 0.9
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 2.8541593906976297e-24,
+ "sec_per_item": 1.384552853902181,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.74,
+ "task": "face_age",
+ "split": "test",
+ "tag": "t13_test_A_spec_target_1",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/A_spec/target_1.npy",
+ "gpu": "NVIDIA RTX A6000"
+}

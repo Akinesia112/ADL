@@ -1,8 +1,8 @@
-"""T11 (B) and T12 (A) numbers in one place (docs/test-plan.md, T11 and T12).
-    python -m adl.t11_report results/runs [val|test] [B|A]
+"""T11 (B), T12 (A) and T13 (A_spec, every T8 task) numbers in one place (docs/test-plan.md).
+    python -m adl.t11_report results/runs [val|test] [B|A|A13]
 1. Mask facts: split-half Jaccard, layers, where the attribution comes from (before / in / after the media).
 2. G with actor- or image-bootstrap CIs (pre-registered) and seed-resampled CIs, per mask family and size.
-3. Bias-robust G_AUROC on the tasks with at most 9 options (the emotion tasks).
+3. Bias-robust G_AUROC on every task whose runs saved option scores.
 4. How the attribution masks relate to the original t-test masks, and first-order predicted drops.
 5. The pre-registered verdicts.
 """
@@ -41,7 +41,17 @@ STUDIES = {
           "ranks": [("A_attr", "A")],
           "scores": [("scene", "A_attr"), ("face", "B_attr")],
           "first_order": ["A", "A_attr", "A_last_desc", "A_spec", "B_attr"]},
+    # T13: A_spec 1% on every T8 task. A prefix may be a dict task -> prefix ("*" = the rest):
+    # the two emotion tasks were run in T12.
+    "A13": {"tasks": ["scene", "object", "face_emotion", "voice_emotion", "face_sex", "voice_sex",
+                      "voice_sentence", "face_age", "voice_age"],
+            "test": {"A_spec": ({"*": "t13_test", "face_emotion": "t11_test", "voice_emotion": "t11_test"}, ["1"])},
+            "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
 }
+
+
+def prefix_of(prefix, task):
+    return prefix.get(task, prefix["*"]) if isinstance(prefix, dict) else prefix
 
 
 def jaccard(a, b):
@@ -68,6 +78,12 @@ def verdicts(study, res):
         for X, own, other in [("B_spec", "face_emotion", "voice_emotion"), ("C_spec", "voice_emotion", "face_emotion")]:
             ok = [r for r in SIZES if passed(res, X, r, own) and within(res, X, r, other)]
             print(f"  F1 {X}: hurts {own} while sparing {other} at sizes {ok}")
+    elif study == "A13":  # T8 rule: meaningful own drop, every off-target task within limits
+        own = passed(res, "A_spec", "1", "scene")
+        bad = [t for t in STUDIES["A13"]["tasks"][1:] if not within(res, "A_spec", "1", t)]
+        missing = [t for t in STUDIES["A13"]["tasks"] if res.get(("A_spec", "1", t)) is None]
+        print(f"  A_spec 1%: meaningful scene drop {own}; off-target violations {bad}; not run {missing}")
+        print(f"  selective lesion: {own and not bad and not missing}")
     else:
         print(f"  P1 (A_attr hurts scene): {[r for r in SIZES if passed(res, 'A_attr', r, 'scene')]}")
         print(f"  position (A_last_desc hurts scene): {[r for r in SIZES if passed(res, 'A_last_desc', r, 'scene')]}")
@@ -97,7 +113,7 @@ def main(runs, split="val", study="B"):
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
             for task in S["tasks"]:
-                v = cell(runs, X, r, task, rng, prefix, split)
+                v = cell(runs, X, r, task, rng, prefix_of(prefix, task), split)
                 res[X, r, task] = v
                 if v is None:
                     print(f"  {X:12s} {r:>2s}% {task:14s} not run")
@@ -111,12 +127,13 @@ def main(runs, split="val", study="B"):
     base = f"logit_{split}_baseline"
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
-            for task in ["face_emotion", "voice_emotion"]:
-                target = runs / f"{prefix}_{X}_target_{r}" / f"{task}.{split}.jsonl"
+            for task in S["tasks"]:
+                pre = prefix_of(prefix, task)
+                target = runs / f"{pre}_{X}_target_{r}" / f"{task}.{split}.jsonl"
                 if res.get((X, r, task)) is None or not (runs / base / f"{task}.{split}.jsonl").exists() \
                         or "option_logits" not in json.loads(open(target).readline()):  # T8 runs saved none
                     continue
-                logit_report.main(runs, task, split, base, f"{prefix}_{X}_target_{r}", f"{prefix}_{X}_random_{r}_s*")
+                logit_report.main(runs, task, split, base, f"{pre}_{X}_target_{r}", f"{pre}_{X}_random_{r}_s*")
 
     print("\n== 4. attribution masks vs the original t-test masks (5%)")
     for A, T in S["pairs"]:
@@ -125,7 +142,7 @@ def main(runs, split="val", study="B"):
         a, t = (np.load(masks / x / "target_5.npy") for x in (A, T))
         ra, rt = (np.load(masks / x / "random_5_s0.npy") for x in (A, T))
         print(f"  J({A}, {T}) = {jaccard(a, t):.3f}; layer-matched random pair {jaccard(ra, rt):.3f}")
-    (k1, x1), (k2, x2) = S["scores"]
+    (k1, x1), (k2, x2) = S["scores"] or [(None, "-"), (None, "-")]
     if all((masks / x / "score.npy").exists() for x in (x1, x2)):
         f, v = (np.load(masks / x / "score.npy").ravel() for x in (x1, x2))
         print(f"  correlation of {k1} and {k2} attribution over all neurons: r = {np.corrcoef(f, v)[0, 1]:.3f}")
@@ -150,8 +167,13 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val":
+    if split == "val" or study == "A13":
         verdicts(study, res)
+    if study == "A13":  # descriptive: voice_age scored by option scores, which never refuse (T10)
+        from .t10_report import g
+        G, per = g(runs, "t13_test_A_spec_target_1", [f"t13_test_A_spec_random_1_s{s}" for s in range(3)],
+                   "voice_age", "test", "logit_pred")
+        print(f"  voice_age by option scores: G {G:+.1f}, per seed " + "/".join(f"{x:+.1f}" for x in per))
 
 
 if __name__ == "__main__":

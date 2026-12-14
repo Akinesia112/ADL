@@ -1,0 +1,22 @@
+{
+ "n": 150,
+ "accuracy": 0.44,
+ "balanced_accuracy": 0.44,
+ "per_class": {
+  "20-29": 0.38,
+  "30-44": 0.18,
+  "45+": 0.76
+ },
+ "invalid_rate": 0.013333333333333334,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 0.0041839891114368545,
+ "sec_per_item": 0.4564189068476359,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.44666666666666666,
+ "task": "voice_age",
+ "split": "test",
+ "tag": "logit_test_baseline",
+ "mask": null,
+ "gpu": "NVIDIA RTX A6000"
+}

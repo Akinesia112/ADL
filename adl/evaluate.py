@@ -18,6 +18,7 @@ import torch
 from scipy.stats import binomtest
 
 from . import omni
+from .answer import AnswerScore
 from .lesion import GateHooks
 from .tasks import TASKS, option_order, parse, prompt
 
@@ -86,6 +87,11 @@ def run_task(thinker, processor, task, rows, options, out, digit_ids):
                     opt = logits[digit_ids[:len(order)]]
                     rec["logit_pred"] = order[int(opt.argmax())]
                     rec["option_logits"] = {v: round(float(x), 4) for v, x in zip(order, opt)}
+                elif task.numbered:  # two-digit indices: per-option log P, one extra forward per leading digit
+                    with torch.inference_mode():
+                        lp = AnswerScore(processor.tokenizer, len(order), thinker.device).option_logprobs(thinker, batch)
+                    rec["option_logits"] = {order[int(k) - 1]: round(v, 4) for k, v in lp.items()}
+                    rec["logit_pred"] = max(rec["option_logits"], key=rec["option_logits"].get)
             f.write(json.dumps(rec) + "\n")
             f.flush()
             if i % 100 == 0:

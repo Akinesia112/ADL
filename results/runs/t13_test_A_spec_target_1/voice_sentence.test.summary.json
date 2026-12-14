@@ -1,0 +1,31 @@
+{
+ "n": 120,
+ "accuracy": 0.925,
+ "balanced_accuracy": 0.9250000000000002,
+ "per_class": {
+  "DFA": 0.9,
+  "IEO": 0.9,
+  "IOM": 0.9,
+  "ITH": 0.9,
+  "ITS": 0.9,
+  "IWL": 1.0,
+  "IWW": 1.0,
+  "MTI": 0.9,
+  "TAI": 0.9,
+  "TIE": 0.8,
+  "TSI": 1.0,
+  "WSI": 1.0
+ },
+ "invalid_rate": 0.05,
+ "errors": 0,
+ "chance": 0.08333333333333333,
+ "p_above_chance": 7.82269304395118e-108,
+ "sec_per_item": 0.5989942689736684,
+ "peak_mem_gb": 18.41,
+ "logit_accuracy": 0.9333333333333333,
+ "task": "voice_sentence",
+ "split": "test",
+ "tag": "t13_test_A_spec_target_1",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/A_spec/target_1.npy",
+ "gpu": "NVIDIA RTX A6000"
+}
