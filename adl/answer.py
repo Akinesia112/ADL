@@ -47,6 +47,15 @@ class AnswerScore:
         seconds, lp2 = self._second(logits[1], ans[0])
         return m + lp2[0 if len(ans) == 1 else 1 + seconds.index(ans[1])]
 
+    def answers(self, thinker, batch):
+        """m = log odds that the first answer token is a valid first index digit rather than any other token.
+        Low when the model starts a refusal ("I'm not sure ...") instead of a number (T18). Log odds, not
+        log P: the model almost always answers, and log P near 0 has almost no gradient."""
+        logits = thinker(**batch, use_audio_in_video=False).logits[0, -1].float()
+        first = torch.zeros(logits.shape[0], dtype=torch.bool, device=self.device)
+        first[self._ids(self.first)] = True
+        return torch.logsumexp(logits[first], 0) - torch.logsumexp(logits[~first], 0)
+
     def option_logprobs(self, thinker, batch):
         """log P of every valid index, scored as __call__ scores one: {"1": ..., "20": ...}.
         One forward per first digit that starts a two-digit index (two for 20 options)."""

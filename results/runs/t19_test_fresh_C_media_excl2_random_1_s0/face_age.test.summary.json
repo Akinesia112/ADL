@@ -1,0 +1,23 @@
+{
+ "n": 150,
+ "accuracy": 0.7066666666666667,
+ "balanced_accuracy": 0.7066666666666667,
+ "per_class": {
+  "20-29": 0.84,
+  "30-44": 0.5,
+  "45+": 0.78
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 1.119949465372934e-20,
+ "sec_per_item": 1.4530457162857056,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.7066666666666667,
+ "task": "face_age",
+ "split": "test",
+ "tag": "t19_test_fresh_C_media_excl2_random_1_s0",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/C_media_excl2/random_1_s0.npy",
+ "where": "media",
+ "gpu": "NVIDIA RTX A6000"
+}

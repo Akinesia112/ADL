@@ -1,0 +1,22 @@
+{
+ "n": 150,
+ "accuracy": 0.92,
+ "balanced_accuracy": 0.92,
+ "per_class": {
+  "Female": 0.9866666666666667,
+  "Male": 0.8533333333333334
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 1.321171941759456e-28,
+ "sec_per_item": 0.25969210465749104,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.92,
+ "task": "voice_sex",
+ "split": "test",
+ "tag": "t14_test_media_C_media_excl_target_1",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/C_media_excl/target_1.npy",
+ "where": "media",
+ "gpu": "NVIDIA RTX A6000"
+}

@@ -1,0 +1,117 @@
+== 1. masks
+  C_media_excl 1%: split-half J 0.495 (random 0.009) layers [41, 186, 113, 203, 268, 355, 438, 432, 434, 498, 384, 410, 409, 432, 288, 175, 120, 70, 33, 1, 4, 5, 0, 3, 0, 1, 1, 0]
+  C_media_excl 5%: split-half J 0.499 (random 0.045) layers [348, 1269, 1059, 1445, 1706, 1968, 1910, 1707, 1778, 2361, 1676, 1811, 1896, 1740, 1459, 993, 664, 419, 175, 20, 39, 36, 15, 11, 4, 7, 6, 0]
+  C_media_excl: mean m -1.577; top-5% attribution by position {'pre': 0.017500000074505806, 'media': 0.9517999887466431, 'post': 0.03060000017285347}
+  C_media 1%: split-half J 0.516 (random 0.011) layers [21, 125, 73, 148, 198, 312, 347, 384, 377, 505, 390, 457, 570, 550, 434, 193, 107, 67, 34, 2, 2, 3, 1, 2, 0, 1, 1, 0]
+  C_media 5%: split-half J 0.510 (random 0.049) layers [209, 1083, 793, 1195, 1499, 1879, 1753, 1510, 1560, 3164, 1585, 1973, 2242, 2149, 1698, 989, 595, 372, 180, 16, 26, 19, 8, 9, 3, 6, 7, 0]
+  C_media: mean m -1.577; top-5% attribution by position {'pre': 0.013100000098347664, 'media': 0.953000009059906, 'post': 0.033900000154972076}
+
+== 2. G on test: target drop - mean random drop, points [unit CI] [unit+seed CI] seeds
+  C_media_excl@media  1% scene          n=300 G  -0.8 [ -1.8,  -0.1] [ -1.9,  +0.0] seeds -1.0/-0.7/-0.7
+  C_media_excl@media  1% object         n=200 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  C_media_excl@media  1% face_emotion   n=600 G  +0.7 [ -0.1,  +1.5] [ -0.2,  +1.8] seeds +1.2/+0.0/+1.0
+  C_media_excl@media  1% voice_emotion  n=600 G +21.8 [+17.0, +26.6] [+16.8, +26.7] seeds +20.8/+22.3/+22.2
+  C_media_excl@media  1% face_sex       n=150 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  C_media_excl@media  1% voice_sex      n=150 G  +1.8 [ +0.2,  +3.8] [ +0.0,  +4.1] seeds +2.7/+0.7/+2.0
+  C_media_excl@media  1% voice_sentence n=120 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  C_media_excl@media  1% face_age       n=150 G  -1.1 [ -2.3,  -0.2] [ -3.5,  +0.0] seeds +0.0/-0.7/-2.7
+  C_media_excl@media  1% voice_age      n=150 G  +8.7 [ +1.8, +14.7] [ +1.9, +14.8] seeds +9.3/+7.3/+9.3
+  C_media_excl@media  5% scene          not run
+  C_media_excl@media  5% object         not run
+  C_media_excl@media  5% face_emotion   not run
+  C_media_excl@media  5% voice_emotion  not run
+  C_media_excl@media  5% face_sex       not run
+  C_media_excl@media  5% voice_sex      not run
+  C_media_excl@media  5% voice_sentence not run
+  C_media_excl@media  5% face_age       not run
+  C_media_excl@media  5% voice_age      not run
+  C_media@media   1% scene          not run
+  C_media@media   1% object         not run
+  C_media@media   1% face_emotion   not run
+  C_media@media   1% voice_emotion  not run
+  C_media@media   1% face_sex       not run
+  C_media@media   1% voice_sex      not run
+  C_media@media   1% voice_sentence not run
+  C_media@media   1% face_age       not run
+  C_media@media   1% voice_age      not run
+  C_media@media   5% scene          not run
+  C_media@media   5% object         not run
+  C_media@media   5% face_emotion   not run
+  C_media@media   5% voice_emotion  not run
+  C_media@media   5% face_sex       not run
+  C_media@media   5% voice_sex      not run
+  C_media@media   5% voice_sentence not run
+  C_media@media   5% face_age       not run
+  C_media@media   5% voice_age      not run
+
+== 3. G_AUROC on test (tasks with option logits)
+  -- C_media_excl@media 1% scene
+scene.test: 300 items, 300 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_test_baseline: macro AUROC 0.9701  mean log p(correct) -0.709
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +0.06 pts [-0.05, +0.18]  logp drop -0.000
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.07 pts [-0.03, +0.20]  logp drop +0.001
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: -0.01 pts [-0.15, +0.11]
+  -- C_media_excl@media 1% object
+object.test: 200 items, 200 units, labels ['Motorbikes', 'airplanes', 'buddha', 'car_side', 'chair', 'chandelier', 'electric_guitar', 'euphonium', 'ewer', 'grand_piano', 'helicopter', 'lamp', 'laptop', 'menorah', 'revolver', 'soccer_ball', 'stop_sign', 'umbrella', 'watch', 'yin_yang']
+  logit_test_baseline: macro AUROC 1.0000  mean log p(correct) -0.011
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +0.00 pts [+0.00, +0.00]
+  -- C_media_excl@media 1% face_emotion
+face_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7254  mean log p(correct) -2.084
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop -0.07 pts [-0.23, +0.11]  logp drop -0.010
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop -0.04 pts [-0.16, +0.09]  logp drop -0.032
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: -0.03 pts [-0.19, +0.14]
+  -- C_media_excl@media 1% voice_emotion
+voice_emotion.test: 600 items, 22 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_test_baseline: macro AUROC 0.7875  mean log p(correct) -1.599
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +19.78 pts [+17.27, +22.08]  logp drop +1.394
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop -0.05 pts [-0.28, +0.19]  logp drop -0.001
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +19.83 pts [+17.26, +22.10]
+  -- C_media_excl@media 1% face_sex
+face_sex.test: 150 items, 22 units, labels ['Female', 'Male']
+  logit_test_baseline: macro AUROC 1.0000  mean log p(correct) -0.034
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.001
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +0.00 pts [+0.00, +0.00]
+  -- C_media_excl@media 1% voice_sex
+voice_sex.test: 150 items, 22 units, labels ['Female', 'Male']
+  logit_test_baseline: macro AUROC 1.0000  mean log p(correct) -0.240
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +0.34 pts [+0.00, +0.90]  logp drop +0.102
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.007
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +0.34 pts [+0.00, +0.90]
+  -- C_media_excl@media 1% voice_sentence
+voice_sentence.test: 120 items, 22 units, labels ['DFA', 'IEO', 'IOM', 'ITH', 'ITS', 'IWL', 'IWW', 'MTI', 'TAI', 'TIE', 'TSI', 'WSI']
+  logit_test_baseline: macro AUROC 1.0000  mean log p(correct) -0.019
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.006
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.001
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +0.00 pts [+0.00, +0.00]
+  -- C_media_excl@media 1% face_age
+face_age.test: 150 items, 22 units, labels ['20-29', '30-44', '45+']
+  logit_test_baseline: macro AUROC 0.9143  mean log p(correct) -0.562
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +0.27 pts [-0.14, +0.77]  logp drop +0.010
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.18 pts [-0.21, +0.61]  logp drop -0.001
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +0.09 pts [-0.34, +0.55]
+  -- C_media_excl@media 1% voice_age
+voice_age.test: 150 items, 22 units, labels ['20-29', '30-44', '45+']
+  logit_test_baseline: macro AUROC 0.6323  mean log p(correct) -1.070
+  t14_test_media_C_media_excl_target_1 (n=1): AUROC drop +4.55 pts [+0.53, +8.33]  logp drop +0.026
+  t14_test_media_C_media_excl_random_1_s* (n=3): AUROC drop +0.61 pts [-0.08, +1.31]  logp drop +0.011
+  G_AUROC t14_test_media_C_media_excl_target_1 - t14_test_media_C_media_excl_random_1_s*: +3.94 pts [-0.06, +7.64]
+
+== 4. attribution masks vs the original t-test masks (5%)
+  J(C_media_excl, C_media) = 0.532; layer-matched random pair 0.049
+  J(C_media_excl, B_media) = 0.000; layer-matched random pair 0.045
+  correlation of voice and face attribution over all neurons: r = 0.024
+
+== 4b. first-order predicted drop of mean log p(correct): attribution summed over a mask's neurons
+  mask                 voice target / random   face target / random
+  C_media      5%         +2.429 /  -0.009        +0.096 /  +0.008
+  C_media_excl 5%         +1.761 /  -0.007        +0.001 /  -0.008
+  B_media      5%         +0.042 /  -0.008        +2.799 /  -0.010
+  B_media_excl 5%         +0.007 /  -0.003        +1.961 /  +0.001
+
+== 5. pre-registered verdicts (test)
+  C_media_excl@media 1%: meaningful voice_emotion drop True; off-target violations ['voice_age']; not run []
+  C_media_excl@media 1%: selective lesion False

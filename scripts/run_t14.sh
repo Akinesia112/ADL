@@ -5,11 +5,17 @@
 #   masks_A A_media / A_media_spec (T15): scene, and scene minus object, on the image tokens (CPU)
 #   masks_B16 B_media_spec / B_media_excl (T16): face minus voice, and face without the neurons that
 #             matter most for voice, each on its own media tokens (CPU)
+#   masks_C17 C_media_excl (T17): voice without the neurons that matter most for face (CPU)
+#   attr_C18  T18 attributions on the loc split: voice_sex, voice_age, and voice_age's "answers at all" (GPU)
+#   masks_C18 C_media_excl2 (T18): voice without the neurons that matter most for face, voice_sex,
+#             voice_age, or answering voice_age at all (CPU; needs all five attributions on this host)
 #   check   adl.where_check: the media / post hooks touch exactly those positions (GPU)
 #   val_b, val_sweep, val_rest   T14 val runs, one model load per (where, mask family); queue under gpu_run.sh
 #   val_A   T15 val runs (A_media, A_media_spec) and the val baselines with option scores they need
 #   val_B16 T16 val runs (B_media_spec, B_media_excl; 1%, 5%)
+#   val_C17, val_C18  T17 / T18 val runs for C, on the six audio-side and control tasks
 #   test    test confirmation for the families named in $FAMILIES ("B_media:1 ..."), all T8 tasks
+#   test_fresh  T19: the same on test items no T18 test run used, with the intact model on those items
 # Every step is rerun-safe: finished items are skipped.
 set -euo pipefail
 cd /tmp2/rayhuang/adl/repo
@@ -31,6 +37,17 @@ case $1 in
       --minus "$R/t11/attr/voice_emotion.loc" --out "$R/masks/B_media_spec"
     "$PY" -m adl.select attr --group media --attr "$R/t11/attr/face_emotion.loc" \
       --exclude "$R/t11/attr/voice_emotion.loc" --exclude-top 0.1 --out "$R/masks/B_media_excl" ;;
+  masks_C17)  # T17: the T16 recipe for C
+    "$PY" -m adl.select attr --group media --attr "$R/t11/attr/voice_emotion.loc" \
+      --exclude "$R/t11/attr/face_emotion.loc" --exclude-top 0.1 --out "$R/masks/C_media_excl" ;;
+  attr_C18)
+    "$PY" -m adl.attribute --task voice_age --split loc --per-class 50 --tag t11
+    "$PY" -m adl.attribute --task voice_age --split loc --per-class 50 --tag t11 --metric answers
+    "$PY" -m adl.attribute --task voice_sex --split loc --per-class 75 --tag t11 ;;
+  masks_C18)
+    A=$R/t11/attr
+    "$PY" -m adl.select attr --group media --attr "$A/voice_emotion.loc" --exclude "$A/face_emotion.loc" \
+      "$A/voice_sex.loc" "$A/voice_age.loc" "$A/voice_age_answers.loc" --exclude-top 0.1 --out "$R/masks/C_media_excl2" ;;
   check)
     "$PY" -m adl.where_check ;;
   val_b)  # B_media 1%, 5%
@@ -54,11 +71,26 @@ case $1 in
     for X in B_media_excl B_media_spec; do
       WHERE=media ABILITIES=$X bash scripts/run_eval_masks.sh t16_val_media val "$(stems 1 5)" "$V" "$P"
     done ;;
+  val_C17)  # C_media keeps T14's prefix, so T14's own C_media step finds these items done
+    T="voice_emotion face_emotion scene voice_sex voice_sentence voice_age" PC="50 50 10 75 10 50"
+    WHERE=media ABILITIES=C_media_excl bash scripts/run_eval_masks.sh t17_val_media val "$(stems 1 5)" "$T" "$PC"
+    WHERE=media ABILITIES=C_media bash scripts/run_eval_masks.sh t14_val_media val "$(stems 1 5)" "$T" "$PC" ;;
+  val_C18)
+    T="voice_emotion face_emotion scene voice_sex voice_sentence voice_age" PC="50 50 10 75 10 50"
+    WHERE=media ABILITIES=C_media_excl2 bash scripts/run_eval_masks.sh t18_val_media val "$(stems 1 5)" "$T" "$PC" ;;
   test)
     T="scene object face_emotion voice_emotion face_sex voice_sex voice_sentence face_age voice_age"
     P="15 10 100 100 75 75 10 50 50"
     for f in $FAMILIES; do
       WHERE=media ABILITIES=${f%%:*} bash scripts/run_eval_masks.sh t14_test_media test "$(stems "${f##*:}")" "$T" "$P"
+    done ;;
+  test_fresh)  # T19: the families in $FAMILIES on test items no T18 test run used, plus the intact model there
+    T="scene object face_emotion voice_emotion face_sex voice_sex voice_sentence face_age voice_age"
+    P="10 5 100 100 75 75 10 50 100" S="15 10 100 100 75 75 10 50 50"
+    # shellcheck disable=SC2086
+    "$PY" -m adl.evaluate --split test --tag t19_test_fresh_baseline --tasks $T --per-class $P --skip-per-class $S
+    for f in $FAMILIES; do
+      SKIP=$S WHERE=media ABILITIES=${f%%:*} bash scripts/run_eval_masks.sh t19_test_fresh test "$(stems "${f##*:}")" "$T" "$P"
     done ;;
   *) echo "unknown step $1" >&2; exit 2 ;;
 esac

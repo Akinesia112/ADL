@@ -28,7 +28,7 @@ def manifest_rows(root, task):
     return [json.loads(line) for line in open(Path(root) / "data/manifests" / f"{task.manifest_name()}.jsonl")]
 
 
-def load_rows(all_rows, split, task, per_class):
+def load_rows(all_rows, split, task, per_class, skip=0):
     rows = [r for r in all_rows if r["split"] == split]
     if not per_class:
         return rows
@@ -39,7 +39,7 @@ def load_rows(all_rows, split, task, per_class):
     for value in sorted(groups):
         g = sorted(groups[value], key=lambda r: r["id"])
         random.Random(f"{task.name}|{value}").shuffle(g)
-        picked += g[:per_class]
+        picked += g[skip:skip + per_class]
     return picked
 
 
@@ -107,19 +107,22 @@ def main():
     ap.add_argument("--split", default="val")
     ap.add_argument("--per-class", nargs="+", type=int, default=[0],
                     help="balanced subsample size per label, one value or one per task; 0 = all")
+    ap.add_argument("--skip-per-class", nargs="+", type=int, default=[0],
+                    help="per label, skip this many items of the fixed order first (fresh items, T19)")
     ap.add_argument("--masks", nargs="*", default=[], help=".npy bool arrays (28, 18944); none = intact model")
     ap.add_argument("--where", default="all", choices=WHERE, help="token positions the masks are zeroed at")
     ap.add_argument("--tag", default="baseline")
     ap.add_argument("--root", default="/tmp2/rayhuang/adl")
     a = ap.parse_args()
     per_class = a.per_class * len(a.tasks) if len(a.per_class) == 1 else a.per_class
-    assert len(per_class) == len(a.tasks)
+    skip = a.skip_per_class * len(a.tasks) if len(a.skip_per_class) == 1 else a.skip_per_class
+    assert len(per_class) == len(skip) == len(a.tasks)
 
     jobs = []
-    for name, k in zip(a.tasks, per_class):
+    for name, k, s in zip(a.tasks, per_class, skip):
         task = TASKS[name]
         all_rows = manifest_rows(a.root, task)
-        jobs.append((task, task.options(all_rows), load_rows(all_rows, a.split, task, k)))
+        jobs.append((task, task.options(all_rows), load_rows(all_rows, a.split, task, k, s)))
 
     thinker, processor = omni.load()
     digit_ids = [processor.tokenizer.convert_tokens_to_ids(str(i)) for i in range(1, 10)]

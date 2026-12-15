@@ -159,7 +159,8 @@ def attr_main(a):
         score, s1, s2 = z(score) - z(other), z(s1) - z(o1), z(s2) - z(o2)
         info["minus"] = a.minus
     if a.exclude:  # T16: never pick a neuron whose |attribution| on another task is in that task's top fraction
-        drop = top_fraction(np.abs(attr_scores(Path(a.exclude), a.group)[0]), a.exclude_top)
+        drop = np.any([top_fraction(np.abs(attr_scores(Path(e), a.group)[0]), a.exclude_top)
+                       for e in a.exclude], axis=0)
         score, s1, s2 = (np.where(drop, -np.inf, x) for x in (score, s1, s2))
         info["exclude"], info["exclude_top"] = a.exclude, a.exclude_top
     top = top_fraction(score, 0.05)
@@ -223,7 +224,7 @@ def main():
     t.add_argument("--attr", required=True, help="runs/<tag>/attr/<task>.<split> from adl.attribute")
     t.add_argument("--minus", help="another attribution dir; score = z(attr) - z(minus) (T11 F1)")
     t.add_argument("--group", choices=["pre", "media", "post"], help="score one position group only (T14)")
-    t.add_argument("--exclude", help="another attribution dir; its neurons with the largest |attribution| are never picked")
+    t.add_argument("--exclude", nargs="+", help="other attribution dirs; their neurons with the largest |attribution| are never picked")
     t.add_argument("--exclude-top", type=float, default=0.1, help="the fraction --exclude drops (T16)")
     t.add_argument("--seeds", type=int, default=3)
     t.add_argument("--out", required=True)

@@ -5,6 +5,7 @@ For one item, m is the log probability of the correct option's index among the o
 a_i = sum_t g_it * dm/dg_it estimates the drop. It is summed separately over three position groups:
 before the media, the media span, and after it (question, options, answer header).
     python -m adl.attribute --task face_emotion --split loc --per-class 50 --tag t11
+With --metric answers, m is the log odds of answering with an option index at all (T18: refusals).
 Output: runs/<tag>/attr/<task>.<split>/attr.npy (n, 3, 28, 18944) float32, m.npy, done.npy, meta.json.
 Resumable: items marked in done.npy are skipped.
 """
@@ -51,6 +52,8 @@ def main():
     ap.add_argument("--per-class", type=int, default=50)
     ap.add_argument("--tag", default="t11")
     ap.add_argument("--root", default="/tmp2/rayhuang/adl")
+    ap.add_argument("--metric", choices=("correct", "answers"), default="correct",
+                    help="correct: log P(right index); answers: log odds of answering with an index at all, T18")
     a = ap.parse_args()
 
     task = TASKS[a.task]
@@ -58,8 +61,9 @@ def main():
     options = task.options(all_rows)
     assert task.numbered and len(options) <= 99
     rows = load_rows(all_rows, a.split, task, a.per_class)
-    out = Path(a.root) / "runs" / a.tag / "attr" / f"{task.name}.{a.split}"
-    meta = {"task": task.name, "split": a.split, "ids": [r["id"] for r in rows],
+    name = task.name if a.metric == "correct" else f"{task.name}_{a.metric}"
+    out = Path(a.root) / "runs" / a.tag / "attr" / f"{name}.{a.split}"
+    meta = {"task": task.name, "split": a.split, "metric": a.metric, "ids": [r["id"] for r in rows],
             "labels": [r["labels"] for r in rows], "actors": [r["actor"] for r in rows], "groups": GROUPS}
     out.mkdir(parents=True, exist_ok=True)
     if (out / "meta.json").exists():
@@ -83,7 +87,8 @@ def main():
         order = option_order(task, r["id"], options)
         batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
         lo, hi = media_span(thinker, batch["input_ids"])
-        m = score(thinker, batch, order.index(r["labels"][task.label]) + 1)
+        m = (score(thinker, batch, order.index(r["labels"][task.label]) + 1) if a.metric == "correct"
+             else score.answers(thinker, batch))
         m.backward()
         for layer, g in enumerate(grads.acts):
             ag = (g.detach().float() * g.grad.float())[0]

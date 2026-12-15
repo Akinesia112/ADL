@@ -1,0 +1,155 @@
+== 1. masks
+  B_media_excl 1%: split-half J 0.551 (random 0.012) layers [14, 84, 60, 147, 152, 189, 185, 153, 223, 591, 365, 544, 571, 590, 577, 319, 226, 214, 83, 8, 2, 0, 1, 0, 2, 1, 3, 0]
+  B_media_excl 5%: split-half J 0.552 (random 0.047) layers [159, 821, 815, 1298, 1426, 1427, 1389, 887, 1101, 2510, 1718, 2214, 2402, 2231, 2179, 1362, 1088, 914, 426, 64, 20, 5, 17, 15, 9, 12, 13, 0]
+  B_media_excl: mean m -2.017; top-5% attribution by position {'pre': 0.004900000058114529, 'media': 0.9322999715805054, 'post': 0.06279999762773514}
+  B_media_spec 1%: split-half J 0.534 (random 0.011) layers [6, 99, 55, 94, 151, 281, 204, 262, 333, 451, 421, 581, 600, 694, 504, 281, 140, 99, 39, 1, 0, 1, 1, 0, 2, 0, 4, 0]
+  B_media_spec 5%: split-half J 0.535 (random 0.052) layers [98, 967, 667, 958, 1290, 1672, 1473, 1241, 1415, 3142, 1797, 2252, 2399, 2411, 1955, 1176, 750, 544, 228, 22, 20, 7, 11, 5, 9, 5, 8, 0]
+  B_media_spec: mean m -2.017; top-5% attribution by position {'pre': 0.0013000000035390258, 'media': 1.0368000268936157, 'post': -0.038100000470876694}
+
+== 2. G on val: target drop - mean random drop, points [unit CI] [unit+seed CI] seeds
+  B_media_excl@media  1% face_emotion   n=300 G +20.7 [+14.5, +26.5] [+15.1, +26.5] seeds +21.0/+20.3/+20.7
+  B_media_excl@media  1% voice_emotion  n=300 G  -0.0 [ -1.9,  +1.9] [ -2.0,  +2.2] seeds +0.7/+0.0/-0.7
+  B_media_excl@media  1% scene          n=200 G  +0.3 [ +0.0,  +0.8] [ +0.0,  +1.2] seeds +0.0/+0.5/+0.5
+  B_media_excl@media  5% face_emotion   n=300 G +24.0 [+17.7, +30.2] [+17.8, +30.1] seeds +24.3/+23.3/+24.3
+  B_media_excl@media  5% voice_emotion  n=300 G  -0.7 [ -2.8,  +1.4] [ -3.0,  +1.9] seeds -1.7/-0.7/+0.3
+  B_media_excl@media  5% scene          n=200 G  +0.5 [ -1.3,  +2.3] [ -1.5,  +2.5] seeds +1.0/+0.5/+0.0
+  B_media_spec@media  1% face_emotion   n=300 G +22.6 [+16.4, +28.9] [+16.7, +28.5] seeds +22.3/+22.3/+23.0
+  B_media_spec@media  1% voice_emotion  n=300 G -15.4 [-21.0, -10.3] [-21.2,  -9.7] seeds -14.3/-16.7/-15.3
+  B_media_spec@media  1% scene          n=200 G  +0.2 [ -0.5,  +1.0] [ -0.7,  +1.0] seeds +0.0/+0.0/+0.5
+  B_media_spec@media  5% face_emotion   n=300 G +25.9 [+19.1, +32.6] [+19.4, +32.5] seeds +25.3/+25.7/+26.7
+  B_media_spec@media  5% voice_emotion  n=300 G -14.2 [-20.7,  -8.2] [-21.4,  -7.6] seeds -12.7/-12.7/-17.3
+  B_media_spec@media  5% scene          n=200 G  -0.2 [ -1.8,  +1.3] [ -2.0,  +1.7] seeds -1.0/+0.0/+0.5
+  B_media@media   1% face_emotion   n=300 G +25.8 [+18.7, +32.3] [+19.1, +32.3] seeds +26.3/+25.3/+25.7
+  B_media@media   1% voice_emotion  n=300 G  +9.8 [ +6.3, +13.3] [ +5.6, +13.5] seeds +10.7/+8.0/+10.7
+  B_media@media   1% scene          n=200 G  +0.0 [ -0.5,  +0.5] [ -1.0,  +1.0] seeds +0.0/+0.5/-0.5
+  B_media@media   5% face_emotion   n=300 G +25.4 [+19.1, +32.1] [+18.9, +32.1] seeds +23.3/+27.3/+25.7
+  B_media@media   5% voice_emotion  n=300 G +14.2 [+10.5, +18.0] [ +9.7, +18.7] seeds +13.7/+12.3/+16.7
+  B_media@media   5% scene          n=200 G  +0.5 [ -1.2,  +2.2] [ -1.5,  +2.7] seeds +0.5/-0.5/+1.5
+
+== 3. G_AUROC on val (tasks with option logits)
+  -- B_media_excl@media 1% face_emotion
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t16_val_media_B_media_excl_target_1 (n=1): AUROC drop +9.42 pts [+7.05, +12.35]  logp drop +1.971
+  t16_val_media_B_media_excl_random_1_s* (n=3): AUROC drop +0.04 pts [-0.13, +0.20]  logp drop -0.001
+  G_AUROC t16_val_media_B_media_excl_target_1 - t16_val_media_B_media_excl_random_1_s*: +9.38 pts [+6.97, +12.27]
+  -- B_media_excl@media 1% voice_emotion
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t16_val_media_B_media_excl_target_1 (n=1): AUROC drop +0.12 pts [-0.20, +0.47]  logp drop +0.009
+  t16_val_media_B_media_excl_random_1_s* (n=3): AUROC drop -0.20 pts [-0.37, -0.02]  logp drop -0.003
+  G_AUROC t16_val_media_B_media_excl_target_1 - t16_val_media_B_media_excl_random_1_s*: +0.33 pts [-0.00, +0.68]
+  -- B_media_excl@media 1% scene
+scene.val: 200 items, 200 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_val_baseline: macro AUROC 0.9743  mean log p(correct) -0.586
+  t16_val_media_B_media_excl_target_1 (n=1): AUROC drop -0.01 pts [-0.14, +0.10]  logp drop -0.002
+  t16_val_media_B_media_excl_random_1_s* (n=3): AUROC drop -0.01 pts [-0.09, +0.07]  logp drop -0.007
+  G_AUROC t16_val_media_B_media_excl_target_1 - t16_val_media_B_media_excl_random_1_s*: -0.01 pts [-0.11, +0.10]
+  -- B_media_excl@media 5% face_emotion
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t16_val_media_B_media_excl_target_5 (n=1): AUROC drop +16.51 pts [+13.65, +20.07]  logp drop +3.150
+  t16_val_media_B_media_excl_random_5_s* (n=3): AUROC drop +0.39 pts [-0.05, +0.81]  logp drop -0.027
+  G_AUROC t16_val_media_B_media_excl_target_5 - t16_val_media_B_media_excl_random_5_s*: +16.11 pts [+13.41, +19.50]
+  -- B_media_excl@media 5% voice_emotion
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t16_val_media_B_media_excl_target_5 (n=1): AUROC drop +0.69 pts [+0.12, +1.32]  logp drop +0.056
+  t16_val_media_B_media_excl_random_5_s* (n=3): AUROC drop +0.62 pts [+0.28, +1.02]  logp drop +0.015
+  G_AUROC t16_val_media_B_media_excl_target_5 - t16_val_media_B_media_excl_random_5_s*: +0.07 pts [-0.66, +0.80]
+  -- B_media_excl@media 5% scene
+scene.val: 200 items, 200 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_val_baseline: macro AUROC 0.9743  mean log p(correct) -0.586
+  t16_val_media_B_media_excl_target_5 (n=1): AUROC drop -0.06 pts [-0.39, +0.23]  logp drop -0.011
+  t16_val_media_B_media_excl_random_5_s* (n=3): AUROC drop -0.03 pts [-0.23, +0.14]  logp drop -0.017
+  G_AUROC t16_val_media_B_media_excl_target_5 - t16_val_media_B_media_excl_random_5_s*: -0.03 pts [-0.23, +0.17]
+  -- B_media_spec@media 1% face_emotion
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t16_val_media_B_media_spec_target_1 (n=1): AUROC drop +12.02 pts [+9.60, +15.01]  logp drop +2.252
+  t16_val_media_B_media_spec_random_1_s* (n=3): AUROC drop +0.06 pts [-0.14, +0.26]  logp drop -0.006
+  G_AUROC t16_val_media_B_media_spec_target_1 - t16_val_media_B_media_spec_random_1_s*: +11.96 pts [+9.63, +14.79]
+  -- B_media_spec@media 1% voice_emotion
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t16_val_media_B_media_spec_target_1 (n=1): AUROC drop -9.61 pts [-11.87, -7.49]  logp drop -0.460
+  t16_val_media_B_media_spec_random_1_s* (n=3): AUROC drop -0.04 pts [-0.28, +0.19]  logp drop -0.016
+  G_AUROC t16_val_media_B_media_spec_target_1 - t16_val_media_B_media_spec_random_1_s*: -9.57 pts [-11.85, -7.39]
+  -- B_media_spec@media 1% scene
+scene.val: 200 items, 200 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_val_baseline: macro AUROC 0.9743  mean log p(correct) -0.586
+  t16_val_media_B_media_spec_target_1 (n=1): AUROC drop +0.22 pts [-0.02, +0.51]  logp drop +0.009
+  t16_val_media_B_media_spec_random_1_s* (n=3): AUROC drop +0.06 pts [-0.03, +0.16]  logp drop +0.004
+  G_AUROC t16_val_media_B_media_spec_target_1 - t16_val_media_B_media_spec_random_1_s*: +0.16 pts [-0.06, +0.41]
+  -- B_media_spec@media 5% face_emotion
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t16_val_media_B_media_spec_target_5 (n=1): AUROC drop +17.77 pts [+14.82, +21.25]  logp drop +3.180
+  t16_val_media_B_media_spec_random_5_s* (n=3): AUROC drop -0.10 pts [-0.49, +0.29]  logp drop -0.071
+  G_AUROC t16_val_media_B_media_spec_target_5 - t16_val_media_B_media_spec_random_5_s*: +17.87 pts [+14.89, +21.35]
+  -- B_media_spec@media 5% voice_emotion
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t16_val_media_B_media_spec_target_5 (n=1): AUROC drop -8.99 pts [-11.91, -6.51]  logp drop -0.221
+  t16_val_media_B_media_spec_random_5_s* (n=3): AUROC drop +0.84 pts [+0.41, +1.28]  logp drop +0.037
+  G_AUROC t16_val_media_B_media_spec_target_5 - t16_val_media_B_media_spec_random_5_s*: -9.83 pts [-12.75, -7.29]
+  -- B_media_spec@media 5% scene
+scene.val: 200 items, 200 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_val_baseline: macro AUROC 0.9743  mean log p(correct) -0.586
+  t16_val_media_B_media_spec_target_5 (n=1): AUROC drop +0.14 pts [-0.28, +0.60]  logp drop -0.007
+  t16_val_media_B_media_spec_random_5_s* (n=3): AUROC drop -0.08 pts [-0.28, +0.10]  logp drop -0.016
+  G_AUROC t16_val_media_B_media_spec_target_5 - t16_val_media_B_media_spec_random_5_s*: +0.22 pts [-0.12, +0.61]
+  -- B_media@media 1% face_emotion
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t14_val_media_B_media_target_1 (n=1): AUROC drop +16.00 pts [+13.34, +19.27]  logp drop +2.957
+  t14_val_media_B_media_random_1_s* (n=3): AUROC drop -0.23 pts [-0.43, -0.07]  logp drop -0.026
+  G_AUROC t14_val_media_B_media_target_1 - t14_val_media_B_media_random_1_s*: +16.24 pts [+13.57, +19.59]
+  -- B_media@media 1% voice_emotion
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t14_val_media_B_media_target_1 (n=1): AUROC drop +4.41 pts [+3.48, +5.56]  logp drop +0.225
+  t14_val_media_B_media_random_1_s* (n=3): AUROC drop +0.12 pts [-0.11, +0.42]  logp drop -0.008
+  G_AUROC t14_val_media_B_media_target_1 - t14_val_media_B_media_random_1_s*: +4.29 pts [+3.33, +5.38]
+  -- B_media@media 1% scene
+scene.val: 200 items, 200 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_val_baseline: macro AUROC 0.9743  mean log p(correct) -0.586
+  t14_val_media_B_media_target_1 (n=1): AUROC drop +0.18 pts [-0.04, +0.43]  logp drop +0.007
+  t14_val_media_B_media_random_1_s* (n=3): AUROC drop +0.11 pts [-0.00, +0.24]  logp drop +0.002
+  G_AUROC t14_val_media_B_media_target_1 - t14_val_media_B_media_random_1_s*: +0.07 pts [-0.13, +0.28]
+  -- B_media@media 5% face_emotion
+face_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.7614  mean log p(correct) -1.947
+  t14_val_media_B_media_target_5 (n=1): AUROC drop +20.97 pts [+17.80, +24.85]  logp drop +3.655
+  t14_val_media_B_media_random_5_s* (n=3): AUROC drop +0.34 pts [-0.00, +0.71]  logp drop -0.019
+  G_AUROC t14_val_media_B_media_target_5 - t14_val_media_B_media_random_5_s*: +20.62 pts [+17.51, +24.39]
+  -- B_media@media 5% voice_emotion
+voice_emotion.val: 300 items, 23 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  logit_val_baseline: macro AUROC 0.8111  mean log p(correct) -1.509
+  t14_val_media_B_media_target_5 (n=1): AUROC drop +7.25 pts [+5.54, +9.16]  logp drop +0.423
+  t14_val_media_B_media_random_5_s* (n=3): AUROC drop +0.59 pts [+0.04, +1.14]  logp drop +0.018
+  G_AUROC t14_val_media_B_media_target_5 - t14_val_media_B_media_random_5_s*: +6.66 pts [+5.02, +8.49]
+  -- B_media@media 5% scene
+scene.val: 200 items, 200 units, labels ['/a/art_school', '/b/beach', '/b/bus_station/indoor', '/c/crevasse', '/d/drugstore', '/e/embassy', '/f/fire_station', '/g/galley', '/h/house', '/j/japanese_garden', '/l/landing_deck', '/l/living_room', '/o/office', '/o/operating_room', '/p/pasture', '/p/pet_shop', '/p/porch', '/s/server_room', '/s/stage/outdoor', '/w/windmill']
+  logit_val_baseline: macro AUROC 0.9743  mean log p(correct) -0.586
+  t14_val_media_B_media_target_5 (n=1): AUROC drop -0.03 pts [-0.41, +0.36]  logp drop +0.002
+  t14_val_media_B_media_random_5_s* (n=3): AUROC drop -0.04 pts [-0.18, +0.09]  logp drop -0.020
+  G_AUROC t14_val_media_B_media_target_5 - t14_val_media_B_media_random_5_s*: +0.00 pts [-0.29, +0.32]
+
+== 4. attribution masks vs the original t-test masks (5%)
+  J(B_media_excl, B_media) = 0.529; layer-matched random pair 0.051
+  J(B_media_spec, B_media) = 0.328; layer-matched random pair 0.051
+  J(B_media_excl, C_media) = 0.001; layer-matched random pair 0.047
+  J(B_media_spec, C_media) = 0.012; layer-matched random pair 0.049
+  correlation of face and voice attribution over all neurons: r = 0.024
+
+== 4b. first-order predicted drop of mean log p(correct): attribution summed over a mask's neurons
+  mask                 face target / random   voice target / random
+  B_media      5%         +2.799 /  -0.010        +0.042 /  -0.008
+  B_media_excl 5%         +1.961 /  +0.001        +0.007 /  -0.003
+  B_media_spec 5%         +1.937 /  -0.002        -2.026 /  -0.018
+  C_media      5%         +0.096 /  +0.008        +2.429 /  -0.009
+
+== 5. pre-registered verdicts (val)
+  B_media_excl@media: existence (hurts face_emotion) at sizes ['1', '5']; face-only on val at sizes ['1', '5']
+  B_media_spec@media: existence (hurts face_emotion) at sizes ['1', '5']; face-only on val at sizes []

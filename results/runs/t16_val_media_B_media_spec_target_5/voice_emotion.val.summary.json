@@ -1,0 +1,26 @@
+{
+ "n": 300,
+ "accuracy": 0.59,
+ "balanced_accuracy": 0.59,
+ "per_class": {
+  "ANG": 0.82,
+  "DIS": 0.74,
+  "FEA": 0.2,
+  "HAP": 0.64,
+  "NEU": 0.36,
+  "SAD": 0.78
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 2.813917930560551e-61,
+ "sec_per_item": 0.28423908710479734,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.59,
+ "task": "voice_emotion",
+ "split": "val",
+ "tag": "t16_val_media_B_media_spec_target_5",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B_media_spec/target_5.npy",
+ "where": "media",
+ "gpu": "NVIDIA RTX A6000"
+}

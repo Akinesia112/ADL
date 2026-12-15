@@ -74,6 +74,28 @@ STUDIES = {
                       ("B_media_spec", "C_media")],
             "ranks": [], "scores": [("face", "B_media"), ("voice", "C_media")],
             "first_order": ["B_media", "B_media_excl", "B_media_spec", "C_media"]},
+    # T17: the T16 recipe for C; C_media keeps T14's run prefix.
+    "C17": {"tasks": ["voice_emotion", "face_emotion", "scene", "voice_sex", "voice_sentence", "voice_age"],
+            "test_tasks": T8_TASKS,
+            "val": {"C_media_excl@media": ("t17_val_media", SIZES), "C_media@media": ("t14_val_media", SIZES)},
+            "test": {"C_media_excl@media": ("t14_test_media", SIZES), "C_media@media": ("t14_test_media", SIZES)},
+            "masks": ["C_media_excl", "C_media"],
+            "pairs": [("C_media_excl", "C_media"), ("C_media_excl", "B_media")],
+            "ranks": [], "scores": [("voice", "C_media"), ("face", "B_media")],
+            "first_order": ["C_media", "C_media_excl", "B_media", "B_media_excl"]},
+    # T18: C also excluding the neurons that matter most for voice_sex, voice_age and answering at all.
+    "C18": {"tasks": ["voice_emotion", "face_emotion", "scene", "voice_sex", "voice_sentence", "voice_age"],
+            "test_tasks": T8_TASKS,
+            "val": {"C_media_excl2@media": ("t18_val_media", SIZES), "C_media_excl@media": ("t17_val_media", SIZES)},
+            "test": {"C_media_excl2@media": ("t14_test_media", SIZES)},
+            "masks": ["C_media_excl2", "C_media_excl"],
+            "pairs": [("C_media_excl2", "C_media_excl"), ("C_media_excl2", "C_media"), ("C_media_excl2", "B_media")],
+            "ranks": [], "scores": [("voice", "C_media"), ("face", "B_media")],
+            "first_order": ["C_media", "C_media_excl", "C_media_excl2", "B_media_excl"]},
+    # T19: C_media_excl2 1% again, on test items no T18 run used, against the intact model on the same items.
+    "C19": {"tasks": T8_TASKS, "test_tasks": T8_TASKS, "base": "t19_test_fresh_baseline",
+            "test": {"C_media_excl2@media": ("t19_test_fresh", ["1"])},
+            "masks": ["C_media_excl2"], "pairs": [], "ranks": [], "scores": [], "first_order": []},
     # T15: A at the image tokens, zeroed only on the media tokens.
     "A15": {"tasks": ["scene", "object", "voice_emotion", "voice_sentence", "voice_sex"],
             "test_tasks": T8_TASKS,
@@ -130,8 +152,9 @@ def verdicts(study, res, split="val"):
             print(f"  F1 {X}: hurts {own} while sparing {other} at sizes {ok}")
     elif study == "A13":
         t8_verdict(res, "A_spec", "1", "scene", STUDIES["A13"]["tasks"])
-    elif study in ("B14", "A15", "B16") and split == "test":
-        own_task = "scene" if study == "A15" else "face_emotion"
+    elif study in ("B14", "A15", "B16", "C17", "C18", "C19") and split == "test":
+        own_task = {"A15": "scene", "C17": "voice_emotion", "C18": "voice_emotion",
+                    "C19": "voice_emotion"}.get(study, "face_emotion")
         for X, (_, sizes) in STUDIES[study]["test"].items():
             for r in sizes:
                 if any(res.get((X, r, t)) for t in T8_TASKS):
@@ -146,6 +169,11 @@ def verdicts(study, res, split="val"):
             exist = [r for r in SIZES if passed(res, X, r, "face_emotion")]
             only = [r for r in exist if within(res, X, r, "voice_emotion")]
             print(f"  {X}: existence (hurts face_emotion) at sizes {exist}; face-only on val at sizes {only}")
+    elif study in ("C17", "C18"):
+        for X in STUDIES[study]["val"]:
+            exist = [r for r in SIZES if passed(res, X, r, "voice_emotion")]
+            only = [r for r in exist if all(within(res, X, r, t) for t in STUDIES[study]["tasks"][1:])]
+            print(f"  {X}: existence (hurts voice_emotion) at sizes {exist}; voice-only on val at sizes {only}")
     elif study == "B14":
         cal = [r for r in SIZES if passed(res, "C_media@media", r, "voice_emotion")]
         exist = [r for r in STUDIES["B14"]["val"]["B_media@media"][1] if passed(res, "B_media@media", r, "face_emotion")]
@@ -189,7 +217,7 @@ def main(runs, split="val", study="B"):
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
             for task in tasks:
-                v = cell(runs, mask_of(X), r, task, rng, prefix_of(prefix, task), split)
+                v = cell(runs, mask_of(X), r, task, rng, prefix_of(prefix, task), split, S.get("base", "baseline"))
                 res[X, r, task] = v
                 if v is None:
                     print(f"  {X:14s} {r:>2s}% {task:14s} not run")
@@ -200,7 +228,7 @@ def main(runs, split="val", study="B"):
                       + "/".join(f"{x:+.1f}" for x in v["G_per_seed"]))
 
     print(f"\n== 3. G_AUROC on {split} (tasks with option logits)")
-    base = f"logit_{split}_baseline"
+    base = S.get("base", f"logit_{split}_baseline")
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
             for task in tasks:
@@ -244,7 +272,7 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study in ("A13", "B14", "A15", "B16"):
+    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19"):
         verdicts(study, res, split)
     if study == "A13":  # descriptive: voice_age scored by option scores, which never refuse (T10)
         from .t10_report import g
