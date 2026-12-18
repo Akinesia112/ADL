@@ -101,7 +101,7 @@ done
 A=results/runs/t11/attr
 # B：只看影片 token，排除對聽聲情緒最重要的前 10%
 python -m adl.select attr --group media --attr $A/face_emotion.loc \
-  --exclude $A/voice_emotion.loc --exclude-top 0.1 --out /tmp/B_media_excl
+  --exclude $A/voice_emotion.loc --exclude-top 0.1 --out my_masks/B_media_excl
 ```
 
 - 這個指令不需要 GPU，但要先裝好專案的 Python 環境，因為它會載入影片處理的套件。
@@ -110,7 +110,7 @@ python -m adl.select attr --group media --attr $A/face_emotion.loc \
 
 ## 跑評測（需要 GPU）
 
-環境安裝和資料下載的步驟在 `AGENTS.md` 的 Development Commands。腳本裡的路徑寫死為 `/tmp2/rayhuang/adl`，換環境要改成自己的；Python 指令可以用 `--root` 指定。
+環境安裝和資料下載的步驟在 `AGENTS.md` 的 Development Commands。腳本開頭寫死了資料根目錄，換環境要改成自己的；Python 指令可以用 `--root` 指定。
 
 ```bash
 # 關掉 B 的 5%，只在影片 token 上關，測看臉情緒
@@ -123,7 +123,6 @@ python -m adl.evaluate --root <你的資料根目錄> \
 - 一個工作大約用 17 到 21 GB 顯存。短影片每題約 1 秒，聲音約 0.3 秒。
 - 上面的範例沒有固定每類的題數。要完整重現某個實驗（固定抽樣加三組隨機對照），用 `scripts/run_t14.sh`，各步驟的說明在檔案開頭。
 - 評測可以續跑，已經做過的題目會跳過。所以**改了設定一定要換新的 `--tag`**，不然會混到舊結果。
-- 把結果從別台機器拉回來時，**只拉新的資料夾**。`scripts/pull_results.sh` 會整包同步，曾經把已提交的結果蓋成不完整的舊版。
 
 ## 哪些東西在哪裡
 

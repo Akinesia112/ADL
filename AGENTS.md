@@ -7,20 +7,20 @@ This project studies how ablating MLP gate neurons in the Qwen2.5-Omni-7B Thinke
 - `adl/` contains the Python pipeline. Start with `tasks.py` for prompts and labels, `select.py` for neuron masks, `lesion.py` for hooks, and `evaluate.py` for predictions.
 - `scripts/` contains Bash launchers for data preparation and GPU experiments.
 - `docs/test-plan.md` defines numbered experiments and pass criteria. Record findings in `docs/results-report.md`.
-- `results/runs/` holds predictions, summaries, and reports. Keep raw media, weights, and activations on the server. Masks, scores, and t-maps (`.npy`) under `results/runs/` are tracked; per-item attributions are in the `attr-t11` GitHub release, and activations stay on the server.
+- `results/runs/` holds predictions, summaries, and reports. Raw media, model weights, and activations are not in the repository. Masks, scores, and t-maps (`.npy`) under `results/runs/` are tracked; per-item attributions are in the `attr-t11` GitHub release.
 - `external/VWFA-Localization/` is a Git submodule.
 
 ## Development Commands
 
 Run commands from the repository root. There is no build step. With NumPy installed, run `python -m adl.report results/runs/baseline` locally to print a Markdown table from saved predictions.
 
-Several lab scripts expect the checkout at `/tmp2/rayhuang/adl/repo/` and store data, weights, and runs alongside it. Run these commands in order on the GPU server.
+The scripts hardcode a data root near the top of each file, with the checkout, data, weights, and runs under it. Change it to your own before running; the Python commands also take `--root`. Run these commands in order on a machine with a GPU, where `$ROOT` is your data root.
 
 ```bash
 bash scripts/server_setup.sh  # Install Python 3.10 dependencies and download the model
 bash scripts/fetch_data.sh    # Fetch CREMA-D, Places365, and Caltech101
-export HF_HOME=/tmp2/rayhuang/adl/hf
-source /tmp2/rayhuang/adl/venv/bin/activate
+export HF_HOME=$ROOT/hf
+source $ROOT/venv/bin/activate
 python -m adl.manifest        # Build JSONL manifests with fixed splits
 bash scripts/gpu_run.sh 24576 python -m adl.smoke
 ```
@@ -31,7 +31,7 @@ Use four-space Python indentation, `snake_case` for modules and functions, `Pasc
 
 ## Testing and Reproducibility
 
-Checks live in `adl/` and follow experiment IDs such as T0 and T1. There is no configured unit-test framework or coverage threshold. Verify that `/tmp2/rayhuang/adl/runs/smoke.json` reports `"pass": true` after testing image, audio, video, and hook behavior.
+Checks live in `adl/` and follow experiment IDs such as T0 and T1. There is no configured unit-test framework or coverage threshold. Verify that `$ROOT/runs/smoke.json` reports `"pass": true` after testing image, audio, video, and hook behavior.
 
 Keep CREMA-D actors disjoint across `loc`, `val`, and `test`. Use a fresh `--tag` when changing evaluation settings because reruns skip existing prediction IDs.
 
