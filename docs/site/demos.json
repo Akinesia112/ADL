@@ -1,0 +1,477 @@
+[
+ {
+  "group": "B",
+  "task": "rav_face_emotion",
+  "id": "ravdess/03-02-01-02-15",
+  "img": "img/03-02-01-02-15_face.jpg",
+  "label": "HAP",
+  "question": "Watch the video of the person's face and choose the emotion the person is expressing:",
+  "order": [
+   "SAD",
+   "FEA",
+   "DIS",
+   "HAP",
+   "NEU",
+   "ANG"
+  ],
+  "answers": {
+   "intact": "HAP",
+   "B": "NEU",
+   "B_random": [
+    "HAP",
+    "HAP",
+    "HAP"
+   ]
+  }
+ },
+ {
+  "group": "B",
+  "task": "rav_face_emotion",
+  "id": "ravdess/05-02-01-01-08",
+  "img": "img/05-02-01-01-08_face.jpg",
+  "label": "ANG",
+  "question": "Watch the video of the person's face and choose the emotion the person is expressing:",
+  "order": [
+   "SAD",
+   "ANG",
+   "FEA",
+   "HAP",
+   "NEU",
+   "DIS"
+  ],
+  "answers": {
+   "intact": "ANG",
+   "B": "NEU",
+   "B_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ]
+  }
+ },
+ {
+  "group": "B",
+  "task": "face_emotion",
+  "id": "cremad/1044_IEO_DIS_LO",
+  "img": "img/1044_IEO_DIS_LO_face.jpg",
+  "label": "DIS",
+  "question": "Watch the video of the person's face and choose the emotion the person is expressing:",
+  "order": [
+   "DIS",
+   "FEA",
+   "NEU",
+   "SAD",
+   "HAP",
+   "ANG"
+  ],
+  "answers": {
+   "intact": "DIS",
+   "B": "NEU",
+   "B_random": [
+    "DIS",
+    "DIS",
+    "DIS"
+   ]
+  }
+ },
+ {
+  "group": "B",
+  "task": "rav_face_intensity",
+  "id": "ravdess/06-02-01-01-12",
+  "img": "img/06-02-01-01-12_face.jpg",
+  "label": "strong",
+  "question": "Watch the video of the person's face and choose how strongly the person expresses the emotion:",
+  "order": [
+   "normal",
+   "strong"
+  ],
+  "answers": {
+   "intact": "strong",
+   "B": "normal",
+   "B_random": [
+    "strong",
+    "strong",
+    "strong"
+   ]
+  }
+ },
+ {
+  "group": "B",
+  "task": "rav_face_sex",
+  "id": "ravdess/05-02-02-02-04",
+  "img": "img/05-02-02-02-04_face.jpg",
+  "label": "Female",
+  "question": "Watch the video and choose the sex of the person:",
+  "order": [
+   "Female",
+   "Male"
+  ],
+  "answers": {
+   "intact": "Female",
+   "B": "Female",
+   "B_random": [
+    "Female",
+    "Female",
+    "Female"
+   ]
+  }
+ },
+ {
+  "group": "B",
+  "task": "rav_voice_emotion",
+  "id": "ravdess/05-02-01-02-20",
+  "img": "img/05-02-01-02-20_voice.jpg",
+  "label": "ANG",
+  "question": "Listen to the speech clip and choose the correct emotion of the speaker:",
+  "order": [
+   "DIS",
+   "HAP",
+   "FEA",
+   "NEU",
+   "SAD",
+   "ANG"
+  ],
+  "answers": {
+   "intact": "ANG",
+   "B": "ANG",
+   "B_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ]
+  }
+ },
+ {
+  "group": "C",
+  "task": "rav_voice_emotion",
+  "id": "ravdess/05-02-02-01-13",
+  "img": "img/05-02-02-01-13_voice.jpg",
+  "label": "ANG",
+  "question": "Listen to the speech clip and choose the correct emotion of the speaker:",
+  "order": [
+   "ANG",
+   "FEA",
+   "HAP",
+   "SAD",
+   "NEU",
+   "DIS"
+  ],
+  "answers": {
+   "intact": "ANG",
+   "C": "NEU",
+   "C_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ]
+  }
+ },
+ {
+  "group": "C",
+  "task": "rav_voice_emotion",
+  "id": "ravdess/04-02-02-01-02",
+  "img": "img/04-02-02-01-02_voice.jpg",
+  "label": "SAD",
+  "question": "Listen to the speech clip and choose the correct emotion of the speaker:",
+  "order": [
+   "SAD",
+   "ANG",
+   "DIS",
+   "NEU",
+   "FEA",
+   "HAP"
+  ],
+  "answers": {
+   "intact": "SAD",
+   "C": "NEU",
+   "C_random": [
+    "SAD",
+    "SAD",
+    "SAD"
+   ]
+  }
+ },
+ {
+  "group": "C",
+  "task": "voice_emotion",
+  "id": "cremad/1001_IEO_ANG_HI",
+  "img": "img/1001_IEO_ANG_HI_voice.jpg",
+  "label": "ANG",
+  "question": "Listen to the speech clip and choose the correct emotion of the speaker:",
+  "order": [
+   "ANG",
+   "SAD",
+   "FEA",
+   "HAP",
+   "DIS",
+   "NEU"
+  ],
+  "answers": {
+   "intact": "ANG",
+   "C": "NEU",
+   "C_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ]
+  }
+ },
+ {
+  "group": "C",
+  "task": "rav_voice_sentence",
+  "id": "ravdess/05-01-01-01-16",
+  "img": "img/05-01-01-01-16_voice.jpg",
+  "label": "KTD",
+  "question": "Listen to the speech clip and choose the sentence the speaker said:",
+  "order": [
+   "DSD",
+   "KTD"
+  ],
+  "answers": {
+   "intact": "KTD",
+   "C": "KTD",
+   "C_random": [
+    "KTD",
+    "KTD",
+    "KTD"
+   ]
+  }
+ },
+ {
+  "group": "C",
+  "task": "rav_voice_sex",
+  "id": "ravdess/03-01-02-01-23",
+  "img": "img/03-01-02-01-23_voice.jpg",
+  "label": "Male",
+  "question": "Listen to the speech clip and choose the sex of the speaker:",
+  "order": [
+   "Female",
+   "Male"
+  ],
+  "answers": {
+   "intact": "Male",
+   "C": "Male",
+   "C_random": [
+    "Male",
+    "Male",
+    "Male"
+   ]
+  }
+ },
+ {
+  "group": "C",
+  "task": "rav_face_emotion",
+  "id": "ravdess/04-02-01-01-16",
+  "img": "img/04-02-01-01-16_face.jpg",
+  "label": "SAD",
+  "question": "Watch the video of the person's face and choose the emotion the person is expressing:",
+  "order": [
+   "FEA",
+   "DIS",
+   "ANG",
+   "HAP",
+   "NEU",
+   "SAD"
+  ],
+  "answers": {
+   "intact": "SAD",
+   "C": "SAD",
+   "C_random": [
+    "SAD",
+    "SAD",
+    "SAD"
+   ]
+  }
+ },
+ {
+  "group": "A",
+  "task": "scene",
+  "id": "places/Places365_val_00002273.jpg",
+  "img": "img/Places365_val_00002273_image.jpg",
+  "label": "/f/fire_station",
+  "question": "Look at the image and choose the type of place shown:",
+  "order": [
+   "/o/operating_room",
+   "/p/pet_shop",
+   "/o/office",
+   "/p/porch",
+   "/c/crevasse",
+   "/s/server_room",
+   "/l/landing_deck",
+   "/e/embassy",
+   "/b/bus_station/indoor",
+   "/p/pasture",
+   "/b/beach",
+   "/f/fire_station",
+   "/h/house",
+   "/g/galley",
+   "/j/japanese_garden",
+   "/l/living_room",
+   "/a/art_school",
+   "/d/drugstore",
+   "/s/stage/outdoor",
+   "/w/windmill"
+  ],
+  "answers": {
+   "intact": "/f/fire_station",
+   "A": "/h/house",
+   "A_random": [
+    "/f/fire_station",
+    "/f/fire_station",
+    "/f/fire_station"
+   ]
+  }
+ },
+ {
+  "group": "A",
+  "task": "scene",
+  "id": "places/Places365_val_00021826.jpg",
+  "img": "img/Places365_val_00021826_image.jpg",
+  "label": "/a/art_school",
+  "question": "Look at the image and choose the type of place shown:",
+  "order": [
+   "/s/server_room",
+   "/l/living_room",
+   "/d/drugstore",
+   "/b/beach",
+   "/p/pet_shop",
+   "/p/pasture",
+   "/j/japanese_garden",
+   "/b/bus_station/indoor",
+   "/w/windmill",
+   "/p/porch",
+   "/l/landing_deck",
+   "/c/crevasse",
+   "/h/house",
+   "/o/office",
+   "/a/art_school",
+   "/e/embassy",
+   "/g/galley",
+   "/o/operating_room",
+   "/s/stage/outdoor",
+   "/f/fire_station"
+  ],
+  "answers": {
+   "intact": "/a/art_school",
+   "A": "/o/office",
+   "A_random": [
+    "/a/art_school",
+    "/a/art_school",
+    "/a/art_school"
+   ]
+  }
+ },
+ {
+  "group": "A",
+  "task": "object",
+  "id": "objects/grand_piano/image_0079.jpg",
+  "img": "img/grand_piano_image_0079_image.jpg",
+  "label": "grand_piano",
+  "question": "Look at the image and choose the object shown:",
+  "order": [
+   "yin_yang",
+   "ewer",
+   "euphonium",
+   "helicopter",
+   "umbrella",
+   "soccer_ball",
+   "laptop",
+   "grand_piano",
+   "revolver",
+   "Motorbikes",
+   "car_side",
+   "menorah",
+   "watch",
+   "chandelier",
+   "electric_guitar",
+   "stop_sign",
+   "airplanes",
+   "buddha",
+   "chair",
+   "lamp"
+  ],
+  "answers": {
+   "intact": "grand_piano",
+   "A": "grand_piano",
+   "A_random": [
+    "grand_piano",
+    "grand_piano",
+    "grand_piano"
+   ]
+  }
+ },
+ {
+  "group": "AV",
+  "task": "rav_av_emotion",
+  "id": "ravdess/05-02-02-02-22",
+  "img": "img/05-02-02-02-22_av.jpg",
+  "label": "ANG",
+  "question": "Watch the video of the person's face, listen to the speech, and choose the emotion the person is expressing:",
+  "order": [
+   "ANG",
+   "NEU",
+   "DIS",
+   "FEA",
+   "SAD",
+   "HAP"
+  ],
+  "answers": {
+   "intact": "ANG",
+   "B": "NEU",
+   "B_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ],
+   "C": "ANG",
+   "C_random": [
+    "ANG",
+    "ANG",
+    "DIS"
+   ],
+   "BC": "NEU",
+   "BC_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ]
+  }
+ },
+ {
+  "group": "AV",
+  "task": "av_emotion",
+  "id": "cremad/1001_DFA_ANG_XX",
+  "img": "img/1001_DFA_ANG_XX_av.jpg",
+  "label": "ANG",
+  "question": "Watch the video of the person's face, listen to the speech, and choose the emotion the person is expressing:",
+  "order": [
+   "HAP",
+   "NEU",
+   "ANG",
+   "DIS",
+   "FEA",
+   "SAD"
+  ],
+  "answers": {
+   "intact": "ANG",
+   "B": "NEU",
+   "B_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ],
+   "C": "ANG",
+   "C_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ],
+   "BC": "NEU",
+   "BC_random": [
+    "ANG",
+    "ANG",
+    "ANG"
+   ]
+  }
+ }
+]

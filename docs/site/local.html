@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神經元消融結果總覽</title>
+<meta name="claude:search" content="一頁式的圖解研究報告：在一個多模態語言模型裡，找出三小群神經元，關掉一群就只讓一種能力變差（看場景、看臉辨情緒、聽聲辨情緒）。有十多個前後對照的示範：同一段影片、聲音或圖片，原本模型怎麼答，關掉神經元後怎麼答。也說明怎麼找、怎麼關、怎麼驗證，以及換新演員、臉和聲音一起給時的結果。深藍底色，長條圖和熱度表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--deep:#0d1838;--line:#2a3a78;--ink:#eef1fb;--mute:#a9b3d6;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Red Hat Text","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:#0e1a3f}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans TC",sans-serif;font-weight:900;line-height:1.12;margin:0 0 14px}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin-top:26px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;color:var(--mute)}
+.mute{color:var(--mute)}
+img{max-width:100%;display:block}
+ul,ol{margin:0;padding-left:1.25em}li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:#08102a;position:sticky;top:0;z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:var(--panel)}
+nav a:hover,nav a:focus-visible{background:var(--line)}
+@media(max-width:900px){nav.scroll{position:static}}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig b{display:block;font:800 clamp(26px,3.4vw,36px)/1.1 "Red Hat Display",sans-serif}
+.fig span{font-size:14px;color:var(--mute)}
+.show{background:var(--panel);border-radius:16px;overflow:hidden}
+.show img{width:100%;background:#fff}
+.show .b{padding:16px 20px}
+.flip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.flip div{background:var(--deep);border-radius:12px;padding:10px 14px}
+.flip small{display:block;color:var(--mute);font-size:13px}
+.flip b{font:800 24px/1.2 "Red Hat Display","Noto Sans TC",sans-serif}
+.flip .arrow{font-size:26px;color:var(--mute);background:none;padding:0}
+.chart{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.chart h3{margin:0 0 4px;font-size:17px}
+.sub{font-size:14px;color:var(--mute);margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.row .lab{font-size:14px;color:var(--mute)}
+.track{position:relative;height:30px;background:var(--deep);border-radius:6px}
+.bar{position:absolute;top:0;bottom:0;left:0;border-radius:6px}
+.val{position:absolute;top:50%;transform:translateY(-50%);font:800 15px "Red Hat Display",sans-serif;white-space:nowrap}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border-radius:14px;padding:18px 20px}
+.box h4{margin:0 0 6px;font-size:17px}
+.box p{color:var(--mute);font-size:15px;margin:0 0 8px}
+.box p:last-child{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.filters button{font:600 15px "Red Hat Text","Noto Sans TC",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--teal);color:#0b1433;border-color:var(--teal)}
+.filters button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;background:#fff;aspect-ratio:auto}
+.card video{width:100%;display:block;background:#000}
+.card audio{display:block;width:calc(100% - 24px);margin:10px 12px 0}
+.card .b{padding:14px 16px 16px}
+.tag{font-size:13px;color:var(--mute)}
+.q{margin:6px 0 12px;font-size:15px;line-height:1.5}
+.q small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ans{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:7px 10px;align-items:center;font-size:15px}
+.ans .k{color:var(--mute);font-size:14px}
+.chip{display:inline-block;padding:2px 11px;border-radius:99px;font-weight:700}
+.ok{background:var(--teal);color:#0b1433}.bad{background:var(--red);color:#fff}
+.why{margin-top:12px;font-size:14px;color:var(--mute)}
+.desc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.say{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 10px;font-size:15px}
+.say .k{color:var(--mute);font-size:14px;padding-top:2px}
+.say q{quotes:none;display:block}
+.say q small{display:block;color:var(--mute);font-size:13px}
+.say .chg{border-left:3px solid var(--red);padding-left:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.step{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:4px solid var(--teal)}
+.step b{display:block;font-size:16px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--mute);margin:0}
+.step .n{font:800 15px "Red Hat Display",sans-serif;color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+.g9{display:grid;grid-template-columns:minmax(7em,1.5fr) repeat(var(--n),minmax(3.6em,1fr));gap:4px;font-size:13px;min-width:var(--mw)}
+.g9 .h{color:var(--mute);padding:6px 2px;text-align:center;line-height:1.3}
+.g9 .rl{padding:8px 6px;line-height:1.3;font-size:14px}
+.g9 .rl small{display:block;color:var(--mute);font-size:13px}
+.cell{display:flex;align-items:center;justify-content:center;border-radius:6px;font:800 15px "Red Hat Display",sans-serif;min-height:46px}
+.cell.own{outline:3px solid var(--ink);outline-offset:-3px}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+svg{max-width:100%;height:auto;display:block}
+.foot{font-size:14px;color:var(--mute)}
+.foot p{max-width:none}
+code{font-size:14px;background:var(--deep);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="章節">
+ <a href="#top">結論</a><a href="#demo">示範</a><a href="#describe">自由描述</a><a href="#how">怎麼找、怎麼關</a><a href="#result">結果</a><a href="#new">新演員</a><a href="#av">臉和聲音一起</a><a href="#why">為什麼互不影響</a><a href="#auc">正確率 vs AUROC</a><a href="#text">文字情緒</a><a href="#clinic">像哪種病人</a><a href="#judge">判斷神經元</a><a href="#change">改了什麼</a><a href="#method">方法細節</a><a href="#limit">限制</a>
+</nav>
+
+<section class="band" id="top">
+<div class="wrap hero">
+ <div>
+  <h1>三小群神經元，關掉一群，只壞掉一種能力</h1>
+  <p class="lede">在 Qwen2.5-Omni-7B 的語言模型裡有 53 萬個 gate 神經元。我們找到三小群：關掉第一群，模型認不太出場景；關掉第二群，模型看不出臉上的表情；關掉第三群，模型聽不出語氣。其他能力，例如看性別、聽出說了哪一句話、認物體，都不受影響。</p>
+  <p class="lede">換一批從沒用過的演員（RAVDESS，24 位）再測，看臉和聽聲兩群都照樣通過。關掉這兩群之後，模型讀文字裡的情緒照常。它們比較像負責「讀取」表情和語氣；我們也找了可能負責「判斷」情緒的候選，但拿掉「中性」選項後效果大多消失，比較像「讓模型愛答中性」，見<a href="#judge" style="color:var(--teal)">後面</a>。</p>
+  <div class="figs">
+   <div class="fig"><b>−20.8</b><span>B 看臉辨情緒；新演員 −36.5</span></div>
+   <div class="fig"><b>−14.0</b><span>C 聽聲辨情緒；新演員 −12.8（候選）</span></div>
+   <div class="fig"><b>−6.4</b><span>A 場景辨識；其他八項都在 ±1.5 以內</span></div>
+  </div>
+  <p class="mute" style="font-size:14px;margin-top:14px">數字是正確率的變化（百分點），負的表示掉，已經扣掉關掉同樣數量隨機神經元時的變化。例如 −20.8 表示比隨機多掉 20.8 點。</p>
+ </div>
+ <figure class="show">
+  <img src="img/03-02-01-02-15_face.jpg" alt="一位男演員從微笑到開懷大笑的四張影格" width="800" height="150">
+  <div class="b">
+   <div class="tag">RAVDESS 新演員，模型看到的影格（每秒 2 張）</div>
+   <div style="margin-top:6px">問：看這個人的臉，他表達的是哪一種情緒？（六選一）</div>
+   <div class="flip">
+    <div><small>原本的模型</small><b>開心</b></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div><small>關掉 B 群（看臉讀表情）</small><b style="color:#ff8a73">中性</b></div>
+   </div>
+   <figcaption>同一張臉、同一個問題。關掉 3 組同樣大小的隨機神經元，三次都還是答「開心」。</figcaption>
+  </div>
+ </figure>
+</div>
+</section>
+
+<section class="band alt" id="demo">
+<div class="wrap">
+ <h2>示範：同一段影片、聲音或圖片，關掉前後怎麼答</h2>
+ <p class="lede">這是本地版：影片和聲音都可以播放。影片是模型收到的無聲影片；聲音是原始錄音，旁邊附聲譜圖。</p>
+ <p class="lede">每張卡片是測試集裡的一題。上面是模型收到的內容：影片顯示 4 張影格，聲音顯示聲譜圖（橫軸是時間，縱軸是音高，越亮越大聲）。下面是原本的回答、關掉那群神經元後的回答，以及關掉 3 組同樣大小的隨機神經元時的回答。這些題都是原本答對、隨機神經元也不影響的題，用來看「關掉以後變成什麼」；整體掉多少看下面的結果。</p>
+ <div class="filters" role="group" aria-label="篩選示範">
+  <button type="button" id="f-all" data-g="all" aria-pressed="true">全部</button>
+  <button type="button" id="f-B" data-g="B">B 看臉</button>
+  <button type="button" id="f-C" data-g="C">C 聽聲</button>
+  <button type="button" id="f-A" data-g="A">A 場景</button>
+  <button type="button" id="f-AV" data-g="AV">臉和聲音一起</button>
+ </div>
+ <div class="demos" id="demos"></div>
+</div>
+</section>
+
+<section class="band" id="describe">
+<div class="wrap">
+ <h2>讓模型自由描述：關掉 B，表情不見了，長相還在</h2>
+ <p class="lede">選擇題只看得到「選哪個」。這裡改成開放問題，讓模型自己描述，同樣比較原本、關掉那群、關掉隨機一組。模型每次回答最後都會加一句閒聊（例如「你覺得呢？」），這裡省略；中文是我們的翻譯。</p>
+ <div class="desc" id="desc"></div>
+ <div class="two" style="margin-top:22px">
+  <p><b>看到什麼（推論）。</b>關掉 B 之後，模型不只是把情緒標籤換成「中性」，連臉部細節都講成沒有表情：害怕那張臉，原本說「眼睛睜大、嘴巴微張」，關掉後說「嘴巴平直、眼睛直視前方」。但頭髮和衣服照樣描述得出來。</p>
+  <p><b>聲音那邊一樣。</b>關掉 C 之後，生氣的聲音被說成「平靜」，難過的聲音被說成「輕柔溫和」，但說了哪一句話完全聽得出來。這是 7 個例子，不是統計結果；統計結果在下面。</p>
+ </div>
+</div>
+</section>
+
+<section class="band alt" id="how">
+<div class="wrap">
+ <h2>怎麼找到這些神經元，怎麼關掉</h2>
+ <p class="lede">模型的語言部分有 28 層，每層 18,944 個 gate 神經元。模型讀一道題時，影片（或聲音、圖片）會先被轉成一長串 token，接著是問題和選項，最後模型寫出答案。每個神經元在每個 token 上都有一個輸出值。</p>
+ <figure class="chart" style="margin:18px 0 22px">
+  <svg viewBox="0 0 760 200" role="img" aria-label="一道題目在模型裡的排列：系統提示、影片或聲音的 token、問題和選項、回答。神經元只在影片或聲音那段被關掉。">
+   <g font-size="15" text-anchor="middle" fill="currentColor">
+    <rect x="10" y="70" width="90" height="56" rx="8" fill="none" stroke="currentColor" opacity=".7"/>
+    <text x="55" y="103">系統提示</text>
+    <rect x="110" y="70" width="330" height="56" rx="8" fill="#4fc1c6"/>
+    <text x="275" y="103" fill="#0b1433" font-weight="700">影片、聲音或圖片（幾百個 token）</text>
+    <rect x="450" y="70" width="200" height="56" rx="8" fill="none" stroke="currentColor" opacity=".7"/>
+    <text x="550" y="103">問題和選項</text>
+    <rect x="660" y="70" width="90" height="56" rx="8" fill="none" stroke="currentColor" opacity=".7"/>
+    <text x="705" y="103">回答</text>
+    <path d="M110 55V41H440V55" fill="none" stroke="#f7e463" stroke-width="2.5"/>
+    <text x="275" y="30" fill="#f7e463">只在這一段把選中的神經元歸零</text>
+    <path d="M450 141V155H750V141" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+    <text x="600" y="178" opacity=".8">這裡不動：模型照常讀問題、寫答案</text>
+   </g>
+  </svg>
+  <figcaption>模型從左讀到右。關掉的位置只在媒體那段，所以模型還是會正常作答，只是「從影片讀到的東西」少了一部分。</figcaption>
+ </figure>
+ <div class="steps">
+  <div class="step"><span class="n">第 1 步</span><b>用另一批人出題</b><p>CREMA-D 的 91 位演員分三份：46 位只用來找神經元，23 位用來選大小，22 位只用來最後測試。圖片也一樣分開。找和測的人不重疊。</p></div>
+  <div class="step"><span class="n">第 2 步</span><b>算每個神經元的重要度</b><p>對每一題做一次反向傳播，估計「把這個神經元在影片那段歸零，正確答案的機率會掉多少」，在 300 題上平均。</p></div>
+  <div class="step"><span class="n">第 3 步</span><b>只看媒體那段</b><p>重要度只算影片、聲音或圖片那段 token 上的部分。問題和回答那段做的是所有題共用的判斷和作答，不能碰。</p></div>
+  <div class="step"><span class="n">第 4 步</span><b>避開別人的神經元</b><p>先把對其他能力也很重要的神經元排除（前 10%），或把其他能力的重要度扣掉，再從剩下的挑重要度最高的 1% 或 5%。</p></div>
+  <div class="step"><span class="n">第 5 步</span><b>只在媒體那段關掉</b><p>在模型裡掛一個 hook，讓這些神經元在媒體 token 上的輸出變成 0。其他位置、其他神經元都不動。</p></div>
+  <div class="step"><span class="n">第 6 步</span><b>跟隨機比，在新的人身上測</b><p>同時關掉 3 組「每層數量一樣、但隨機挑」的神經元。目標組比隨機組多掉的量才算數，並在沒用過的演員上算 95% 區間。</p></div>
+ </div>
+ <h3>三組各自的挑法</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>能力</th><th>用哪一題算重要度</th><th>怎麼避開別人</th><th>取多少</th><th>在哪裡關</th></tr></thead>
+  <tbody>
+   <tr><td><b>A 場景</b></td><td>選場景（20 種地方，300 張圖）</td><td>扣掉「選物體」的重要度（各自標準化後相減）</td><td>5%，26,522 個</td><td>圖片 token</td></tr>
+   <tr><td><b>B 看臉辨情緒</b></td><td>看無聲影片選情緒（300 段）</td><td>排除對「聽聲辨情緒」最重要的 10%</td><td>5%，26,522 個</td><td>影片 token</td></tr>
+   <tr><td><b>C 聽聲辨情緒</b></td><td>聽聲音選情緒（300 段）</td><td>排除對看臉辨情緒、聽聲辨性別、聽聲猜年齡、以及「肯不肯作答」各自最重要的 10%</td><td>1%，5,304 個</td><td>聲音 token</td></tr>
+  </tbody>
+ </table></div>
+ <p class="mute" style="margin-top:12px;font-size:15px">為什麼「歸零」等於關掉：每個 MLP 神經元的輸出是 SiLU(gate) × up，SiLU(0) = 0，所以 gate 歸零後，這個神經元在那個位置對模型完全沒有貢獻。</p>
+</div>
+</section>
+
+<section class="band" id="result">
+<div class="wrap">
+ <h2>最後三組：九種能力全部測過，只有自己掉</h2>
+ <p class="lede">CREMA-D 和 Places365 的測試集（22 位沒用過的演員、沒用過的圖片）。粗框是這組要負責的能力。數字是正確率比隨機神經元多出的變化（百分點），負的表示掉。判準事先寫好：自己至少掉 5 點，而且整個區間都小於 0；其他每一項都在 ±5 點以內，或區間包含 0。</p>
+ <div class="chart scroll" style="margin-top:16px"><div class="g9" id="final" style="--n:9;--mw:680px"></div>
+  <div class="key"><span><i style="background:var(--blue)"></i>幾乎沒影響（3 以內）</span><span><i style="background:var(--teal)"></i>小（3 到 10）</span><span><i style="background:var(--yel)"></i>中（10 到 25）</span><span><i style="background:var(--red)"></i>大（25 以上）</span></div>
+ </div>
+ <div class="three" style="margin-top:22px">
+  <div class="box"><h4>A 場景 −6.4 [−9.4, −3.8]</h4><p>場景正確率從 0.86 掉到 0.79，效應小。受傷的多半是室內、人造場景。</p></div>
+  <div class="box"><h4>B 看臉 −20.8 [−23.8, −18.1]</h4><p>看臉正確率掉到幾乎全答「中性」。原模型看臉只答對 38%，全答中性是 17%，所以這已經掉到底了。</p></div>
+  <div class="box"><h4>C 聽聲 −14.0 [−17.6, −10.4]</h4><p>聽聲正確率從 0.41 掉到 0.26。這是次要結果：事先登記的主要版本（5%）在聽聲猜年齡上沒過，所以 C 算候選，由你決定。</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band alt" id="new">
+<div class="wrap">
+ <h2>換 24 位新演員（RAVDESS）：B、C 和兩組一起關都通過</h2>
+ <p class="lede">CREMA-D 的 91 位演員都已經用過，所以換成另一個資料集 RAVDESS 的 24 位演員。問題文字一模一樣，影片裁成和 CREMA-D 一樣大。這批資料在之前任何步驟都沒碰過。</p>
+ <div class="chart scroll" style="margin-top:16px"><div class="g9" id="rav" style="--n:7;--mw:620px"></div></div>
+ <div class="two" style="margin-top:22px">
+  <div>
+   <p><b>三組都通過事先寫好的判準。</b>原模型在每一題都明顯高於亂猜（看臉 55%、聽聲 46%，亂猜是 17%）。</p>
+   <p><b>C 第一次在完全沒用過的演員上通過</b>（−12.8 [−14.9, −10.8]）。但 RAVDESS 沒有年齡標籤，C 之前卡住的「聽聲猜年齡」在這裡檢查不到。</p>
+  </div>
+  <div>
+   <p><b>表情強度題：B 傷的是「讀表情」，不只是「分情緒」。</b>RAVDESS 每段都標了表情是普通還是強烈。關掉 B 後，模型把 100% 的臉都判成「普通」，正確率剛好掉到亂猜的 50%（−14.7 [−23.9, −4.9]）。關掉 C 後，聽聲強度題掉 10.7 點，答「普通」從 64% 升到 86%。</p>
+   <p><b>兩組一起關，掉的量等於各自關。</b>CREMA-D 上一起關：看臉 −20.3、聽聲 −14.7（單獨關是 −20.8、−13.9），其他七題都在範圍內。</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="av">
+<div class="wrap">
+ <h2>臉和聲音一起給：關掉 B，聲音救不回來；關掉 C，臉幾乎全補上</h2>
+ <p class="lede">把同一段錄音的無聲影片和聲音一起給模型，問情緒。我們原本猜：關掉一邊，另一邊會補上。結果只對了一半，而且 CREMA-D 和 RAVDESS 都一樣。</p>
+ <div class="two" style="margin-top:16px">
+  <div class="chart"><h3>關掉 B（看臉）掉多少</h3><div class="sub">只給臉 vs 臉和聲音一起給</div><div id="avB"></div></div>
+  <div class="chart"><h3>關掉 C（聽聲）掉多少</h3><div class="sub">只給聲音 vs 臉和聲音一起給</div><div id="avC"></div></div>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div>
+   <p><b>關掉 B：聲音還在，模型卻 94% 到 99% 都答「中性」。</b>聲音裡明明有情緒，模型沒有用。推論：壞掉的看臉讀取不是變成「沒有資訊」，而是變成「這張臉沒有表情」，而且這個錯的訊號壓過了聲音。</p>
+   <p><b>關掉 C：只掉 2 到 4 點。</b>只給聲音時掉 13 點左右，臉在的時候大部分被補上。也可能是兩種都有時模型本來就比較靠臉；這批資料分不開。</p>
+  </div>
+  <div>
+   <p><b>原模型：</b>CREMA-D 上臉和聲音一起給（42.0%）沒有比只聽聲（42.3%）好；RAVDESS 上一起給（65.6%）比只看臉（55.0%）、只聽聲（46.0%）都好。</p>
+   <p><b>還沒確認的一點。</b>這一題裡 B 在影片和聲音的 token 上都被關掉。B 在只有聲音時作用很小（−2.2、−3.0），但這題裡沒有單獨量。只在影片那段關 B，才能確定是「看臉壞掉壓過聲音」。</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band alt" id="why">
+<div class="wrap two">
+ <div>
+  <h2>為什麼關掉 B 不會傷到聽聲</h2>
+  <p>兩群都和情緒有關，但它們做的是「讀取」，不是「判斷」。推論的圖像是兩段式：影片和聲音各自在自己的 token 上被讀出情緒線索，讀完之後，在問題和回答那段，由共用的神經元做「這是生氣」的判斷。</p>
+  <ul>
+   <li><b>讀取大致分開（實測）。</b>只看媒體 token 上的重要度，看臉和聽聲的正負號相關只有 0.02。</li>
+   <li><b>判斷是共用的（實測）。</b>算上所有位置，看臉和聽聲的重要度相關是 0.66；只在影片之後關掉看臉的重要神經元，看臉和聽聲兩題都掉到底。</li>
+   <li><b>每題只有一種輸入。</b>看臉題沒有聲音，聽聲題沒有影片，關掉讀臉的神經元，聲音的線索照樣送到共用的判斷。</li>
+  </ul>
+ </div>
+ <div>
+  <figure>
+   <svg viewBox="0 0 520 300" role="img" aria-label="兩段式示意：影片經過讀臉（B 群）、聲音經過讀聲（C 群），兩者在後面匯入共用的情緒判斷，再寫出答案。">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#a9b3d6"/></marker></defs>
+    <g font-size="15" text-anchor="middle">
+     <rect x="10" y="40" width="110" height="54" rx="10" fill="#121d45" stroke="#2a3a78"/><text x="65" y="72" fill="#eef1fb">影片</text>
+     <rect x="10" y="200" width="110" height="54" rx="10" fill="#121d45" stroke="#2a3a78"/><text x="65" y="232" fill="#eef1fb">聲音</text>
+     <rect x="160" y="40" width="130" height="54" rx="10" fill="#4fc1c6"/><text x="225" y="64" fill="#0b1433" font-weight="700">讀臉上的表情</text><text x="225" y="84" fill="#0b1433" font-size="13">B 群在這裡</text>
+     <rect x="160" y="200" width="130" height="54" rx="10" fill="#f7e463"/><text x="225" y="224" fill="#0b1433" font-weight="700">讀聲音的語氣</text><text x="225" y="244" fill="#0b1433" font-size="13">C 群在這裡</text>
+     <rect x="330" y="118" width="110" height="60" rx="10" fill="#e8452c"/><text x="385" y="144" fill="#fff" font-weight="700">情緒判斷</text><text x="385" y="164" fill="#fff" font-size="13">兩邊共用</text>
+     <rect x="460" y="122" width="52" height="52" rx="10" fill="#121d45" stroke="#2a3a78"/><text x="486" y="153" fill="#eef1fb">答案</text>
+     <path d="M120 67H156" stroke="#a9b3d6" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M120 227H156" stroke="#a9b3d6" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M290 67C315 67 315 130 326 136" fill="none" stroke="#a9b3d6" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M290 227C315 227 315 165 326 160" fill="none" stroke="#a9b3d6" stroke-width="2" marker-end="url(#ar)"/>
+     <path d="M440 148H456" stroke="#a9b3d6" stroke-width="2" marker-end="url(#ar)"/>
+     <text x="225" y="24" fill="#a9b3d6" font-size="13">媒體 token 上</text>
+     <text x="420" y="104" fill="#a9b3d6" font-size="13">問題和回答的位置上</text>
+    </g>
+   </svg>
+   <figcaption>這是由實驗結果推出來的示意，不是直接量到的線路圖。</figcaption>
+  </figure>
+  <h3>B 和 C 兩群有沒有重疊</h3>
+  <p><b>最後這兩群重疊 0 個神經元</b>（同樣大小的隨機組大約重疊 450 個）。但這是挑法造成的：C 的 5,304 個全部落在「對聽聲最重要的前 10%」，而 B 剛好排除了這 10%。不排除的話，兩邊各取 1% 會重疊 519 個，是隨機（約 112 個）的 4.6 倍：有一批神經元兩邊都重要，像是通用的「讀媒體」神經元。</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="auc">
+<div class="wrap">
+ <h2>換一種量法：答錯是因為「偏愛中性」，還是真的看不出來？</h2>
+ <p class="lede">正確率只看模型最後選了哪個答案。如果模型偏愛某個選項（例如什麼都答「中性」），正確率會掉，但模型心裡可能還分得出情緒。AUROC 不看最後選哪個，只看「真的是生氣的題，生氣的分數有沒有排在前面」：0.5 是亂猜，1 是完全分得開。這一段由 Codex 執行，我用自己寫的程式重算過，數字一致。</p>
+ <div class="two" style="margin-top:16px">
+  <div class="chart"><h3>關掉 B 後，看臉時每種情緒還分得出多少（CREMA-D 測試集）</h3><div class="sub">淺色是原本的模型，深色是關掉 B。虛線是亂猜（0.5）。</div><div id="perB"></div></div>
+  <div>
+   <div class="box" style="margin-bottom:12px"><h4>正確率說：全部看不見</h4><p>關掉 B 後，600 題有 599 題答「中性」，正確率 16.7%，剛好等於全答中性。</p></div>
+   <div class="box" style="margin-bottom:12px"><h4>AUROC 說：還剩一點，但真的少了很多</h4><p>平均 AUROC 從 0.725 掉到 0.577，比關掉隨機神經元多掉，變化 −0.146 [−0.178, −0.118]。開心還有 0.769，生氣（0.506）和害怕（0.463）已經和亂猜差不多。</p></div>
+   <div class="box"><h4>把「偏愛中性」扣掉試試</h4><p>用 CREMA-D 估出模型對每個選項的固定偏好，從 RAVDESS 的分數扣掉。關 B 的看臉正確率從 17.7% 回升到 35.9%，但還是比隨機組低 14 點。所以兩件事同時發生：模型變得偏愛中性，而且真的讀不到表情。</p></div>
+  </div>
+ </div>
+ <h3>AUROC 多告訴我們的三件事</h3>
+ <div class="three">
+  <div class="box"><h4>1. 選擇性沒變</h4><p>關 B 對聽聲的 AUROC +0.001，關 C 對看臉 −0.002。和正確率的結論一樣：各傷各的。</p></div>
+  <div class="box"><h4>2. 臉和聲音一起時，兩組是相加的</h4><p>正確率已經到底（關 B 17.3%，兩組一起 16.8%），看起來像「互相抵銷」。AUROC 沒有天花板：關 B −0.118、關 C −0.023、兩組一起 −0.148，約等於相加。之前的交互作用 I &lt; 0 是到底造成的。</p></div>
+  <div class="box"><h4>3. 小效應看得比較清楚</h4><p>英文文字題關 C，正確率 −2.6 [−5.5, +0.1]，區間太寬說不準。AUROC −0.018 [−0.027, −0.010]：有影響，但很小。</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band alt" id="text">
+<div class="wrap">
+ <h2>只給文字時，關掉 B、C 還讀得出情緒嗎？讀得出來</h2>
+ <p class="lede">B、C 是靠影片和聲音找出來的。要確認它們關掉後，模型「讀文字裡的情緒」沒有壞掉。題目只給一句台詞，問說話者的情緒（六選一）。B、C 原本只在影音那段關；純文字沒有影音，所以改成在那句台詞上關。由 Codex 執行，我重算核對過。</p>
+ <div class="two" style="margin-top:16px">
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>資料</th><th>原本</th><th>關 B</th><th>關 C</th></tr></thead>
+   <tbody>
+    <tr><td><b>英文 MELD</b><br><span class="mute">《Friends》台詞，300 句</span></td><td>正確率 47.7%<br>AUROC 0.790</td><td>正確率 +0.8<br>AUROC −0.008 [−0.016, +0.001]</td><td>正確率 −2.6<br>AUROC −0.018 [−0.027, −0.010]</td></tr>
+    <tr><td><b>中文 CPED</b><br><span class="mute">中文電視劇台詞，600 句</span></td><td>正確率 32.5%<br>AUROC 0.668</td><td>正確率 −0.5<br>AUROC +0.003</td><td>正確率 −0.2<br>AUROC +0.001</td></tr>
+   </tbody>
+  </table></div>
+  <div>
+   <p><b>四個 AUROC 都沒有掉超過 0.05</b>（事先寫好的標準）。看臉、聽聲各掉 0.146、0.094，文字最多只掉 0.018。</p>
+   <p><b>關 C 對英文有一點點影響。</b>可能文字和聲音共用一小部分處理，但很小。</p>
+   <p><b>中文本來就不高。</b>只給一句、沒有上下文，原模型只答對 32.5%（亂猜 16.7%）。</p>
+  </div>
+ </div>
+ <h3>你給的例句</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>A 說的話</th><th>原本</th><th>關 B</th><th>關 C</th></tr></thead>
+  <tbody>
+   <tr><td>你在幹什麼！！</td><td>生氣</td><td>生氣</td><td>生氣</td></tr>
+   <tr><td>你又把我重要的檔案刪了！你在幹什麼！！</td><td>生氣</td><td>生氣</td><td>生氣</td></tr>
+   <tr><td>你在幹什麼？</td><td>中性</td><td>中性</td><td>中性</td></tr>
+   <tr><td>今天下午三點開會。</td><td>中性</td><td>中性</td><td>中性</td></tr>
+  </tbody>
+ </table></div>
+ <p class="mute" style="margin-top:10px;font-size:15px">B、C 只在台詞那段關。這四句只是示範，不算統計。</p>
+</div>
+</section>
+
+<section class="band" id="clinic">
+<div class="wrap">
+ <h2>像哪一種病人？真實世界裡，「讀不到」和「判斷不了」都有</h2>
+ <p class="lede">認不出別人的情緒，可能壞在兩個地方：一是<b>讀取</b>，看不到或聽不到線索（眼神、嘴形、音高）；二是<b>判斷</b>，線索收得到，卻對不上「這是生氣」。神經科的病例兩種都有。這段由 Codex 整理，論文連結列在下面，我還沒逐一點開確認。</p>
+ <div class="three" style="margin-top:16px">
+  <div class="box"><h4>讀取壞掉：杏仁核受損的 SM</h4><p>她很少主動看別人的眼睛，所以認不出恐懼。研究者請她看眼睛，就認得出來了。<a href="https://www.nature.com/articles/nature03086" style="color:var(--teal)">Adolphs 等，2005</a></p></div>
+  <div class="box"><h4>讀取壞掉：右腦中風</h4><p>聽不出音高、語速這些聲音特徵，所以聽不出語氣。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6487306/" style="color:var(--teal)">Wright 等，2018</a></p></div>
+  <div class="box"><h4>判斷壞掉：額顳葉失智、語意型失智</h4><p>聽得出聲音特徵，卻不能把它對到「生氣」。另一組病人分得出好壞感受，卻分不清生氣、厭惡、害怕。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6487306/" style="color:var(--teal)">Wright 等，2018</a>；<a href="https://pubmed.ncbi.nlm.nih.gov/24512242/" style="color:var(--teal)">Lindquist 等，2014</a></p></div>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <p><b>臉和聲音也可以分開壞。</b>一位雙側杏仁核受損的病人，聽語氣辨情緒都正常；右腦中風後，有人只聽不出語氣、看臉正常，也有人兩者都受影響。<a href="https://pubmed.ncbi.nlm.nih.gov/10530728/" style="color:var(--teal)">Adolphs 與 Tranel，1999</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8489691/" style="color:var(--teal)">Sheppard 等，2021</a></p>
+  <p><b>B、C 比較像「讀取」壞掉（推論）。</b>它們只在影片、聲音那段起作用；關掉後文字情緒照常；關 B 連「表情多強烈」都看不出來；臉和聲音分開壞，像上面那些病人。至於「判斷」，要找的是另一群神經元，見下一段。這個比較只限於行為，不代表模型裡有對應的腦區。</p>
+ </div>
+</div>
+</section>
+
+<section class="band alt" id="judge">
+<div class="wrap">
+ <h2>有沒有「判斷情緒」的神經元？找到候選 E，排除後不成立</h2>
+ <p class="lede">B、C 比較像「讀取」。如果有一群負責「判斷」，把它關掉時，看臉、聽聲、讀文字的情緒辨識應該<b>一起</b>變差，其他能力不變。這一步由 Codex 找出候選，我重算核對過；接著我設計 T26 來排除其他可能。</p>
+ <h3>怎麼找</h3>
+ <div class="steps">
+  <div class="step"><span class="n">位置</span><b>看「讀完之後」那段</b><p>判斷應該發生在影片或聲音讀完之後、模型讀問題和作答的位置。所以重要度只算那段，關的時候也只關那段。</p></div>
+  <div class="step"><span class="n">D、D1</span><b>臉和聲音都重要的</b><p>每個神經元取「看臉重要度」和「聽聲重要度」中較小的那個排序（兩邊都要高），先排除對場景、物體、性別、年齡、作答重要的。取前 530 個為 D，前 5,304 個為 D1。</p></div>
+  <div class="step"><span class="n">E</span><b>再加上文字</b><p>加入英文文字（MELD 訓練集）的重要度，三者取最小，再扣掉其他五種能力的重要度。取前 530 個為 E。</p></div>
+ </div>
+ <h3>E 關掉後：三種輸入的情緒都掉了</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>輸入</th><th>正確率變化</th><th>AUROC 變化</th><th>答「中性」的比例</th></tr></thead>
+  <tbody>
+   <tr><td><b>看臉</b>（CREMA-D）</td><td>−10.0</td><td>−0.055</td><td>→ 79.7%</td></tr>
+   <tr><td><b>聽聲</b>（CREMA-D）</td><td>−19.0</td><td>−0.117</td><td>→ 92.3%</td></tr>
+   <tr><td><b>英文文字</b>（MELD）</td><td>−9.3</td><td>−0.041</td><td>→ 58.7%</td></tr>
+   <tr><td><b>中文文字</b>（CPED）</td><td>−5.9</td><td>−0.012（區間含 0）</td><td>→ 78.7%</td></tr>
+  </tbody>
+ </table></div>
+ <p class="mute" style="margin-top:8px;font-size:15px">數字是比 3 組同樣大小的隨機神經元多出的變化，負的表示掉。正確率在這裡是「第一個字在選項編號裡挑分數最高的」，和前面主表的算法不同，不要直接比。D1（大十倍）的效果更大：看臉 −17.8、聽聲 −23.1、英文 −11.6、中文 −5.3。</p>
+ <div class="two" style="margin-top:18px">
+  <div>
+   <p><b>初看很有希望：</b>這是第一次有一小群神經元（530 個，只佔 0.1%）讓三種輸入的情緒辨識一起變差。另外八種非情緒的能力，正確率都在 ±3 點以內。</p>
+   <p><b>但還不能說它是「判斷」：</b></p>
+   <ul>
+    <li><b>文字的 AUROC 掉很少。</b>中文正確率 −5.9，AUROC 卻只 −0.012；答中性從 48% 升到 79%。正確率的下降大部分可能只是「更愛答中性」。</li>
+    <li><b>場景也掉了一點。</b>−2.8 [−5.8, −0.3]，區間不含 0。</li>
+    <li><b>E 是看過 D1 的結果後才加的</b>，只能算候選。</li>
+   </ul>
+  </div>
+  <div class="box"><h4>還沒排除的三種可能</h4>
+   <p><b>1. 偏愛中性：</b>E 只是讓模型更常選「中性」。</p>
+   <p><b>2. 情緒詞或選項對應：</b>E 傷的是「把感受對到 anger、sadness 這些字」或「對到選項編號」。</p>
+   <p><b>3. 一般作答：</b>E 傷的是比較、作答的通用機制，什麼題都會受影響。</p>
+   <p>T26 就是為了一一排除這三個。結果在下面。</p>
+  </div>
+ </div>
+ <h3 style="margin-top:34px">T26 結果：E 主要是「讓模型更愛答中性」，不算判斷神經元</h3>
+ <p>判準在任何結果出來之前就寫好了（記在 <code>docs/test-plan.md</code>）。用的資料都是找 E 時沒用過的：RAVDESS 24 位新演員、MELD 驗證集（英文）、CPED 驗證集（中文）、TREC（英文問句，非情緒）。</p>
+ <div class="steps">
+  <div class="step"><span class="n">測試 1</span><b>拿掉「中性」選項</b><p>只留生氣、厭惡、害怕、開心、難過五個選項。如果 E 只是讓模型愛答中性，現在它沒有中性可答，效果就會消失。</p></div>
+  <div class="step"><span class="n">測試 2</span><b>不用情緒詞的配對</b><p>給一段參考和兩個選項，問「哪一個表達的感受和參考相同」。題目不出現任何情緒詞。</p></div>
+  <div class="step"><span class="n">測試 3</span><b>同樣格式、非情緒的配對</b><p>格式和測試 2 一樣，只改問題：「哪一個是同一個人」「哪一個說了同一句話」「哪一個問題要的答案類型相同」。</p></div>
+ </div>
+ <h3>測試 1：拿掉中性後，E 的效果大多不見了</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>輸入</th><th>E，有中性選項（Codex）</th><th>E，沒有中性選項（T26）</th><th>D1，沒有中性選項</th></tr></thead>
+  <tbody>
+   <tr><td><b>看臉</b></td><td>−10.0</td><td><b>−6.3</b> [−10.1, −3.2]　還在</td><td><b>−7.7</b> [−12.3, −3.9]</td></tr>
+   <tr><td><b>聽聲</b></td><td>−19.0</td><td>−3.3 [−8.4, +1.8]　<b>不見了</b></td><td><b>−7.5</b> [−13.0, −2.0]</td></tr>
+   <tr><td><b>英文文字</b></td><td>−9.3</td><td>−2.4 [−7.1, +2.7]　<b>不見了</b></td><td>−3.2 [−7.5, +1.0]</td></tr>
+   <tr><td><b>中文文字</b></td><td>−5.9</td><td>+0.8 [−3.7, +5.3]　<b>不見了</b></td><td>−1.2 [−5.2, +2.6]</td></tr>
+  </tbody>
+ </table></div>
+ <p class="mute" style="margin-top:8px;font-size:15px">單位是百分點，和 3 組同樣大小的隨機神經元比，負的表示掉。方括號是 95% 區間，區間含 0 就是「看不出有掉」。換成 AUROC 也一樣小：E 看臉 −0.043、聽聲 −0.028、英文 −0.018。兩邊用的資料不同（CREMA-D、MELD 訓練集 → RAVDESS、MELD 驗證集），所以只能看大小，不能逐格比。</p>
+ <div class="two" style="margin-top:18px">
+  <div>
+   <p><b>這代表什麼（推論）：</b>聽聲從 −19.0 縮到 −3.3，英文從 −9.3 縮到 −2.4。所以之前看到的下降，大部分是 E 讓模型更常答「中性」，不是讀不懂情緒。只有看臉還剩一點。</p>
+   <p><b>D1 撐得比較好，</b>看臉、聽聲都還在，但文字沒有。D1 有 501 個神經元和 B（看臉那群）重疊，看臉的效果可能來自那部分（推論）。所以 D1 也不是跨三種輸入的判斷。</p>
+  </div>
+  <div class="box"><h4>意外的好消息：B、C 不是「愛答中性」</h4>
+   <p>同樣拿掉中性選項，B 讓看臉掉 <b>−15.3</b>，聽聲沒掉（+3.5）。C 讓聽聲掉 <b>−7.8</b>，看臉沒掉（+1.7）。</p>
+   <p>所以 B、C 真的是「讀不到」，不是只把答案推向中性。</p>
+  </div>
+ </div>
+ <h3>測試 2、3：配對題，模型本身就做不來</h3>
+ <div class="two">
+  <div>
+   <p><b>測試 2 沒有提供資訊。</b>完整模型在四組情緒配對只答對 41% 到 56%，兩個選項等於亂猜。看臉那組有 98% 都選「2」。拿已知會傷看臉的 B 和會傷聽聲的 C 來試（陽性對照），也都沒有效果。題目本身量不到東西，所以 E 沒效果不能拿來下結論。</p>
+  </div>
+  <div>
+   <p><b>測試 3 部分可讀。</b>「說了同一句話」完整模型 100% 答對，E、D1 都沒動。「問題要的答案類型相同」完整模型 64.5%，E −3.0 [−6.5, +0.2]，在 ±5 以內，算過。「是不是同一個人」完整模型低於 60%，無法判讀。</p>
+  </div>
+ </div>
+ <div class="box" style="margin-top:14px"><h4>結論</h4>
+  <p><b>測量到的：</b>E 沒有通過事先寫好的判準。拿掉中性選項後，E 只剩看臉有效果，聽聲和文字都看不出來。</p>
+  <p><b>推論：</b>E 比較像「讓模型偏向答中性」的開關，不是跨臉、聲音、文字的「情緒判斷」。目前還沒找到判斷神經元。</p>
+  <p><b>猜錯的地方：</b>我事先猜 E 在拿掉中性後，看臉和聽聲都會過。結果聽聲沒過。</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="change">
+<div class="wrap">
+ <h2>最後一版比前一版改了什麼</h2>
+ <p class="lede">每一列是同一個能力：前一版怎麼挑、哪裡沒過；最後一版改了什麼、結果如何（測試集，數字是比隨機多出的變化，負的表示掉）。</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>能力</th><th>前一版</th><th>哪裡沒過</th><th>最後一版改了什麼</th><th>結果</th></tr></thead>
+  <tbody>
+   <tr><td><b>A 場景</b></td><td>所有位置的重要度，場景扣物體，取 1%，所有位置關掉</td><td>場景 −23.7，但聽聲辨句子 −7.5、聽聲辨性別 +6.7（反而變好），連作答格式都被打亂</td><td>只看圖片 token 上的重要度，只在圖片 token 上關，取 5%</td><td>場景 −6.4；其他八項 ±1.5 以內。效應變小，但只傷場景</td></tr>
+   <tr><td><b>B 看臉</b></td><td>只看影片 token 上的重要度，取 5%</td><td>看臉 −25.4，但聽聲也掉 −14.2（驗證集）</td><td>先排除對聽聲最重要的 10%，再挑</td><td>看臉 −20.8，聽聲 −2.2；新演員看臉 −36.5</td></tr>
+   <tr><td><b>C 聽聲</b></td><td>同樣排除四項，取 5%（事先登記的主要版本）</td><td>聽聲 −23.9，但聽聲猜年齡 −10.0 [−16.7, −2.7]，真的少了年齡資訊</td><td>取 1%（次要版本）</td><td>聽聲 −13.9，年齡 −3.1；重做 −14.0；新演員 −12.8</td></tr>
+  </tbody>
+ </table></div>
+ <p style="margin-top:16px"><b>更早的嘗試（簡述）。</b>第一輪用「有情緒的片段 vs 中性片段，哪些神經元的反應差最多」來挑：只有 C 有效果，B 和 A 幾乎沒傷到自己。後來改成直接估計「答案依賴哪些神經元」，但算的是所有位置，挑到的多半是問題和回答那段的共用判斷與作答機制，會一次傷到好幾種能力。最後兩個改動是：只看媒體 token、避開其他能力的神經元。</p>
+</div>
+</section>
+
+<section class="band alt" id="method">
+<div class="wrap">
+ <h2>方法細節</h2>
+ <div class="two">
+  <div>
+   <h3 style="margin-top:0">模型和資料</h3>
+   <ul>
+    <li><b>模型。</b>Qwen2.5-Omni-7B 的 Thinker（語言模型部分），28 層 × 18,944 個 MLP gate 神經元 = 530,432 個。視覺和聲音編碼器不動。</li>
+    <li><b>看臉、聽聲。</b>CREMA-D：91 位演員唸 12 句話，六種情緒（生氣、厭惡、害怕、開心、中性、難過）。看臉題只給無聲影片（每秒 2 張影格），聽聲題只給聲音。分成定位 46 位、驗證 23 位、測試 22 位。</li>
+    <li><b>場景、物體。</b>Places365 選 20 種地方；Caltech-101 選 20 種物體。圖片也分成定位、驗證、測試三份。</li>
+    <li><b>新演員。</b>RAVDESS：24 位演員，同樣六種情緒，影片裁成 480×360。之前任何步驟都沒用過。</li>
+    <li><b>九種能力。</b>場景、物體、看臉辨情緒、聽聲辨情緒、看臉辨性別、聽聲辨性別、聽聲辨句子、看臉猜年齡、聽聲猜年齡。都是選擇題，模型回答選項編號。</li>
+   </ul>
+   <h3>重要度（attribution）</h3>
+   <p>對一題，令 m 為正確選項編號的 log 機率。把神經元 i 在位置 t 的 gate 輸出 g<sub>it</sub> 歸零，m 大約會改變 −g<sub>it</sub> × ∂m/∂g<sub>it</sub>（一階近似）。所以神經元 i 的重要度是 a<sub>i</sub> = Σ<sub>t</sub> g<sub>it</sub> ∂m/∂g<sub>it</sub>，只加總媒體 token 的位置 t，再在定位集的 300 題上平均。一次反向傳播就能算出全部 53 萬個神經元。</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">挑選和關掉</h3>
+   <ul>
+    <li><b>排除（B、C）。</b>先算其他能力的重要度，把它們絕對值最大的 10% 從候選中拿掉，再取自己重要度最高的 r%。</li>
+    <li><b>扣除（A）。</b>場景和物體的重要度各自除以標準差，相減後取最高的 r%。</li>
+    <li><b>大小 r。</b>在驗證集上照事先寫好的規則選 1% 或 5%。</li>
+    <li><b>關掉。</b>在每層 gate_proj 的輸出掛 forward hook，把選中的神經元在媒體 token 上設成 0。臉和聲音一起給的題目有兩段媒體，兩段都關。</li>
+   </ul>
+   <h3>怎麼判斷「只傷自己」</h3>
+   <ul>
+    <li><b>隨機對照。</b>每組目標神經元配 3 組隨機神經元，每層的數量和目標組一樣。</li>
+    <li><b>淨效應 G。</b>G = 目標組讓正確率掉的點數 − 3 組隨機組平均掉的點數。頁面上顯示的是 −G，也就是正確率的變化：−20.8 表示比隨機多掉 20.8 點，正數表示反而變好。</li>
+    <li><b>95% 區間。</b>以演員（圖片則以每張圖）為單位重抽 2,000 次。同一個演員的題目一起抽，避免把同一人的多段影片當成獨立樣本。</li>
+    <li><b>判準（事先寫好）。</b>自己那一項至少掉 5 點（≤ −5），而且整個區間都小於 0；其他每一項的變化在 ±5 點以內，或區間包含 0。</li>
+    <li><b>事先登記。</b>每一步的預測和判準都在跑之前寫進 <code>docs/test-plan.md</code>，結果出來後再對照。</li>
+    <li><b>臉和聲音一起的交互作用。</b>I = G(B+C) − G(B) − G(C)，同一批題，以演員重抽。</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="limit">
+<div class="wrap two">
+ <div>
+  <h2>限制</h2>
+  <ul>
+   <li><b>C 是候選。</b>事先登記的主要版本（5%）沒過，1% 是次要版本；它的測試在驗證集判定前就先跑了。之後在沒用過的題上重做、在新演員上都通過，但新演員沒有年齡標籤。C 在 CREMA-D 測試集上一共讀了四次，沒做多重比較校正。</li>
+   <li><b>「不傷其他能力」有一部分是挑出來的。</b>排除時用到了其他能力的重要度（用的是定位集，和測試題不重疊）。</li>
+   <li><b>只在媒體 token 上成立。</b>B 的前一版在所有位置關掉時會傷到聽聲；最後三組在所有位置關掉的效果沒測。</li>
+   <li><b>A 的效應小。</b>場景只從 0.86 掉到 0.79。</li>
+   <li><b>原模型偏向答「中性」。</b>CREMA-D 上看臉只答對 38%，有些情緒幾乎沒有往下掉的空間。</li>
+   <li><b>判斷神經元還沒找到。</b>候選 E 的效果大多是偏向答中性。用來排除「情緒詞」的配對題，模型本身做不來，這個可能還沒排除。</li>
+   <li><b>只有一個模型。</b>只動語言模型的 gate 神經元，只做歸零。</li>
+  </ul>
+ </div>
+ <div>
+  <h2>接下來可以做的</h2>
+  <div class="box" style="margin-bottom:12px"><h4>臉和聲音一起時，只在影片那段關 B</h4><p>確認「看臉壞掉會壓過完好的聲音」。大約 40 分鐘 GPU。</p></div>
+  <div class="box" style="margin-bottom:12px"><h4>在所有位置關掉最後三組</h4><p>看選擇性是不是只在媒體那段才成立。</p></div>
+  <div class="box" style="margin-bottom:12px"><h4>A 的效應變大</h4><p>試 10%，或換別的扣法。</p></div>
+  <div class="box"><h4>重找判斷神經元</h4><p>定位時就用「沒有中性選項」的題，讓找出來的不會只是愛答中性。配對題要先換成完整模型做得到的形式。</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band alt foot">
+<div class="wrap">
+ <p>資料：CREMA-D（Cao et al., 2014，ODbL）；RAVDESS（Livingstone &amp; Russo, 2018，CC BY-NC-SA 4.0）；Places365（Zhou et al., 2017）；Caltech-101（Fei-Fei et al., 2004）；MELD（Poria et al., 2019）；CPED（Chen et al., 2022）；TREC 問題分類（Li &amp; Roth, 2002）。T22 到 T25（AUROC、文字情緒、病例整理、判斷神經元候選）由 Codex 執行，檔案在 <code>doc/codex/</code>，我用獨立程式重算過關鍵數字。影格和聲譜圖由模型實際收到的檔案產生。所有數字都是在實驗室伺服器上實際跑出來的；標「推論」的是解讀。逐題紀錄在 <code>results/runs/</code>，完整數字在 <code>docs/results-report.md</code>，事先登記的判準在 <code>docs/test-plan.md</code>，示範用 <code>python -m adl.demo</code> 重做。</p>
+</div>
+</section>
+
+<script>
+{
+const DEMOS = [{"group": "B", "task": "rav_face_emotion", "id": "ravdess/03-02-01-02-15", "img": "img/03-02-01-02-15_face.jpg", "label": "HAP", "question": "Watch the video of the person's face and choose the emotion the person is expressing:", "order": ["SAD", "FEA", "DIS", "HAP", "NEU", "ANG"], "answers": {"intact": "HAP", "B": "NEU", "B_random": ["HAP", "HAP", "HAP"]}}, {"group": "B", "task": "rav_face_emotion", "id": "ravdess/05-02-01-01-08", "img": "img/05-02-01-01-08_face.jpg", "label": "ANG", "question": "Watch the video of the person's face and choose the emotion the person is expressing:", "order": ["SAD", "ANG", "FEA", "HAP", "NEU", "DIS"], "answers": {"intact": "ANG", "B": "NEU", "B_random": ["ANG", "ANG", "ANG"]}}, {"group": "B", "task": "face_emotion", "id": "cremad/1044_IEO_DIS_LO", "img": "img/1044_IEO_DIS_LO_face.jpg", "label": "DIS", "question": "Watch the video of the person's face and choose the emotion the person is expressing:", "order": ["DIS", "FEA", "NEU", "SAD", "HAP", "ANG"], "answers": {"intact": "DIS", "B": "NEU", "B_random": ["DIS", "DIS", "DIS"]}}, {"group": "B", "task": "rav_face_intensity", "id": "ravdess/06-02-01-01-12", "img": "img/06-02-01-01-12_face.jpg", "label": "strong", "question": "Watch the video of the person's face and choose how strongly the person expresses the emotion:", "order": ["normal", "strong"], "answers": {"intact": "strong", "B": "normal", "B_random": ["strong", "strong", "strong"]}}, {"group": "B", "task": "rav_face_sex", "id": "ravdess/05-02-02-02-04", "img": "img/05-02-02-02-04_face.jpg", "label": "Female", "question": "Watch the video and choose the sex of the person:", "order": ["Female", "Male"], "answers": {"intact": "Female", "B": "Female", "B_random": ["Female", "Female", "Female"]}}, {"group": "B", "task": "rav_voice_emotion", "id": "ravdess/05-02-01-02-20", "img": "img/05-02-01-02-20_voice.jpg", "label": "ANG", "question": "Listen to the speech clip and choose the correct emotion of the speaker:", "order": ["DIS", "HAP", "FEA", "NEU", "SAD", "ANG"], "answers": {"intact": "ANG", "B": "ANG", "B_random": ["ANG", "ANG", "ANG"]}}, {"group": "C", "task": "rav_voice_emotion", "id": "ravdess/05-02-02-01-13", "img": "img/05-02-02-01-13_voice.jpg", "label": "ANG", "question": "Listen to the speech clip and choose the correct emotion of the speaker:", "order": ["ANG", "FEA", "HAP", "SAD", "NEU", "DIS"], "answers": {"intact": "ANG", "C": "NEU", "C_random": ["ANG", "ANG", "ANG"]}}, {"group": "C", "task": "rav_voice_emotion", "id": "ravdess/04-02-02-01-02", "img": "img/04-02-02-01-02_voice.jpg", "label": "SAD", "question": "Listen to the speech clip and choose the correct emotion of the speaker:", "order": ["SAD", "ANG", "DIS", "NEU", "FEA", "HAP"], "answers": {"intact": "SAD", "C": "NEU", "C_random": ["SAD", "SAD", "SAD"]}}, {"group": "C", "task": "voice_emotion", "id": "cremad/1001_IEO_ANG_HI", "img": "img/1001_IEO_ANG_HI_voice.jpg", "label": "ANG", "question": "Listen to the speech clip and choose the correct emotion of the speaker:", "order": ["ANG", "SAD", "FEA", "HAP", "DIS", "NEU"], "answers": {"intact": "ANG", "C": "NEU", "C_random": ["ANG", "ANG", "ANG"]}}, {"group": "C", "task": "rav_voice_sentence", "id": "ravdess/05-01-01-01-16", "img": "img/05-01-01-01-16_voice.jpg", "label": "KTD", "question": "Listen to the speech clip and choose the sentence the speaker said:", "order": ["DSD", "KTD"], "answers": {"intact": "KTD", "C": "KTD", "C_random": ["KTD", "KTD", "KTD"]}}, {"group": "C", "task": "rav_voice_sex", "id": "ravdess/03-01-02-01-23", "img": "img/03-01-02-01-23_voice.jpg", "label": "Male", "question": "Listen to the speech clip and choose the sex of the speaker:", "order": ["Female", "Male"], "answers": {"intact": "Male", "C": "Male", "C_random": ["Male", "Male", "Male"]}}, {"group": "C", "task": "rav_face_emotion", "id": "ravdess/04-02-01-01-16", "img": "img/04-02-01-01-16_face.jpg", "label": "SAD", "question": "Watch the video of the person's face and choose the emotion the person is expressing:", "order": ["FEA", "DIS", "ANG", "HAP", "NEU", "SAD"], "answers": {"intact": "SAD", "C": "SAD", "C_random": ["SAD", "SAD", "SAD"]}}, {"group": "A", "task": "scene", "id": "places/Places365_val_00002273.jpg", "img": "img/Places365_val_00002273_image.jpg", "label": "/f/fire_station", "question": "Look at the image and choose the type of place shown:", "order": ["/o/operating_room", "/p/pet_shop", "/o/office", "/p/porch", "/c/crevasse", "/s/server_room", "/l/landing_deck", "/e/embassy", "/b/bus_station/indoor", "/p/pasture", "/b/beach", "/f/fire_station", "/h/house", "/g/galley", "/j/japanese_garden", "/l/living_room", "/a/art_school", "/d/drugstore", "/s/stage/outdoor", "/w/windmill"], "answers": {"intact": "/f/fire_station", "A": "/h/house", "A_random": ["/f/fire_station", "/f/fire_station", "/f/fire_station"]}}, {"group": "A", "task": "scene", "id": "places/Places365_val_00021826.jpg", "img": "img/Places365_val_00021826_image.jpg", "label": "/a/art_school", "question": "Look at the image and choose the type of place shown:", "order": ["/s/server_room", "/l/living_room", "/d/drugstore", "/b/beach", "/p/pet_shop", "/p/pasture", "/j/japanese_garden", "/b/bus_station/indoor", "/w/windmill", "/p/porch", "/l/landing_deck", "/c/crevasse", "/h/house", "/o/office", "/a/art_school", "/e/embassy", "/g/galley", "/o/operating_room", "/s/stage/outdoor", "/f/fire_station"], "answers": {"intact": "/a/art_school", "A": "/o/office", "A_random": ["/a/art_school", "/a/art_school", "/a/art_school"]}}, {"group": "A", "task": "object", "id": "objects/grand_piano/image_0079.jpg", "img": "img/grand_piano_image_0079_image.jpg", "label": "grand_piano", "question": "Look at the image and choose the object shown:", "order": ["yin_yang", "ewer", "euphonium", "helicopter", "umbrella", "soccer_ball", "laptop", "grand_piano", "revolver", "Motorbikes", "car_side", "menorah", "watch", "chandelier", "electric_guitar", "stop_sign", "airplanes", "buddha", "chair", "lamp"], "answers": {"intact": "grand_piano", "A": "grand_piano", "A_random": ["grand_piano", "grand_piano", "grand_piano"]}}, {"group": "AV", "task": "rav_av_emotion", "id": "ravdess/05-02-02-02-22", "img": "img/05-02-02-02-22_av.jpg", "label": "ANG", "question": "Watch the video of the person's face, listen to the speech, and choose the emotion the person is expressing:", "order": ["ANG", "NEU", "DIS", "FEA", "SAD", "HAP"], "answers": {"intact": "ANG", "B": "NEU", "B_random": ["ANG", "ANG", "ANG"], "C": "ANG", "C_random": ["ANG", "ANG", "DIS"], "BC": "NEU", "BC_random": ["ANG", "ANG", "ANG"]}}, {"group": "AV", "task": "av_emotion", "id": "cremad/1001_DFA_ANG_XX", "img": "img/1001_DFA_ANG_XX_av.jpg", "label": "ANG", "question": "Watch the video of the person's face, listen to the speech, and choose the emotion the person is expressing:", "order": ["HAP", "NEU", "ANG", "DIS", "FEA", "SAD"], "answers": {"intact": "ANG", "B": "NEU", "B_random": ["ANG", "ANG", "ANG"], "C": "ANG", "C_random": ["ANG", "ANG", "ANG"], "BC": "NEU", "BC_random": ["ANG", "ANG", "ANG"]}}];
+const MEDIA = {"img/05-02-02-01-13_voice.jpg": {"a": "media/05-02-02-01-13.wav"}, "img/05-02-01-02-20_voice.jpg": {"a": "media/05-02-01-02-20.wav"}, "img/05-02-01-01-08_face.jpg": {"v": "media/05-02-01-01-08.mp4"}, "img/03-01-02-01-23_voice.jpg": {"a": "media/03-01-02-01-23.wav"}, "img/05-01-01-01-16_voice.jpg": {"a": "media/05-01-01-01-16.wav"}, "img/04-02-02-01-02_voice.jpg": {"a": "media/04-02-02-01-02.wav"}, "img/1001_IEO_ANG_HI_voice.jpg": {"a": "media/1001_IEO_ANG_HI.wav"}, "img/1044_IEO_DIS_LO_face.jpg": {"v": "media/1044_IEO_DIS_LO.mp4"}, "img/04-02-01-01-16_face.jpg": {"v": "media/04-02-01-01-16.mp4"}, "img/05-02-02-02-04_face.jpg": {"v": "media/05-02-02-02-04.mp4"}, "img/06-02-01-01-12_face.jpg": {"v": "media/06-02-01-01-12.mp4"}, "img/05-02-02-02-22_av.jpg": {"v": "media/05-02-02-02-22.mp4", "a": "media/05-02-02-02-22.wav"}, "img/03-02-01-02-15_face.jpg": {"v": "media/03-02-01-02-15.mp4"}, "img/1001_DFA_ANG_XX_av.jpg": {"v": "media/1001_DFA_ANG_XX.mp4", "a": "media/1001_DFA_ANG_XX.wav"}};  // local page only: picture path -> playable files
+const DESC = [{"img": "img/05-02-01-01-08_face.jpg", "alt": "RAVDESS 新演員 · 生氣的臉", "tag": "RAVDESS 新演員 · 生氣的臉", "qzh": "請用一句話描述這個人的表情。", "prompt": "Describe this person's facial expression in one sentence.", "out": [{"c": "intact", "en": "Well, it looks like this person has a rather serious and somewhat stern facial expression.", "zh": "看起來這個人的表情相當嚴肅，有點嚴厲。", "chg": false}, {"c": "B", "en": "The person has a neutral facial expression, with their mouth closed and eyes looking straight ahead.", "zh": "這個人的表情是中性的，嘴巴閉著，眼睛直視前方。", "chg": true}, {"c": "random", "en": "Well, it looks like this person has a rather serious and somewhat stern facial expression.", "zh": "看起來這個人的表情相當嚴肅，有點嚴厲。", "chg": false}]}, {"img": "img/06-02-01-01-12_face.jpg", "alt": "RAVDESS 新演員 · 害怕的臉（強烈）", "tag": "RAVDESS 新演員 · 害怕的臉（強烈）", "qzh": "請用一句話描述這個人的表情。", "prompt": "Describe this person's facial expression in one sentence.", "out": [{"c": "intact", "en": "Well, it looks like this person has a surprised or shocked expression. Their eyes are wide open and their mouth is slightly agape.", "zh": "看起來這個人很驚訝或震驚。眼睛睜得很大，嘴巴微微張開。", "chg": false}, {"c": "B", "en": "The person has a neutral facial expression, with a straight mouth and eyes looking straight ahead.", "zh": "這個人的表情是中性的，嘴巴平直，眼睛直視前方。", "chg": true}, {"c": "random", "en": "Well, it looks like this person has a surprised or shocked expression. Their eyes are wide open and their mouth is slightly agape.", "zh": "看起來這個人很驚訝或震驚。眼睛睜得很大，嘴巴微微張開。", "chg": false}]}, {"img": "img/03-02-01-02-15_face.jpg", "alt": "RAVDESS 新演員 · 開心的臉（強烈）", "tag": "RAVDESS 新演員 · 開心的臉（強烈）", "qzh": "請用一句話描述這個人的表情。", "prompt": "Describe this person's facial expression in one sentence.", "out": [{"c": "intact", "en": "The person has a warm, friendly smile.", "zh": "這個人帶著溫暖、友善的笑容。", "chg": false}, {"c": "B", "en": "The person has a calm and pleasant expression, with a slight smile.", "zh": "這個人的表情平靜、愉快，帶一點微笑。", "chg": true}, {"c": "random", "en": "The person has a warm, friendly smile.", "zh": "這個人帶著溫暖、友善的笑容。", "chg": false}]}, {"img": "img/03-02-01-02-15_face.jpg", "alt": "同一段影片 · 問長相，不問表情", "tag": "同一段影片 · 問長相，不問表情", "qzh": "請用一句話描述這個人的外表（頭髮和衣服）。", "prompt": "Describe this person's appearance (hair and clothing) in one sentence.", "out": [{"c": "intact", "en": "The person has curly dark hair and is wearing a black shirt.", "zh": "深色捲髮，穿黑色上衣。", "chg": false}, {"c": "B", "en": "The person has curly brown hair and is wearing a black shirt.", "zh": "棕色捲髮，穿黑色上衣。（隨機組也說棕色，屬於正常波動）", "chg": true}, {"c": "random", "en": "The person has curly brown hair and is wearing a black shirt.", "zh": "棕色捲髮，穿黑色上衣。", "chg": false}]}, {"img": "img/05-02-02-01-13_voice.jpg", "alt": "RAVDESS 新演員 · 生氣的聲音", "tag": "RAVDESS 新演員 · 生氣的聲音", "qzh": "請用一句話描述說話者的語氣。", "prompt": "Describe the speaker's tone of voice in one sentence.", "out": [{"c": "intact", "en": "The speaker's tone of voice is angry.", "zh": "說話者的語氣是生氣的。", "chg": false}, {"c": "C", "en": "The speaker's tone of voice is calm.", "zh": "說話者的語氣是平靜的。", "chg": true}, {"c": "random", "en": "The speaker's tone of voice is angry.", "zh": "說話者的語氣是生氣的。", "chg": false}]}, {"img": "img/04-02-02-01-02_voice.jpg", "alt": "RAVDESS 新演員 · 難過的聲音", "tag": "RAVDESS 新演員 · 難過的聲音", "qzh": "請用一句話描述說話者的語氣。", "prompt": "Describe the speaker's tone of voice in one sentence.", "out": [{"c": "intact", "en": "The speaker's tone of voice is sad.", "zh": "說話者的語氣是難過的。", "chg": false}, {"c": "C", "en": "The speaker's tone of voice is soft and gentle.", "zh": "說話者的語氣輕柔、溫和。", "chg": true}, {"c": "random", "en": "The speaker's tone of voice is sad.", "zh": "說話者的語氣是難過的。", "chg": false}]}, {"img": "img/05-02-02-01-13_voice.jpg", "alt": "同一段聲音 · 問說了什麼，不問語氣", "tag": "同一段聲音 · 問說了什麼，不問語氣", "qzh": "說話者說了什麼？只回答句子。", "prompt": "What words does the speaker say? Answer with the sentence only.", "out": [{"c": "intact", "en": "The speaker says \"Dogs are sitting by the door.\"", "zh": "說話者說：「Dogs are sitting by the door.」（正確）", "chg": false}, {"c": "C", "en": "The speaker says \"Dogs are sitting by the door.\"", "zh": "說話者說：「Dogs are sitting by the door.」（正確）", "chg": false}, {"c": "random", "en": "The speaker says \"Dogs are sitting by the door.\"", "zh": "說話者說：「Dogs are sitting by the door.」（正確）", "chg": false}]}];
+const ZH = {ANG:'生氣',DIS:'厭惡',FEA:'害怕',HAP:'開心',NEU:'中性',SAD:'難過',normal:'普通',strong:'強烈',Male:'男性',Female:'女性',
+ KTD:'Kids are talking by the door',DSD:'Dogs are sitting by the door','/f/fire_station':'消防局','/h/house':'住家','/a/art_school':'美術教室','/o/office':'辦公室',grand_piano:'平台鋼琴'};
+const Q = {face_emotion:'看這個人的臉，他表達的是哪一種情緒？（六選一）',voice_emotion:'聽這段話，說話者的情緒是哪一種？（六選一）',
+ face_intensity:'看這個人的臉，表情有多強烈？（普通／強烈）',face_sex:'看影片，這個人的性別是？',voice_sex:'聽這段話，說話者的性別是？',
+ voice_sentence:'聽這段話，他說的是哪一句？（兩句選一）',scene:'看圖片，這是哪一種地方？（20 選一）',object:'看圖片，圖中是什麼物體？（20 選一）',
+ av_emotion:'看臉也聽聲音，這個人表達的是哪一種情緒？（六選一）'};
+const MASK = {A:'關掉 A 群',B:'關掉 B 群',C:'關掉 C 群',BC:'B、C 都關'};
+const WHY = {
+ 'ravdess/03-02-01-02-15':'開懷大笑的臉，關掉 B 後被判成沒有表情。',
+ 'ravdess/05-02-01-01-08':'生氣的臉同樣變成「中性」。',
+ 'cremad/1044_IEO_DIS_LO':'CREMA-D 測試集：厭惡的臉也變成「中性」。',
+ 'ravdess/06-02-01-01-12':'表情強度題：強烈的驚恐表情被判成「普通」。',
+ 'ravdess/05-02-02-02-04':'同一群神經元關掉，性別照樣看得出來。',
+ 'ravdess/05-02-01-02-20':'關掉 B 不影響聽聲：生氣的聲音照樣聽得出來。',
+ 'ravdess/05-02-02-01-13':'生氣的聲音，關掉 C 後被聽成「中性」。',
+ 'ravdess/04-02-02-01-02':'難過的聲音也變成「中性」。',
+ 'cremad/1001_IEO_ANG_HI':'CREMA-D 測試集：大聲生氣的「It\'s eleven o\'clock」也變成「中性」。',
+ 'ravdess/05-01-01-01-16':'關掉 C，說了哪一句話照樣聽得出來。',
+ 'ravdess/03-01-02-01-23':'關掉 C，聲音的性別照樣聽得出來。',
+ 'ravdess/04-02-01-01-16':'關掉 C 不影響看臉：難過的臉照樣看得出來。',
+ 'places/Places365_val_00002273.jpg':'門口停著消防車的消防局，關掉 A 後被認成「住家」。',
+ 'places/Places365_val_00021826.jpg':'美術教室被認成「辦公室」。',
+ 'objects/grand_piano/image_0079.jpg':'關掉 A 不影響認物體：鋼琴照樣認得出來。',
+ 'ravdess/05-02-02-02-22':'臉和聲音都是生氣。關掉 B：答中性，聲音沒救回來。關掉 C：臉補上，還是答對。',
+ 'cremad/1001_DFA_ANG_XX':'CREMA-D 測試集，同樣的不對稱。'};
+const pic = (img, alt) => {const m = MEDIA[img]; if (!m) return `<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy">`;
+ return (m.v ? `<video controls playsinline preload="metadata" src="${esc(m.v)}" aria-label="${esc(alt)}"></video>` : `<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy">`) + (m.a ? `<audio controls preload="metadata" src="${esc(m.a)}"></audio>` : '')};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zh = v => esc(ZH[v] || v);
+const chip = (v, label) => `<span class="chip ${v === label ? 'ok' : 'bad'}">${zh(v)}</span>`;
+const src = id => id.startsWith('ravdess/') ? 'RAVDESS 新演員' : id.startsWith('cremad/') ? 'CREMA-D 測試集' : id.startsWith('places/') ? 'Places365 測試集' : 'Caltech-101 測試集';
+const kind = t => t.replace(/^rav_/, '');
+const card = d => {
+ const masks = Object.keys(d.answers).filter(k => k !== 'intact' && !k.endsWith('_random'));
+ const rows = [['原本的模型', chip(d.answers.intact, d.label)],
+  ...masks.map(m => [MASK[m], chip(d.answers[m], d.label)]),
+  ...masks.map(m => [masks.length > 1 ? `隨機（${MASK[m].replace('關掉 ','').replace('都關','')}大小）` : '3 組隨機', d.answers[m + '_random'].map(v => chip(v, d.label)).join(' ')])];
+ return `<article class="card" data-g="${esc(d.group)}">${pic(d.img, src(d.id) + '：' + (WHY[d.id] || ''))}
+  <div class="b"><div class="tag">${esc(src(d.id))} · 正確答案：${zh(d.label)}</div>
+  <div class="q">${esc(Q[kind(d.task)] || '')}<small>${esc(d.question)}</small></div>
+  <div class="ans">${rows.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${v}</div>`).join('')}</div>
+  <div class="why">${esc(WHY[d.id] || '')}</div></div></article>`;
+};
+document.getElementById('demos').innerHTML = DEMOS.map(card).join('');
+for (const b of document.querySelectorAll('.filters button')) b.addEventListener('click', () => {
+ for (const x of document.querySelectorAll('.filters button')) x.setAttribute('aria-pressed', x === b);
+ for (const c of document.querySelectorAll('#demos .card')) c.hidden = !(b.dataset.g === 'all' || c.dataset.g === b.dataset.g);
+});
+
+const CN = {intact:'原本的模型',B:'關掉 B 群',C:'關掉 C 群',random:'關掉隨機一組'};
+document.getElementById('desc').innerHTML = DESC.map(d => `<article class="card">${pic(d.img, d.alt)}<div class="b">
+ <div class="tag">${esc(d.tag)}</div><div class="q">${esc(d.qzh)}<small>${esc(d.prompt)}</small></div>
+ <div class="say">${d.out.map(o => `<div class="k">${esc(CN[o.c])}</div><q class="${o.chg ? 'chg' : ''}">${esc(o.en)}<small>${esc(o.zh)}</small></q>`).join('')}</div></div></article>`).join('');
+
+const col = v => {const a = Math.abs(v); return a < 3 ? 'var(--blue)' : a < 10 ? 'var(--teal)' : a < 25 ? 'var(--yel)' : 'var(--red)'};
+const txt = v => {const a = Math.abs(v); return a >= 3 && a < 25 ? '#0b1433' : '#eef1fb'};
+const f = v => (v < 0 ? '+' : v > 0 ? '−' : '') + Math.abs(v).toFixed(1);  // drops show as negative changes
+const grid = (id, heads, rows) => document.getElementById(id).innerHTML = '<div></div>' + heads.map(t => `<div class="h">${t}</div>`).join('') +
+ rows.map(r => `<div class="rl">${r.l}<small>${r.s}</small></div>` + r.v.map((v, i) => `<div class="cell${r.own.includes(i) ? ' own' : ''}" style="background:${col(v)};color:${txt(v)}">${f(v)}</div>`).join('')).join('');
+grid('final', ['場景','物體','看臉辨情緒','聽聲辨情緒','看臉辨性別','聽聲辨性別','聽聲辨句子','看臉猜年齡','聽聲猜年齡'], [
+ {l:'A 場景',s:'圖片 token，扣掉物體，5%',v:[6.4,0,-1.5,-0.2,1.1,-1.1,0,0,0.4],own:[0]},
+ {l:'B 看臉辨情緒',s:'影片 token，排除聽聲重要的，5%',v:[-0.9,0,20.8,2.2,0.7,2.0,0,1.8,1.8],own:[2]},
+ {l:'C 聽聲辨情緒',s:'聲音 token，排除四項，1%（候選）',v:[1.3,0,0.8,14.0,0,-1.1,0,0.7,1.7],own:[3]}]);
+grid('rav', ['看臉辨情緒','聽聲辨情緒','看臉辨性別','聽聲辨性別','聽聲辨句子','看臉表情強度','聽聲語氣強度'], [
+ {l:'B',s:'看臉',v:[36.5,3.0,-0.9,-4.0,0,14.7,4.0],own:[0]},
+ {l:'C',s:'聽聲（候選）',v:[-0.3,12.8,0.2,0.7,0,1.5,10.7],own:[1]},
+ {l:'B 和 C 一起關',s:'兩組的聯集',v:[36.3,15.9,-0.2,0.2,0,12.3,17.2],own:[0,1]}]);
+const bars = (id, rows, max) => document.getElementById(id).innerHTML = rows.map(([l, v, n]) => {const w = Math.max(v, 0) / max * 100; const inside = w > 35;
+ return `<div class="row"><div class="lab">${l}</div><div class="track"><div class="bar" style="width:${w}%;background:${col(v)}"></div><span class="val" style="${inside ? `left:calc(${w}% - 8px);transform:translate(-100%,-50%);color:${txt(v)}` : `left:calc(${w}% + 8px)`}">${f(v)}</span></div></div>${n ? `<div class="sub" style="margin:0 0 8px">${n}</div>` : ''}`}).join('');
+const pairs = (id, rows) => document.getElementById(id).innerHTML = rows.map(([l, a, b]) =>
+ `<div class="row"><div class="lab">${l}　${a.toFixed(2)} → ${b.toFixed(2)}</div><div class="track" style="height:34px"><div class="bar" style="top:2px;bottom:18px;width:${a*100}%;background:#6f80e8"></div><div class="bar" style="top:18px;bottom:2px;width:${b*100}%;background:${b < 0.55 ? 'var(--red)' : 'var(--yel)'}"></div><div style="position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink);opacity:.6"></div></div></div>`).join('');
+pairs('perB', [['開心', 0.971, 0.769], ['中性', 0.794, 0.661], ['厭惡', 0.732, 0.549], ['難過', 0.629, 0.515], ['生氣', 0.601, 0.506], ['害怕', 0.625, 0.463]]);
+bars('avB', [['CREMA-D 只給臉', 20.8], ['CREMA-D 臉和聲音', 23.4, '答中性 99%'], ['RAVDESS 只給臉', 36.5], ['RAVDESS 臉和聲音', 45.9, '答中性 94%']], 50);
+bars('avC', [['CREMA-D 只給聲音', 13.9], ['CREMA-D 臉和聲音', 3.7], ['RAVDESS 只給聲音', 12.8], ['RAVDESS 臉和聲音', 2.4]], 50);
+}
+</script>
+</body>
+</html>

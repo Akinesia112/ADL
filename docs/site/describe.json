@@ -1,0 +1,128 @@
+[
+ {
+  "id": "ravdess/03-02-01-02-15",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "intact",
+  "text": "The person has a warm, friendly smile. What do you think about their expression?"
+ },
+ {
+  "id": "ravdess/03-02-01-02-15",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "B",
+  "text": "The person has a calm and pleasant expression, with a slight smile. What do you think about their expression?"
+ },
+ {
+  "id": "ravdess/03-02-01-02-15",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "random",
+  "text": "The person has a warm, friendly smile. What do you think about their expression?"
+ },
+ {
+  "id": "ravdess/05-02-01-01-08",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "intact",
+  "text": "Well, it looks like this person has a rather serious and somewhat stern facial expression. What do you think about it?"
+ },
+ {
+  "id": "ravdess/05-02-01-01-08",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "B",
+  "text": "The person has a neutral facial expression, with their mouth closed and eyes looking straight ahead. What do you think about their expression?"
+ },
+ {
+  "id": "ravdess/05-02-01-01-08",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "random",
+  "text": "Well, it looks like this person has a rather serious and somewhat stern facial expression. What do you think about it?"
+ },
+ {
+  "id": "ravdess/06-02-01-01-12",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "intact",
+  "text": "Well, it looks like this person has a surprised or shocked expression. Their eyes are wide open and their mouth is slightly agape. What do you think about it?"
+ },
+ {
+  "id": "ravdess/06-02-01-01-12",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "B",
+  "text": "The person has a neutral facial expression, with a straight mouth and eyes looking straight ahead. What do you think about this expression?"
+ },
+ {
+  "id": "ravdess/06-02-01-01-12",
+  "prompt": "Describe this person's facial expression in one sentence.",
+  "condition": "random",
+  "text": "Well, it looks like this person has a surprised or shocked expression. Their eyes are wide open and their mouth is slightly agape. What do you think about it?"
+ },
+ {
+  "id": "ravdess/03-02-01-02-15",
+  "prompt": "Describe this person's appearance (hair and clothing) in one sentence.",
+  "condition": "intact",
+  "text": "The person has curly dark hair and is wearing a black shirt. What do you think about their style?"
+ },
+ {
+  "id": "ravdess/03-02-01-02-15",
+  "prompt": "Describe this person's appearance (hair and clothing) in one sentence.",
+  "condition": "B",
+  "text": "The person has curly brown hair and is wearing a black shirt. So, what do you think about their style?"
+ },
+ {
+  "id": "ravdess/03-02-01-02-15",
+  "prompt": "Describe this person's appearance (hair and clothing) in one sentence.",
+  "condition": "random",
+  "text": "The person has curly brown hair and is wearing a black shirt. So, what do you think about their style?"
+ },
+ {
+  "id": "ravdess/05-02-02-01-13",
+  "prompt": "Describe the speaker's tone of voice in one sentence.",
+  "condition": "intact",
+  "text": "The speaker's tone of voice is angry. Well, that's what it sounds like to me. What do you think?"
+ },
+ {
+  "id": "ravdess/05-02-02-01-13",
+  "prompt": "Describe the speaker's tone of voice in one sentence.",
+  "condition": "C",
+  "text": "The speaker's tone of voice is calm. If you have any other questions about this or something else, feel free to let me know."
+ },
+ {
+  "id": "ravdess/05-02-02-01-13",
+  "prompt": "Describe the speaker's tone of voice in one sentence.",
+  "condition": "random",
+  "text": "The speaker's tone of voice is angry. If you have any other questions about this or something else, feel free to let me know."
+ },
+ {
+  "id": "ravdess/04-02-02-01-02",
+  "prompt": "Describe the speaker's tone of voice in one sentence.",
+  "condition": "intact",
+  "text": "The speaker's tone of voice is sad. If you have any other questions about this or want to talk more about it, feel free to let me know."
+ },
+ {
+  "id": "ravdess/04-02-02-01-02",
+  "prompt": "Describe the speaker's tone of voice in one sentence.",
+  "condition": "C",
+  "text": "The speaker's tone of voice is soft and gentle. So, what do you think about the dogs sitting by the door?"
+ },
+ {
+  "id": "ravdess/04-02-02-01-02",
+  "prompt": "Describe the speaker's tone of voice in one sentence.",
+  "condition": "random",
+  "text": "The speaker's tone of voice is sad. If you have any other questions about this or want to talk more about it, feel free to let me know."
+ },
+ {
+  "id": "ravdess/05-02-02-01-13",
+  "prompt": "What words does the speaker say? Answer with the sentence only.",
+  "condition": "intact",
+  "text": "The speaker says \"Dogs are sitting by the door.\" If you have any other questions or need more help, feel free to let me know."
+ },
+ {
+  "id": "ravdess/05-02-02-01-13",
+  "prompt": "What words does the speaker say? Answer with the sentence only.",
+  "condition": "C",
+  "text": "The speaker says \"Dogs are sitting by the door.\" If you have any other questions or need more help, feel free to let me know."
+ },
+ {
+  "id": "ravdess/05-02-02-01-13",
+  "prompt": "What words does the speaker say? Answer with the sentence only.",
+  "condition": "random",
+  "text": "The speaker says \"Dogs are sitting by the door.\" If you have any other questions or need more help, feel free to let me know."
+ }
+]
