@@ -36,10 +36,10 @@
 | 位置 | 內容 |
 |---|---|
 | `adl/` | 實驗程式。先看 `tasks.py`（題目）、`attribute.py`（算歸因分數）、`select.py`（挑神經元）、`lesion.py`（關神經元）、`evaluate.py`（評測） |
-| `scripts/` | 在伺服器上啟動工作的腳本。`gpu_run.sh` 負責挑顯卡和排隊 |
+| `scripts/` | 安裝環境、下載資料和啟動各實驗的腳本 |
 | `results/runs/` | 每次評測的逐題預測（`.jsonl`）和摘要（`.summary.json`），以及各實驗的報表 |
 | `results/runs/masks/` | 每一組神經元的遮罩、隨機對照和挑選用的分數 |
-| `results/runs/t11/attr/` | 七個任務的歸因分數平均值，可用來重新挑神經元 |
+| `results/runs/t11/attr/` | 七個任務歸因分數的題目清單。分數本身從 Release 下載，見下面「重新挑神經元」 |
 | `docs/` | 測試計畫、結果報告、研究定位、結果網頁 |
 | `doc/handoff/` | 交接簡報和產生它的腳本 |
 | `doc/codex/` | T22 到 T25 的分析（AUROC、文字情緒題、E 和 D1 的挑選） |
@@ -84,12 +84,18 @@ python -m adl.t26_report results/runs/t26              # T26 的結果
 
 ## 重新挑神經元
 
-`results/runs/t11/attr/<任務>.loc/mean.npy` 存了每個任務的平均歸因分數，形狀是 (3, 3, 28, 18944)：
+挑神經元要用逐題的歸因分數。七個任務各一個檔案，共 10.5 GB，放在 GitHub Release `attr-t11`，不在 git 裡。每個檔案的形狀是（題數, 3, 28, 18944），第二維是媒體之前、媒體 token 上、媒體之後。
 
-- 第一維：全部題目、演員的前半、演員的後半。
-- 第二維：媒體之前、媒體 token 上、媒體之後。
+先下載到對應的資料夾。題目清單（`meta.json`）已經在 git 裡。
 
-`adl.select attr` 在找不到逐題的 `attr.npy` 時會改讀它。用它重建的遮罩和原本的完全相同（已驗證 4 組共 116 個檔案）。這個指令要在伺服器的環境裡跑，因為它會載入影片處理的套件，但不需要 GPU。
+```bash
+for t in face_emotion voice_emotion scene object voice_sex voice_age voice_age_answers; do
+  gh release download attr-t11 -R Akinesia112/ADL -p "$t.loc.attr.npy" \
+    -O results/runs/t11/attr/$t.loc/attr.npy
+done
+```
+
+只做 B 的話，下載 `face_emotion` 和 `voice_emotion` 兩個就夠（各 1.9 GB）。
 
 ```bash
 A=results/runs/t11/attr
@@ -98,40 +104,36 @@ python -m adl.select attr --group media --attr $A/face_emotion.loc \
   --exclude $A/voice_emotion.loc --exclude-top 0.1 --out /tmp/B_media_excl
 ```
 
-把 `--exclude-top` 改成 0.05 或 0.2，就是「換排除門檻」的實驗。A 和 C 的指令在 `scripts/run_t14.sh` 的 `masks_A` 和 `masks_C18`。
+- 這個指令不需要 GPU，但要先裝好專案的 Python 環境，因為它會載入影片處理的套件。
+- 把 `--exclude-top` 改成 0.05 或 0.2，就是「換排除門檻」的實驗。
+- A 和 C 的指令在 `scripts/run_t14.sh` 的 `masks_A` 和 `masks_C18`。
 
-平均值做不到的事：任何需要逐題數字的分析，例如換一批題目、換一種切半方式、對題目做 bootstrap。這些要用伺服器上的逐題檔案。
+## 跑評測（需要 GPU）
 
-## 在伺服器上跑評測
-
-**實驗室的規定：**
-
-- 我們所有工作加起來，同一時間最多用 50 GB 顯存，跨伺服器合計。超過會被砍掉。
-- cml30 一次只用一張卡。cml9 和 cml18 可以用兩張。
-- 跑之前先用 `nvidia-smi` 看哪張卡最空。`scripts/gpu_run.sh` 會自動做這件事，所有 GPU 工作都透過它啟動。
-
-程式和資料放在 `/tmp2/rayhuang/adl/`（本機磁碟，快）。`/project/g_robin/` 是慢的網路磁碟，只用來存放。腳本裡寫死了這個路徑，換人跑要改路徑，或用 `--root` 指定。
+環境安裝和資料下載的步驟在 `AGENTS.md` 的 Development Commands。腳本裡的路徑寫死為 `/tmp2/rayhuang/adl`，換環境要改成自己的；Python 指令可以用 `--root` 指定。
 
 ```bash
-cd /tmp2/rayhuang/adl/repo
-# 用一張卡，重跑 B 5% 在測試集的九題（目標加三組隨機）
-FAMILIES="B_media_excl:5" bash scripts/gpu_run.sh 24576 bash scripts/run_t14.sh test
+# 關掉 B 的 5%，只在影片 token 上關，測看臉情緒
+python -m adl.evaluate --root <你的資料根目錄> \
+  --tasks face_emotion --split test --where media \
+  --masks results/runs/masks/B_media_excl/target_5.npy \
+  --tag my_B_media_excl_5
 ```
 
 - 一個工作大約用 17 到 21 GB 顯存。短影片每題約 1 秒，聲音約 0.3 秒。
+- 上面的範例沒有固定每類的題數。要完整重現某個實驗（固定抽樣加三組隨機對照），用 `scripts/run_t14.sh`，各步驟的說明在檔案開頭。
 - 評測可以續跑，已經做過的題目會跳過。所以**改了設定一定要換新的 `--tag`**，不然會混到舊結果。
-- 把結果拉回本機時，**只拉新的資料夾**。`scripts/pull_results.sh` 會整包同步，曾經把已提交的結果蓋成不完整的舊版。
+- 把結果從別台機器拉回來時，**只拉新的資料夾**。`scripts/pull_results.sh` 會整包同步，曾經把已提交的結果蓋成不完整的舊版。
 
 ## 哪些東西在哪裡
 
-| 東西 | git | 伺服器 |
-|---|---|---|
-| 程式、文件、簡報 | 有 | `/tmp2/rayhuang/adl/repo`（不是 git 目錄，是複製過去的） |
-| 逐題預測和摘要 | 有 | `runs/` |
-| 遮罩和挑選用的分數 | 有 | cml30 的 `runs/masks/` |
-| 歸因分數的平均值 | 有 | cml9 的 `runs/t11/attr/*/mean.npy` |
-| 逐題的歸因分數（共 10.5 GB） | 沒有 | cml9 有全部七個任務。cml30 只有四個，缺聽聲情緒、場景、物體 |
-| 資料集、模型權重 | 沒有 | `data/`、`hf/` |
+| 東西 | 位置 |
+|---|---|
+| 程式、文件、簡報 | git |
+| 逐題預測和摘要 | git，`results/runs/` |
+| 遮罩和挑選用的分數 | git，`results/runs/masks/` |
+| 逐題的歸因分數（七個檔案，共 10.5 GB） | GitHub Release `attr-t11` |
+| 資料集、模型權重 | 不在 repo，用 `scripts/` 裡的腳本下載 |
 
 ## 還沒做、可以接手的實驗
 

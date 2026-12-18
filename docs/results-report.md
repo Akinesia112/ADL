@@ -621,7 +621,7 @@ T22 到 T25 由 Codex 做，在 `doc/codex/`，我重算核對過。T26 是我�
   - `results/runs/`：每題的預測和每個任務的摘要。
   - `results/runs/sweep_choice.json`：掃描後選出的 r\*。
   - `results/runs/test_result.json`：測試集的效應與信賴區間。
-  - `results/runs/masks/{A,B,C}/`：所有遮罩和 t 值。遮罩、分數和 t 值的 `.npy` 檔都在 git 裡。逐題的 attribution（共 10.5 GB）只在伺服器上，cml9 有全部七個任務；各任務的平均值在 `results/runs/t11/attr/`，`adl.select attr` 可以直接用它重建遮罩。`shared/` 是 T26 用的 E、D1 遮罩和各 3 個隨機遮罩。
+  - `results/runs/masks/{A,B,C}/`：所有遮罩和 t 值。遮罩、分數和 t 值的 `.npy` 檔都在 git 裡。逐題的 attribution（七個任務，共 10.5 GB）放在 GitHub Release `attr-t11`，下載方式見 README。`shared/` 是 T26 用的 E、D1 遮罩和各 3 個隨機遮罩。
 - **重算報表**：
 
 ```bash

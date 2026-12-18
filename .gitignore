@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# per-item attributions, about 1-2 GB each: download from the attr-t11 release (see README)
+results/runs/t11/attr/*/attr.npy
