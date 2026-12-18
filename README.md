@@ -1,0 +1,159 @@
+# 多模態模型的選擇性神經元損傷
+
+我們在 Qwen2.5-Omni-7B 的語言主幹（Thinker）裡關掉一小群 MLP gate 神經元，看能不能只弄壞一種能力，其他能力不受影響。靈感來自腦傷病人的選擇性缺損。
+
+全部共 28 層 × 18,944 = 530,432 個神經元。影像和聲音編碼器都沒有動。
+
+## 目前的結果
+
+找到三組神經元。它們只在模型讀圖片、影片或聲音的 token 上關掉時，只傷自己的目標能力。
+
+| 組 | 目標能力 | 關掉的數量 | 目標題的變化（測試集） | 其他八題 |
+|---|---|---|---|---|
+| A | 場景辨識 | 5%（26,522 個） | −6.4 點 [−9.4, −3.8] | 都在 ±1.5 點以內 |
+| B | 從臉讀情緒 | 5%（26,522 個） | −20.8 點 [−23.8, −18.1] | 都在 ±2.2 點以內 |
+| C | 從聲音讀情緒 | 1%（5,304 個） | −13.9 點 [−17.2, −10.6] | 都在 ±3.1 點以內 |
+
+- 變化是「比隨機關掉同樣多神經元」多出的點數，負值代表變差。
+- B 和 C 在 24 位新演員（RAVDESS）上也成立。
+- C 的 1% 是次要結果，預先登記的主要結果是 5%，沒有通過。
+- 跨臉、聲音、文字的「情緒判斷」神經元還沒找到。候選 E 的效果大多是讓模型偏向回答「中性」（T26）。
+
+**正負號要注意。** `docs/results-report.md` 和 `results/runs/*report*` 裡的 G 是正值代表變差。網頁、簡報和這份 README 把下降寫成負值。
+
+## 第一次接手，照這個順序看
+
+1. `doc/handoff/handoff.pdf`：44 頁交接簡報，講稿在 `doc/handoff/講稿.md`。
+2. `docs/site/local.html`：用瀏覽器直接開，有可播放的示範和所有結果圖表。
+3. `docs/results-report.md`：全部結果和結論。
+4. `docs/test-plan.md`：T0 到 T26 每個實驗事先寫下的預測和判準。
+5. `docs/research-positioning.md`：臨床病例、前人研究、論文定位。
+
+簡報和講稿有一處已經過時：它們說遮罩檔不在 git 裡。現在遮罩都在 `results/runs/masks/`。
+
+## 資料夾
+
+| 位置 | 內容 |
+|---|---|
+| `adl/` | 實驗程式。先看 `tasks.py`（題目）、`attribute.py`（算歸因分數）、`select.py`（挑神經元）、`lesion.py`（關神經元）、`evaluate.py`（評測） |
+| `scripts/` | 在伺服器上啟動工作的腳本。`gpu_run.sh` 負責挑顯卡和排隊 |
+| `results/runs/` | 每次評測的逐題預測（`.jsonl`）和摘要（`.summary.json`），以及各實驗的報表 |
+| `results/runs/masks/` | 每一組神經元的遮罩、隨機對照和挑選用的分數 |
+| `results/runs/t11/attr/` | 七個任務的歸因分數平均值，可用來重新挑神經元 |
+| `docs/` | 測試計畫、結果報告、研究定位、結果網頁 |
+| `doc/handoff/` | 交接簡報和產生它的腳本 |
+| `doc/codex/` | T22 到 T25 的分析（AUROC、文字情緒題、E 和 D1 的挑選） |
+| `external/VWFA-Localization/` | Git 子模組，方法的原始出處 |
+
+## 遮罩檔怎麼讀
+
+每個遮罩是 28 × 18,944 的真假值陣列，`True` 代表要關掉的神經元。
+
+```python
+import numpy as np
+mask = np.load("results/runs/masks/B_media_excl/target_5.npy")
+print(mask.shape, mask.sum())   # (28, 18944) 26522
+```
+
+| 檔名 | 意思 |
+|---|---|
+| `target_5.npy` | 目標神經元，5%。比例有 0.1、0.25、0.5、1、2、5、10 |
+| `random_5_s0.npy` | 每層數量相同的隨機對照，`s0` 到 `s2` 共三組 |
+| `score.npy`、`t.npy` | 挑選時用的分數，每個神經元一個數字 |
+| `masks.json` | 這組遮罩是怎麼產生的，以及每層挑了幾個 |
+
+通過判準的三組：
+
+- A：`results/runs/masks/A_media_spec/target_5.npy`
+- B：`results/runs/masks/B_media_excl/target_5.npy`
+- C：`results/runs/masks/C_media_excl2/target_1.npy`
+
+`results/runs/masks/shared/` 是 T26 用的 E 和 D1。
+
+## 不用 GPU 就能做的事
+
+只需要 Python 和 NumPy，從 repo 根目錄執行。
+
+```bash
+python -m adl.report results/runs/baseline            # 原模型各題的正確率
+python -m adl.t11_report results/runs test B16         # B 的測試集結果和判定
+python -m adl.t26_report results/runs/t26              # T26 的結果
+```
+
+`adl/t11_report.py` 的 `STUDIES` 表列出所有實驗代號（例如 `B16`、`C19`、`R20`）。
+
+## 重新挑神經元
+
+`results/runs/t11/attr/<任務>.loc/mean.npy` 存了每個任務的平均歸因分數，形狀是 (3, 3, 28, 18944)：
+
+- 第一維：全部題目、演員的前半、演員的後半。
+- 第二維：媒體之前、媒體 token 上、媒體之後。
+
+`adl.select attr` 在找不到逐題的 `attr.npy` 時會改讀它。用它重建的遮罩和原本的完全相同（已驗證 4 組共 116 個檔案）。這個指令要在伺服器的環境裡跑，因為它會載入影片處理的套件，但不需要 GPU。
+
+```bash
+A=results/runs/t11/attr
+# B：只看影片 token，排除對聽聲情緒最重要的前 10%
+python -m adl.select attr --group media --attr $A/face_emotion.loc \
+  --exclude $A/voice_emotion.loc --exclude-top 0.1 --out /tmp/B_media_excl
+```
+
+把 `--exclude-top` 改成 0.05 或 0.2，就是「換排除門檻」的實驗。A 和 C 的指令在 `scripts/run_t14.sh` 的 `masks_A` 和 `masks_C18`。
+
+平均值做不到的事：任何需要逐題數字的分析，例如換一批題目、換一種切半方式、對題目做 bootstrap。這些要用伺服器上的逐題檔案。
+
+## 在伺服器上跑評測
+
+**實驗室的規定：**
+
+- 我們所有工作加起來，同一時間最多用 50 GB 顯存，跨伺服器合計。超過會被砍掉。
+- cml30 一次只用一張卡。cml9 和 cml18 可以用兩張。
+- 跑之前先用 `nvidia-smi` 看哪張卡最空。`scripts/gpu_run.sh` 會自動做這件事，所有 GPU 工作都透過它啟動。
+
+程式和資料放在 `/tmp2/rayhuang/adl/`（本機磁碟，快）。`/project/g_robin/` 是慢的網路磁碟，只用來存放。腳本裡寫死了這個路徑，換人跑要改路徑，或用 `--root` 指定。
+
+```bash
+cd /tmp2/rayhuang/adl/repo
+# 用一張卡，重跑 B 5% 在測試集的九題（目標加三組隨機）
+FAMILIES="B_media_excl:5" bash scripts/gpu_run.sh 24576 bash scripts/run_t14.sh test
+```
+
+- 一個工作大約用 17 到 21 GB 顯存。短影片每題約 1 秒，聲音約 0.3 秒。
+- 評測可以續跑，已經做過的題目會跳過。所以**改了設定一定要換新的 `--tag`**，不然會混到舊結果。
+- 把結果拉回本機時，**只拉新的資料夾**。`scripts/pull_results.sh` 會整包同步，曾經把已提交的結果蓋成不完整的舊版。
+
+## 哪些東西在哪裡
+
+| 東西 | git | 伺服器 |
+|---|---|---|
+| 程式、文件、簡報 | 有 | `/tmp2/rayhuang/adl/repo`（不是 git 目錄，是複製過去的） |
+| 逐題預測和摘要 | 有 | `runs/` |
+| 遮罩和挑選用的分數 | 有 | cml30 的 `runs/masks/` |
+| 歸因分數的平均值 | 有 | cml9 的 `runs/t11/attr/*/mean.npy` |
+| 逐題的歸因分數（共 10.5 GB） | 沒有 | cml9 有全部七個任務。cml30 只有四個，缺聽聲情緒、場景、物體 |
+| 資料集、模型權重 | 沒有 | `data/`、`hf/` |
+
+## 還沒做、可以接手的實驗
+
+依對論文的重要性排序。前四項不用重新算歸因分數。
+
+| 實驗 | 回答的問題 | 需要什麼 |
+|---|---|---|
+| 排除門檻改成 5%、20% | 「10% 是不是調出來的」。目前只試過 10% | 重新挑遮罩，再跑評測 |
+| 遮罩大小掃 0.1% 到 10% | 最少要關多少、到哪裡飽和。目前只評測過 1% 和 5% | 遮罩已存好，只跑評測 |
+| 整段輸入都關掉 | 選擇性是不是只在媒體 token 上成立 | 評測時用 `--where all` |
+| 影音綜合測驗（例如 Daily-Omni） | 模型有沒有整體變笨 | 寫新的讀取程式。60 秒影片要先確認顯存 |
+| 加「近的」對照題 | 傷的是讀情緒還是讀臉、聽聲音 | 在 `adl/tasks.py` 加同一種輸入、不是滿分的題目 |
+| 用平均值取代歸零 | 歸零是否讓模型進入沒見過的狀態 | 改 `adl/lesion.py` |
+| 第二個模型 | 是不是這個模型的特例 | 最花時間，也最重要 |
+| 關掉 B 後提示「注意看眼睛和嘴巴」 | 對應病人 SM 的案例 | 只改提示詞 |
+
+## 已知的侷限
+
+- **選擇性有一部分是挑出來的。** B 排除了對聽聲重要的神經元，C 排除了四項。27 格裡扣掉目標題、原本滿分的題和被排除的題，只剩 11 格；和目標題用同一種輸入的只有 1 格（B 的看臉年齡）。
+- **只在讀媒體的 token 上關掉時成立。** 整段都關的結果還沒測。
+- **只有一個模型**，情緒資料都是演員演出的，題型都是選擇題。
+- **原模型的情緒題不強。** 看臉 37.7%，聽聲 42.3%，機率水準是 16.7%。
+- **和病人只有文字上的對照**，而且有不像的地方：關掉 B 後，開心的臉全部答錯。
+
+細節和出處都在 `docs/results-report.md` 的「限制與還沒做的事」。

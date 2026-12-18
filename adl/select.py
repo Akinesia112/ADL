@@ -7,6 +7,7 @@ conact  Zhao et al. Sec. 3.1: firing probability per label, ConAct margin to the
 attr    T11: mean attribution score from adl.attribute, top `frac` (largest predicted drop) kept.
         --group media (T14) scores by the attribution on the media tokens only.
         --exclude (T16) skips the neurons with the largest |attribution| on another task.
+means   Writes mean.npy for an attribution dir: `attr` reads it where the per-item attr.npy is absent.
 union   T20: several target masks zeroed together, as target_u with layer-matched random_u_s*.
 
 Every target mask gets layer-matched random masks (same neuron count in each layer).
@@ -133,18 +134,36 @@ def mean_attr(x, items):
     return per_group
 
 
+def attr_meta(path):
+    """meta.json of a finished attribution dir, and each item's group (its actor, or its id)."""
+    meta = json.loads((path / "meta.json").read_text())
+    assert np.load(path / "done.npy").all(), f"attribution unfinished: {path}"
+    return meta, np.array([g or i for g, i in zip(meta["actors"], meta["ids"])])
+
+
+def item_means(path, groups):
+    """Mean attribution per position group over all items and over each actor half, (3, 3, 28, 18944).
+    The per-item attr.npy is about 2 GB a task and stays on the server; a clone has mean.npy from `means`."""
+    if not (path / "attr.npy").exists():
+        return np.load(path / "mean.npy")
+    x = np.load(path / "attr.npy", mmap_mode="r")
+    in_half = np.isin(groups, list(half_of(groups)))
+    return np.stack([mean_attr(x, np.flatnonzero(h)) for h in (np.ones_like(in_half), in_half, ~in_half)])
+
+
 def attr_scores(path, group=None):
     """Mean attribution over all items and over each actor half, plus the per-position means.
     The score is the sum over position groups, or one group's (pre, media, post) if `group` is set."""
-    meta = json.loads((path / "meta.json").read_text())
-    assert np.load(path / "done.npy").all(), f"attribution unfinished: {path}"
-    x = np.load(path / "attr.npy", mmap_mode="r")
-    groups = np.array([g or i for g, i in zip(meta["actors"], meta["ids"])])
+    meta, groups = attr_meta(path)
     pick = (lambda pg: pg.sum(0)) if group is None else (lambda pg: pg[meta["groups"].index(group)])
-    per_group = mean_attr(x, np.arange(len(groups)))
-    in_half = np.isin(groups, list(half_of(groups)))
-    halves = [pick(mean_attr(x, np.flatnonzero(h))) for h in (in_half, ~in_half)]
-    return pick(per_group), halves, per_group, meta, groups
+    per_group, half1, half2 = item_means(path, groups)
+    return pick(per_group), [pick(half1), pick(half2)], per_group, meta, groups
+
+
+def means_main(a):
+    path = Path(a.attr)
+    assert (path / "attr.npy").exists(), f"no per-item attribution in {path}"
+    np.save(path / "mean.npy", item_means(path, attr_meta(path)[1]))
 
 
 def attr_main(a):
@@ -242,12 +261,14 @@ def main():
     t.add_argument("--exclude-top", type=float, default=0.1, help="the fraction --exclude drops (T16)")
     t.add_argument("--seeds", type=int, default=3)
     t.add_argument("--out", required=True)
+    m = sub.add_parser("means")
+    m.add_argument("--attr", required=True, help="attribution dir; writes mean.npy next to attr.npy")
     u = sub.add_parser("union")
     u.add_argument("--masks", nargs="+", required=True, help="target .npy masks to zero together")
     u.add_argument("--seeds", type=int, default=3)
     u.add_argument("--out", required=True)
     a = ap.parse_args()
-    {"welch": welch_main, "conact": conact_main, "attr": attr_main, "union": union_main}[a.cmd](a)
+    {"welch": welch_main, "conact": conact_main, "attr": attr_main, "means": means_main, "union": union_main}[a.cmd](a)
 
 
 if __name__ == "__main__":
