@@ -16,7 +16,9 @@ import numpy as np
 import soundfile as sf
 from PIL import Image
 
-DATA = Path("/tmp2/rayhuang/adl/data")
+from .root import data_root
+
+DATA = data_root() / "data"
 W = 800  # picture width
 
 

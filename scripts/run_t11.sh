@@ -12,10 +12,11 @@
 #   last_desc_A  A_last_desc: Welch t on the last prompt token, describe_scene vs describe_object (CPU only)
 # Masks go to runs/masks/<name>/; masks.json is written last. Every step is rerun-safe.
 set -euo pipefail
-cd /tmp2/rayhuang/adl/repo
-export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1
-PY=/tmp2/rayhuang/adl/venv/bin/python
-R=/tmp2/rayhuang/adl/runs
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
+cd "$(dirname "$0")/.."
+export HF_HOME=$ADL_ROOT/hf HF_HUB_OFFLINE=1
+PY=$ADL_ROOT/venv/bin/python
+R=$ADL_ROOT/runs
 case $1 in
   attr_face)
     "$PY" -m adl.attribute --task face_emotion --split loc --per-class 50 --tag t11

@@ -3,10 +3,11 @@
 # then Welch-t masks for A (scenes vs objects), B (emotional vs neutral faces) and
 # C (emotional vs neutral voices). Every step is rerun-safe.
 set -euo pipefail
-cd /tmp2/rayhuang/adl/repo
-export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1
-PY=/tmp2/rayhuang/adl/venv/bin/python
-R=/tmp2/rayhuang/adl/runs
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
+cd "$(dirname "$0")/.."
+export HF_HOME=$ADL_ROOT/hf HF_HUB_OFFLINE=1
+PY=$ADL_ROOT/venv/bin/python
+R=$ADL_ROOT/runs
 ACTS=$R/loc/acts
 
 "$PY" -m adl.capture --task describe_scene --split loc --tag loc

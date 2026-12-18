@@ -20,9 +20,10 @@ from . import omni
 from .answer import AnswerScore
 from .evaluate import manifest_rows
 from .lesion import GateHooks, media_spans
+from .root import data_root
 from .tasks import TASKS, option_order, prompt
 
-ROOT = Path("/tmp2/rayhuang/adl")
+ROOT = data_root()
 
 
 class OldHooks(GateHooks):

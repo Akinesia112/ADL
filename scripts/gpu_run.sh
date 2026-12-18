@@ -4,12 +4,12 @@
 # command pinned to the least-busy such card, with ADL_MEM_BUDGET_MB set so PyTorch caps itself.
 # Exit code 75 from the command (CUDA OOM because another user filled the card) puts the job
 # back in the queue; the Python jobs resume where they stopped.
-# A lock file makes our own GPU jobs run one at a time, so our total VRAM stays within one budget
-# (lab rule: at most 50 GB across all servers).
+# A lock file makes these GPU jobs run one at a time, so their total VRAM stays within one budget.
 set -uo pipefail
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
 NEED=$1
 shift
-LOCK=${ADL_LOCK:-/tmp2/rayhuang/adl/gpu.lock}
+LOCK=${ADL_LOCK:-$ADL_ROOT/gpu.lock}
 log() { echo "$(date '+%F %T') $*"; }
 
 pick() {  # prints "index uuid free_mib util" of the least-busy card with NEED free, or nothing

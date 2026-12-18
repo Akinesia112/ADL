@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # T8: test split. Usage: run_test.sh face|rest [X:size ...]
-#   face = video tasks (needs ~19.4 GB, cml30); rest = image and audio tasks (fits 18.5 GB, cml9).
+#   face = video tasks (needs ~19.4 GB); rest = image and audio tasks (fits 18.5 GB).
 #   No X:size arguments: the intact model. With e.g. A:1 B:0.5 C:2: each ability's target mask
 #   and its 3 layer-matched random masks at that size. Rerun-safe.
 set -euo pipefail
-cd /tmp2/rayhuang/adl/repo
-export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1
-PY=/tmp2/rayhuang/adl/venv/bin/python
-R=/tmp2/rayhuang/adl/runs
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
+cd "$(dirname "$0")/.."
+export HF_HOME=$ADL_ROOT/hf HF_HUB_OFFLINE=1
+PY=$ADL_ROOT/venv/bin/python
+R=$ADL_ROOT/runs
 # Emotion tasks keep 100 items per class (own and B<->C cells). The others were cut after the first
 # mask showed 17-25 min per mask; smaller per-class samples are prefixes of the larger ones, so
 # finished items are reused and the baseline is matched item by item.

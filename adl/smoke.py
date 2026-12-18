@@ -11,9 +11,10 @@ import torch
 
 from . import omni
 from .lesion import GateHooks, empty_mask
+from .root import data_root
 from .tasks import TASKS, option_order, prompt
 
-ROOT = Path("/tmp2/rayhuang/adl")
+ROOT = data_root()
 
 
 def first(manifest, split="val"):

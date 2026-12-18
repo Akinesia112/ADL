@@ -20,6 +20,7 @@ from . import omni
 from .answer import AnswerScore
 from .evaluate import load_rows, manifest_rows
 from .lesion import media_spans
+from .root import data_root
 from .tasks import TASKS, option_order, prompt
 
 GROUPS = ("pre", "media", "post")
@@ -51,10 +52,11 @@ def main():
     ap.add_argument("--split", default="loc")
     ap.add_argument("--per-class", type=int, default=50)
     ap.add_argument("--tag", default="t11")
-    ap.add_argument("--root", default="/tmp2/rayhuang/adl")
+    ap.add_argument("--root", help="data root (default: $ADL_ROOT)")
     ap.add_argument("--metric", choices=("correct", "answers"), default="correct",
                     help="correct: log P(right index); answers: log odds of answering with an index at all, T18")
     a = ap.parse_args()
+    a.root = a.root or data_root()
 
     task = TASKS[a.task]
     all_rows = manifest_rows(a.root, task)

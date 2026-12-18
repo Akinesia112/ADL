@@ -110,11 +110,12 @@ python -m adl.select attr --group media --attr $A/face_emotion.loc \
 
 ## 跑評測（需要 GPU）
 
-環境安裝和資料下載的步驟在 `AGENTS.md` 的 Development Commands。腳本開頭寫死了資料根目錄，換環境要改成自己的；Python 指令可以用 `--root` 指定。
+先設定資料根目錄。所有腳本和 Python 指令都讀 `ADL_ROOT` 這個環境變數，它底下放 `data/`、`runs/`、`hf/` 和 `venv/`。沒設定時會直接停下來並提示。環境安裝和資料下載的步驟在 `AGENTS.md` 的 Development Commands。
 
 ```bash
+export ADL_ROOT=<你的資料根目錄>
 # 關掉 B 的 5%，只在影片 token 上關，測看臉情緒
-python -m adl.evaluate --root <你的資料根目錄> \
+python -m adl.evaluate \
   --tasks face_emotion --split test --where media \
   --masks results/runs/masks/B_media_excl/target_5.npy \
   --tag my_B_media_excl_5

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: pin_run.sh GPU_UUID NEED_MIB command [args...]
-# Like gpu_run.sh, but always on the one card GPU_UUID, with no lock. Two of our queues can then
-# share one cml30 card (lab rule: one cml30 card at a time) without either moving to a second card
+# Like gpu_run.sh, but always on the one card GPU_UUID, with no lock. Two queues can then
+# share one card without either moving to a second card
 # after a CUDA OOM: exit code 75 waits and retries on the same card.
 set -uo pipefail
 UUID=$1 NEED=$2

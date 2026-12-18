@@ -6,10 +6,11 @@
 # Zenodo answers 403 to curl's default User-Agent, so a browser one is sent.
 # Rerun-safe: finished downloads are skipped. Logs "RAVDESS_OK ..." at the end.
 set -euo pipefail
-cd /tmp2/rayhuang/adl/repo
-D=/tmp2/rayhuang/adl/data/ravdess
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
+cd "$(dirname "$0")/.."
+D=$ADL_ROOT/data/ravdess
 A=Audio_Speech_Actors_01-24.zip
-PY=/tmp2/rayhuang/adl/venv/bin/python
+PY=$ADL_ROOT/venv/bin/python
 mkdir -p "$D/raw" "$D/audio"
 [ -s "$D/raw/$A" ] || { curl -fSL -C - -A "Mozilla/5.0 (X11; Linux x86_64)" --retry 5 --retry-delay 10 \
   -o "$D/raw/$A.part" "https://zenodo.org/api/records/1188976/files/$A/content" && mv "$D/raw/$A.part" "$D/raw/$A"; }

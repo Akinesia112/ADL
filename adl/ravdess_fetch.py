@@ -4,7 +4,7 @@ Each Video_Speech_Actor_XX.zip (~520 MB) holds the audio-video (01) and video-on
 emotions. T20 needs the video-only takes of six emotions, 44 of 120 per actor. One request reads a zip's
 central directory and one more reads each take. Takes are checked against the zip's CRC and written
 atomically, so a rerun fetches only what is missing.
-    python -m adl.ravdess_fetch --root /tmp2/rayhuang/adl/data/ravdess
+    python -m adl.ravdess_fetch --root $ADL_ROOT/data/ravdess
 """
 import argparse
 import http.client

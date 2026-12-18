@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Copy predictions, summaries, manifest stats and logs from the lab server into results/.
-# Raw activation and attribution dumps (runs/*/acts/, runs/*/attr/) stay on the server.
+# Usage: HOST=<machine> ADL_ROOT=<its data root> pull_results.sh PREFIX...
+# Copies runs/PREFIX* (predictions, summaries, reports) from that machine into results/runs/.
+# Only the named prefixes are copied: a full sync once replaced committed results with stale partial
+# copies. Raw activation and attribution dumps (acts/, attr/) are skipped.
 set -euo pipefail
-HOST=${HOST:-cml30}
-SRC=/tmp2/rayhuang/adl
-DST=$(cd "$(dirname "$0")/.." && pwd)/results
-mkdir -p "$DST"
-rsync -a --exclude 'acts/' --exclude 'attr/' "$HOST:$SRC/runs/" "$DST/runs/"
-rsync -a "$HOST:$SRC/data/manifests/stats.json" "$DST/manifest_stats.json"
-rsync -a "$HOST:$SRC/logs/" "$DST/logs/$HOST/"
-echo "pulled into $DST"
+: "${HOST:?set HOST to the machine that holds the runs}"
+: "${ADL_ROOT:?set ADL_ROOT to the data root on that machine}"
+[ $# -gt 0 ] || { echo "usage: HOST=... ADL_ROOT=... $0 PREFIX..." >&2; exit 2; }
+DST=$(cd "$(dirname "$0")/.." && pwd)/results/runs
+for p in "$@"; do
+  rsync -a --exclude 'acts/' --exclude 'attr/' "$HOST:$ADL_ROOT/runs/$p*" "$DST/"
+done
+echo "pulled $* into $DST"

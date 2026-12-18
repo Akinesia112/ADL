@@ -2,10 +2,11 @@
 # T4 pipeline check after Zhao et al.: ConAct emotion neurons for voice_emotion, top 0.5%, zeroed,
 # each compared with a layer-matched random mask of the same size. Every step is rerun-safe.
 set -euo pipefail
-cd /tmp2/rayhuang/adl/repo
-export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1
-PY=/tmp2/rayhuang/adl/venv/bin/python
-R=/tmp2/rayhuang/adl/runs
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
+cd "$(dirname "$0")/.."
+export HF_HOME=$ADL_ROOT/hf HF_HUB_OFFLINE=1
+PY=$ADL_ROOT/venv/bin/python
+R=$ADL_ROOT/runs
 
 # 1. Which loc items the intact model answers correctly (Zhao logs correct items only).
 "$PY" -m adl.evaluate --tasks voice_emotion --split loc --per-class 300 --tag baseline

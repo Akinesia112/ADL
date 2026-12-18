@@ -21,10 +21,11 @@
 #   test_fresh  T19: the same on test items no T18 test run used, with the intact model on those items
 # Every step is rerun-safe: finished items are skipped.
 set -euo pipefail
-cd /tmp2/rayhuang/adl/repo
-export HF_HOME=/tmp2/rayhuang/adl/hf HF_HUB_OFFLINE=1
-PY=/tmp2/rayhuang/adl/venv/bin/python
-R=/tmp2/rayhuang/adl/runs
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
+cd "$(dirname "$0")/.."
+export HF_HOME=$ADL_ROOT/hf HF_HUB_OFFLINE=1
+PY=$ADL_ROOT/venv/bin/python
+R=$ADL_ROOT/runs
 stems() { for r in "$@"; do echo -n "target_$r random_${r}_s0 random_${r}_s1 random_${r}_s2 "; done; }
 V="face_emotion voice_emotion scene" P="50 50 10"
 case $1 in

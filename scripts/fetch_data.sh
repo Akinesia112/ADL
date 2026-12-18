@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Download CREMA-D (audio, video, metadata) and Places365 val_256 on a lab server.
+# Download CREMA-D (audio, video, metadata) and Places365 val_256 into $ADL_ROOT/data.
 # Idempotent: finished files are skipped, partial downloads are redone.
 set -euo pipefail
+: "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
 
-DATA=${DATA:-/tmp2/rayhuang/adl/data}
+DATA=${DATA:-$ADL_ROOT/data}
 RAW=https://raw.githubusercontent.com/CheyneyComputerScience/CREMA-D/master
 MEDIA=https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master
 PLACES=http://data.csail.mit.edu/places/places365

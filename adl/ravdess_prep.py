@@ -1,7 +1,7 @@
 """T20: RAVDESS video-only takes -> 480x360, center-cropped to 4:3, the size of CREMA-D's clips.
 
 RAVDESS is 1280x720; the crop keeps the actor's head and shoulders and drops the white margins.
-    python -m adl.ravdess_prep --root /tmp2/rayhuang/adl/data/ravdess
+    python -m adl.ravdess_prep --root $ADL_ROOT/data/ravdess
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor

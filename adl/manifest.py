@@ -15,6 +15,8 @@ from pathlib import Path
 import av
 import soundfile as sf
 
+from .root import data_root
+
 MAX_AV_GAP_SEC = 1.0
 # RAVDESS emotion codes for the six CREMA-D emotions; calm (02) and surprised (08) have no CREMA-D option.
 RAV_EMOTIONS = {"01": "NEU", "03": "HAP", "04": "SAD", "05": "ANG", "06": "FEA", "07": "DIS"}
@@ -141,10 +143,10 @@ def ravdess(root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="/tmp2/rayhuang/adl/data")
+    ap.add_argument("--data", help="default: $ADL_ROOT/data")
     ap.add_argument("--only", nargs="+", help="build only these manifests (others are left as they are)")
     a = ap.parse_args()
-    data = Path(a.data)
+    data = Path(a.data) if a.data else data_root() / "data"
     out = data / "manifests"
     out.mkdir(exist_ok=True)
     builders = {"cremad": lambda: cremad(data / "cremad"), "places": lambda: places(data / "places365"),

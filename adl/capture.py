@@ -19,6 +19,7 @@ import torch
 
 from . import omni
 from .evaluate import load_rows, manifest_rows
+from .root import data_root
 from .tasks import TASKS, option_order, prompt
 
 STATS = {"mean": np.float16, "last": np.float16, "modal": np.float16, "pos": np.uint16}
@@ -68,8 +69,9 @@ def main():
     ap.add_argument("--per-class", type=int, default=0)
     ap.add_argument("--correct-from", help="predictions .jsonl; keep only items answered correctly")
     ap.add_argument("--tag", default="acts")
-    ap.add_argument("--root", default="/tmp2/rayhuang/adl")
+    ap.add_argument("--root", help="data root (default: $ADL_ROOT)")
     a = ap.parse_args()
+    a.root = a.root or data_root()
 
     task = TASKS[a.task]
     all_rows = manifest_rows(a.root, task)

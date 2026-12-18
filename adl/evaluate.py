@@ -21,6 +21,7 @@ from scipy.stats import binomtest
 from . import omni
 from .answer import AnswerScore
 from .lesion import WHERE, GateHooks
+from .root import data_root
 from .tasks import TASKS, option_order, parse, prompt
 
 
@@ -113,8 +114,9 @@ def main():
     ap.add_argument("--masks", nargs="*", default=[], help=".npy bool arrays (28, 18944); none = intact model")
     ap.add_argument("--where", default="all", choices=WHERE, help="token positions the masks are zeroed at")
     ap.add_argument("--tag", default="baseline")
-    ap.add_argument("--root", default="/tmp2/rayhuang/adl")
+    ap.add_argument("--root", help="data root (default: $ADL_ROOT)")
     a = ap.parse_args()
+    a.root = a.root or data_root()
     per_class = a.per_class * len(a.tasks) if len(a.per_class) == 1 else a.per_class
     skip = a.skip_per_class * len(a.tasks) if len(a.skip_per_class) == 1 else a.skip_per_class
     assert len(per_class) == len(skip) == len(a.tasks)

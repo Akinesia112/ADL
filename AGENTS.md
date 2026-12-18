@@ -14,13 +14,14 @@ This project studies how ablating MLP gate neurons in the Qwen2.5-Omni-7B Thinke
 
 Run commands from the repository root. There is no build step. With NumPy installed, run `python -m adl.report results/runs/baseline` locally to print a Markdown table from saved predictions.
 
-The scripts hardcode a data root near the top of each file, with the checkout, data, weights, and runs under it. Change it to your own before running; the Python commands also take `--root`. Run these commands in order on a machine with a GPU, where `$ROOT` is your data root.
+Set `ADL_ROOT` to your data root: it holds `data/`, `runs/`, `hf/`, and `venv/`. Every script and Python command reads it and stops with a message if it is unset; the Python commands also take `--root`. Run these commands in order on a machine with a GPU.
 
 ```bash
+export ADL_ROOT=/path/to/your/data/root
 bash scripts/server_setup.sh  # Install Python 3.10 dependencies and download the model
 bash scripts/fetch_data.sh    # Fetch CREMA-D, Places365, and Caltech101
-export HF_HOME=$ROOT/hf
-source $ROOT/venv/bin/activate
+export HF_HOME=$ADL_ROOT/hf
+source $ADL_ROOT/venv/bin/activate
 python -m adl.manifest        # Build JSONL manifests with fixed splits
 bash scripts/gpu_run.sh 24576 python -m adl.smoke
 ```
@@ -31,7 +32,7 @@ Use four-space Python indentation, `snake_case` for modules and functions, `Pasc
 
 ## Testing and Reproducibility
 
-Checks live in `adl/` and follow experiment IDs such as T0 and T1. There is no configured unit-test framework or coverage threshold. Verify that `$ROOT/runs/smoke.json` reports `"pass": true` after testing image, audio, video, and hook behavior.
+Checks live in `adl/` and follow experiment IDs such as T0 and T1. There is no configured unit-test framework or coverage threshold. Verify that `$ADL_ROOT/runs/smoke.json` reports `"pass": true` after testing image, audio, video, and hook behavior.
 
 Keep CREMA-D actors disjoint across `loc`, `val`, and `test`. Use a fresh `--tag` when changing evaluation settings because reruns skip existing prediction IDs.
 

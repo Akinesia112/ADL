@@ -7,7 +7,7 @@ token counts per group, then compares the original t-map with three length-robus
     resid   Welch t on "mean" after regressing out the token count (pooled over both groups)
     length  correlation of "mean" with the token count inside the control group only
 and writes the modal and resid masks (plus layer-matched random masks) next to the originals:
-    python -m adl.confound --runs /tmp2/rayhuang/adl/runs
+    python -m adl.confound --runs $ADL_ROOT/runs
 """
 import argparse
 import json
@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .omni import N_GATE, N_LAYERS
+from .root import data_root
 from .select import FRACS, jaccard, layer_matched_random, load_group, top_fraction, welch_t
 
 CONTRASTS = {
@@ -59,10 +60,10 @@ def length_corr(y, yi, ny):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default="/tmp2/rayhuang/adl/runs")
+    ap.add_argument("--runs", help="default: $ADL_ROOT/runs")
     ap.add_argument("--only", nargs="*", default=list(CONTRASTS))
     a = ap.parse_args()
-    runs = Path(a.runs)
+    runs = Path(a.runs) if a.runs else data_root() / "runs"
     acts = runs / "loc/acts"
     report = {}
     for name in a.only:
