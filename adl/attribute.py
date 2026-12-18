@@ -19,7 +19,7 @@ import torch
 from . import omni
 from .answer import AnswerScore
 from .evaluate import load_rows, manifest_rows
-from .lesion import media_span
+from .lesion import media_spans
 from .tasks import TASKS, option_order, prompt
 
 GROUPS = ("pre", "media", "post")
@@ -85,8 +85,8 @@ def main():
         if done[i]:
             continue
         order = option_order(task, r["id"], options)
-        batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
-        lo, hi = media_span(thinker, batch["input_ids"])
+        batch = omni.encode(thinker, processor, task.media, task.path(r), prompt(task, r, options, order))
+        (lo, hi), = media_spans(thinker, batch["input_ids"])  # one media item
         m = (score(thinker, batch, order.index(r["labels"][task.label]) + 1) if a.metric == "correct"
              else score.answers(thinker, batch))
         m.backward()

@@ -2,6 +2,8 @@
 
 CREMA-D is split by actor, within each sex, 50/25/25 into loc/val/test.
 Places365 uses 20 pilot classes drawn with a fixed seed. Each class's 100 val images split 50/25/25.
+RAVDESS (T20) is a confirmation set of 24 new actors: every row is "test".
+    python -m adl.manifest [--only ravdess]
 """
 import argparse
 import csv
@@ -14,6 +16,9 @@ import av
 import soundfile as sf
 
 MAX_AV_GAP_SEC = 1.0
+# RAVDESS emotion codes for the six CREMA-D emotions; calm (02) and surprised (08) have no CREMA-D option.
+RAV_EMOTIONS = {"01": "NEU", "03": "HAP", "04": "SAD", "05": "ANG", "06": "FEA", "07": "DIS"}
+RAV_STATEMENTS = {"01": "KTD", "02": "DSD"}
 
 
 def assign(items, seed):
@@ -113,22 +118,48 @@ def caltech(root, per_class=80):
                   "images": dict(Counter(r["split"] for r in rows))}
 
 
+def ravdess(root):
+    """RAVDESS speech takes of the six emotions: the audio-only file for voice tasks and the video-only
+    file, cropped by adl.ravdess_prep, for face tasks. Odd actor numbers are male."""
+    rows, missing = [], []
+    for wav in sorted((root / "audio").glob("Actor_*/03-01-*.wav")):
+        _, _, emo, level, stmt, rep, actor = wav.stem.split("-")
+        if emo not in RAV_EMOTIONS:
+            continue
+        face = root / "face" / f"02-01-{emo}-{level}-{stmt}-{rep}-{actor}.mp4"
+        if not face.exists():
+            missing.append(face.name)
+            continue
+        rows.append({"id": f"ravdess/{emo}-{level}-{stmt}-{rep}-{actor}", "split": "test", "actor": f"rav{actor}",
+                     "audio": str(wav), "video": str(face),
+                     "labels": {"emotion": RAV_EMOTIONS[emo], "sex": "Male" if int(actor) % 2 else "Female",
+                                "sentence": RAV_STATEMENTS[stmt],
+                                "intensity": "none" if emo == "01" else {"01": "normal", "02": "strong"}[level]}})
+    return rows, {"missing_faces": missing, "actors": len({r["actor"] for r in rows}), "clips": len(rows),
+                  "emotion": dict(Counter(r["labels"]["emotion"] for r in rows))}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="/tmp2/rayhuang/adl/data")
+    ap.add_argument("--only", nargs="+", help="build only these manifests (others are left as they are)")
     a = ap.parse_args()
     data = Path(a.data)
     out = data / "manifests"
     out.mkdir(exist_ok=True)
-    stats = {}
-    for name, (rows, info) in {"cremad": cremad(data / "cremad"), "places": places(data / "places365"),
-                               "objects": caltech(data / "caltech101")}.items():
+    builders = {"cremad": lambda: cremad(data / "cremad"), "places": lambda: places(data / "places365"),
+                "objects": lambda: caltech(data / "caltech101"), "ravdess": lambda: ravdess(data / "ravdess")}
+    names = a.only or ["cremad", "places", "objects"]
+    stats_path = out / "stats.json"
+    stats = json.loads(stats_path.read_text()) if a.only and stats_path.exists() else {}
+    for name in names:
+        rows, info = builders[name]()
         tmp = out / f"{name}.jsonl.part"
         tmp.write_text("".join(json.dumps(r) + "\n" for r in rows))
         tmp.rename(out / f"{name}.jsonl")
         stats[name] = info
-    (out / "stats.json").write_text(json.dumps(stats, indent=1))
-    print(json.dumps(stats, indent=1))
+    stats_path.write_text(json.dumps(stats, indent=1))
+    print(json.dumps({n: stats[n] for n in names}, indent=1))
 
 
 if __name__ == "__main__":

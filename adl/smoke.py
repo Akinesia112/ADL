@@ -25,7 +25,7 @@ def run(thinker, processor, task_name, rows, row):
     task = TASKS[task_name]
     options = task.options(rows)
     order = option_order(task, row["id"], options)
-    batch = omni.encode(thinker, processor, task.media, row[task.media], prompt(task, row, options, order))
+    batch = omni.encode(thinker, processor, task.media, task.path(row), prompt(task, row, options, order))
     return batch, omni.generate(thinker, processor, batch)
 
 

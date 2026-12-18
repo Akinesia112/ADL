@@ -1,0 +1,22 @@
+{
+ "n": 200,
+ "accuracy": 0.625,
+ "balanced_accuracy": 0.625,
+ "per_class": {
+  "normal": 0.63,
+  "strong": 0.62
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 0.00024971324320887615,
+ "sec_per_item": 1.0550383889675141,
+ "peak_mem_gb": 20.51,
+ "logit_accuracy": 0.625,
+ "task": "rav_face_intensity",
+ "split": "test",
+ "tag": "t20_rav_baseline",
+ "mask": null,
+ "where": null,
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

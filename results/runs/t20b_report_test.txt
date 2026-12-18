@@ -1,0 +1,171 @@
+== 1. masks
+
+== 2. G on test: target drop - mean random drop, points [unit CI] [unit+seed CI] seeds
+  B_media_excl@media  5% rav_face_emotion n=576 G +36.5 [+32.2, +40.5] [+31.8, +40.7] seeds +36.8/+35.2/+37.3
+  B_media_excl@media  5% rav_voice_emotion n=576 G  +3.0 [ +1.1,  +4.9] [ -0.3,  +6.8] seeds +0.7/+1.6/+6.6
+  B_media_excl@media  5% rav_face_sex   n=150 G  -0.9 [ -2.9,  +0.0] [ -3.0,  +0.0] seeds -0.7/-1.3/-0.7
+  B_media_excl@media  5% rav_voice_sex  n=150 G  -4.0 [ -6.7,  -1.3] [ -7.4,  -0.5] seeds -1.3/-5.3/-5.3
+  B_media_excl@media  5% rav_voice_sentence n=150 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  B_media_excl@media  5% rav_face_intensity n=200 G +14.7 [ +4.9, +23.9] [ +4.9, +24.5] seeds +14.5/+15.0/+14.5
+  B_media_excl@media  5% rav_voice_intensity n=200 G  +4.0 [ +0.2,  +7.7] [ -0.4,  +8.4] seeds +3.5/+2.5/+6.0
+  C_media_excl2@media  1% rav_face_emotion n=576 G  -0.3 [ -1.1,  +0.4] [ -1.3,  +0.5] seeds -0.5/-0.2/-0.3
+  C_media_excl2@media  1% rav_voice_emotion n=576 G +12.8 [+10.8, +14.9] [+10.3, +15.3] seeds +13.9/+12.8/+11.8
+  C_media_excl2@media  1% rav_face_sex   n=150 G  +0.2 [ +0.0,  +0.7] [ +0.0,  +1.2] seeds +0.7/+0.0/+0.0
+  C_media_excl2@media  1% rav_voice_sex  n=150 G  +0.7 [ +0.0,  +1.8] [ -0.7,  +2.5] seeds +0.0/+0.0/+2.0
+  C_media_excl2@media  1% rav_voice_sentence n=150 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  C_media_excl2@media  1% rav_face_intensity n=200 G  +1.5 [ -1.3,  +4.6] [ -2.0,  +5.6] seeds -1.0/+3.0/+2.5
+  C_media_excl2@media  1% rav_voice_intensity n=200 G +10.7 [ +4.3, +16.7] [ +4.0, +17.0] seeds +12.0/+9.5/+10.5
+  BC_media@media  u% rav_face_emotion n=576 G +36.3 [+31.6, +40.3] [+31.3, +40.5] seeds +37.0/+34.7/+37.2
+  BC_media@media  u% rav_voice_emotion n=576 G +15.9 [+13.7, +17.8] [+12.6, +19.2] seeds +17.9/+16.8/+13.0
+  BC_media@media  u% rav_face_sex   n=150 G  -0.2 [ -0.7,  +0.0] [ -1.2,  +0.0] seeds +0.0/+0.0/-0.7
+  BC_media@media  u% rav_voice_sex  n=150 G  +0.2 [ -2.6,  +3.1] [ -4.3,  +5.4] seeds +3.3/+1.3/-4.0
+  BC_media@media  u% rav_voice_sentence n=150 G  +0.0 [ +0.0,  +0.0] [ +0.0,  +0.0] seeds +0.0/+0.0/+0.0
+  BC_media@media  u% rav_face_intensity n=200 G +12.3 [ +3.2, +21.2] [ +2.9, +22.1] seeds +14.5/+8.5/+14.0
+  BC_media@media  u% rav_voice_intensity n=200 G +17.2 [+11.3, +22.8] [+10.5, +23.2] seeds +17.5/+16.0/+18.0
+
+== 3. G_AUROC on test (tasks with option logits)
+  -- B_media_excl@media 5% rav_face_emotion
+rav_face_emotion.test: 576 items, 576 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  t20_rav_baseline: macro AUROC 0.8552  mean log p(correct) -1.302
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop +16.64 pts [+14.40, +18.94]  logp drop +3.355
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop +0.45 pts [+0.18, +0.72]  logp drop +0.013
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: +16.18 pts [+13.95, +18.48]
+  -- B_media_excl@media 5% rav_voice_emotion
+rav_voice_emotion.test: 576 items, 576 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  t20_rav_baseline: macro AUROC 0.7753  mean log p(correct) -1.619
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop -1.09 pts [-1.77, -0.43]  logp drop +0.029
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop -0.42 pts [-0.83, -0.00]  logp drop -0.021
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: -0.67 pts [-1.39, -0.01]
+  -- B_media_excl@media 5% rav_face_sex
+rav_face_sex.test: 150 items, 150 units, labels ['Female', 'Male']
+  t20_rav_baseline: macro AUROC 1.0000  mean log p(correct) -0.038
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.015
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.007
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: +0.00 pts [+0.00, +0.00]
+  -- B_media_excl@media 5% rav_voice_sex
+rav_voice_sex.test: 150 items, 150 units, labels ['Female', 'Male']
+  t20_rav_baseline: macro AUROC 0.9810  mean log p(correct) -0.369
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop -0.76 pts [-1.72, -0.11]  logp drop -0.005
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop -0.40 pts [-1.01, +0.02]  logp drop +0.002
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: -0.36 pts [-0.92, +0.05]
+  -- B_media_excl@media 5% rav_voice_sentence
+rav_voice_sentence.test: 150 items, 150 units, labels ['DSD', 'KTD']
+  t20_rav_baseline: macro AUROC 1.0000  mean log p(correct) -0.002
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: +0.00 pts [+0.00, +0.00]
+  -- B_media_excl@media 5% rav_face_intensity
+rav_face_intensity.test: 200 items, 200 units, labels ['normal', 'strong']
+  t20_rav_baseline: macro AUROC 0.6543  mean log p(correct) -0.715
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop +19.97 pts [+11.29, +28.41]  logp drop +1.104
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop -0.60 pts [-1.58, +0.39]  logp drop -0.010
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: +20.58 pts [+11.93, +29.28]
+  -- B_media_excl@media 5% rav_voice_intensity
+rav_voice_intensity.test: 200 items, 200 units, labels ['normal', 'strong']
+  t20_rav_baseline: macro AUROC 0.8467  mean log p(correct) -0.522
+  t20_rav_media_B_media_excl_target_5 (n=1): AUROC drop +1.79 pts [+0.29, +3.27]  logp drop +0.030
+  t20_rav_media_B_media_excl_random_5_s* (n=3): AUROC drop -1.14 pts [-2.44, +0.02]  logp drop -0.008
+  G_AUROC t20_rav_media_B_media_excl_target_5 - t20_rav_media_B_media_excl_random_5_s*: +2.92 pts [+1.21, +4.79]
+  -- C_media_excl2@media 1% rav_face_emotion
+rav_face_emotion.test: 576 items, 576 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  t20_rav_baseline: macro AUROC 0.8552  mean log p(correct) -1.302
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop -0.02 pts [-0.16, +0.11]  logp drop +0.007
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.06 pts [-0.06, +0.18]  logp drop -0.003
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: -0.08 pts [-0.22, +0.06]
+  -- C_media_excl2@media 1% rav_voice_emotion
+rav_voice_emotion.test: 576 items, 576 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  t20_rav_baseline: macro AUROC 0.7753  mean log p(correct) -1.619
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop +6.02 pts [+4.94, +7.15]  logp drop +0.488
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.35 pts [+0.15, +0.54]  logp drop +0.010
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: +5.67 pts [+4.60, +6.79]
+  -- C_media_excl2@media 1% rav_face_sex
+rav_face_sex.test: 150 items, 150 units, labels ['Female', 'Male']
+  t20_rav_baseline: macro AUROC 1.0000  mean log p(correct) -0.038
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.001
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.001
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: +0.00 pts [+0.00, +0.00]
+  -- C_media_excl2@media 1% rav_voice_sex
+rav_voice_sex.test: 150 items, 150 units, labels ['Female', 'Male']
+  t20_rav_baseline: macro AUROC 0.9810  mean log p(correct) -0.369
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop +0.40 pts [-0.03, +0.95]  logp drop +0.019
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.02 pts [-0.31, +0.34]  logp drop +0.006
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: +0.38 pts [+0.04, +0.85]
+  -- C_media_excl2@media 1% rav_voice_sentence
+rav_voice_sentence.test: 150 items, 150 units, labels ['DSD', 'KTD']
+  t20_rav_baseline: macro AUROC 1.0000  mean log p(correct) -0.002
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.000
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: +0.00 pts [+0.00, +0.00]
+  -- C_media_excl2@media 1% rav_face_intensity
+rav_face_intensity.test: 200 items, 200 units, labels ['normal', 'strong']
+  t20_rav_baseline: macro AUROC 0.6543  mean log p(correct) -0.715
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop -0.13 pts [-0.68, +0.45]  logp drop -0.001
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.09 pts [-0.44, +0.66]  logp drop -0.002
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: -0.23 pts [-0.79, +0.35]
+  -- C_media_excl2@media 1% rav_voice_intensity
+rav_voice_intensity.test: 200 items, 200 units, labels ['normal', 'strong']
+  t20_rav_baseline: macro AUROC 0.8467  mean log p(correct) -0.522
+  t20_rav_media_C_media_excl2_target_1 (n=1): AUROC drop +5.47 pts [+2.71, +8.43]  logp drop +0.138
+  t20_rav_media_C_media_excl2_random_1_s* (n=3): AUROC drop +0.50 pts [-0.10, +1.11]  logp drop +0.002
+  G_AUROC t20_rav_media_C_media_excl2_target_1 - t20_rav_media_C_media_excl2_random_1_s*: +4.98 pts [+2.27, +7.92]
+  -- BC_media@media u% rav_face_emotion
+rav_face_emotion.test: 576 items, 576 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  t20_rav_baseline: macro AUROC 0.8552  mean log p(correct) -1.302
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop +16.97 pts [+14.76, +19.26]  logp drop +3.437
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop +0.51 pts [+0.28, +0.75]  logp drop +0.024
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: +16.46 pts [+14.34, +18.73]
+  -- BC_media@media u% rav_voice_emotion
+rav_voice_emotion.test: 576 items, 576 units, labels ['ANG', 'DIS', 'FEA', 'HAP', 'NEU', 'SAD']
+  t20_rav_baseline: macro AUROC 0.7753  mean log p(correct) -1.619
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop +5.88 pts [+4.53, +7.31]  logp drop +0.620
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop -2.07 pts [-2.70, -1.50]  logp drop -0.120
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: +7.95 pts [+6.57, +9.31]
+  -- BC_media@media u% rav_face_sex
+rav_face_sex.test: 150 items, 150 units, labels ['Female', 'Male']
+  t20_rav_baseline: macro AUROC 1.0000  mean log p(correct) -0.038
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.016
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.000
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: +0.00 pts [+0.00, +0.00]
+  -- BC_media@media u% rav_voice_sex
+rav_voice_sex.test: 150 items, 150 units, labels ['Female', 'Male']
+  t20_rav_baseline: macro AUROC 0.9810  mean log p(correct) -0.369
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop -0.44 pts [-1.28, +0.13]  logp drop +0.019
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop -0.17 pts [-0.81, +0.36]  logp drop +0.005
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: -0.28 pts [-0.86, +0.21]
+  -- BC_media@media u% rav_voice_sentence
+rav_voice_sentence.test: 150 items, 150 units, labels ['DSD', 'KTD']
+  t20_rav_baseline: macro AUROC 1.0000  mean log p(correct) -0.002
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop -0.000
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop +0.00 pts [+0.00, +0.00]  logp drop +0.000
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: +0.00 pts [+0.00, +0.00]
+  -- BC_media@media u% rav_face_intensity
+rav_face_intensity.test: 200 items, 200 units, labels ['normal', 'strong']
+  t20_rav_baseline: macro AUROC 0.6543  mean log p(correct) -0.715
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop +20.08 pts [+11.02, +28.94]  logp drop +1.136
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop -0.39 pts [-1.43, +0.63]  logp drop -0.014
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: +20.48 pts [+11.69, +29.16]
+  -- BC_media@media u% rav_voice_intensity
+rav_voice_intensity.test: 200 items, 200 units, labels ['normal', 'strong']
+  t20_rav_baseline: macro AUROC 0.8467  mean log p(correct) -0.522
+  t20_rav_media_BC_media_target_u (n=1): AUROC drop +9.60 pts [+5.80, +13.71]  logp drop +0.198
+  t20_rav_media_BC_media_random_u_s* (n=3): AUROC drop -1.66 pts [-3.23, -0.23]  logp drop -0.010
+  G_AUROC t20_rav_media_BC_media_target_u - t20_rav_media_BC_media_random_u_s*: +11.26 pts [+6.79, +16.14]
+
+== 4. attribution masks vs the original t-test masks (5%)
+
+== 4b. first-order predicted drop of mean log p(correct): attribution summed over a mask's neurons
+
+== 5. pre-registered verdicts (test)
+  B_media_excl@media 5: own drop (rav_face_emotion) True; off-target violations []
+  B_media_excl@media 5: selective lesion True
+  C_media_excl2@media 1: own drop (rav_voice_emotion) True; off-target violations []
+  C_media_excl2@media 1: selective lesion True
+  BC_media@media u: own drop (rav_face_emotion, rav_voice_emotion) True; off-target violations []
+  BC_media@media u: selective lesion True
+  baseline rav_face_emotion: acc 0.550 chance 0.167 p 3.5e-97
+  baseline rav_voice_emotion: acc 0.460 chance 0.167 p 2.5e-60
+  baseline rav_face_sex: acc 0.993 chance 0.500 p 1.1e-43
+  baseline rav_voice_sex: acc 0.873 chance 0.500 p 4.5e-22
+  baseline rav_voice_sentence: acc 1.000 chance 0.500 p 7e-46
+  baseline rav_face_intensity: acc 0.625 chance 0.500 p 0.00025
+  baseline rav_voice_intensity: acc 0.755 chance 0.500 p 1.4e-13

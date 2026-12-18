@@ -58,12 +58,17 @@ def video_frames(path, fps=VIDEO_FPS):
     return [frames[int(round(t))] for t in np.arange(0, len(frames), step) if int(round(t)) < len(frames)]
 
 
-def encode(thinker, processor, media, path, text):
-    """media is 'image', 'audio' or 'video'. Video is passed as frames, without its audio track."""
-    item = ({"type": "video", "video": video_frames(path), "sample_fps": VIDEO_FPS} if media == "video"
+def media_item(media, path):
+    return ({"type": "video", "video": video_frames(path), "sample_fps": VIDEO_FPS} if media == "video"
             else {"type": media, media: path})
+
+
+def encode(thinker, processor, media, path, text):
+    """media is 'image', 'audio', 'video' or 'video+audio' (path is then a (video, audio) pair, given as two
+    items in that order: T21). Video is passed as frames, without its audio track."""
+    items = [media_item(m, p) for m, p in zip(media.split("+"), path)] if "+" in media else [media_item(media, path)]
     conv = [{"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
-            {"role": "user", "content": [item, {"type": "text", "text": text}]}]
+            {"role": "user", "content": [*items, {"type": "text", "text": text}]}]
     chat = processor.apply_chat_template(conv, add_generation_prompt=True, tokenize=False)
     audios, images, videos = process_mm_info(conv, use_audio_in_video=False)
     batch = processor(text=chat, audio=audios, images=images, videos=videos,

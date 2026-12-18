@@ -7,7 +7,7 @@ A task reads one media path and one label from a row.
 """
 import random
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 EMOTIONS = {"ANG": "anger", "DIS": "disgust", "FEA": "fear", "HAP": "happiness", "NEU": "neutral", "SAD": "sadness"}
 HBA_EMOTIONS = {"ANG": "anger", "DIS": "disgust", "FEA": "fear", "HAP": "happy", "NEU": "neutral", "SAD": "sad"}
@@ -28,6 +28,8 @@ SENTENCES = {
     "TSI": "The surface is slick.",
     "WSI": "We'll stop in a couple of minutes.",
 }
+RAV_SENTENCES = {"KTD": "Kids are talking by the door.", "DSD": "Dogs are sitting by the door."}
+RAV_INTENSITY = {"normal": "normal intensity", "strong": "strong intensity"}  # neutral clips have neither
 NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
                 "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
                 "eighteen", "nineteen", "twenty"]
@@ -36,7 +38,7 @@ NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", 
 @dataclass(frozen=True)
 class Task:
     name: str
-    media: str                       # row key holding the input path: image, audio or video
+    media: str                       # row key of the input path: image, audio, video; video+audio = both
     label: str                       # key in row["labels"]
     question: str
     choices: dict = field(default_factory=dict)  # label value -> option text; empty = taken from the rows
@@ -50,7 +52,15 @@ class Task:
                 for v in sorted({r["labels"][self.label] for r in rows})}
 
     def manifest_name(self):
-        return self.manifest or {"image": "places", "audio": "cremad", "video": "cremad"}[self.media]
+        return self.manifest or {"image": "places", "audio": "cremad", "video": "cremad",
+                                 "video+audio": "cremad"}[self.media]
+
+    def path(self, row):
+        """The input path, or for video+audio the (video, audio) pair of the same clip."""
+        return tuple(row[m] for m in self.media.split("+")) if "+" in self.media else row[self.media]
+
+    def n_media(self):
+        return len(self.media.split("+"))
 
 
 TASKS = {t.name: t for t in [
@@ -77,6 +87,24 @@ TASKS = {t.name: t for t in [
          "What emotion is the speaker expressing? Answer with one word from the following: "
          + ", ".join(HBA_EMOTIONS.values()), HBA_EMOTIONS, numbered=False),
 ]}
+
+# T20: the same questions on RAVDESS (new actors); only the data changes.
+TASKS.update({f"rav_{n}": replace(TASKS[n], name=f"rav_{n}", manifest="ravdess")
+              for n in ("face_emotion", "voice_emotion", "face_sex", "voice_sex")})
+TASKS.update({t.name: t for t in [
+    Task("rav_face_intensity", "video", "intensity",
+         "Watch the video of the person's face and choose how strongly the person expresses the emotion:",
+         RAV_INTENSITY, manifest="ravdess"),
+    Task("rav_voice_intensity", "audio", "intensity",
+         "Listen to the speech clip and choose how strongly the speaker expresses the emotion:",
+         RAV_INTENSITY, manifest="ravdess")]})
+# T21: one clip's silent video and its audio track together; does one modality cover for the other?
+TASKS["av_emotion"] = Task("av_emotion", "video+audio", "emotion",
+                           "Watch the video of the person's face, listen to the speech, and choose the emotion "
+                           "the person is expressing:", EMOTIONS)
+TASKS["rav_av_emotion"] = replace(TASKS["av_emotion"], name="rav_av_emotion", manifest="ravdess")
+TASKS["rav_voice_sentence"] = replace(TASKS["voice_sentence"], name="rav_voice_sentence", manifest="ravdess",
+                                      choices=RAV_SENTENCES)
 
 
 def scene_text(category):

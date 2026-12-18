@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情緒辨識消融｜臉、聲音、文字</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#171c20);--text:light-dark(#182d35,#ecf4f5);--soft:light-dark(#50636b,#acbdc3);--rule:light-dark(#d6ddd9,#404c50);--accent:light-dark(#096761,#6ed7c3);--down:light-dark(#ad442e,#ff947c)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.62 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:42px 4vw}
+nav,form,.line,.top{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--rule);padding-bottom:12px;font-size:14px;color:var(--accent);letter-spacing:.05em}
+a{color:var(--accent);text-underline-offset:3px}
+h1{font-size:clamp(26px,4vw,42px);margin:26px 0 4px;letter-spacing:-.03em;line-height:1.32}
+p{margin:8px 0 20px;color:var(--soft);max-width:56em}
+form{justify-content:flex-start;gap:14px;padding:14px 0}
+select{font:inherit;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);color:inherit;border-radius:6px;max-width:100%}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2{font-size:19px;margin:0}
+.top{margin:18px 0 6px}
+.small,small{font-size:13px;color:var(--soft)}
+.line{display:grid;grid-template-columns:180px 74px 74px 74px 1fr 203px;gap:8px;border-bottom:1px solid var(--rule);min-height:57px;font-size:15px}
+.line>span:not(:first-child){text-align:right}
+.head{font-size:13px;color:var(--soft);min-height:40px;border-top:1px solid var(--rule)}
+.track{position:relative;height:100%;background:linear-gradient(to right,transparent calc(var(--zero) - .5px),var(--soft) 0,var(--soft) calc(var(--zero) + .5px),transparent 0)}
+.track b,.track i{display:block;position:absolute;background:currentColor;top:50%;transform:translateY(-50%);height:2px}
+.track i{height:10px;width:10px;margin-left:-5px;border-radius:50%}
+.ticks{position:relative;width:100%;height:22px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.line strong{font-weight:650}
+.delta{white-space:nowrap}
+.no{color:var(--down)} .yes{color:var(--accent)}
+aside{margin-top:30px;border-left:3px solid var(--accent);padding:0 0 0 18px;max-width:58em}
+footer{margin-top:40px;font-size:14px;display:flex;flex-wrap:wrap;gap:20px}
+@media(max-width:930px){.line{grid-template-columns:148px 64px 64px 64px 1fr 180px;font-size:14px}}
+@media(max-width:770px){
+main{padding:20px 4vw}.line{grid-template-columns:1fr 16% 16% 16%;gap:6px;min-height:90px;padding:7px 0}
+.head{min-height:58px}.track,.ticks{grid-column:1 / 3;min-height:29px}
+.delta{grid-column:3 / 5;justify-self:end}.line small{font-size:12px}.line>span:first-child{font-weight:600}
+}
+@media(max-width:550px){
+.line{grid-template-columns:1fr 19% 19% 19%;font-size:13px}.line small{display:block}
+.line .track,.line .ticks{grid-column:1/-1}.line .delta{grid-column:1/-1}
+label{width:100%;justify-content:space-between}select{max-width:80%}nav{font-size:12px}
+}
+</style>
+<main>
+<nav><b>Qwen2.5-Omni-7B　／　情緒辨識</b><a href="../../docs/site/local.html">原實驗 T0 至 T21</a></nav>
+<h1>關掉神經元後，還分得出情緒嗎？</h1>
+<p>關掉看臉的 B 群後，CREMA-D 有 599／600 題答中性。六類的分數仍能排出部分差異。切換指標，可以分開看答對多少、偏向哪個選項，以及分數能否辨別每類情緒。</p>
+<form>
+<label>比較<select id="view">
+<option value="input">B、C 與三種輸入</option>
+<option value="text">文字引句與全段</option>
+<option value="shared">共用候選 D、D1、E</option>
+<option value="control">非情緒任務的對照</option>
+<option value="av">同時看到臉和聽到聲音</option>
+<option value="repeat">新演員與新題</option>
+</select></label>
+<label>指標<select id="metric"><option value="auc">AUROC</option><option value="acc">正確率</option><option value="neutral">中性率</option><option value="invalid">格式異常率</option></select></label>
+</form>
+<div class="small" id="note"></div>
+<div class="top"><h2 id="heading"></h2><span class="small">點為目標減隨機，線為配對重抽 95% 區間</span></div>
+<section aria-live="polite" id="plot"></section>
+<p class="small" id="units"></p>
+<aside id="interpret"></aside>
+<footer><a href="README.md">總結與檔案索引</a><a href="clinical.md">臨床對照</a><a href="method.md">選擇神經元的方法</a><a href="reproduce.md">重跑指令</a></footer>
+</main>
+<script src="results.js"></script>
+<script>
+const view=document.querySelector("#view"), metric=document.querySelector("#metric")
+const tasks={face_emotion:"看臉",voice_emotion:"聽聲",av_emotion:"臉＋聲",meld:"英文",cped:"中文",trec:"文字分類",face_sex:"臉部性別",voice_sex:"聲音性別",face_age:"臉部年齡",voice_age:"聲音年齡",voice_sentence:"聽句子",scene:"場景",object:"物體"}
+const masks={B:"B",C:"C",BC:"B＋C",B_media:"B 引句",C_media:"C 引句",B_all:"B 全段",C_all:"C 全段",D:"D",D1:"D1",E:"E"}
+const emotion=["face_emotion","voice_emotion","meld","cped"]
+const controls=["trec","face_sex","voice_sex","face_age","voice_age","voice_sentence","scene","object"]
+const joint=["D","D1","E"]
+const descriptions={
+input:"B 代表看臉 5%，C 代表聽聲 1%。影音只關媒體 token，文字只關引句。臉與聲音來自 CREMA-D。",
+text:"英文為 MELD，中文為 CPED。全段包含系統提示、引句、問題和選項。引句不含問題及選項。",
+shared:"D 和 D1 由臉與聲音共同定位，分別取 530 和 5,304 個。E 加入英文定位，取 530 個。全部只關刺激後的位置。",
+control:"這些題目不要求判斷情緒。場景、物體和句子各取六個選項，不能直接與原始 20 或 12 選一比較。",
+av:"同一段素材的影片與音訊一起輸入，遮罩同時作用在兩種媒體上。B＋C 是聯集。",
+repeat:"RAVDESS 使用另一批演員。CREMA-D 新題來自同一批測試演員，僅重測 C。"
+}
+function selectRows(v,m){
+ const picks=[]
+ function add(ts,ms){for(const t of ts)for(const mask of ms)picks.push(...estimates.filter(r=>r[0]===t&&r[1]===mask&&r[2]===m))}
+ if(v==="input"){add(emotion.slice(0,2),["B","C"]);add(emotion.slice(2),["B_media","C_media"])}
+ if(v==="text")add(emotion.slice(2),["B_media","C_media","B_all","C_all"])
+ if(v==="shared")add(emotion,joint)
+ if(v==="control")add(controls,joint)
+ if(v==="av")add(["av_emotion","rav_av_emotion"],["B","C","BC"])
+ if(v==="repeat"){add(["rav_face_emotion","rav_voice_emotion"],["B","C","BC"]);add(["fresh_face_emotion","fresh_voice_emotion"],["C"])}
+ return picks
+}
+function draw(){
+ const v=view.value
+ metric.querySelector('[value=neutral]').disabled=v==="control"
+ if(v==="control"&&metric.value==="neutral")metric.value="acc"
+ const m=metric.value, auc=m==="auc", data=selectRows(v,m)
+ const num=x=>(auc?x.toFixed(3):(100*x).toFixed(1)).replace(/^-0(\.0+)$/, "0$1")
+ const signed=x=> (Number(num(x))>0?"+":"")+num(x)
+ const lim=Math.max(.05,...data.flatMap(r=>r.slice(-2).map(Math.abs)))*1.1
+ const pos=x=>50+50*x/lim
+ const out=document.querySelector("#plot")
+ out.style.setProperty("--zero","50%")
+ document.querySelector("#heading").textContent=metric.selectedOptions[0].text+" 與隨機對照的差距"
+ document.querySelector("#note").textContent=descriptions[v]
+ out.innerHTML='<div class="line head"><span>任務 · 遮罩</span><span>完整</span><span>目標</span><span>隨機</span><div class="ticks">'+[-.8,0,.8].map(x=>'<span style="left:'+pos(x*lim)+'%">'+signed(x*lim)+'</span>').join("")+'</div><span class="delta">差值 [95% 區間]</span></div>'
+ for(const [task,mask,key,n,base,tgt,rnd,d,l,h] of data){
+  const prefix=task.startsWith("rav_")?"新演員 ":task.startsWith("fresh_")?"新題 ":""
+  const name=prefix+tasks[task.replace(/^(rav|fresh)_/,"")]
+  const color=m==="neutral"?"":(m==="invalid"?-1:1)*(h<0?-1:l>0?1:0)
+  const cls=color<0?"no":color>0?"yes":""
+  out.insertAdjacentHTML("beforeend",'<div class="line"><span>'+name+' · '+masks[mask]+' <small>'+n+' 題</small></span><span>'+num(base)+'</span><span>'+num(tgt)+'</span><span>'+num(rnd)+'</span><div class="track '+cls+'"><b style="left:'+pos(l)+'%;width:'+(pos(h)-pos(l))+'%"></b><i style="left:'+pos(d)+'%"></i></div><span class="delta '+cls+'"><strong>'+signed(d)+'</strong> ['+signed(l)+', '+signed(h)+']</span></div>')
+ }
+ document.querySelector("#units").textContent=(auc?"AUROC 以 0 到 1 表示，0.5 為機會值。":"前三欄為百分比，差值和區間為百分點。")+"隨機欄為三組逐層等量遮罩的平均。每次切換時橫軸依資料調整。區間沒有校正多重比較。"
+ document.querySelector("#interpret").textContent={
+ auc:"每題先把選項編號映回類別，減去同題的平均分數，再計算每類對其餘類的排序能力。只要中性分數被加上固定值，這項指標就不會改變。",
+ acc:"舊實驗採用完整生成回答。新文字和共用候選實驗取第一步合法編號中最高分的選項。兩種分數請在同一列內比較。",
+ neutral:"中性率是所有題目中選擇中性的比例。六類等量的測試集有 16.7% 的題目標為中性。高比例仍可能伴隨高於機會的 AUROC。",
+ invalid:"舊實驗計算無法解析完整回答的比例。新實驗檢查首個 token 是否直接輸出合法編號，稍後補答也會被記在這裡。"
+ }[m]
+}
+view.onchange=metric.onchange=draw
+draw()
+</script>
+</html>

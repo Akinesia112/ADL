@@ -1,0 +1,23 @@
+{
+ "n": 150,
+ "accuracy": 0.7466666666666667,
+ "balanced_accuracy": 0.7466666666666666,
+ "per_class": {
+  "20-29": 0.82,
+  "30-44": 0.54,
+  "45+": 0.88
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 4.934130053618405e-25,
+ "sec_per_item": 0.830113517443339,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.7466666666666667,
+ "task": "face_age",
+ "split": "test",
+ "tag": "t14_test_media_BC_media_random_u_s1",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/BC_media/random_u_s1.npy",
+ "where": "media",
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

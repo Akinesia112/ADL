@@ -1,0 +1,26 @@
+{
+ "n": 576,
+ "accuracy": 0.1857638888888889,
+ "balanced_accuracy": 0.18576388888888887,
+ "per_class": {
+  "ANG": 0.020833333333333332,
+  "DIS": 0.010416666666666666,
+  "FEA": 0.0,
+  "HAP": 0.0,
+  "NEU": 1.0,
+  "SAD": 0.08333333333333333
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 0.12105543664783522,
+ "sec_per_item": 1.0666891588932939,
+ "peak_mem_gb": 20.52,
+ "logit_accuracy": 0.1857638888888889,
+ "task": "rav_av_emotion",
+ "split": "test",
+ "tag": "t20_rav_media_BC_media_target_u",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/BC_media/target_u.npy",
+ "where": "media",
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

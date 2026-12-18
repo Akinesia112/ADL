@@ -100,7 +100,7 @@ def main():
         if arr["done"][i]:
             continue
         order = option_order(task, r["id"], options)
-        batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
+        batch = omni.encode(thinker, processor, task.media, task.path(r), prompt(task, r, options, order))
         ids = batch["input_ids"][0]
         rec.modal = torch.isin(ids, media_ids)
         rec.valid = ~torch.isin(ids, special) | rec.modal

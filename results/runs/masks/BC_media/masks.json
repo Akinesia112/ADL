@@ -1,0 +1,37 @@
+{
+ "sources": [
+  "/tmp2/rayhuang/adl/runs/masks/B_media_excl/target_5.npy",
+  "/tmp2/rayhuang/adl/runs/masks/C_media_excl2/target_1.npy"
+ ],
+ "n": 31826,
+ "per_layer": [
+  242,
+  1073,
+  1062,
+  1625,
+  1774,
+  1811,
+  1748,
+  1177,
+  1432,
+  2961,
+  2043,
+  2571,
+  2824,
+  2670,
+  2475,
+  1545,
+  1232,
+  972,
+  433,
+  64,
+  21,
+  5,
+  17,
+  15,
+  9,
+  12,
+  13,
+  0
+ ]
+}

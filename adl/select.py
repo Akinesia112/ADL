@@ -7,6 +7,7 @@ conact  Zhao et al. Sec. 3.1: firing probability per label, ConAct margin to the
 attr    T11: mean attribution score from adl.attribute, top `frac` (largest predicted drop) kept.
         --group media (T14) scores by the attribution on the media tokens only.
         --exclude (T16) skips the neurons with the largest |attribution| on another task.
+union   T20: several target masks zeroed together, as target_u with layer-matched random_u_s*.
 
 Every target mask gets layer-matched random masks (same neuron count in each layer).
     python -m adl.select welch --target ACTS[:emotion!=NEU] --control ACTS[:emotion=NEU] --out DIR
@@ -205,6 +206,19 @@ def conact_main(a):
     print(json.dumps(info, indent=1))
 
 
+def union_main(a):
+    """T20: zero several target masks together; fresh layer-matched random masks of the union's size."""
+    target = np.any([np.load(p) for p in a.masks], axis=0)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    np.save(out / "target_u.npy", target)
+    for s in range(a.seeds):
+        np.save(out / f"random_u_s{s}.npy", layer_matched_random(target, s))
+    info = {"sources": a.masks, "n": int(target.sum()), "per_layer": target.sum(1).tolist()}
+    (out / "masks.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps(info))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -228,8 +242,12 @@ def main():
     t.add_argument("--exclude-top", type=float, default=0.1, help="the fraction --exclude drops (T16)")
     t.add_argument("--seeds", type=int, default=3)
     t.add_argument("--out", required=True)
+    u = sub.add_parser("union")
+    u.add_argument("--masks", nargs="+", required=True, help="target .npy masks to zero together")
+    u.add_argument("--seeds", type=int, default=3)
+    u.add_argument("--out", required=True)
     a = ap.parse_args()
-    {"welch": welch_main, "conact": conact_main, "attr": attr_main}[a.cmd](a)
+    {"welch": welch_main, "conact": conact_main, "attr": attr_main, "union": union_main}[a.cmd](a)
 
 
 if __name__ == "__main__":

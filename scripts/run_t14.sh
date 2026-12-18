@@ -15,6 +15,9 @@
 #   val_B16 T16 val runs (B_media_spec, B_media_excl; 1%, 5%)
 #   val_C17, val_C18  T17 / T18 val runs for C, on the six audio-side and control tasks
 #   test    test confirmation for the families named in $FAMILIES ("B_media:1 ..."), all T8 tasks
+#   masks_BC  T20: the union of B_media_excl 5% and C_media_excl2 1% (run test with FAMILIES="BC_media:u")
+#   av      T21: video+audio emotion on CREMA-D test (PART=1/2 splits it over two cards)
+#   rav     T20b: B, C and B+C on RAVDESS after scripts/fetch_ravdess.sh (PART=1/2 splits it over two cards)
 #   test_fresh  T19: the same on test items no T18 test run used, with the intact model on those items
 # Every step is rerun-safe: finished items are skipped.
 set -euo pipefail
@@ -48,6 +51,30 @@ case $1 in
     A=$R/t11/attr
     "$PY" -m adl.select attr --group media --attr "$A/voice_emotion.loc" --exclude "$A/face_emotion.loc" \
       "$A/voice_sex.loc" "$A/voice_age.loc" "$A/voice_age_answers.loc" --exclude-top 0.1 --out "$R/masks/C_media_excl2" ;;
+  masks_BC)  # T20: B and C zeroed together
+    "$PY" -m adl.select union --masks "$R/masks/B_media_excl/target_5.npy" "$R/masks/C_media_excl2/target_1.npy" \
+      --out "$R/masks/BC_media" ;;
+  av)  # T21: the video+audio emotion task on the CREMA-D test split: the intact model, then B, C and B+C.
+    # PART=1 and PART=2 split the 13 runs over two cards (7 and 6); no PART runs all of them.
+    ev() { WHERE=media ABILITIES=$1 bash scripts/run_eval_masks.sh t21_test_media test "$2" av_emotion 100; }
+    case ${PART:-all} in  # ;;& goes on to the next pattern, so "all" runs both parts
+      1|all)
+        "$PY" -m adl.evaluate --split test --tag t21_test_baseline --tasks av_emotion --per-class 100
+        ev B_media_excl "$(stems 5)"; ev BC_media "target_u random_u_s0" ;;&
+      2|all) ev C_media_excl2 "$(stems 1)"; ev BC_media "random_u_s1 random_u_s2" ;;
+    esac ;;
+  rav)  # T20b: RAVDESS (24 new actors): the intact model, then B, C and B+C with their random masks.
+    # PART=1 and PART=2 split the 13 runs over two cards (7 and 6); no PART runs all of them.
+    T="rav_face_emotion rav_voice_emotion rav_face_sex rav_voice_sex rav_voice_sentence rav_face_intensity rav_voice_intensity rav_av_emotion"
+    PR="96 96 75 75 75 100 100 96"
+    ev() { WHERE=media ABILITIES=$1 bash scripts/run_eval_masks.sh t20_rav_media test "$2" "$T" "$PR"; }
+    case ${PART:-all} in  # ;;& goes on to the next pattern, so "all" runs both parts
+      1|all)
+        # shellcheck disable=SC2086
+        "$PY" -m adl.evaluate --split test --tag t20_rav_baseline --tasks $T --per-class $PR
+        ev B_media_excl "$(stems 5)"; ev BC_media "target_u random_u_s0" ;;&
+      2|all) ev C_media_excl2 "$(stems 1)"; ev BC_media "random_u_s1 random_u_s2" ;;
+    esac ;;
   check)
     "$PY" -m adl.where_check ;;
   val_b)  # B_media 1%, 5%

@@ -1,0 +1,56 @@
+scores
+zh 4 done 0
+intact max logit difference 0.25
+B_media max logit difference 0.125
+B_all max logit difference 0.125
+C_media max logit difference 0.125
+C_all max logit difference 0.125
+D max logit difference 0.125
+D1 max logit difference 0.125
+meld 300 done 0
+trec 500 done 0
+cped 600 done 0
+copy 120 done 0
+face_emotion 300 done 0
+intact max logit difference 0.1875
+D max logit difference 0.1875
+D1 max logit difference 0.125
+voice_emotion 300 done 0
+intact max logit difference 0.0625
+D max logit difference 0.0625
+D1 max logit difference 0.0625
+voice_sentence 150 done 0
+face_sex 150 done 0
+voice_sex 150 done 0
+face_age 150 done 0
+voice_age 150 done 0
+scene 120 done 0
+intact max logit difference 0.125
+D max logit difference 0.125
+D1 max logit difference 0.125
+object 90 done 0
+2026-12-16 15:56:42 exit 0
+joint
+zh 4 done 0
+intact max logit difference 0.0
+E max logit difference 0.125
+meld 300 done 0
+trec 500 done 0
+cped 600 done 0
+copy 120 done 0
+face_emotion 300 done 0
+intact max logit difference 0.0625
+E max logit difference 0.125
+voice_emotion 300 done 0
+intact max logit difference 0.125
+E max logit difference 0.125
+voice_sentence 150 done 0
+face_sex 150 done 0
+voice_sex 150 done 0
+face_age 150 done 0
+voice_age 150 done 0
+scene 120 done 0
+intact max logit difference 0.125
+E max logit difference 0.1875
+object 90 done 0
+2026-12-16 15:52:36 exit 0

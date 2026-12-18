@@ -1,0 +1,773 @@
+2026-12-17 15:03:33 queued (need 30720 MiB): ../venv/bin/python -u -m adl.t26 run /tmp2/rayhuang/adl /tmp2/rayhuang/adl/exp26/data /tmp2/rayhuang/adl/exp26/out
+2026-12-17 15:03:48 start on GPU 0 GPU-bd03710b-f7eb-b2ed-a61e-f6efb3417d94 (33186 MiB free, 100% util), budget 30720 MiB
+You have video processor config saved in `preprocessor.json` file which is deprecated. Video processor configs should be saved in their own `video_preprocessor.json` file. You can rename the file or load and save the processor back which renames it automatically. Loading from `preprocessor.json` will be removed in v5.0.
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:10,  2.59s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:04<00:06,  2.12s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:06<00:03,  1.89s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.51s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:06<00:00,  1.38s/it]
+a_face 200 done 0
+Unused or unrecognized kwargs: images, return_tensors.
+intact all max logit difference 0.0 same top True ref margin 1.25
+E post max logit difference 0.0 same top True ref margin 2.9375
+D1 post max logit difference 0.0 same top True ref margin 2.1875
+B media max logit difference 0.0 same top True ref margin 0.125
+C media max logit difference 0.0 same top True ref margin 1.25
+a_face 1 len 1390 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 26 len 1174 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 51 len 958 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 76 len 1174 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 101 len 958 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 126 len 958 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 151 len 958 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_face 176 len 958 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+a_voice 200 done 0
+intact all max logit difference 0.0625 same top True ref margin 0.25
+E post max logit difference 0.125 same top True ref margin 0.4375
+D1 post max logit difference 0.0625 same top True ref margin 0.1875
+B media max logit difference 0.0625 same top True ref margin 0.25
+C media max logit difference 0.125 same top True ref margin 0.9375
+a_voice 1 len 184 peak GB 20.52
+a_voice 26 len 191 peak GB 20.52
+a_voice 51 len 178 peak GB 20.52
+a_voice 76 len 180 peak GB 20.52
+a_voice 101 len 179 peak GB 20.52
+a_voice 126 len 176 peak GB 20.52
+a_voice 151 len 194 peak GB 20.52
+a_voice 176 len 181 peak GB 20.52
+a_meld 166 done 0
+intact all max logit difference 0.25 same top True ref margin 2.8125
+E post max logit difference 0.0625 same top True ref margin 5.375
+D1 post max logit difference 0.125 same top True ref margin 4.75
+B media max logit difference 0.0625 same top True ref margin 1.875
+C media max logit difference 0.0625 same top True ref margin 2.6875
+a_meld 1 len 92 peak GB 20.52
+a_meld 26 len 91 peak GB 20.52
+a_meld 51 len 90 peak GB 20.52
+a_meld 76 len 94 peak GB 20.52
+a_meld 101 len 101 peak GB 20.52
+a_meld 126 len 99 peak GB 20.52
+a_meld 151 len 98 peak GB 20.52
+a_cped 200 done 0
+intact all max logit difference 0.125 same top True ref margin 4.625
+E post max logit difference 0.125 same top True ref margin 6.5
+D1 post max logit difference 0.125 same top True ref margin 5.25
+B media max logit difference 0.25 same top True ref margin 4.625
+C media max logit difference 0.125 same top True ref margin 4.25
+a_cped 1 len 116 peak GB 20.52
+a_cped 26 len 98 peak GB 20.52
+a_cped 51 len 97 peak GB 20.52
+a_cped 76 len 102 peak GB 20.52
+a_cped 101 len 100 peak GB 20.52
+a_cped 126 len 103 peak GB 20.52
+a_cped 151 len 103 peak GB 20.52
+a_cped 176 len 103 peak GB 20.52
+b_face 200 done 0
+Unused or unrecognized kwargs: images, return_tensors.
+intact all max logit difference 0.0625 same top True ref margin 1.875
+E post max logit difference 0.0625 same top True ref margin 2.0
+D1 post max logit difference 0.0625 same top True ref margin 2.1875
+B media max logit difference 0.125 same top True ref margin 1.9375
+C media max logit difference 0.0625 same top True ref margin 1.875
+b_face 1 len 3118 peak GB 20.52
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 26 len 3118 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 51 len 2902 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 76 len 2902 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 101 len 2686 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 126 len 2686 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 151 len 2902 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_face 176 len 2686 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+b_voice 200 done 0
+intact all max logit difference 0.125 same top True ref margin 1.3125
+E post max logit difference 0.0625 same top True ref margin 1.25
+D1 post max logit difference 0.1875 same top True ref margin 1.625
+B media max logit difference 0.0625 same top True ref margin 1.1875
+C media max logit difference 0.0 same top True ref margin 1.375
+b_voice 1 len 394 peak GB 20.58
+b_voice 26 len 391 peak GB 20.58
+b_voice 51 len 388 peak GB 20.58
+b_voice 76 len 370 peak GB 20.58
+b_voice 101 len 382 peak GB 20.58
+b_voice 126 len 359 peak GB 20.58
+b_voice 151 len 376 peak GB 20.58
+b_voice 176 len 368 peak GB 20.58
+c_face 200 done 0
+Unused or unrecognized kwargs: images, return_tensors.
+intact all max logit difference 0.0 same top True ref margin 0.8125
+E post max logit difference 0.0 same top True ref margin 0.75
+D1 post max logit difference 0.0 same top True ref margin 0.8125
+B media max logit difference 0.0 same top True ref margin 0.375
+C media max logit difference 0.0 same top True ref margin 0.625
+c_face 1 len 2680 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 26 len 2680 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 51 len 2680 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 76 len 2680 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 101 len 2896 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 126 len 2680 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 151 len 2680 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_face 176 len 3112 peak GB 20.58
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+Unused or unrecognized kwargs: images, return_tensors.
+c_voice 200 done 0
+intact all max logit difference 0.0625 same top True ref margin 1.0
+E post max logit difference 0.0625 same top True ref margin 1.5
+D1 post max logit difference 0.0 same top True ref margin 1.125
+B media max logit difference 0.0625 same top True ref margin 1.6875
+C media max logit difference 0.0 same top True ref margin 1.0
+c_voice 1 len 361 peak GB 20.58
+c_voice 26 len 344 peak GB 20.58
+c_voice 51 len 353 peak GB 20.58
+c_voice 76 len 350 peak GB 20.58
+c_voice 101 len 413 peak GB 20.58
+c_voice 126 len 368 peak GB 20.58
+c_voice 151 len 358 peak GB 20.58
+c_voice 176 len 414 peak GB 20.58
+c_sentence 200 done 0
+intact all max logit difference 0.0 same top True ref margin 3.375
+E post max logit difference 0.125 same top True ref margin 3.8125
+D1 post max logit difference 0.0625 same top True ref margin 3.5
+B media max logit difference 0.0625 same top True ref margin 3.3125
+C media max logit difference 0.0 same top True ref margin 3.4375
+c_sentence 1 len 389 peak GB 20.58
+c_sentence 26 len 362 peak GB 20.58
+c_sentence 51 len 353 peak GB 20.58
+c_sentence 76 len 381 peak GB 20.58
+c_sentence 101 len 361 peak GB 20.58
+c_sentence 126 len 389 peak GB 20.58
+c_sentence 151 len 381 peak GB 20.58
+c_sentence 176 len 387 peak GB 20.58
+b_meld 200 done 0
+intact all max logit difference 0.125 same top True ref margin 0.6875
+E post max logit difference 0.125 same top True ref margin 0.625
+D1 post max logit difference 0.125 same top True ref margin 0.75
+B media max logit difference 0.0 same top True ref margin 0.5625
+C media max logit difference 0.0625 same top True ref margin 0.8125
+b_meld 1 len 129 peak GB 20.58
+b_meld 26 len 124 peak GB 20.58
+b_meld 51 len 107 peak GB 20.58
+b_meld 76 len 117 peak GB 20.58
+b_meld 101 len 122 peak GB 20.58
+b_meld 126 len 140 peak GB 20.58
+b_meld 151 len 128 peak GB 20.58
+b_meld 176 len 133 peak GB 20.58
+b_cped 200 done 0
+intact all max logit difference 0.125 same top True ref margin 0.125
+E post max logit difference 0.125 same top True ref margin 0.25
+D1 post max logit difference 0.125 same top True ref margin 0.125
+B media max logit difference 0.125 same top False ref margin 0.125
+C media max logit difference 0.0 same top True ref margin 0.0
+b_cped 1 len 116 peak GB 20.58
+b_cped 26 len 121 peak GB 20.58
+b_cped 51 len 115 peak GB 20.58
+b_cped 76 len 118 peak GB 20.58
+b_cped 101 len 113 peak GB 20.58
+b_cped 126 len 115 peak GB 20.58
+b_cped 151 len 109 peak GB 20.58
+b_cped 176 len 112 peak GB 20.58
+c_trec 200 done 0
+intact all max logit difference 0.125 same top True ref margin 2.1875
+E post max logit difference 0.125 same top True ref margin 3.0
+D1 post max logit difference 0.0625 same top True ref margin 2.1875
+B media max logit difference 0.125 same top True ref margin 1.8125
+C media max logit difference 0.1875 same top True ref margin 2.0625
+c_trec 1 len 115 peak GB 20.58
+c_trec 26 len 112 peak GB 20.58
+c_trec 51 len 119 peak GB 20.58
+c_trec 76 len 117 peak GB 20.58
+c_trec 101 len 120 peak GB 20.58
+c_trec 126 len 127 peak GB 20.58
+c_trec 151 len 126 peak GB 20.58
+c_trec 176 len 116 peak GB 20.58
+2026-12-17 19:20:16 exit 0

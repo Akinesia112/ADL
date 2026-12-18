@@ -5,8 +5,9 @@ gate_proj runs before SiLU, and SiLU(0) = 0, so this equals zeroing after the ac
 
 `where` picks the token positions the mask is zeroed at (T14):
     all     every position, including generated tokens (T1-T13)
-    media   only the media span (video, audio or image tokens) of the prompt
-    post    every position after the media span: question, options, answer header, generated tokens
+    media   only the media spans (video, audio or image tokens) of the prompt; one span per media item,
+            two for an audio-visual task (T21)
+    post    every position after the last media span: question, options, answer header, generated tokens
 For media and post, call locate(input_ids) before each item. A forward of more than one token must
 start at position 0 (the prompt, or the prompt plus one teacher-forced token); a one-token forward
 is a decoding step, which comes after the media.
@@ -23,15 +24,15 @@ def empty_mask():
     return np.zeros((N_LAYERS, N_GATE), dtype=bool)
 
 
-def media_span(thinker, input_ids):
-    """[lo, hi) of the media tokens in a one-item batch; they are contiguous in every task here."""
+def media_spans(thinker, input_ids):
+    """[lo, hi) of each contiguous run of media tokens in a one-item batch."""
     cfg = thinker.config
     ids = torch.tensor([cfg.audio_token_index, cfg.image_token_index, cfg.video_token_index],
                        device=input_ids.device)
-    pos = torch.isin(input_ids[0], ids).nonzero().flatten()
-    lo, hi = int(pos.min()), int(pos.max()) + 1
-    assert hi - lo == len(pos), "media tokens are not contiguous"
-    return lo, hi
+    pos = torch.isin(input_ids[0], ids).nonzero().flatten().tolist()
+    starts = [p for i, p in enumerate(pos) if i == 0 or pos[i - 1] != p - 1]
+    ends = [p + 1 for i, p in enumerate(pos) if i == len(pos) - 1 or pos[i + 1] != p + 1]
+    return list(zip(starts, ends))
 
 
 class GateHooks:
@@ -43,29 +44,31 @@ class GateHooks:
         mask = empty_mask() if mask is None else mask
         self.index = [torch.from_numpy(np.flatnonzero(m)).to(thinker.device) for m in mask]
         self.where = where
-        self.span = self.n_prompt = None
+        self.spans = self.n_prompt = None
         self.calls = [0] * N_LAYERS
         self.handles = []
 
-    def locate(self, input_ids):
+    def locate(self, input_ids, n_items=1):
+        """n_items: media items in the prompt; each must be one contiguous run of media tokens."""
         self.n_prompt = input_ids.shape[1]
-        self.span = media_span(self.thinker, input_ids)
+        self.spans = media_spans(self.thinker, input_ids)
+        assert len(self.spans) == n_items, f"{len(self.spans)} media spans, expected {n_items}"
 
     def _positions(self, n):
-        """Slice of the positions to zero in a forward of n tokens, or None for none."""
+        """Slices of the positions to zero in a forward of n tokens; none means no zeroing."""
         if self.where == "all":
-            return slice(None)
+            return [slice(None)]
         if n == 1:  # decoding step
-            return slice(None) if self.where == "post" else None
+            return [slice(None)] if self.where == "post" else []
         assert n in (self.n_prompt, self.n_prompt + 1), f"forward of {n} tokens, prompt has {self.n_prompt}"
-        lo, hi = self.span
-        return slice(lo, hi) if self.where == "media" else slice(hi, None)
+        if self.where == "media":
+            return [slice(lo, hi) for lo, hi in self.spans]
+        return [slice(self.spans[-1][1], None)]
 
     def _hook(self, layer):
         def hook(_module, _inputs, out):
             self.calls[layer] += 1
-            pos = self._positions(out.shape[1])
-            if pos is not None:
+            for pos in self._positions(out.shape[1]):
                 out[:, pos, self.index[layer]] = 0
             return out
         return hook

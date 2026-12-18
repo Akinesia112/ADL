@@ -1,0 +1,18 @@
+ts	phase	decision	why	evidence	result
+2026-12-16T07:17:01Z	frame	分開檢驗文字上的 B、C 與共用判斷	原遮罩互斥，純文字沒有影音 token	docs/site/local.html	open
+2026-12-16T07:23:12Z	T22	以中心化分數計算 AUROC，同列正確率與中性率	測量答案偏好之外的排序能力	doc/codex/t22_auc.json	B 看臉 AUROC 仍有 0.577
+2026-12-16T07:23:12Z	T23	MELD 六類各 50 句，TREC 為非情緒控制	對齊原情緒標籤，限制類別不平衡	doc/codex/plan.md	已記錄門檻
+2026-12-16T07:23:12Z	T24	選雙方 post 歸因較小值並排除五組干擾	避免單一模態主導，隨機遮罩另用 _s 後綴以免 D 的種子 1 撞名 D1	doc/codex/ranking.tsv	取前 530 和 5304 個
+2026-12-16T07:28:51Z	GPU	移到 cml9，修正純文字 chat template 的單元素 list，重跑	cml30 載入緩慢，第一次 cml9 在第一題前終止	adl/emotion_probe.py	CPU 解碼核對 1524 筆文字區間，GPU 首題最高分與單跑一致
+2026-12-16T07:28:51Z	CPED	追加中文 600 句和情緒詞直接抄選	中文例句不能代表整體，另排除純作答問題	doc/codex/plan.md	以官方 test 為準
+2026-12-16T07:34:12Z	T22b	固定 CREMA-D 選項均值，套到 RAVDESS	檢查校正偏好可救回的正確率	doc/codex/bias.json	B 看臉由 17.7% 回升到 35.9%
+2026-12-16T07:34:12Z	T25	D1 在 MELD 掉 0.0479，改以額外的 train 文字參與新候選 E 的定位	跨模態重要性需直接納入文字，保留原門檻	doc/codex/plan.md	cml30 權重讀取慢，終止載入，改由 cml9 第二張卡執行
+2026-12-16T07:37:53Z	T23	按對話重抽並逐題還原選項順序	避免把不同選項編號當成相同情緒	doc/codex/text.md	四個 AUROC 通過保留門檻，MELD C 的正確率區間仍含多掉 5 點
+2026-12-16T07:37:53Z	T25	檢查 300 句定位資料的 ID 和文字	同一句文字不能同時用來定位和測試	doc/codex/train_ids.json	300 個不同句子，測試集逐字交集為 0
+2026-12-16T07:45:12Z	check	用原始定位重新建 D 和 D1，逐個檔案比對	避免排名與消融使用不同遮罩	doc/codex/ranking.tsv	排名和八個遮罩位元完全相同
+2026-12-16T07:45:12Z	controls	英文抄選測試核對原始首位編號	避免把數字映射問題當作情緒判斷失敗	doc/codex/joint/copy.jsonl	全部條件都是 120/120
+2026-12-16T07:55:10Z	T24	檢查五類還能否互相區分	從已儲存分數中排除真實中性題和中性選項	doc/codex/five.json	D1 看臉仍降 0.112，聽聲降 0.203
+2026-12-16T07:55:10Z	T25	核對 E 的 12 項任務，各另有 3 個隨機對照	驗證共用情緒影響和其他能力是否保留	doc/codex/t25.json	四個情緒任務正確率各降超過 5 點，文字 AUROC 未達標，場景正確率下降 2.78 點
+2026-12-16T07:57:40Z	verify	兩批共 6168 筆，核對順序、範圍和所有計分條件	核對同題和實際介入，並以獨立秩次法重算	doc/codex/verify.py	216 組一致，首題單跑與批次最高分選項相同
+2026-12-16T07:57:40Z	review	核對 E 的對照區間與首位格式，D1 回查年齡	平均小於 5 點不能直接宣稱等效	doc/codex/shared.md	D1 聽聲年齡首位格式異常增加 7.11 點，E 有場景及年齡風險
+2026-12-16T07:57:40Z	display	在瀏覽器切換 6 個檢視與可用的計分指標	讓讀者能在本機比較效應和區間	doc/codex/index.html	Chromium 五種寬度，23 組切換均通過

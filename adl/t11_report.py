@@ -18,6 +18,8 @@ from .test_report import TASKS as T8_TASKS
 from .test_report import cell
 
 SIZES = ["1", "5"]
+RAV_TASKS = ["rav_face_emotion", "rav_voice_emotion", "rav_face_sex", "rav_voice_sex", "rav_voice_sentence"]
+RAV_DESC = ["rav_face_intensity", "rav_voice_intensity"]  # T20c: descriptive, outside the verdicts
 # family -> (run prefix, sizes). The original masks: B and C were run on val with 3 seeds in T10
 # at 5% only; on test, B and C read the T10 reruns that saved option logits (same answers as T8).
 # A was run on val with one seed only (T7), so it has no val row here; its test row is T8's.
@@ -96,6 +98,16 @@ STUDIES = {
     "C19": {"tasks": T8_TASKS, "test_tasks": T8_TASKS, "base": "t19_test_fresh_baseline",
             "test": {"C_media_excl2@media": ("t19_test_fresh", ["1"])},
             "masks": ["C_media_excl2"], "pairs": [], "ranks": [], "scores": [], "first_order": []},
+    # T20a: B and C zeroed together on the T8 test items, next to each alone.
+    "BC20": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
+             "test": {"BC_media@media": ("t14_test_media", ["u"]), "B_media_excl@media": ("t14_test_media", ["5"]),
+                      "C_media_excl2@media": ("t14_test_media", ["1"])},
+             "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
+    # T20b: the same three masks on RAVDESS, 24 actors no earlier step used.
+    "R20": {"tasks": RAV_TASKS + RAV_DESC, "test_tasks": RAV_TASKS + RAV_DESC, "base": "t20_rav_baseline",
+            "test": {"B_media_excl@media": ("t20_rav_media", ["5"]), "C_media_excl2@media": ("t20_rav_media", ["1"]),
+                     "BC_media@media": ("t20_rav_media", ["u"])},
+            "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
     # T15: A at the image tokens, zeroed only on the media tokens.
     "A15": {"tasks": ["scene", "object", "voice_emotion", "voice_sentence", "voice_sex"],
             "test_tasks": T8_TASKS,
@@ -131,6 +143,14 @@ def within(res, X, r, task):
     return bool(v and (abs(v["G"]) <= 5 or v["G_ci"][0] <= 0 <= v["G_ci"][1]))
 
 
+def lesion_verdict(res, X, r, own, tasks):
+    """T20: every own task drops meaningfully, every other task within limits."""
+    ok = all(passed(res, X, r, t) for t in own)
+    bad = [t for t in tasks if t not in own and not within(res, X, r, t)]
+    print(f"  {X} {r}: own drop ({', '.join(own)}) {ok}; off-target violations {bad}")
+    print(f"  {X} {r}: selective lesion {ok and not bad}")
+
+
 def t8_verdict(res, X, r, own_task, tasks):
     """T8 rule: meaningful own drop, every off-target task within limits."""
     own = passed(res, X, r, own_task)
@@ -152,6 +172,13 @@ def verdicts(study, res, split="val"):
             print(f"  F1 {X}: hurts {own} while sparing {other} at sizes {ok}")
     elif study == "A13":
         t8_verdict(res, "A_spec", "1", "scene", STUDIES["A13"]["tasks"])
+    elif study in ("BC20", "R20"):  # T20: own tasks per family; B+C must hurt both emotion tasks
+        tasks = RAV_TASKS if study == "R20" else T8_TASKS
+        face, voice = [t for t in tasks if t.endswith("face_emotion")], [t for t in tasks if t.endswith("voice_emotion")]
+        own = {"B_media_excl@media": face, "C_media_excl2@media": voice, "BC_media@media": face + voice}
+        for X, (_, sizes) in STUDIES[study]["test"].items():
+            if any(res.get((X, sizes[0], t)) for t in tasks):
+                lesion_verdict(res, X, sizes[0], own[X], tasks)
     elif study in ("B14", "A15", "B16", "C17", "C18", "C19") and split == "test":
         own_task = {"A15": "scene", "C17": "voice_emotion", "C18": "voice_emotion",
                     "C19": "voice_emotion"}.get(study, "face_emotion")
@@ -272,8 +299,14 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19"):
+    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20"):
         verdicts(study, res, split)
+    if study == "R20":  # T20b pre-check: the intact model must beat chance on both emotion tasks
+        for t in RAV_TASKS + RAV_DESC:
+            p = runs / S["base"] / f"{t}.test.summary.json"
+            if p.exists():
+                s = json.loads(p.read_text())
+                print(f"  baseline {t}: acc {s['accuracy']:.3f} chance {s['chance']:.3f} p {s['p_above_chance']:.2g}")
     if study == "A13":  # descriptive: voice_age scored by option scores, which never refuse (T10)
         from .t10_report import g
         G, per = g(runs, "t13_test_A_spec_target_1", [f"t13_test_A_spec_random_1_s{s}" for s in range(3)],

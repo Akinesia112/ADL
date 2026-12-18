@@ -28,7 +28,12 @@ def correct(path):
 
 
 def unit(item_id):
-    return item_id.split("/")[1].split("_")[0] if item_id.startswith("cremad/") else item_id
+    """The bootstrap unit: the actor for CREMA-D and RAVDESS items, the item itself for images."""
+    if item_id.startswith("cremad/"):
+        return item_id.split("/")[1].split("_")[0]
+    if item_id.startswith("ravdess/"):
+        return "rav" + item_id.rsplit("-", 1)[1]
+    return item_id
 
 
 def cell(runs, X, r, task, rng, prefix="test", split="test", base="baseline"):

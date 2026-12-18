@@ -29,7 +29,8 @@ def manifest_rows(root, task):
 
 
 def load_rows(all_rows, split, task, per_class, skip=0):
-    rows = [r for r in all_rows if r["split"] == split]
+    # rows whose label has no option are skipped (RAVDESS neutral clips have no intensity)
+    rows = [r for r in all_rows if r["split"] == split and (not task.choices or r["labels"][task.label] in task.choices)]
     if not per_class:
         return rows
     groups = defaultdict(list)
@@ -74,9 +75,9 @@ def run_task(thinker, processor, task, rows, options, out, digit_ids, hooks=None
             rec = {"id": r["id"], "label": r["labels"][task.label], "order": order}
             t0 = time.time()
             try:
-                batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
+                batch = omni.encode(thinker, processor, task.media, task.path(r), prompt(task, r, options, order))
                 if hooks is not None:
-                    hooks.locate(batch["input_ids"])
+                    hooks.locate(batch["input_ids"], task.n_media())
                 text, new, logits = omni.generate(thinker, processor, batch)
             except (torch.OutOfMemoryError, AssertionError):  # a failed hook check is a bug, not a bad file
                 raise

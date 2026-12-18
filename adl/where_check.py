@@ -19,7 +19,7 @@ import torch
 from . import omni
 from .answer import AnswerScore
 from .evaluate import manifest_rows
-from .lesion import GateHooks, media_span
+from .lesion import GateHooks, media_spans
 from .tasks import TASKS, option_order, prompt
 
 ROOT = Path("/tmp2/rayhuang/adl")
@@ -51,8 +51,8 @@ def main():
         r = next(x for x in rows if x["split"] == "val")
         options = task.options(rows)
         order = option_order(task, r["id"], options)
-        batch = omni.encode(thinker, processor, task.media, r[task.media], prompt(task, r, options, order))
-        lo, hi = media_span(thinker, batch["input_ids"])
+        batch = omni.encode(thinker, processor, task.media, task.path(r), prompt(task, r, options, order))
+        (lo, hi), = media_spans(thinker, batch["input_ids"])  # one media item
         n = batch["input_ids"].shape[1]
         base = logits(thinker, batch)
         out = {}
