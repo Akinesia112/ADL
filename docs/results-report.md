@@ -621,7 +621,7 @@ T22 到 T25 由 Codex 做，在 `doc/codex/`，我重算核對過。T26 是我�
   - `results/runs/`：每題的預測和每個任務的摘要。
   - `results/runs/sweep_choice.json`：掃描後選出的 r\*。
   - `results/runs/test_result.json`：測試集的效應與信賴區間。
-  - `results/runs/masks/{A,B,C}/`：所有遮罩和 t 值。`.npy` 檔不進 git，伺服器上還有一份。
+  - `results/runs/masks/{A,B,C}/`：所有遮罩和 t 值。遮罩、分數和 t 值的 `.npy` 檔都在 git 裡。逐題的 attribution（每個任務約 2 GB）只在伺服器上。`shared/` 是 T26 用的 E、D1 遮罩和各 3 個隨機遮罩。
 - **重算報表**：
 
 ```bash

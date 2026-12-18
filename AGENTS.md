@@ -7,7 +7,7 @@ This project studies how ablating MLP gate neurons in the Qwen2.5-Omni-7B Thinke
 - `adl/` contains the Python pipeline. Start with `tasks.py` for prompts and labels, `select.py` for neuron masks, `lesion.py` for hooks, and `evaluate.py` for predictions.
 - `scripts/` contains Bash launchers for data preparation and GPU experiments.
 - `docs/test-plan.md` defines numbered experiments and pass criteria. Record findings in `docs/results-report.md`.
-- `results/runs/` holds predictions, summaries, and reports. Keep raw media, weights, and activations on the server. Git ignores generated `.npy` masks and t-maps.
+- `results/runs/` holds predictions, summaries, and reports. Keep raw media, weights, and activations on the server. Masks, scores, and t-maps (`.npy`) under `results/runs/` are tracked; per-item attributions and activations are not.
 - `external/VWFA-Localization/` is a Git submodule.
 
 ## Development Commands
