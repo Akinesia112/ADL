@@ -1,0 +1,22 @@
+{
+ "n": 150,
+ "accuracy": 0.9533333333333334,
+ "balanced_accuracy": 0.9533333333333334,
+ "per_class": {
+  "Female": 1.0,
+  "Male": 0.9066666666666666
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 2.1651403217203435e-34,
+ "sec_per_item": 0.21425471146901448,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.9533333333333334,
+ "task": "voice_sex",
+ "split": "test",
+ "tag": "t27_test_media_C_media_excl2_top5_random_5_s0",
+ "mask": "/tmp2/ericson180312/work/adl/runs/masks/C_media_excl2_top5/random_5_s0.npy",
+ "where": "media",
+ "gpu": "NVIDIA GeForce RTX 3090"
+}
