@@ -26,7 +26,8 @@ class AnswerScore:
         one = torch.ones((1, 1), dtype=batch["input_ids"].dtype, device=self.device)
         forced["input_ids"] = torch.cat([batch["input_ids"], one * self.digit[digit]], 1)
         forced["attention_mask"] = torch.cat([batch["attention_mask"], torch.ones_like(one)], 1)
-        return thinker(**forced, use_audio_in_video=False).logits[0, -2:].float()
+        # .to(): with the layers split over several cards the logits come back on the last one
+        return thinker(**forced, use_audio_in_video=False).logits[0, -2:].float().to(self.device)
 
     def _second(self, logits, first):
         """Digits that can follow `first`, and log P over [end of number] + those digits."""
