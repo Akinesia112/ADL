@@ -6,7 +6,8 @@ welch   Honarmand et al.: Welch t of target vs control items on the per-item mea
 conact  Zhao et al. Sec. 3.1: firing probability per label, ConAct margin to the argmax label.
 attr    T11: mean attribution score from adl.attribute, top `frac` (largest predicted drop) kept.
         --group media (T14) scores by the attribution on the media tokens only.
-        --exclude (T16) skips the neurons with the largest |attribution| on another task.
+        --exclude (T16) skips the neurons with the largest |attribution| on another task;
+        --exclude-each-group (T28) takes that top fraction in pre, media and post separately.
 union   T20: several target masks zeroed together, as target_u with layer-matched random_u_s*.
 
 Every target mask gets layer-matched random masks (same neuron count in each layer).
@@ -160,10 +161,20 @@ def attr_main(a):
         score, s1, s2 = z(score) - z(other), z(s1) - z(o1), z(s2) - z(o2)
         info["minus"] = a.minus
     if a.exclude:  # T16: never pick a neuron whose |attribution| on another task is in that task's top fraction
-        drop = np.any([top_fraction(np.abs(attr_scores(Path(e), a.group)[0]), a.exclude_top)
-                       for e in a.exclude], axis=0)
+        drops = {}
+        for e in a.exclude:
+            s, _, pg, emeta, _ = attr_scores(Path(e), a.group)
+            if a.exclude_each_group:  # T28: a neuron goes if it is in the top fraction of any position group
+                for g, x in zip(emeta["groups"], pg):
+                    drops[f"{Path(e).name}:{g}"] = top_fraction(np.abs(x), a.exclude_top)
+            else:
+                drops[Path(e).name] = top_fraction(np.abs(s), a.exclude_top)
+        drop = np.any(list(drops.values()), axis=0)
         score, s1, s2 = (np.where(drop, -np.inf, x) for x in (score, s1, s2))
         info["exclude"], info["exclude_top"] = a.exclude, a.exclude_top
+        info["exclude_each_group"] = a.exclude_each_group
+        info["excluded_share"] = {k: round(float(v.mean()), 4) for k, v in drops.items()}
+        info["excluded_share"]["any"] = round(float(drop.mean()), 4)
     top = top_fraction(score, 0.05)
     share = per_group[:, top].sum(1) / per_group[:, top].sum()  # this task's attribution, by position
     info["top5_share_by_position"] = dict(zip(meta["groups"], share.round(4).tolist()))
@@ -240,6 +251,8 @@ def main():
     t.add_argument("--group", choices=["pre", "media", "post"], help="score one position group only (T14)")
     t.add_argument("--exclude", nargs="+", help="other attribution dirs; their neurons with the largest |attribution| are never picked")
     t.add_argument("--exclude-top", type=float, default=0.1, help="the fraction --exclude drops (T16)")
+    t.add_argument("--exclude-each-group", action="store_true",
+                   help="drop the top fraction of each position group (pre, media, post) separately (T28)")
     t.add_argument("--seeds", type=int, default=3)
     t.add_argument("--out", required=True)
     u = sub.add_parser("union")

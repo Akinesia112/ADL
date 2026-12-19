@@ -1,0 +1,26 @@
+{
+ "n": 600,
+ "accuracy": 0.24833333333333332,
+ "balanced_accuracy": 0.24833333333333332,
+ "per_class": {
+  "ANG": 0.03,
+  "DIS": 0.06,
+  "FEA": 0.0,
+  "HAP": 0.4,
+  "NEU": 1.0,
+  "SAD": 0.0
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 2.3148837186529075e-07,
+ "sec_per_item": 1.2505865943431855,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.24833333333333332,
+ "task": "face_emotion",
+ "split": "test",
+ "tag": "t28_test_fresh_all_B_all_excl_target_2",
+ "mask": "/tmp2/jtss/adl_root/runs/masks/B_all_excl/target_2.npy",
+ "where": "all",
+ "gpu": "NVIDIA RTX 4500 Ada Generation"
+}
