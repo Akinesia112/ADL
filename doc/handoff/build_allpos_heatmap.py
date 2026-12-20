@@ -1,6 +1,6 @@
-"""T27/T28 heatmaps in the style of fig/01_九項能力熱圖.png: masks zeroed at all positions.
+"""T27a/T28 heatmaps in the style of fig/01_九項能力熱圖.png: masks zeroed at all positions.
 
-Values are -G (points) from results/runs/t27_report_test.txt and t28_report_test.txt, so a drop is negative
+Values are -G (points) from results/runs/t27a_report_test.txt and t28_report_test.txt, so a drop is negative
 and green means better than the random masks. Red frames mark the T8 violations (|G| > 5 and the CI excludes 0).
 
     python doc/handoff/build_allpos_heatmap.py [--font /path/to/NotoSansCJKtc-Regular.otf]
@@ -22,15 +22,15 @@ ROW_COLORS = [C["teal"], C["blue"], C["orange"]]
 COLUMNS = ["場景", "物體", "看臉\n情緒", "聽聲\n情緒", "看臉\n性別", "聽聲\n性別", "聽懂\n句子", "看臉\n年齡", "聽聲\n年齡"]
 OWN = [0, 2, 3]
 
-# -G at all positions. T27: A_media_spec 5%, B_media_excl 5%, C_media_excl2 1% (same items as t14_test_media).
-T27 = np.array([
+# -G at all positions. T27a: A_media_spec 5%, B_media_excl 5%, C_media_excl2 1% (same items as t14_test_media).
+T27a = np.array([
     [-11.9, 0.0, +0.4, +2.3, -0.9, -1.1, 0.0, +2.4, +5.3],
     [+1.6, 0.0, -18.7, +8.0, 0.0, +4.7, 0.0, -4.9, -10.9],
     [-0.8, 0.0, -2.2, -13.1, +0.2, +5.8, 0.0, 0.0, +2.0],
 ])
 T27_FAIL = [(1, 3), (1, 8), (2, 5)]
 # B row replaced by T28's B_all_excl 2% (T19 fresh test items).
-FINAL = T27.copy()
+FINAL = T27a.copy()
 FINAL[1] = [-1.5, +0.3, -14.4, -1.7, 0.0, +1.8, 0.0, -0.4, +2.4]
 FINAL_FAIL = [(2, 5)]
 
@@ -97,7 +97,7 @@ def main():
         font = fm.FontProperties(fname=a.font)
     else:
         font = fm.FontProperties(family="Noto Sans CJK TC")
-    print(draw(T27, T27_FAIL, ["A  場景", "B  看臉", "C  聽聲"], "", "06_T27全遮熱圖.png", font))
+    print(draw(T27a, T27_FAIL, ["A  場景", "B  看臉", "C  聽聲"], "", "06_T27a全遮熱圖.png", font))
     print(draw(FINAL, FINAL_FAIL, ["A  場景", "B  看臉", "C  聽聲"], "     B 為 T28 新遮罩", "07_全遮最終熱圖.png", font))
 
 

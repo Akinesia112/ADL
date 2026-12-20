@@ -1287,7 +1287,7 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 
 **猜測對照。** 我猜 E 在 T26a 的看臉、聽聲會過，結果聽聲沒過。我猜 T26c 會過，能判讀的部分過了。T26b 這個題型本身失敗，下次要先確認完整模型做得到再用。
 
-### T27 最終遮罩在所有位置歸零（2026-12-18 15:59，任何 T27 結果出來之前寫下）
+### T27a 最終遮罩在所有位置歸零（2026-12-18 15:59，任何 T27a 結果出來之前寫下）
 
 **問題。** 通過 T8 判準的三組遮罩都只在媒體 token 上歸零。同一群神經元在所有位置歸零（`--where all`）時，選擇性還在不在？
 
@@ -1303,7 +1303,7 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 
 ### T28 B 的排除改成三段位置分開看，在所有位置歸零（2026-12-18 20:00，任何 T28 結果出來之前寫下）
 
-**背景（看過 T27 測試集結果之後才提出，屬於事後動機）。** T27 中 B_media_excl 5% 在所有位置歸零時，face_emotion 仍然下降（G +18.7），但 voice_emotion（G −8.0）和 voice_age（G +10.9）超出 T8 的範圍；A_media_spec 5% 則仍然通過。B_media_excl 的分數和排除都只看媒體 token 那一段（`--group media`，`--exclude voice_emotion`），從沒檢查這群神經元在前文（pre）和題目、選項、答案第一個數字（post）上對聲音任務的作用，也沒有排除 voice_age。推論（未驗證）：所有位置歸零時，被關到的是 post 上對聲音任務作答重要的神經元。
+**背景（看過 T27a 測試集結果之後才提出，屬於事後動機）。** T27a 中 B_media_excl 5% 在所有位置歸零時，face_emotion 仍然下降（G +18.7），但 voice_emotion（G −8.0）和 voice_age（G +10.9）超出 T8 的範圍；A_media_spec 5% 則仍然通過。B_media_excl 的分數和排除都只看媒體 token 那一段（`--group media`，`--exclude voice_emotion`），從沒檢查這群神經元在前文（pre）和題目、選項、答案第一個數字（post）上對聲音任務的作用，也沒有排除 voice_age。推論（未驗證）：所有位置歸零時，被關到的是 post 上對聲音任務作答重要的神經元。
 
 **問題。** 排除時把 pre、media、post 三段分開看，並多排除幾個聲音任務，B 在所有位置歸零時能不能通過 T8？
 
@@ -1320,9 +1320,9 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 
 **只描述、不設判準。** 三段排除各自拿掉多少神經元、B_all_excl 和 B_media_excl 的 Jaccard、G_AUROC、invalid 比例、voice_emotion 的中性答案比例。
 
-### T27 結果：A 在所有位置歸零仍通過，B、C 沒有通過（2026-12-19 11:00 補記；報告在 2026-12-18 22:08 產生）
+### T27a 結果：A 在所有位置歸零仍通過，B、C 沒有通過（2026-12-19 11:00 補記；報告在 2026-12-18 22:08 產生）
 
-跑在 cml12（RTX 4500 Ada），B 先跑，A、C 在看過 B 的結果之後照原計畫跑，做法沒改。C 跑到一半在 2026-12-18 20:05 被外部停掉一次，之後接著跑完（已完成的題目沿用，不重跑）。報告：`results/runs/t27_report_test.txt`，用 `python -m adl.t11_report results/runs test T27` 重算。同一批題目上和只在媒體 token 歸零（`t14_test_media`）並排：
+跑在 cml12（RTX 4500 Ada），B 先跑，A、C 在看過 B 的結果之後照原計畫跑，做法沒改。C 跑到一半在 2026-12-18 20:05 被外部停掉一次，之後接著跑完（已完成的題目沿用，不重跑）。報告：`results/runs/t27a_report_test.txt`，用 `python -m adl.t11_report results/runs test T27a` 重算。同一批題目上和只在媒體 token 歸零（`t14_test_media`）並排：
 
 | 遮罩 | 自身任務：只在媒體 → 所有位置 | 所有位置時超出範圍的非目標題 | 判定 |
 |---|---|---|---|
@@ -1388,16 +1388,16 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 
 - **判定：通過 T8 判準。** face_emotion 的 G 是 +14.4，區間下界 11.0 > 0；其他八題 |G| 都 ≤ 2.4。照 T28 事先寫好的解讀：排除改成三段分開看之後，B 在所有位置歸零時有選擇性。
 - 原模型 face_emotion 0.390，遮罩後 0.248（隨機 0.382–0.405）。
-- **大部分正確率的下降是改答中性。** face_emotion 的中性答案比例 0.54 → **0.89**（隨機 0.52–0.55）。但 G_AUROC 仍是 +4.27，區間不含 0，所以選項 logit 的排序也真的變差，不只是偏好改變。B_media_excl 在 T27 也一樣（中性比例 0.97–1.00）。
+- **大部分正確率的下降是改答中性。** face_emotion 的中性答案比例 0.54 → **0.89**（隨機 0.52–0.55）。但 G_AUROC 仍是 +4.27，區間不含 0，所以選項 logit 的排序也真的變差，不只是偏好改變。B_media_excl 在 T27a 也一樣（中性比例 0.97–1.00）。
 - voice_emotion 的中性答案比例 0.56 → 0.59（隨機 0.50–0.58）。invalid 比例都 ≤ 0.023（voice_age；原模型 0.007，隨機 0–0.033）。
 
 **報告時要寫明的限制。**
-- **T28 是看過 T27 測試集結果之後才設計的**（事後動機），B 在所有位置歸零這件事在測試集上讀了兩次：T27 沒過、T28 過，沒有做多重比較校正。
+- **T28 是看過 T27a 測試集結果之後才設計的**（事後動機），B 在所有位置歸零這件事在測試集上讀了兩次：T27a 沒過、T28 過，沒有做多重比較校正。
 - **題目沒有用來挑或判 B_all_excl，但不是「從沒看過」。** 這批新題在 T19 評過原模型和 C 的遮罩；scene、object、face_sex、voice_sex、voice_sentence、face_age 的題目在更早的測試集評測也用過（見 T19 審查後的補充）。
 - **排除條件讓部分非目標題的「沒掉」有一部分是設計出來的。** voice_emotion、voice_sex、voice_age 的歸因直接被排除；object、face_sex、voice_sentence 原模型接近滿分。不受設計影響、又有資訊的非目標題，主要是 scene 和 face_age。
-- **和 T27 不是同一批題目**（T27 用 `t14_test_media` 那批，T28 用 T19 新題），所以兩者的數字不能逐題對照，只能並列。
+- **和 T27a 不是同一批題目**（T27a 用 `t14_test_media` 那批，T28 用 T19 新題），所以兩者的數字不能逐題對照，只能並列。
 - **B 至少有兩組不同的神經元都能選擇性地傷到看臉辨情緒**（B_media_excl 只在媒體歸零、B_all_excl 在所有位置歸零，Jaccard 0.20）。不能說找到了「唯一」的一群。
-- A、C 沒有在 T28 重做。C 在所有位置歸零時仍是 T27 的結果（沒通過）。
+- A、C 沒有在 T28 重做。C 在所有位置歸零時仍是 T27a 的結果（沒通過）。
 
 **指令。** 在 cml12 上（先設定 `ADL_ROOT`）：
 ```bash
@@ -1407,7 +1407,7 @@ CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=<uuid0>,<uuid1> ADL_MEM_BUDGET
 bash scripts/run_t28.sh masks              # CPU；印出 J(B_media_excl, rebuilt)
 bash scripts/gpu_run.sh 22000 bash scripts/run_t28.sh val
 SIZE=2 bash scripts/gpu_run.sh 22000 bash scripts/run_t28.sh test
-# T27：每組遮罩一次，<M> 是 A_media_spec / B_media_excl / C_media_excl2，<r> 是 5 / 5 / 1
+# T27a：每組遮罩一次，<M> 是 A_media_spec / B_media_excl / C_media_excl2，<r> 是 5 / 5 / 1
 WHERE=all ABILITIES=<M> bash scripts/run_eval_masks.sh t27_test_all test \
   "target_<r> random_<r>_s0 random_<r>_s1 random_<r>_s2" \
   "scene object face_emotion voice_emotion face_sex voice_sex voice_sentence face_age voice_age" "15 10 100 100 75 75 10 50 50"

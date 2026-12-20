@@ -117,8 +117,8 @@ STUDIES = {
             "pairs": [("A_media", "A_media_spec"), ("A_media", "A_spec"), ("A_media", "B_media")],
             "ranks": [], "scores": [("scene", "A_media"), ("face", "B_media")],
             "first_order": ["A_media", "A_media_spec", "A_spec", "B_media"]},
-    # T27: the three T8-passing masks zeroed at every position, next to the same items zeroed on the media only.
-    "T27": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
+    # T27a: the three T8-passing masks zeroed at every position, next to the same items zeroed on the media only.
+    "T27a": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
             "test": {f"{m}@{w}": (p, [r]) for m, r in [("A_media_spec", "5"), ("B_media_excl", "5"), ("C_media_excl2", "1")]
                      for w, p in [("media", "t14_test_media"), ("all", "t27_test_all")]},
             "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
@@ -199,13 +199,13 @@ def verdicts(study, res, split="val"):
         for X, (_, sizes) in STUDIES[study]["test"].items():
             if any(res.get((X, sizes[0], t)) for t in tasks):
                 lesion_verdict(res, X, sizes[0], own[X], tasks)
-    elif study == "T27":
-        for X, (_, (r,)) in STUDIES["T27"]["test"].items():
+    elif study == "T27a":
+        for X, (_, (r,)) in STUDIES["T27a"]["test"].items():
             if any(res.get((X, r, t)) for t in T8_TASKS):
                 t8_verdict(res, X, r, T27_OWN[mask_of(X)], T8_TASKS)
         print("  descriptive: dG = G(all) - G(media), same items, points")
         for M, own in T27_OWN.items():
-            r = STUDIES["T27"]["test"][f"{M}@all"][1][0]
+            r = STUDIES["T27a"]["test"][f"{M}@all"][1][0]
             cells = [(t, res.get((f"{M}@media", r, t)), res.get((f"{M}@all", r, t))) for t in T8_TASKS]
             if any(a for _, _, a in cells):
                 print(f"  {M} {r}%: " + "  ".join(f"{t} {a['G'] - m['G']:+.1f}" for t, m, a in cells if m and a))
@@ -334,7 +334,7 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "T27", "T28"):
+    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "T27a", "T28"):
         verdicts(study, res, split)
     if study == "R20":  # T20b pre-check: the intact model must beat chance on both emotion tasks
         for t in RAV_TASKS + RAV_DESC:
