@@ -90,3 +90,58 @@ python -m adl.t11_report results/runs test SW       # 每題的 G、兩種區間
 ```
 
 規則說 server 的檔案可能不通知就被刪，所以每跑完一個比例就拉一次。
+
+## 結果（2026-12-20，L40，720/720 完成）
+
+80 個新遮罩跑在 L40 上。5% 和 C 1% 沿用朋友在 A6000 上跑的結果。G = target 下降 − 3 個隨機 seed 的平均下降，正值代表變差。表格由 `python3 -m adl.size_sweep_report results/runs` 產生。
+
+### A_media_spec (own task scene), zeroed at the media tokens, T8 test items
+
+| size % | seeds | own G [95% CI] | largest other |G| | off-target over limit | selective (T8 rule) |
+|---|---|---|---|---|---|
+| 0.1 | 3 | +0.9 [-0.4, +2.6] | voice_age +3.3 | - | no |
+| 0.25 | 3 | +1.7 [-0.1, +3.4] | voice_age +3.3 | - | no |
+| 0.5 | 3 | +2.3 [+0.7, +4.3] | voice_age +2.4 | - | no |
+| 1 | 3 | +3.1 [+1.1, +5.2] | face_sex +1.3 | - | no |
+| 2 | 3 | +4.6 [+2.3, +7.1] | voice_age +1.8 | - | no |
+| 5 | 3 | +6.4 [+3.9, +9.2] | face_emotion -1.5 | - | yes |
+| 10 | 3 | +8.3 [+5.1, +12.0] | voice_emotion +3.3 | - | yes |
+| 20 | 3 | +14.8 [+10.8, +19.1] | voice_emotion -4.7 | - | yes |
+
+### B_media_excl (own task face_emotion), zeroed at the media tokens, T8 test items
+
+| size % | seeds | own G [95% CI] | largest other |G| | off-target over limit | selective (T8 rule) |
+|---|---|---|---|---|---|
+| 0.1 | 3 | +7.6 [+5.5, +9.8] | voice_emotion -0.7 | - | yes |
+| 0.25 | 3 | +10.4 [+7.7, +13.3] | voice_emotion +0.4 | - | yes |
+| 0.5 | 3 | +13.1 [+10.0, +16.1] | scene +0.7 | - | yes |
+| 1 | 3 | +16.2 [+13.2, +19.4] | voice_age +1.3 | - | yes |
+| 2 | 3 | +19.4 [+16.4, +22.8] | voice_age +1.8 | - | yes |
+| 5 | 3 | +20.8 [+18.1, +23.9] | voice_emotion +2.2 | - | yes |
+| 10 | 3 | +19.4 [+15.9, +23.4] | face_age +6.9 | - | yes |
+| 20 | 3 | +18.2 [+15.6, +21.0] | face_age +8.4 | - | yes |
+
+### C_media_excl2 (own task voice_emotion), zeroed at the media tokens, T8 test items
+
+| size % | seeds | own G [95% CI] | largest other |G| | off-target over limit | selective (T8 rule) |
+|---|---|---|---|---|---|
+| 0.1 | 3 | +2.9 [+1.6, +4.3] | face_age -1.1 | - | no |
+| 0.25 | 3 | +5.8 [+3.9, +7.6] | voice_sex -0.4 | - | yes |
+| 0.5 | 3 | +8.4 [+6.5, +10.3] | voice_sex -0.9 | - | yes |
+| 1 | 3 | +13.9 [+10.5, +17.2] | voice_age +3.1 | - | yes |
+| 2 | 3 | +19.7 [+14.9, +24.8] | voice_age +2.9 | - | yes |
+| 5 | 3 | +23.9 [+19.2, +28.7] | voice_age +10.0 | voice_age | no |
+| 10 | 3 | +24.7 [+20.3, +29.2] | voice_sex +9.3 | voice_sex | no |
+| 20 | 3 | +25.6 [+21.1, +30.2] | voice_sex +19.6 | voice_sex | no |
+
+### 重點
+
+- **B（face_emotion）在每個大小都有選擇性，連 0.1%（530 個神經元）都有。** G 從 +7.6 一路升到 2% 的 +19.4，5% 以後就不再上升了。不再上升是地板效應：target 的準確率在 5%、10%、20% 都是 0.167，是因為模型把 600 題全部答成 NEU（中性）：其他 5 類都是 0，NEU 是 1.0。也就是說，模型看不出任何情緒。G 在 10% 和 20% 微降，是因為隨機遮罩本身也略為變差（0.374 → 0.348）。face_age 在 10% 和 20% 的 |G| 是 +6.9 和 +8.4，但 CI 包含 0，所以照 T8 規則仍判定為有選擇性。
+- **C（voice_emotion）只在 0.25%–2% 有選擇性。** 0.1% 的 G 不到 5。5% 以上 own G 停在 24–26，也是同樣的地板：600 題全答 NEU。同時傷到其他聲音任務：5% 時 voice_age +10.0，10% 時 voice_sex +9.3，20% 時 voice_sex +19.6。遮罩一大，C 的神經元就從「聲音情緒」擴散成「聲音的一般屬性」。
+- **A（scene）的效果隨大小單調增加，要到 5% 才跨過門檻。** 0.5%–2% 的 CI 已經大於 0，但 G 不到 5，所以判定為否。20% 時 G 是 +14.8，scene 準確率從 0.848 降到 0.700，還沒到地板。off-target 一直都小。
+- **隨機遮罩幾乎無害。** 只在媒體 token 位置把 20% 的神經元歸零，scene 仍有 0.848（baseline 0.836），其他任務也差不多。所以 G 的大小主要來自 target，不是整體損傷。
+
+### 注意
+
+- **5% 和 C 1% 是在 A6000 上跑的，其他大小在 L40 上。** 每個大小自己的 G 都是同一張卡上 target 對 random 的比較，不受影響。跨大小比較混進了一點硬體差異，大小沒有量過。
+- **C 的 target 遮罩在 10%–20% 時，部分任務的無效回答率會升到 10%。** random 遮罩都在 2% 以下。
