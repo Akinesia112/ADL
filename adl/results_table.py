@@ -389,12 +389,13 @@ def shared_rows():
     src = "results/runs/t26/summary.json"
     form = {"a": "五選一（沒有中性）", "b": "情緒配對", "c": "非情緒配對"}
     kind = {"face": "看臉", "voice": "聽聲", "meld": "英文", "cped": "中文", "sentence": "同一句", "trec": "文字同類"}
+    spot = {"B": "媒體或引句", "C": "媒體或引句", "E_ar": "參考之後"}  # where adl.t26 zeroes each arm
     for task, v in json.loads((REPO / src).read_text(encoding="utf-8")).items():
         part, _, k = task.partition("_")
         for mask in ("E", "D1", "B", "C", "E_ar"):
             if mask not in v:
                 continue
-            m, row = v[mask], ("T26", f"{form[part]} {kind[k]}", mask, "刺激之後" if mask != "E_ar" else "參考之後", v["n"], v["groups"])
+            m, row = v[mask], ("T26", f"{form[part]} {kind[k]}", mask, spot.get(mask, "刺激之後"), v["n"], v["groups"])
             add(*row, "正確率", v["intact"], m["acc"], m["rand"], m["G"] / 100, [m["lo"] / 100, m["hi"] / 100], 100, src)
             if "auc" in m:
                 add(*row, "AUROC", v["auc_intact"], m["auc"], m["auc"] - m["dauc"], m["dauc"], None, 100, src)

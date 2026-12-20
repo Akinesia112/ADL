@@ -27,7 +27,10 @@
 
 ## 查實驗數據
 
-所有實驗的結果都在 [`results/tables/ADL_實驗總表.xlsx`](results/tables/ADL_實驗總表.xlsx)，下載後用 Excel 篩選。
+有兩個 Excel，下載後打開：
+
+- **看正確率**：[`results/tables/ADL_正確率表.xlsx`](results/tables/ADL_正確率表.xlsx)。16 張小表，橫列是題目，直欄是關掉的條件，格子是正確率和原模型的差（負值代表變差）。從「目錄」點進去。
+- **查細節**：[`results/tables/ADL_實驗總表.xlsx`](results/tables/ADL_實驗總表.xlsx)。全部結果，包括區間、AUROC、驗證集和檢查用的重跑，用篩選找。工作表如下：
 
 | 工作表 | 一列是什麼 | 對應的 CSV |
 |---|---|---|
@@ -44,7 +47,8 @@
 - 加新實驗：在 `adl/results_table.py` 的 `RULES` 加一行，在 `results/tables/experiments.csv` 加一列，再執行下面的指令（不用 GPU，約 1 到 2 分鐘，需要 numpy、scipy、openpyxl）。沒有登記的結果資料夾會讓程式停下來並提示。
 
 ```bash
-python -m adl.results_table
+python -m adl.results_table     # 實驗總表和 CSV
+python -m adl.accuracy_tables   # 正確率表，從上面的 CSV 產生。新條件要在 TABLES 加一欄
 ```
 
 ## 第一次接手，照這個順序看
