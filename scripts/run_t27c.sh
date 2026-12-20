@@ -5,6 +5,8 @@
 # Usage: run_t27c.sh PART
 #   1  intact model, A and C targets, A's three random masks, C's first random mask
 #   2  B target, B's three random masks, C's other two random masks
+#   3  B at 1%: target and first random mask
+#   4  B at 1%: the other two random masks
 # Every part is rerun-safe: finished questions are skipped. NEED sets the VRAM budget in MiB.
 set -euo pipefail
 : "${ADL_ROOT:?set ADL_ROOT to your data root (it holds data/, runs/, hf/ and venv/)}"
@@ -19,5 +21,7 @@ case $1 in
        "$A/random_5_s0.npy" "$C/random_1_s0.npy" "$A/random_5_s1.npy" "$A/random_5_s2.npy" ;;
   2) run --tag t27 --where media --masks "$B/target_5.npy" "$B/random_5_s0.npy" "$B/random_5_s1.npy" \
        "$C/random_1_s1.npy" "$B/random_5_s2.npy" "$C/random_1_s2.npy" ;;
+  3) run --tag t27 --where media --masks "$B/target_1.npy" "$B/random_1_s0.npy" ;;
+  4) run --tag t27 --where media --masks "$B/random_1_s1.npy" "$B/random_1_s2.npy" ;;
   *) echo "unknown part: $1" >&2; exit 2 ;;
 esac
