@@ -141,7 +141,7 @@ python -m adl.evaluate \
 
 | 實驗 | 回答的問題 | 需要什麼 |
 |---|---|---|
-| ~~排除門檻改成 5%、20%~~ | 已做（T27）：B 在 5%、10%、20% 都通過；C 1% 在 10%、20% 通過，5% 卡在 voice_age | `scripts/run_t27.sh`，報告 `python -m adl.t27_report results/runs` |
+| ~~排除門檻改成 5%、20%~~ | 已做（T27b）：B 在 5%、10%、20% 都通過；C 1% 在 10%、20% 通過，5% 卡在 voice_age | `scripts/run_t27b.sh`，報告 `python -m adl.t27b_report results/runs` |
 | 遮罩大小掃 0.1% 到 10% | 最少要關多少、到哪裡飽和。目前只評測過 1% 和 5% | 遮罩已存好，只跑評測 |
 | 整段輸入都關掉 | 選擇性是不是只在媒體 token 上成立 | 評測時用 `--where all` |
 | 影音綜合測驗（例如 Daily-Omni） | 模型有沒有整體變笨 | 寫新的讀取程式。60 秒影片要先確認顯存 |

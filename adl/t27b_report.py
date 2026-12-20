@@ -1,5 +1,5 @@
-"""T27: the exclusion threshold (--exclude-top) of B_media_excl and C_media_excl2 at 5%, 10% and 20%.
-    python -m adl.t27_report results/runs
+"""T27b: the exclusion threshold (--exclude-top) of B_media_excl and C_media_excl2 at 5%, 10% and 20%.
+    python -m adl.t27b_report results/runs
 The 10% masks are the committed B_media_excl / C_media_excl2 and their t14_test_media runs (T16, T18);
 the 5% and 20% masks are <family>_top5 / _top20 with t27_test_media runs, on the same test items.
 1. Reproduction: this machine's rerun of the 10% target masks (t27_repro_*) against the committed runs.
@@ -21,8 +21,8 @@ from .test_report import TASKS, cell
 # family -> (own task, sizes)
 FAMILIES = {"B_media_excl": ("face_emotion", ["5"]), "C_media_excl2": ("voice_emotion", ["1", "5"])}
 THRESHOLDS = ["5", "10", "20"]
-# Where each family's 10% runs come from (T27 reproduction rule): B's check passed, so the committed
-# t14_test_media runs; C's voice_age fell below 98% agreement, so its reruns on the T27 machine.
+# Where each family's 10% runs come from (T27b reproduction rule): B's check passed, so the committed
+# t14_test_media runs; C's voice_age fell below 98% agreement, so its reruns on the T27b machine.
 TEN = {"B_media_excl": "t14_test_media", "C_media_excl2": "t27_repro"}
 REPRO = {"B_media_excl": "5", "C_media_excl2": "1"}
 FIRST_ORDER = ["face_emotion", "voice_emotion", "voice_sex", "voice_age", "voice_age_answers"]
@@ -153,7 +153,7 @@ def auroc(runs):
 
 
 def verdicts(res):
-    print("\n== 4. pre-registered verdicts (T8 rule; docs/test-plan.md T27)")
+    print("\n== 4. pre-registered verdicts (T8 rule; docs/test-plan.md T27b)")
     for family, (own, sizes) in FAMILIES.items():
         for r in sizes:
             ok = {}

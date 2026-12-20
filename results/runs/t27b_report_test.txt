@@ -234,7 +234,7 @@ voice_age.test: 150 items, 22 units, labels ['20-29', '30-44', '45+']
   t27_test_media_C_media_excl2_top20_random_5_s* (n=3): AUROC drop +0.92 pts [+0.11, +1.72]  logp drop +0.010
   G_AUROC t27_test_media_C_media_excl2_top20_target_5 - t27_test_media_C_media_excl2_top20_random_5_s*: +3.49 pts [-0.10, +6.43]
 
-== 4. pre-registered verdicts (T8 rule; docs/test-plan.md T27)
+== 4. pre-registered verdicts (T8 rule; docs/test-plan.md T27b)
   B_media_excl_top5 5%: meaningful face_emotion drop True; off-target violations []; not run []
   B_media_excl_top5 5%: selective lesion True
   B_media_excl 5%: meaningful face_emotion drop True; off-target violations []; not run []
