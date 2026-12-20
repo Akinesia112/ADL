@@ -1287,6 +1287,132 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 
 **猜測對照。** 我猜 E 在 T26a 的看臉、聽聲會過，結果聽聲沒過。我猜 T26c 會過，能判讀的部分過了。T26b 這個題型本身失敗，下次要先確認完整模型做得到再用。
 
+### T27a 最終遮罩在所有位置歸零（2026-12-18 15:59，任何 T27a 結果出來之前寫下）
+
+**問題。** 通過 T8 判準的三組遮罩都只在媒體 token 上歸零。同一群神經元在所有位置歸零（`--where all`）時，選擇性還在不在？
+
+**做法。**
+- 遮罩：A_media_spec 5%、B_media_excl 5%、C_media_excl2 1%，各配 3 個同層隨機遮罩（seed 0–2），隨機遮罩也在所有位置歸零。遮罩檔不改。
+- 題目：測試集，T8 的九題，每類題數 `15 10 100 100 75 75 10 50 50`，和 `t14_test_media` 同一批題目，所以可以逐題對照只在媒體 token 歸零的結果。
+- 執行順序：B 先跑，確認流程，再跑 A、C。看過 B 的結果之後如果改動 A、C 的做法，會在這裡註明。
+- 在 cml12（RTX 4500 Ada）上跑。
+
+**判準。** 同 T8：自身任務 G ≥ 5 點而且 95% 區間下界 > 0；其他八題 |G| ≤ 5 點，或區間包含 0。兩者都成立，才判定「在所有位置歸零時仍有選擇性」。
+
+**只描述、不設判準。** ΔG = G_all − G_media（同一批題目），以及 G_AUROC、invalid 比例、中性答案比例。
+
+### T28 B 的排除改成三段位置分開看，在所有位置歸零（2026-12-18 20:00，任何 T28 結果出來之前寫下）
+
+**背景（看過 T27a 測試集結果之後才提出，屬於事後動機）。** T27a 中 B_media_excl 5% 在所有位置歸零時，face_emotion 仍然下降（G +18.7），但 voice_emotion（G −8.0）和 voice_age（G +10.9）超出 T8 的範圍；A_media_spec 5% 則仍然通過。B_media_excl 的分數和排除都只看媒體 token 那一段（`--group media`，`--exclude voice_emotion`），從沒檢查這群神經元在前文（pre）和題目、選項、答案第一個數字（post）上對聲音任務的作用，也沒有排除 voice_age。推論（未驗證）：所有位置歸零時，被關到的是 post 上對聲音任務作答重要的神經元。
+
+**問題。** 排除時把 pre、media、post 三段分開看，並多排除幾個聲音任務，B 在所有位置歸零時能不能通過 T8？
+
+**做法。**
+- 歸因：在 cml12 上重算 loc 的 attribution（`--tag t11`，和原本同樣的題數）：face_emotion 50、voice_emotion 50、voice_emotion `--metric answers` 50、voice_sex 75、voice_age 50、voice_age `--metric answers` 50（每類題數）。
+- 流程檢查（只描述）：用重算的 face_emotion、voice_emotion 照 T16 的指令重建 B_media_excl，和原本的 `B_media_excl/target_5.npy` 算 Jaccard。若 Jaccard < 0.8，先停下來查原因，不往下跑。
+- 遮罩 B_all_excl：分數和 B_media_excl 一樣（face_emotion，只算媒體 token）。排除 voice_emotion、voice_emotion_answers、voice_sex、voice_age、voice_age_answers 五個，每個在 pre、media、post 三段**各自**取 |attribution| 前 10%，任一段落入就不選（`--exclude-each-group`）。每層隨機遮罩照舊，seed 0–2。
+- 驗證集：B_all_excl 2% 和 5%，各配 3 個隨機遮罩，全部在所有位置歸零（`--where all`），T8 的九題，每類題數 `10 10 50 50 75 75 10 50 50`，和 `baseline` 的驗證集結果比。
+- 測試集：只跑驗證集選出的那個大小。題目用 T19 的那批新題目（`--skip-per-class 15 10 100 100 75 75 10 50 50`，每類 `10 5 100 100 75 75 10 50 100`），和 `t19_test_fresh_baseline` 比。這批題目從沒在所有位置歸零的條件下用過，也沒有用來設計 B_all_excl。
+
+**判準。**
+- 驗證集選大小：2% 和 5% 中，通過 T8 規則（自身任務 G ≥ 5 點且 95% 區間下界 > 0，其他八題 |G| ≤ 5 點或區間包含 0）的那個；兩個都通過就選 face_emotion G 較大的那個；兩個都沒通過就停，不跑測試集，也不在 T28 內換其他做法。
+- 測試集：同 T8 規則。成立才判定「排除三段分開看之後，B 在所有位置歸零時有選擇性」。
+
+**只描述、不設判準。** 三段排除各自拿掉多少神經元、B_all_excl 和 B_media_excl 的 Jaccard、G_AUROC、invalid 比例、voice_emotion 的中性答案比例。
+
+### T27a 結果：A 在所有位置歸零仍通過，B、C 沒有通過（2026-12-19 11:00 補記；報告在 2026-12-18 22:08 產生）
+
+跑在 cml12（RTX 4500 Ada），B 先跑，A、C 在看過 B 的結果之後照原計畫跑，做法沒改。C 跑到一半在 2026-12-18 20:05 被外部停掉一次，之後接著跑完（已完成的題目沿用，不重跑）。報告：`results/runs/t27a_report_test.txt`，用 `python -m adl.t11_report results/runs test T27a` 重算。同一批題目上和只在媒體 token 歸零（`t14_test_media`）並排：
+
+| 遮罩 | 自身任務：只在媒體 → 所有位置 | 所有位置時超出範圍的非目標題 | 判定 |
+|---|---|---|---|
+| A_media_spec 5% | scene +6.4 → **+11.9** [+8.0, +15.9] | 無（最大是 voice_age −5.3 [−12.4, +2.2]，區間含 0） | **通過** |
+| B_media_excl 5% | face_emotion +20.8 → +18.7 [+16.3, +21.1] | voice_emotion **−8.0** [−11.2, −5.1]、voice_age **+10.9** [+1.9, +20.3] | 沒通過 |
+| C_media_excl2 1% | voice_emotion +13.9 → +13.1 [+10.1, +16.1] | voice_sex **−5.8** [−12.1, −0.9] | 沒通過 |
+
+**只描述。**
+- ΔG = G_all − G_media（同一批題目）：
+  - A：scene +5.4、voice_age −5.8、voice_emotion −2.1，其餘 |ΔG| ≤ 2.4。
+  - B：voice_emotion −10.2、voice_age +9.1、voice_sex −6.7、face_age +3.1、face_emotion −2.1。
+  - C：voice_age −5.1、voice_sex −4.9、face_emotion +1.2、voice_emotion −0.8。
+- 自身任務的 G_AUROC（所有位置）：A +2.91 [+1.52, +4.44]，B +14.13 [+10.68, +17.53]，C +8.59 [+7.28, +9.81]，都和只在媒體歸零時差不多。
+- **B 的 voice_emotion 是「變好」，不是「變差」。** 原模型正確率 0.423，B 在所有位置歸零後 0.500；中性答案比例 0.55 → 0.38（三個隨機遮罩 0.51、0.53、0.32）。G_AUROC −2.03 [−3.20, −0.96]，所以不只是答案偏好改變。voice_sex −4.7 [−8.1, −2.0] 在 ±5 以內，算過，但接近邊界。
+- **C 的 voice_sex 違規來自隨機遮罩。** 原模型 0.947，C 在所有位置歸零 0.973，三個隨機遮罩 0.927、0.893、0.927。C 本身沒有傷到 voice_sex，是隨機遮罩傷得比較多，G 才變成負的（推論）。
+- A 在所有位置歸零時 voice_emotion 的中性答案比例 0.55 → 0.32（隨機 0.47–0.56），但正確率和 G（−2.3）都在範圍內。
+- invalid 比例都 ≤ 0.033，B 的 voice_age 0.020（原模型 0.013）。
+
+**結論。** 只有 A 的遮罩在所有位置歸零時仍有選擇性，而且場景的效果還變大。B 和 C 的選擇性依賴「只在媒體 token 歸零」。B 的問題看起來是這群神經元在媒體以外的位置也影響聲音任務；C 的違規在絕對值上是「隨機遮罩比 C 更傷 voice_sex」，C 本身沒有讓 voice_sex 變差。
+
+### T28 驗證集結果：2% 通過，5% 沒通過（2026-12-19 11:00 補記；報告在 2026-12-18 23:21 產生，測試集開跑之前讀過）
+
+報告：`results/runs/t28_report_val.txt`，用 `python -m adl.t11_report results/runs val T28` 重算。
+
+**執行紀錄。**
+- 五個聲音歸因各用一張 24 GB 卡跑完。face_emotion 的影片歸因在一張 24 GB 卡上遇到長片段會 OOM（峰值超過 22.8 GB），所以前 50 題在一張卡上算，其餘改成兩張卡模型平行（`adl/omni.py` 支援以逗號分隔的多張卡，`CUDA_VISIBLE_DEVICES=<GPU0>,<GPU1> ADL_MEM_BUDGET_MB=24000,24000 ADL_WEIGHT_SHARE=0.45`），從存檔點接著跑完。兩張卡的 bf16 運算順序可能和一張卡略有不同，下面的流程檢查涵蓋了這一點。
+- **流程檢查：通過。** 用重算的歸因照 T16 的指令重建 B_media_excl，和原本的 `B_media_excl/target_5.npy` 的 Jaccard 是 **0.967**（門檻 0.8）。
+
+**遮罩（只描述）。**
+- 15 組排除（5 份歸因 × 3 段）各拿掉 10% 的神經元，合起來拿掉 **49.73%**。
+- face_emotion 分數前 5% 的歸因量：pre 0.003、media 0.954、post 0.043。
+- 2%：10,609 個神經元，split-half Jaccard 0.522（隨機 0.017）。5%：26,522 個，0.563（隨機 0.043）。
+- B_all_excl 和 B_media_excl 在 5% 的 Jaccard 是 **0.200**（同層隨機配對 0.041），挑到的神經元差很多。
+
+**驗證集 G（點）。**
+
+| 題目 | 題數 | 2% | 5% |
+|---|---|---|---|
+| **face_emotion** | 300 | **+17.3** [+13.2, +21.9] | **+22.6** [+16.4, +29.1] |
+| voice_emotion | 300 | +0.2 [−2.0, +2.7] | **+6.6** [+3.7, +9.4] |
+| face_age | 150 | −3.1 [−8.7, +1.6] | −0.7 [−11.9, +7.1] |
+| voice_sex | 150 | −2.4 [−4.3, −0.8] | −1.1 [−2.8, +0.3] |
+| voice_age | 150 | −2.0 [−9.0, +3.7] | +1.3 [−14.2, +11.2] |
+| scene | 200 | −0.5 [−2.5, +1.8] | +0.5 [−1.7, +2.7] |
+| object、face_sex、voice_sentence | 200、150、120 | 0 左右 | 0 左右 |
+
+- **判定。** 2% 通過 T8 規則。5% 的 voice_emotion +6.6、區間下界 3.7 > 0，沒通過。照事先寫好的規則選 **2%** 跑測試集。
+- G_AUROC（只描述）：2% face_emotion +5.52 [+3.69, +7.67]、voice_emotion −0.27；5% face_emotion +12.23、voice_emotion +1.85 [+0.55, +3.06]。
+
+### T28 測試集結果：B_all_excl 2% 通過（2026-12-19 11:00 補記；報告在 2026-12-19 01:12 產生）
+
+跑在 cml12 一張卡。報告：`results/runs/t28_report_test.txt`，用 `python -m adl.t11_report results/runs test T28` 重算。題目是 T19 那批新題，和 `t19_test_fresh_baseline` 逐題比。
+
+| 題目 | 題數 | G（正確率，點） | G_AUROC（只描述） |
+|---|---|---|---|
+| **face_emotion** | 600 | **+14.4 [+11.0, +17.9]** | +4.27 [+2.72, +5.97] |
+| voice_age | 300 | −2.4 [−10.3, +4.5] | +0.40 [−1.41, +2.44] |
+| voice_sex | 150 | −1.8 [−3.6, −0.4] | −0.25 [−0.67, 0.00] |
+| voice_emotion | 600 | +1.7 [+0.4, +3.1] | −0.14 [−0.63, +0.34] |
+| scene | 200 | +1.5 [−0.5, +3.5] | −0.21 [−1.17, +0.65] |
+| face_age | 150 | +0.4 [−6.6, +7.7] | −1.18 [−2.80, +0.29] |
+| object、face_sex、voice_sentence | 100、150、120 | 0 左右 | 0.00 |
+
+- **判定：通過 T8 判準。** face_emotion 的 G 是 +14.4，區間下界 11.0 > 0；其他八題 |G| 都 ≤ 2.4。照 T28 事先寫好的解讀：排除改成三段分開看之後，B 在所有位置歸零時有選擇性。
+- 原模型 face_emotion 0.390，遮罩後 0.248（隨機 0.382–0.405）。
+- **大部分正確率的下降是改答中性。** face_emotion 的中性答案比例 0.54 → **0.89**（隨機 0.52–0.55）。但 G_AUROC 仍是 +4.27，區間不含 0，所以選項 logit 的排序也真的變差，不只是偏好改變。B_media_excl 在 T27a 也一樣（中性比例 0.97–1.00）。
+- voice_emotion 的中性答案比例 0.56 → 0.59（隨機 0.50–0.58）。invalid 比例都 ≤ 0.023（voice_age；原模型 0.007，隨機 0–0.033）。
+
+**報告時要寫明的限制。**
+- **T28 是看過 T27a 測試集結果之後才設計的**（事後動機），B 在所有位置歸零這件事在測試集上讀了兩次：T27a 沒過、T28 過，沒有做多重比較校正。
+- **題目沒有用來挑或判 B_all_excl，但不是「從沒看過」。** 這批新題在 T19 評過原模型和 C 的遮罩；scene、object、face_sex、voice_sex、voice_sentence、face_age 的題目在更早的測試集評測也用過（見 T19 審查後的補充）。
+- **排除條件讓部分非目標題的「沒掉」有一部分是設計出來的。** voice_emotion、voice_sex、voice_age 的歸因直接被排除；object、face_sex、voice_sentence 原模型接近滿分。不受設計影響、又有資訊的非目標題，主要是 scene 和 face_age。
+- **和 T27a 不是同一批題目**（T27a 用 `t14_test_media` 那批，T28 用 T19 新題），所以兩者的數字不能逐題對照，只能並列。
+- **B 至少有兩組不同的神經元都能選擇性地傷到看臉辨情緒**（B_media_excl 只在媒體歸零、B_all_excl 在所有位置歸零，Jaccard 0.20）。不能說找到了「唯一」的一群。
+- A、C 沒有在 T28 重做。C 在所有位置歸零時仍是 T27a 的結果（沒通過）。
+
+**指令。** 在 cml12 上（先設定 `ADL_ROOT`）：
+```bash
+bash scripts/gpu_run.sh 22000 bash scripts/run_t28.sh attr_audio
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=<uuid0>,<uuid1> ADL_MEM_BUDGET_MB=24000,24000 ADL_WEIGHT_SHARE=0.45 \
+  bash scripts/run_t28.sh attr_face        # 兩張 24 GB 卡
+bash scripts/run_t28.sh masks              # CPU；印出 J(B_media_excl, rebuilt)
+bash scripts/gpu_run.sh 22000 bash scripts/run_t28.sh val
+SIZE=2 bash scripts/gpu_run.sh 22000 bash scripts/run_t28.sh test
+# T27a：每組遮罩一次，<M> 是 A_media_spec / B_media_excl / C_media_excl2，<r> 是 5 / 5 / 1
+WHERE=all ABILITIES=<M> bash scripts/run_eval_masks.sh t27_test_all test \
+  "target_<r> random_<r>_s0 random_<r>_s1 random_<r>_s2" \
+  "scene object face_emotion voice_emotion face_sex voice_sex voice_sentence face_age voice_age" "15 10 100 100 75 75 10 50 50"
+```
+
 ## 指令
 
 以下指令都在 cml30 的 `/tmp2/rayhuang/adl/repo` 底下執行，每一支都可以重跑。

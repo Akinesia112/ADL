@@ -1,0 +1,23 @@
+{
+ "n": 150,
+ "accuracy": 0.30666666666666664,
+ "balanced_accuracy": 0.3066666666666667,
+ "per_class": {
+  "20-29": 0.1,
+  "30-44": 0.3,
+  "45+": 0.52
+ },
+ "invalid_rate": 0.02,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 0.7809711417543206,
+ "sec_per_item": 0.29001644134521487,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.31333333333333335,
+ "task": "voice_age",
+ "split": "test",
+ "tag": "t27_test_all_B_media_excl_target_5",
+ "mask": "/tmp2/jtss/adl_root/runs/masks/B_media_excl/target_5.npy",
+ "where": "all",
+ "gpu": "NVIDIA RTX 4500 Ada Generation"
+}

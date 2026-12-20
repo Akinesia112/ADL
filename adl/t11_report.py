@@ -117,7 +117,27 @@ STUDIES = {
             "pairs": [("A_media", "A_media_spec"), ("A_media", "A_spec"), ("A_media", "B_media")],
             "ranks": [], "scores": [("scene", "A_media"), ("face", "B_media")],
             "first_order": ["A_media", "A_media_spec", "A_spec", "B_media"]},
+    # T27a: the three T8-passing masks zeroed at every position, next to the same items zeroed on the media only.
+    "T27a": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
+            "test": {f"{m}@{w}": (p, [r]) for m, r in [("A_media_spec", "5"), ("B_media_excl", "5"), ("C_media_excl2", "1")]
+                     for w, p in [("media", "t14_test_media"), ("all", "t27_test_all")]},
+            "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
 }
+T27_OWN = {"A_media_spec": "scene", "B_media_excl": "face_emotion", "C_media_excl2": "voice_emotion"}
+# T28: B with its exclusion checked in pre, media and post separately, zeroed at all positions. Val against
+# `baseline`, test on T19's fresh items against the intact model there.
+STUDIES["T28"] = {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
+                  "base": {"test": "t19_test_fresh_baseline"},
+                  "val": {"B_all_excl@all": ("t28_val_all", ["2", "5"])},
+                  "test": {"B_all_excl@all": ("t28_test_fresh_all", ["2", "5"])},
+                  "masks": ["B_all_excl", "B_media_excl_check"], "pairs": [("B_all_excl", "B_media_excl")],
+                  "ranks": [], "scores": [], "first_order": []}
+
+
+def base_of(S, split, default):
+    """A study's baseline run tag; "base" may name one per split."""
+    b = S.get("base", default)
+    return b.get(split, default) if isinstance(b, dict) else b
 
 
 def mask_of(X):
@@ -179,6 +199,21 @@ def verdicts(study, res, split="val"):
         for X, (_, sizes) in STUDIES[study]["test"].items():
             if any(res.get((X, sizes[0], t)) for t in tasks):
                 lesion_verdict(res, X, sizes[0], own[X], tasks)
+    elif study == "T27a":
+        for X, (_, (r,)) in STUDIES["T27a"]["test"].items():
+            if any(res.get((X, r, t)) for t in T8_TASKS):
+                t8_verdict(res, X, r, T27_OWN[mask_of(X)], T8_TASKS)
+        print("  descriptive: dG = G(all) - G(media), same items, points")
+        for M, own in T27_OWN.items():
+            r = STUDIES["T27a"]["test"][f"{M}@all"][1][0]
+            cells = [(t, res.get((f"{M}@media", r, t)), res.get((f"{M}@all", r, t))) for t in T8_TASKS]
+            if any(a for _, _, a in cells):
+                print(f"  {M} {r}%: " + "  ".join(f"{t} {a['G'] - m['G']:+.1f}" for t, m, a in cells if m and a))
+    elif study == "T28":
+        for X, (_, sizes) in STUDIES["T28"][split].items():
+            for r in sizes:
+                if any(res.get((X, r, t)) for t in T8_TASKS):
+                    t8_verdict(res, X, r, "face_emotion", T8_TASKS)
     elif study in ("B14", "A15", "B16", "C17", "C18", "C19") and split == "test":
         own_task = {"A15": "scene", "C17": "voice_emotion", "C18": "voice_emotion",
                     "C19": "voice_emotion"}.get(study, "face_emotion")
@@ -244,7 +279,7 @@ def main(runs, split="val", study="B"):
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
             for task in tasks:
-                v = cell(runs, mask_of(X), r, task, rng, prefix_of(prefix, task), split, S.get("base", "baseline"))
+                v = cell(runs, mask_of(X), r, task, rng, prefix_of(prefix, task), split, base_of(S, split, "baseline"))
                 res[X, r, task] = v
                 if v is None:
                     print(f"  {X:14s} {r:>2s}% {task:14s} not run")
@@ -255,7 +290,7 @@ def main(runs, split="val", study="B"):
                       + "/".join(f"{x:+.1f}" for x in v["G_per_seed"]))
 
     print(f"\n== 3. G_AUROC on {split} (tasks with option logits)")
-    base = S.get("base", f"logit_{split}_baseline")
+    base = base_of(S, split, f"logit_{split}_baseline")
     for X, (prefix, sizes) in S[split].items():
         for r in sizes:
             for task in tasks:
@@ -299,7 +334,7 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20"):
+    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "T27a", "T28"):
         verdicts(study, res, split)
     if study == "R20":  # T20b pre-check: the intact model must beat chance on both emotion tasks
         for t in RAV_TASKS + RAV_DESC:
