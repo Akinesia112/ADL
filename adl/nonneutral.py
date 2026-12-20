@@ -12,9 +12,10 @@ from .test_report import N_BOOT, unit
 FIVE = [k for k in LABELS if k != "NEU"]
 
 
-def old(runs, task, name):
+def old(runs, task, name, size=None):
+    """size overrides the mask size in av_report.MASKS, e.g. "1" for the 1% B mask."""
     files = [runs / "logit_test_baseline" / f"{task}.test.jsonl",
-             *paths(runs, "t14_test_media", *MASKS[name], task)]
+             *paths(runs, "t14_test_media", MASKS[name][0], size or MASKS[name][1], task)]
     arms = [read(f) for f in files]
     assert all(arm.keys() == arms[0].keys() for arm in arms)
     for key, r in arms[0].items():

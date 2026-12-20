@@ -1,4 +1,8 @@
-"""Fit per-class offsets on CREMA-D scores only. Apply once to RAVDESS scores."""
+"""Fit per-class offsets on CREMA-D scores only. Apply once to RAVDESS scores.
+
+    python -m adl.neutral_bias results/runs > doc/codex/bias.json
+    python -m adl.neutral_bias results/runs B=1    # only the named masks, at that size; keys like face_B_1
+"""
 import json
 import sys
 from pathlib import Path
@@ -11,16 +15,16 @@ from .logit_report import scores
 from .test_report import N_BOOT, unit
 
 
-def files(runs, dataset, modality, mask):
+def files(runs, dataset, modality, mask, size=None):
     av, ap, ab, face, voice, p, b = SETS[dataset]
     t, prefix, base = {"face": (face, p, b), "voice": (voice, p, b), "av": (av, ap, ab)}[modality]
     if base == "baseline":
         base = "logit_test_baseline"
-    return [runs / base / f"{t}.test.jsonl", *paths(runs, prefix, *MASKS[mask], t)]
+    return [runs / base / f"{t}.test.jsonl", *paths(runs, prefix, MASKS[mask][0], size or MASKS[mask][1], t)]
 
 
-def compare(runs, modality, mask):
-    fit, test = [files(runs, d, modality, mask) for d in SETS]
+def compare(runs, modality, mask, size=None):
+    fit, test = [files(runs, d, modality, mask, size) for d in SETS]
     changes = []
     for src, dst in zip(fit, test):
         train = read(src)
@@ -52,5 +56,7 @@ def compare(runs, modality, mask):
 
 
 if __name__ == "__main__":
-    print(json.dumps({f"{task}_{m}": compare(Path(sys.argv[1]), task, m)
-                      for task in ("face", "voice", "av") for m in ("B", "C", "BC")}, indent=2))
+    sizes = dict(a.split("=") for a in sys.argv[2:])
+    print(json.dumps({f"{task}_{m}" + (f"_{s}" if s else ""): compare(Path(sys.argv[1]), task, m, s)
+                      for task in ("face", "voice", "av")
+                      for m, s in (sizes or dict.fromkeys(("B", "C", "BC"))).items()}, indent=2))

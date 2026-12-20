@@ -1,0 +1,37 @@
+figure,series,task,quantity,value,source,line
+fig_bias,Face-1%,face_emotion,accuracy % intact,37.6700,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,accuracy % random mean,37.5000,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,accuracy % lesion,21.3300,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,neutral answers % intact,56.0000,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,neutral answers % random mean,56.1100,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,neutral answers % lesion,93.8300,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,macro AUROC intact,0.7254,results/tables/text_and_shared.csv,3
+fig_bias,Face-1%,face_emotion,macro AUROC random mean,0.7254,results/tables/cells.csv,645
+fig_bias,Face-1%,face_emotion,macro AUROC lesion,0.6362,results/tables/cells.csv,645
+fig_bias,Face-5%,face_emotion,accuracy % intact,37.6700,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,accuracy % random mean,37.4400,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,accuracy % lesion,16.6700,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,neutral answers % intact,56.0000,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,neutral answers % random mean,54.7200,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,neutral answers % lesion,99.8300,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,macro AUROC intact,0.7254,results/tables/text_and_shared.csv,3
+fig_bias,Face-5%,face_emotion,macro AUROC random mean,0.7233,results/tables/cells.csv,294
+fig_bias,Face-5%,face_emotion,macro AUROC lesion,0.5771,results/tables/cells.csv,294
+fig_bias,Voice-1%,voice_emotion,accuracy % intact,42.3300,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,accuracy % random mean,41.5600,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,accuracy % lesion,27.6700,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,neutral answers % intact,55.0000,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,neutral answers % random mean,55.2800,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,neutral answers % lesion,78.6700,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,macro AUROC intact,0.7875,results/tables/text_and_shared.csv,15
+fig_bias,Voice-1%,voice_emotion,macro AUROC random mean,0.7870,results/tables/cells.csv,337
+fig_bias,Voice-1%,voice_emotion,macro AUROC lesion,0.6931,results/tables/cells.csv,337
+fig_bias,Voice-5%,voice_emotion,accuracy % intact,42.3300,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,accuracy % random mean,41.7800,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,accuracy % lesion,17.8300,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,neutral answers % intact,55.0000,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,neutral answers % random mean,53.8900,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,neutral answers % lesion,96.1700,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,macro AUROC intact,0.7875,results/tables/text_and_shared.csv,15
+fig_bias,Voice-5%,voice_emotion,macro AUROC random mean,0.7872,results/tables/cells.csv,346
+fig_bias,Voice-5%,voice_emotion,macro AUROC lesion,0.5543,results/tables/cells.csv,346

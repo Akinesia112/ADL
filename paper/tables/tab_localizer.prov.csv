@@ -1,0 +1,71 @@
+table,row,column,printed,values,source,line,note
+tab_localizer,(i) A Scene5,Own Delta,$-$1.3,-1.3,results/tables/cells.csv,65,own task scene
+tab_localizer,(i) A Scene5,Worst other Delta,+6.2,+6.2,results/tables/cells.csv,73,task voice_age; bold = outside limit
+tab_localizer,(i) A Scene5,Worst other task,Voice age,,results/tables/cells.csv,73,
+tab_localizer,(i) A Scene5,Out,0/8,0 8,results/tables/cells.csv,65;66;67;68;69;70;71;72;73,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(i) A Scene5,Pass,$\times$,,results/tables/cells.csv,65;66;67;68;69;70;71;72;73,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(i) A Face0.1,Own Delta,$-$1.2,-1.2,results/tables/cells.csv,76,own task face_emotion
+tab_localizer,(i) A Face0.1,Worst other Delta,$-$1.2,-1.2,results/tables/cells.csv,77,task voice_emotion; bold = outside limit
+tab_localizer,(i) A Face0.1,Worst other task,Voice emo.,,results/tables/cells.csv,77,
+tab_localizer,(i) A Face0.1,Out,0/8,0 8,results/tables/cells.csv,74;75;76;77;78;79;80;81;82,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(i) A Face0.1,Pass,$\times$,,results/tables/cells.csv,74;75;76;77;78;79;80;81;82,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(i) A Face5,Own Delta,$-$0.2,-0.2,results/tables/cells.csv,85,own task face_emotion
+tab_localizer,(i) A Face5,Worst other Delta,\own{$-$9.3},-9.3,results/tables/cells.csv,86,task voice_emotion; bold = outside limit
+tab_localizer,(i) A Face5,Worst other task,Voice emo.,,results/tables/cells.csv,86,
+tab_localizer,(i) A Face5,Out,1/8,1 8,results/tables/cells.csv,83;84;85;86;87;88;89;90;91,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(i) A Face5,Pass,$\times$,,results/tables/cells.csv,83;84;85;86;87;88;89;90;91,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(i) A Voice5,Own Delta,\own{$-$10.3},-10.3,results/tables/cells.csv,95,own task voice_emotion
+tab_localizer,(i) A Voice5,Worst other Delta,\own{$-$9.3},-9.3,results/tables/cells.csv,100,task voice_age; bold = outside limit
+tab_localizer,(i) A Voice5,Worst other task,Voice age,,results/tables/cells.csv,100,
+tab_localizer,(i) A Voice5,Out,1/8,1 8,results/tables/cells.csv,92;93;94;95;96;97;98;99;100,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(i) A Voice5,Pass,$\times$,,results/tables/cells.csv,92;93;94;95;96;97;98;99;100,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(ii) Scene1,Own Delta,\own{$-$56.7},-56.7,results/tables/cells.csv,185,own task scene
+tab_localizer,(ii) Scene1,Worst other Delta,\own{$-$30.0},-30.0,results/tables/cells.csv,186,task object; bold = outside limit
+tab_localizer,(ii) Scene1,Worst other task,Object,,results/tables/cells.csv,186,
+tab_localizer,(ii) Scene1,Out,1/3,1 3,results/tables/cells.csv,185;186;187;188,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(ii) Scene1,Pass,$\times$,,results/tables/cells.csv,185;186;187;188,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(ii) Face1,Own Delta,\own{$-$21.1},-21.1,results/tables/cells.csv,156,own task face_emotion
+tab_localizer,(ii) Face1,Worst other Delta,\own{$-$26.3},-26.3,results/tables/cells.csv,157,task voice_emotion; bold = outside limit
+tab_localizer,(ii) Face1,Worst other task,Voice emo.,,results/tables/cells.csv,157,
+tab_localizer,(ii) Face1,Out,2/2,2 2,results/tables/cells.csv,155;156;157,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(ii) Face1,Pass,$\times$,,results/tables/cells.csv,155;156;157,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(ii) Voice1,Own Delta,\own{$-$29.7},-29.7,results/tables/cells.csv,145,own task voice_emotion
+tab_localizer,(ii) Voice1,Worst other Delta,\own{$-$26.6},-26.6,results/tables/cells.csv,144,task face_emotion; bold = outside limit
+tab_localizer,(ii) Voice1,Worst other task,Face emo.,,results/tables/cells.csv,144,
+tab_localizer,(ii) Voice1,Out,1/2,1 2,results/tables/cells.csv,143;144;145,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(ii) Voice1,Pass,$\times$,,results/tables/cells.csv,143;144;145,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(iii) Scene1,Own Delta,\own{$-$23.7},-23.7,results/tables/cells.csv,201,own task scene
+tab_localizer,(iii) Scene1,Worst other Delta,\own{$-$7.5},-7.5,results/tables/cells.csv,205,task voice_sentence; bold = outside limit
+tab_localizer,(iii) Scene1,Worst other task,Sentence,,results/tables/cells.csv,205,
+tab_localizer,(iii) Scene1,Out,2/8,2 8,results/tables/cells.csv,201;202;195;196;203;204;205;206;207,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(iii) Scene1,Pass,$\times$,,results/tables/cells.csv,201;202;195;196;203;204;205;206;207,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(iv) Scene5,Own Delta,\own{$-$12.8},-12.8,results/tables/cells.csv,262,own task scene
+tab_localizer,(iv) Scene5,Worst other Delta,\own{$-$5.3},-5.3,results/tables/cells.csv,269,task face_age; bold = outside limit
+tab_localizer,(iv) Scene5,Worst other task,Face age,,results/tables/cells.csv,269,
+tab_localizer,(iv) Scene5,Out,1/8,1 8,results/tables/cells.csv,262;263;264;265;266;267;268;269;270,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(iv) Scene5,Pass,$\times$,,results/tables/cells.csv,262;263;264;265;266;267;268;269;270,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(iv) Face1,Own Delta,\own{$-$25.8},-25.8,results/tables/cells.csv,223,own task face_emotion
+tab_localizer,(iv) Face1,Worst other Delta,\own{$-$9.8},-9.8,results/tables/cells.csv,224,task voice_emotion; bold = outside limit
+tab_localizer,(iv) Face1,Worst other task,Voice emo.,,results/tables/cells.csv,224,
+tab_localizer,(iv) Face1,Out,1/2,1 2,results/tables/cells.csv,222;223;224,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(iv) Face1,Pass,$\times$,,results/tables/cells.csv,222;223;224,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(iv) Voice1,Own Delta,\own{$-$30.0},-30.0,results/tables/cells.csv,230,own task voice_emotion
+tab_localizer,(iv) Voice1,Worst other Delta,\own{$-$8.4},-8.4,results/tables/cells.csv,231,task voice_sex; bold = outside limit
+tab_localizer,(iv) Voice1,Worst other task,Voice sex,,results/tables/cells.csv,231,
+tab_localizer,(iv) Voice1,Out,1/5,1 5,results/tables/cells.csv,228;229;230;231;232;233,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(iv) Voice1,Pass,$\times$,,results/tables/cells.csv,228;229;230;231;232;233,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(v) M LAs5,Own Delta,\own{$-$6.4},-6.4,results/tables/cells.csv,271,own task scene
+tab_localizer,(v) M LAs5,Worst other Delta,+1.5,+1.5,results/tables/cells.csv,273,task face_emotion; bold = outside limit
+tab_localizer,(v) M LAs5,Worst other task,Face emo.,,results/tables/cells.csv,273,
+tab_localizer,(v) M LAs5,Out,0/8,0 8,results/tables/cells.csv,271;272;273;274;275;276;277;278;279,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(v) M LAs5,Pass,\checkmark,,results/tables/cells.csv,271;272;273;274;275;276;277;278;279,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(v) M LBs1,Own Delta,\own{$-$16.2},-16.2,results/tables/cells.csv,645,own task face_emotion
+tab_localizer,(v) M LBs1,Worst other Delta,$-$1.3,-1.3,results/tables/cells.csv,651,task voice_age; bold = outside limit
+tab_localizer,(v) M LBs1,Worst other task,Voice age,,results/tables/cells.csv,651,
+tab_localizer,(v) M LBs1,Out,0/8,0 8,results/tables/cells.csv,643;644;645;646;647;648;649;650;651,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(v) M LBs1,Pass,\checkmark,,results/tables/cells.csv,643;644;645;646;647;648;649;650;651,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(v) M LCs1,Own Delta,\own{$-$13.9},-13.9,results/tables/cells.csv,337,own task voice_emotion
+tab_localizer,(v) M LCs1,Worst other Delta,$-$3.1,-3.1,results/tables/cells.csv,342,task voice_age; bold = outside limit
+tab_localizer,(v) M LCs1,Worst other task,Voice age,,results/tables/cells.csv,342,
+tab_localizer,(v) M LCs1,Out,0/8,0 8,results/tables/cells.csv,334;335;336;337;338;339;340;341;342,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(v) M LCs1,Pass,\checkmark,,results/tables/cells.csv,334;335;336;337;338;339;340;341;342,"criterion; (check) = met on the tasks measured, not all nine"

@@ -1,1 +1,13 @@
-% 08_discussion -- stub
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Comparison with patients.}
+% CLINICAL PARAGRAPH: written after the literature check (paper/analysis/refs_status.md).
+
+\paragraph{Limitations.}
+We studied one model, and each ability with one main dataset; CREMA-D emotions are acted and use twelve sentences.
+The main size of the \LB{} lesion (1\%) was chosen after the size sweep, and the 1\% \LC{} lesion was a secondary analysis after the pre-registered 5\% lesion failed; the test set was read several times during development without correction for multiple comparisons, which unused items and new actors only partly offset.
+Exclusion makes part of the sparing true by construction: the \LB{} lesion avoids neurons important for vocal emotion, and the \LC{} lesion avoids neurons important for voice sex and voice age, which are also control tasks.
+Several control tasks are at ceiling in the intact model and the sex, age, and sentence tasks have only 120--150 items each, so small off-target effects can go unseen.
+We only zeroed activations; mean ablation, random lesions matched in activation magnitude, and random lesions unconstrained by layer remain to be tested, as do checks with reworded labels, loudness-normalized audio, and low-intensity clips.
+Finally, selectivity holds when neurons are zeroed at media tokens; zeroed at every position, only the \LA{} lesion stays selective, and the \LB{} lesion passes in that setting only after a redesign made once the failure was known.

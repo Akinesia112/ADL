@@ -1,0 +1,11 @@
+key,printed,source,line,note
+setup.n.scene,300,results/tables/cells.csv,271,test items; same in all three main lesions
+setup.n.object,200,results/tables/cells.csv,272,test items; same in all three main lesions
+setup.n.face.emotion,600,results/tables/cells.csv,273,test items; same in all three main lesions
+setup.n.voice.emotion,600,results/tables/cells.csv,274,test items; same in all three main lesions
+setup.n.face.sex,150,results/tables/cells.csv,275,test items; same in all three main lesions
+setup.n.voice.sex,150,results/tables/cells.csv,276,test items; same in all three main lesions
+setup.n.sentence,120,results/tables/cells.csv,277,test items; same in all three main lesions
+setup.n.face.age,150,results/tables/cells.csv,278,test items; same in all three main lesions
+setup.n.voice.age,150,results/tables/cells.csv,279,test items; same in all three main lesions
+setup.actors.test,22,results/tables/cells.csv,645,bootstrap units (actors) of the CREMA-D test tasks

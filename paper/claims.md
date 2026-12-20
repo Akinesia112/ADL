@@ -72,7 +72,14 @@ Reasons for Face-1% over Face-5% (state all three, they are the owner's):
 - Face-1% audio-visual: `results/runs/t21_test_media_B_media_excl_*_1` — not on `origin/main`.
 - Face-1% Daily-Omni column in `ADL_正確率表.xlsx` sheet 5 — not on `origin/main`.
 
+- Face lesion zeroed only at the video span on audio-visual items (owner, 2026-12-21: run in another
+  session, merged into main together with the Face-1% runs). Answers whether the broken face read-out
+  overrides an intact voice, or whether zeroing at the audio span also contributes (C15).
+
 Until they land, C7, C13, C14, C15 use Face-5% and say so in text and captions.
+
+Not run (owner decision 2026-12-21): activation-magnitude-matched random masks and mean ablation.
+State both as limitations.
 
 ## Numbers that are not in cells.csv
 
@@ -84,3 +91,27 @@ Until they land, C7, C13, C14, C15 use Face-5% and say so in text and captions.
 | Layer distribution of the masks, neuron counts | `results/runs/masks/*/masks.json`, mask `.npy` |
 | Attribution share by position (pre / media / post) | `docs/results-report.md` T11, T12 (recompute only if the attribution release is available) |
 | Face-1% AUROC, neutral bias, per emotion | `paper/analysis/` (offline, from `results/runs/t14_test_media_B_media_excl_*_1`) |
+
+## Offline Face-1% analysis (verified by the editor, 2026-12-21)
+
+Source: `paper/analysis/` (commands in its README), values as `\val{b1.*}`, `\val{b5.*}`, `\val{c1.*}`.
+CREMA-D test set only (22 actors, 600 items per task, 100 per emotion).
+
+- **Which interval to print.** Nine-task tables and Δ accuracy: `cells.csv`. Anything about AUROC,
+  neutral rate, per-emotion recall, or the bias correction: `paper/analysis/` (same bootstrap as
+  `adl.emotion_auc`). The two bootstraps use different random streams; intervals differ by ≤ 0.2 pt and
+  point estimates agree to four decimals. Never mix the two sources inside one sentence.
+- **Bias correction is a different procedure from T22.** T22 fits per-option offsets on CREMA-D and
+  applies them to RAVDESS. Face-1% has no RAVDESS runs, so `b1.*.cf.*` is cross-fitted within CREMA-D
+  by actor and scores the restricted first-step choice. Label it as such; do not carry over the T22
+  sentence that the correction costs the intact model accuracy (here intact goes up, 37.7 → 41.8).
+- **Two intact runs.** Recall and neutral rate use generated answers (`baseline`); AUROC uses
+  `logit_test_baseline`. They differ on 7/600 face items. Same convention as T22.
+- Per-emotion intervals are wide (100 items per class) and uncorrected: exploratory.
+
+| # | Claim | Values |
+|---|---|---|
+| C16a | Face-1%: macro AUROC 0.725 → 0.636 (random 0.725), Δ −0.089 [−0.116, −0.065]; neutral answers 56.0% → 93.8% | `b1.face.auc.*`, `b1.face.dauc`, `b1.face.neutral.*` |
+| C16b | Without neutral (five-way), the deficit remains: Face-1% Δ AUROC −0.093; Voice-1% −0.088 | `b1.face.five.*`, `c1.voice.five.*` |
+| C17a | Cross-fitted correction: Face-1% 21.3 → 28.8, still −11.7 [−16.5, −7.1] below equally corrected random | `b1.face.cf.*` |
+| C20 | Per emotion, Face-1%: happy is the only emotion still recognised (recall 74.0 → 24.0); Face-5% answers neutral to everything. Voice-1%: anger and fear drop most | `*.recall.*`, `*.drecall.*`, Fig. per-emotion |

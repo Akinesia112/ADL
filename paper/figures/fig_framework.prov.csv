@@ -1,0 +1,7 @@
+figure,key,value,source
+fig_framework,nA,26522,results/runs/masks/A_media_spec/target_5.npy
+fig_framework,nB,5304,results/runs/masks/B_media_excl/target_1.npy
+fig_framework,nC,5304,results/runs/masks/C_media_excl2/target_1.npy
+fig_framework,exclPct,10,results/runs/masks/*/masks.json
+fig_framework,nItems,300,results/runs/masks/*/masks.json
+fig_framework,nRandom,3,results/runs/masks/*/masks.json

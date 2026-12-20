@@ -1,1 +1,84 @@
-% 03_method -- stub
+\section{Method}
+\label{sec:method}
+
+We lesion gate neurons of the Thinker at chosen token positions and compare each lesion with random lesions of the same size and layer profile (Fig.~\ref{fig:framework}).
+
+\paragraph{Intervention.}
+The Thinker of \model{}~\cite{xu2025qwen25omni} is a causal decoder with $L=28$ layers.
+Each layer has a SwiGLU MLP that maps the hidden state $x_t$ at token position $t$ to
+\begin{equation}
+  \mathrm{MLP}(x_t) = W_{\mathrm{down}}\bigl[\mathrm{SiLU}(W_{\mathrm{gate}}x_t)\odot W_{\mathrm{up}}x_t\bigr],
+  \label{eq:mlp}
+\end{equation}
+with 18,944 intermediate units per layer, 530,432 in total.
+We call unit $i$ a gate neuron and write $g_{i,t}$ for its gate pre-activation, the $i$-th entry of $W_{\mathrm{gate}}x_t$ in its layer.
+Lesioning a mask $M$ at a position set $T$ sets $g_{i,t}=0$ for all $i\in M$, $t\in T$, through a forward hook on the output of $W_{\mathrm{gate}}$.
+Because $\mathrm{SiLU}(0)=0$, the unit then contributes nothing to the MLP output at those positions, exactly as if it were zeroed after the activation; $W_{\mathrm{up}}$ is not touched.
+$T$ is either all positions, including generated tokens, or the media positions: the image, video, or audio tokens produced by the encoders.
+
+\paragraph{Prompt layout.}
+Every prompt has the default system message, then a user turn with the media first and the question, numbered options, and an instruction to answer with the option index after it.
+Since attention is causal, hidden states at media positions depend only on the media and the fixed text before them, whatever the question.
+Computation at media tokens can therefore only encode the stimulus; reading the question and producing the answer happen later.
+
+\paragraph{Activation contrast.}
+Our first localizer follows prior work~\cite{honarmand2025dyslexia}: under a fixed prompt (``Describe the image.'', or video, or audio), we average each unit's gate pre-activation over the prompt tokens of an item and compute Welch's $t$ between target and control items: scenes \vs objects, and emotional \vs neutral faces or voices.
+The mask keeps the top $r\%$ of units by $t$, ranked over all layers jointly.
+Such a contrast finds units whose activity differs between stimulus classes, which need not be the units the model uses to answer (Sec.~\ref{sec:localizer}).
+
+\paragraph{Per-item attribution.}
+For an item whose correct option has index $k^\star$, let $m$ be the log-probability of $k^\star$ among the $K$ valid indices at the answer position.
+With $K\le9$,
+\begin{equation}
+  m = z_{k^\star} - \log \textstyle\sum_{k=1}^{K}\exp z_{k},
+  \label{eq:m}
+\end{equation}
+where $z_k$ is the logit of the token for index $k$.
+With $K>9$, $m$ adds the log-probabilities of the first digit and of what follows it (Appendix~\ref{app:attribution}).
+The attribution of unit $i$ in a group $P$ of positions is
+\begin{equation}
+  a_i^{P} = \sum_{t\in P} g_{i,t}\,\frac{\partial m}{\partial g_{i,t}} .
+  \label{eq:attr}
+\end{equation}
+Zeroing moves $g_{i,t}$ from its value to $0$, so $-a_i^P$ is a first-order estimate of the change in $m$ when unit $i$ is lesioned at $P$; a positive $a_i^P$ predicts a drop.
+This is a variant of attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp} with zero as the patched value, and one backward pass per item scores all units.
+In our implementation the gradient is not propagated through the gate pre-activations of later layers, which are held at their observed values; paths through attention, the residual stream, and $W_{\mathrm{up}}$ are kept (Appendix~\ref{app:attribution}).
+We record $a_i^P$ for three groups: positions before the media (system message), the media, and positions after the media (question, options, answer header), and average over the items of the localization split.
+Our second localizer keeps the top $r\%$ of units by the sum over groups and lesions them at all positions.
+
+\paragraph{Selecting and lesioning at media tokens.}
+The final lesions select by the media attribution $a_i^{\mathrm{media}}$ alone, averaged over items, and zero the units only at media positions.
+This holds for every task and mask: image tokens for image tasks, video tokens for facial tasks, audio tokens for vocal tasks, and both spans for audio-visual inputs.
+
+\paragraph{Making the selection specific.}
+Below, $\bar a^{k}_i$ is the mean media attribution for task $k$, taken at that task's media tokens.
+For the \LA{} lesion we contrast scenes with objects: $s_i = \bar a_i^{\mathrm{scn}}/\sigma_{\mathrm{scn}} - \bar a_i^{\mathrm{obj}}/\sigma_{\mathrm{obj}}$, with $\sigma$ the standard deviation over all units (centering would not change the ranking).
+For \LB{}, the analogous contrast with vocal emotion favoured units with large negative vocal attribution, which also changed the vocal task (Appendix~\ref{app:masks}).
+For \LB{} and \LC{} we therefore exclude instead: for each ability $k$ in a set $\mathcal{K}$ we remove the top 10\% of units by $|\bar a^{k}_i|$, and keep the $r\%$ of all 530,432 units with the largest own attribution among the rest,
+\begin{equation}
+  M = \operatorname{top}_{r\%}\Bigl\{\bar a_i^{\mathrm{own}} : i\notin \textstyle\bigcup_{k\in\mathcal{K}} \operatorname{top}_{10\%}\bigl|\bar a^{k}\bigr|\Bigr\}.
+  \label{eq:excl}
+\end{equation}
+We use the magnitude because the signed first-order effects of a mask's units on another task can cancel in sum even when zeroing them together changes that task.
+For \LB{}, $\mathcal{K}$ is vocal emotion.
+For \LC{}, $\mathcal{K}$ is facial emotion, voice sex, voice age, and answering the voice-age question at all, scored by $m_{\mathrm{ans}} = \log \sum_{d\in D} p(d) - \log \sum_{v\notin D} p(v)$, where $p$ is the next-token distribution at the answer position and $D$ the valid first index digits.
+We added $m_{\mathrm{ans}}$ because an earlier \LC{} mask made the model decline the voice-age question; we use log-odds because the intact model almost always answers, so the log-probability is near zero and has almost no gradient.
+Because $\mathcal{K}$ names tasks that the criterion checks, part of their sparing is built into the selection, even though attribution uses only localization actors.
+
+\paragraph{Controls and criterion.}
+For each target mask $M$ we draw three random masks $R_0,R_1,R_2$ with the same number of units in every layer (seeds 0, 1, 2) and lesion them at the same positions.
+For each task,
+\begin{equation}
+  \D = \mathrm{Acc}(M) - \tfrac13 \textstyle\sum_{s=0}^{2} \mathrm{Acc}(R_s)
+  \label{eq:delta}
+\end{equation}
+in percentage points on the same items; negative means the lesion hurts more than random ones.
+The 95\% interval is the percentile interval of 2,000 bootstrap resamples of actors (CREMA-D), images, or videos, drawn jointly for target and random runs.
+A lesion is selective if its own task has $\D\le-5$ with an interval excluding 0, and each of the other eight tasks has $|\D|\le5$ or an interval containing 0.
+
+\paragraph{Bias-robust readout.}
+Accuracy also falls when a lesion merely shifts answers toward one option, so we also score each option by the logit of its index at the first answer step, or, with $K>9$, by the log-probability of its full index.
+With $l_k$ the score of the option labelled $k$, let $s_k = l_k - \frac{1}{K-1}\sum_{j\neq k} l_j$.
+For each label we compute the AUROC of $s_k$ between items of that label and all others, and average over labels.
+Adding a constant $c$ to one label's score on every item shifts $s_k$ by $c$ and every other $s_j$ by $-c/(K-1)$, equally for all items, so the AUROC is unchanged.
+$\Dauc$ is the macro AUROC of the target lesion minus the mean of the random lesions, in points, with the same bootstrap; it is descriptive.

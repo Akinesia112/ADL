@@ -1,0 +1,150 @@
+% Method overview (full width, 6.875 in x <= 2.0 in). Built by paper/scripts/make_fig_framework.py, which
+% writes fig_framework_vals.tex (neuron counts, item counts, exclusion share read from
+% results/runs/masks/*/masks.json) next to a copy of this file and runs pdflatex. Do not edit the numbers here.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,decorations.pathreplacing,arrows.meta,patterns,shapes.geometric}
+\input{fig_framework_vals.tex}
+\definecolor{lesA}{HTML}{0072B2}
+\definecolor{lesB}{HTML}{D55E00}
+\definecolor{lesC}{HTML}{009E73}
+\definecolor{ctrl}{HTML}{7F7F7F}
+\definecolor{media}{HTML}{C9C9C9}
+\definecolor{panel}{gray}{0.965}
+
+\begin{document}
+\fontsize{7}{8.2}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,
+  panel/.style={draw=black!30, fill=panel, rounded corners=2pt, line width=0.4pt},
+  title/.style={anchor=north west, font=\fontsize{7.5}{8.5}\selectfont\bfseries, inner sep=0pt},
+  txt/.style={anchor=north west, inner sep=0pt, align=flush left, text width=#1},
+  tok/.style={draw=black!70, line width=0.3pt, minimum width=0.17cm, minimum height=0.17cm, inner sep=0pt},
+  flow/.style={-{Stealth[length=4pt,width=4pt]}, line width=0.8pt, black!65},
+  mA/.style={circle, fill=lesA, inner sep=0pt, minimum size=4.2pt},
+  mB/.style={rectangle, fill=lesB, inner sep=0pt, minimum size=3.8pt},
+  mC/.style={regular polygon, regular polygon sides=3, fill=lesC, inner sep=0pt, minimum size=5.6pt},
+]
+\def\W{3.24}\def\G{0.3}\def\H{4.85}
+% panel frames: x0 of panel k = k*(W+G)
+\foreach \k/\t in {0/{(a) Attribution per item},1/{(b) Score at media tokens},2/{(c) Make it specific},3/{(d) Lesion},4/{(e) Selectivity criterion}}{
+  \draw[panel] ({\k*(\W+\G)},0) rectangle ++(\W,\H);
+  \node[title] at ({\k*(\W+\G)+0.12},\H-0.12) {\t};
+}
+\foreach \k in {0,1,2,3}{
+  \draw[flow] ({\k*(\W+\G)+\W+0.02},\H/2) -- ++(\G-0.04,0);
+}
+
+% ---------------- (a) attribution ----------------
+\begin{scope}[shift={(0.12,0)}]
+  \node[txt=3.0cm] at (0,4.42) {$a_i^{(P)} = \displaystyle\sum_{t\in P} g_{i,t}\,\frac{\partial m}{\partial g_{i,t}}$};
+  \node[txt=3.0cm] at (0,3.62) {$g_{i,t}$: gate of MLP neuron $i$ at token $t$\\
+    $m=\log P(\text{correct option})$};
+  % token strip: before / media / after
+  \foreach \j in {0,1}{\node[tok, fill=white] at ({0.1+\j*0.19},2.55) {};}
+  \foreach \j in {0,...,6}{\node[tok, fill=media] at ({0.55+\j*0.19},2.55) {};}
+  \foreach \j in {0,...,4}{\node[tok, fill=white] at ({1.98+\j*0.19},2.55) {};}
+  \draw[decorate,decoration={brace,amplitude=2.5pt,mirror}] (0.0,2.40) -- (0.39,2.40)
+     node[midway,below=2.5pt,align=center] {before};
+  \draw[decorate,decoration={brace,amplitude=2.5pt,mirror}] (0.45,2.40) -- (1.79,2.40)
+     node[midway,below=2.5pt,align=center] {media\\[-1pt](image, video\\[-1pt]or audio)};
+  \draw[decorate,decoration={brace,amplitude=2.5pt,mirror}] (1.88,2.40) -- (2.84,2.40)
+     node[midway,below=2.5pt,align=center] {after\\[-1pt](question,\\[-1pt]options,\\[-1pt]answer)};
+  \node[txt=3.0cm] at (0,1.10) {Summed separately over the three position groups $P$; one backward pass per item.};
+\end{scope}
+
+% ---------------- (b) media score ----------------
+\begin{scope}[shift={({\W+\G+0.12},0)}]
+  \node[txt=3.0cm] at (0,4.42) {$s_i = \operatorname{mean}_{\text{items}}\; a_i^{(\text{media})}$};
+  \node[txt=3.0cm] at (0,3.98) {over \nItems{} localizer items\\(actors and images not used\\for testing)};
+  % neuron grid: layers x neurons, shaded by a made-up score pattern (schematic)
+  \foreach \r in {0,...,6}{
+    \foreach \c in {0,...,13}{
+      \pgfmathsetmacro{\v}{mod(37*\r+11*\c+5*\r*\c,23)/23}
+      \pgfmathsetmacro{\sh}{int(8+70*\v^2.2)}
+      \fill[black!\sh] ({0.15+\c*0.19},{1.40+\r*0.19}) rectangle ++(0.17,0.17);
+    }
+  }
+  \node[anchor=south,rotate=90,inner sep=1pt] at (0.10,2.07) {28 layers};
+  \node[anchor=north,inner sep=1pt] at (1.48,1.38) {18{,}944 gate neurons per layer};
+  \node[txt=3.0cm] at (0,0.92) {Darker = zeroing it is predicted to lower $m$ more.};
+\end{scope}
+
+% ---------------- (c) specific ----------------
+\begin{scope}[shift={({2*(\W+\G)+0.12},0)}]
+  \node[mA] at (0.06,4.355) {};
+  \node[txt=2.8cm] at (0.2,4.42) {\textbf{Scene}: $z(s^{\text{scene}}) - z(s^{\text{object}})$,\\ with $z(s)=s/\mathrm{sd}(s)$};
+  \node[mB] at (0.06,3.42) {};
+  \node[txt=2.8cm] at (0.2,3.49) {\textbf{Face}: drop the top \exclPct\% of $|s|$ for voice emotion};
+  \node[mC] at (0.06,2.78) {};
+  \node[txt=2.8cm] at (0.2,2.86) {\textbf{Voice}: drop the top \exclPct\% of $|s|$ for face emotion, voice sex, voice age, and answering at all};
+  \draw[black!40, line width=0.3pt] (0,1.74) -- (3.0,1.74);
+  \node[txt=3.0cm] at (0,1.64) {Keep the top $r\%$ of the remaining neurons:\\[1pt]
+    \begin{tabular}{@{}l@{\ \ }r@{\ \ }r@{}}
+      Scene & 5\% & \nA{} neurons\\
+      Face & 1\% & \nB{} neurons\\
+      Voice & 1\% & \nC{} neurons
+    \end{tabular}};
+\end{scope}
+
+% ---------------- (d) lesion ----------------
+\begin{scope}[shift={({3*(\W+\G)+0.12},0)}]
+  \node[txt=3.0cm] at (0,4.42) {Zero the chosen gate neurons only at media-token positions.};
+  % layers x tokens; chosen neuron rows zeroed inside the media span only
+  \foreach \c in {0,...,13}{
+    \pgfmathsetmacro{\ismedia}{(\c>=3 && \c<=9) ? 1 : 0}
+    \foreach \r in {0,...,5}{
+      \pgfmathsetmacro{\chosen}{(\r==1 || \r==4) ? 1 : 0}
+      \ifdim \ismedia pt > 0.5pt
+        \ifdim \chosen pt > 0.5pt
+          \node[mB] at ({0.3+\c*0.19},{2.05+\r*0.27}) {};
+        \else
+          \fill[black!25] ({0.3+\c*0.19},{2.05+\r*0.27}) circle (0.7pt);
+        \fi
+      \else
+        \fill[black!25] ({0.3+\c*0.19},{2.05+\r*0.27}) circle (0.7pt);
+      \fi
+    }
+  }
+  \draw[lesB, dashed, line width=0.5pt] (0.81,1.90) rectangle (2.09,3.55);
+  \foreach \c in {0,...,13}{
+    \pgfmathsetmacro{\ismedia}{(\c>=3 && \c<=9) ? 1 : 0}
+    \ifdim \ismedia pt > 0.5pt
+      \node[tok, fill=media] at ({0.3+\c*0.19},1.68) {};
+    \else
+      \node[tok, fill=white] at ({0.3+\c*0.19},1.68) {};
+    \fi
+  }
+  \node[anchor=south,rotate=90,inner sep=1pt] at (0.16,2.72) {layers};
+  \node[anchor=north,inner sep=1pt] at (1.53,1.55) {tokens (media span shaded)};
+  \node[txt=3.0cm] at (0,1.05) {Control: \nRandom{} random masks with the same number of neurons in each layer.};
+\end{scope}
+
+% ---------------- (e) criterion ----------------
+\begin{scope}[shift={({4*(\W+\G)+0.12},0)}]
+  \node[txt=3.0cm] at (0,4.42) {$\Delta$ = accuracy with the lesion $-$ mean accuracy with the random masks, on nine tasks.};
+  % schematic bars: own task far below -5, others within +-5
+  \def\yz{2.55}\def\sc{0.075}
+  \fill[black!10] (0.25,{\yz-5*\sc}) rectangle (2.95,{\yz+5*\sc});
+  \draw[black!60, line width=0.3pt] (0.25,\yz) -- (2.95,\yz);
+  \draw[black!45, densely dotted, line width=0.4pt] (0.25,{\yz-5*\sc}) -- (2.95,{\yz-5*\sc});
+  \node[anchor=east, inner sep=1pt] at (0.25,{\yz+5*\sc}) {$+5$};
+  \node[anchor=east, inner sep=1pt] at (0.25,{\yz-5*\sc}) {$-5$};
+  \node[anchor=east, inner sep=1pt] at (0.25,\yz) {0};
+  \foreach \i/\v in {0/1.2,1/-0.8,2/-15,3/0.6,4/-1.5,5/2.1,6/-0.4,7/1.0,8/-2.2}{
+    \ifnum\i=2
+      \fill[lesB] ({0.4+\i*0.29},\yz) rectangle ++(0.19,{\v*\sc});
+      \draw[black, line width=0.4pt] ({0.495+\i*0.29},{\yz+(\v-2.5)*\sc}) -- ++(0,{5*\sc});
+    \else
+      \fill[ctrl] ({0.4+\i*0.29},\yz) rectangle ++(0.19,{\v*\sc});
+    \fi
+  }
+  \node[anchor=west, inner sep=1pt, text=black] at (1.18,{\yz-12*\sc}) {own task};
+  \node[anchor=north east, inner sep=1pt, text=black!55] at (2.95,{\yz+9*\sc}) {(schematic)};
+  \node[txt=3.0cm] at (0,1.12) {Own task: $\Delta\le-5$ and the 95\% CI excludes 0.\\[1pt]
+    Every other task: $|\Delta|\le5$ or the CI contains 0.};
+\end{scope}
+\end{tikzpicture}
+\end{document}

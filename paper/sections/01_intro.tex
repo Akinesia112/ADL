@@ -1,1 +1,38 @@
-\section{Introduction} Stub~\cite{stub}.
+\section{Introduction}
+\label{sec:intro}
+
+Neuropsychology infers that two abilities rely on separable machinery when damage can impair either one while sparing the other, a \emph{double dissociation}~\cite{teuber1955,shallice1988}.
+Emotion perception is a classic case.
+Some patients with bilateral amygdala damage fail to recognize fear in faces~\cite{adolphs1994sm} yet show no clear deficit for emotional prosody; other patients lose the ability to recognize emotion in the voice after right-hemisphere stroke while still reading faces largely within the normal range~\cite{CITE:sheppard2021}.
+Together such cases suggest that facial and vocal emotion recognition are not one undifferentiated process.
+
+Omni-modal language models now answer the same emotion question from a face, a voice, or text~\cite{xu2025qwen25omni}.
+Whether they process these inputs through separable components is an open question, and \emph{in silico} lesions are a natural way to ask it.
+Recent work ablates units selected by an activation contrast and reports that a target ability degrades, \eg reading in a vision-language model~\cite{honarmand2025dyslexia} or a single vocal emotion in an audio language model~\cite{zhao2026emotion}.
+A deficit in the target task alone, however, does not show a dissociation.
+The claim needs three further checks: that unrelated abilities survive, measured on a broad set of control tasks; that the effect exceeds what an equally large random lesion does; and that the readout is not driven by a change in response bias.
+These checks are rarely reported together.
+
+We perform them for \model{}~\cite{xu2025qwen25omni}.
+We zero small sets of gate neurons in the multilayer perceptrons (MLPs) of its Thinker (\val{main.n.total} in total), only at the positions of image, video, or audio tokens, and compare each lesion with three layer-matched random lesions of the same size on nine tasks.
+A lesion counts as selective only if it meets a criterion fixed before the test data were read: its own task drops by at least 5 points with a 95\% interval excluding zero, and each of the eight other tasks changes by at most 5 points or has an interval containing zero.
+The activation contrasts used in prior work fail this test for all three abilities we target.
+Per-item attribution finds neurons that matter, but these are mostly shared machinery that reads the question and produces the answer.
+Restricting attribution and ablation to media tokens, and removing neurons that matter for the other abilities, yields three selective lesions (Fig.~\ref{fig:teaser}).
+The \LB{} lesion (1\% of gate neurons) lowers facial emotion accuracy by \val{main.B.d} points; the \LC{} lesion (1\%) lowers vocal emotion accuracy by \val{main.C.d} points; the \LA{} lesion (5\%) lowers scene recognition by \val{main.A.d} points.
+Every other task stays within \val{main.maxoff.main} points of the random lesions.
+The \LB{} and \LC{} lesions form a double dissociation between facial and vocal emotion recognition inside one model.
+
+We are explicit about what was fixed in advance.
+The pre-registered size of the \LB{} lesion was 5\%; it passes (\val{main.B5.d} points), and we report 1\% as the main size, chosen after a size sweep, because it matches the size of the \LC{} lesion and does not drive accuracy to chance.
+The pre-registered 5\% \LC{} lesion fails because it also impairs voice-age judgement; the 1\% \LC{} lesion was a secondary analysis that we then confirmed on unused test items.
+
+\paragraph{Contributions.}
+\textbf{(1)~A protocol for selective digital lesions.}
+We combine position-resolved attribution, selection and ablation at media tokens, and exclusion of neurons that matter for other abilities, and we evaluate every lesion against layer-matched random lesions on nine tasks under a fixed criterion.
+Activation-contrast localizers fail this protocol.
+\textbf{(2)~A face--voice double dissociation in one model}, with a third, scene-selective lesion.
+We test it on unused items, on new actors, across lesion sizes and exclusion thresholds, and on a general audio-visual benchmark, and we report where it breaks: only the scene lesion stays selective when neurons are zeroed at all positions.
+\textbf{(3)~An evaluation pitfall and a negative result.}
+The intact model answers ``neutral'' to \val{main.neutral.intact.face}\% of the facial and \val{main.neutral.intact.voice}\% of the vocal emotion items, although one sixth are neutral, so accuracy confounds lost information with a shift toward ``neutral''; we therefore report AUROC from option scores alongside accuracy.
+With these readouts, we find no candidate set of cross-modal ``emotion judgement'' neurons that passes our criterion.

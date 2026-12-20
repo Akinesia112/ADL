@@ -1,3 +1,11 @@
 \begin{abstract}
-Stub.
+Neuropsychology infers that two abilities rely on separable machinery when damage can impair either one while sparing the other.
+We apply this double-dissociation logic inside one omni-modal language model.
+In the Thinker of \model{}, we zero small sets of MLP gate neurons only at the positions of image, video, or audio tokens, and judge each such \emph{digital lesion} against layer-matched random lesions on nine tasks, using a selectivity criterion fixed before the test data were read.
+Neurons chosen by activation contrasts, as in prior lesion studies of multimodal models, give no selective deficit, and neurons chosen by per-item attribution mostly belong to shared answering machinery.
+Selecting and ablating neurons at media tokens only, after excluding neurons that matter for the other abilities, yields three selective lesions: facial emotion recognition drops by \val{main.B.d} points (1\% of gate neurons), vocal emotion recognition by \val{main.C.d} points (1\%), and scene recognition by \val{main.A.d} points (5\%), while every other task stays within \val{main.maxoff.main} points of the random lesions.
+The facial and vocal lesions form a double dissociation.
+The dissociation holds on new actors, the vocal lesion holds on unused test items, and neither lesion changes a general audio-visual benchmark or text emotion (these checks use the pre-registered 5\% facial lesion); only the scene lesion stays selective when neurons are zeroed at every position.
+We also show that accuracy is a misleading readout here: the intact model answers ``neutral'' to more than half of the emotion items, so we report AUROC from option scores as well.
+We state which lesion sizes were pre-registered and which were chosen after a size sweep.
 \end{abstract}

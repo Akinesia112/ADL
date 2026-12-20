@@ -1,0 +1,49 @@
+table,row,column,printed,values,source,line,note
+tab_app_text,MELD (EN) quote,n,300,300,results/tables/text_and_shared.csv,82,
+tab_app_text,MELD (EN) quote,units,165,165,results/tables/text_and_shared.csv,82,
+tab_app_text,MELD (EN) quote,intact acc,47.7,47.7,results/tables/text_and_shared.csv,82,
+tab_app_text,MELD (EN) quote,intact AUROC,79.0,79.0,results/tables/text_and_shared.csv,83,
+tab_app_text,MELD (EN) quote,B acc,"+0.8 \ci{[$-$2.0, 3.8]}",+0.8 -2.0 3.8,results/tables/text_and_shared.csv,82,target - random [CI] (目標 − 隨機)
+tab_app_text,MELD (EN) quote,B AUROC,"$-$0.8 \ci{[$-$1.6, 0.1]}",-0.8 -1.6 0.1,results/tables/text_and_shared.csv,83,"AUROC x100, target - random [CI]"
+tab_app_text,MELD (EN) quote,C acc,"$-$2.6 \ci{[$-$5.4, 0.1]}",-2.6 -5.4 0.1,results/tables/text_and_shared.csv,90,target - random [CI] (目標 − 隨機)
+tab_app_text,MELD (EN) quote,C AUROC,"$-$1.8 \ci{[$-$2.7, $-$1.0]}",-1.8 -2.7 -1.0,results/tables/text_and_shared.csv,91,"AUROC x100, target - random [CI]"
+tab_app_text,MELD (EN) whole prompt,n,300,300,results/tables/text_and_shared.csv,86,
+tab_app_text,MELD (EN) whole prompt,units,165,165,results/tables/text_and_shared.csv,86,
+tab_app_text,MELD (EN) whole prompt,intact acc,47.7,47.7,results/tables/text_and_shared.csv,86,
+tab_app_text,MELD (EN) whole prompt,intact AUROC,79.0,79.0,results/tables/text_and_shared.csv,87,
+tab_app_text,MELD (EN) whole prompt,B acc,"+2.1 \ci{[$-$1.4, 5.7]}",+2.1 -1.4 5.7,results/tables/text_and_shared.csv,86,target - random [CI] (目標 − 隨機)
+tab_app_text,MELD (EN) whole prompt,B AUROC,"$-$2.6 \ci{[$-$4.2, $-$1.1]}",-2.6 -4.2 -1.1,results/tables/text_and_shared.csv,87,"AUROC x100, target - random [CI]"
+tab_app_text,MELD (EN) whole prompt,C acc,"$-$3.7 \ci{[$-$6.5, $-$0.8]}",-3.7 -6.5 -0.8,results/tables/text_and_shared.csv,94,target - random [CI] (目標 − 隨機)
+tab_app_text,MELD (EN) whole prompt,C AUROC,"$-$0.8 \ci{[$-$1.8, 0.1]}",-0.8 -1.8 0.1,results/tables/text_and_shared.csv,95,"AUROC x100, target - random [CI]"
+tab_app_text,CPED (ZH) quote,n,600,600,results/tables/text_and_shared.csv,106,
+tab_app_text,CPED (ZH) quote,units,488,488,results/tables/text_and_shared.csv,106,
+tab_app_text,CPED (ZH) quote,intact acc,32.5,32.5,results/tables/text_and_shared.csv,106,
+tab_app_text,CPED (ZH) quote,intact AUROC,66.8,66.8,results/tables/text_and_shared.csv,107,
+tab_app_text,CPED (ZH) quote,B acc,"$-$0.5 \ci{[$-$2.0, 1.0]}",-0.5 -2.0 1.0,results/tables/text_and_shared.csv,106,target - random [CI] (目標 − 隨機)
+tab_app_text,CPED (ZH) quote,B AUROC,"+0.3 \ci{[$-$0.2, 0.9]}",+0.3 -0.2 0.9,results/tables/text_and_shared.csv,107,"AUROC x100, target - random [CI]"
+tab_app_text,CPED (ZH) quote,C acc,"$-$0.2 \ci{[$-$1.0, 0.7]}",-0.2 -1.0 0.7,results/tables/text_and_shared.csv,114,target - random [CI] (目標 − 隨機)
+tab_app_text,CPED (ZH) quote,C AUROC,"+0.1 \ci{[$-$0.2, 0.4]}",+0.1 -0.2 0.4,results/tables/text_and_shared.csv,115,"AUROC x100, target - random [CI]"
+tab_app_text,CPED (ZH) whole prompt,n,600,600,results/tables/text_and_shared.csv,110,
+tab_app_text,CPED (ZH) whole prompt,units,488,488,results/tables/text_and_shared.csv,110,
+tab_app_text,CPED (ZH) whole prompt,intact acc,32.5,32.5,results/tables/text_and_shared.csv,110,
+tab_app_text,CPED (ZH) whole prompt,intact AUROC,66.8,66.8,results/tables/text_and_shared.csv,111,
+tab_app_text,CPED (ZH) whole prompt,B acc,"+1.6 \ci{[$-$1.2, 4.5]}",+1.6 -1.2 4.5,results/tables/text_and_shared.csv,110,target - random [CI] (目標 − 隨機)
+tab_app_text,CPED (ZH) whole prompt,B AUROC,"+0.5 \ci{[$-$1.0, 2.1]}",+0.5 -1.0 2.1,results/tables/text_and_shared.csv,111,"AUROC x100, target - random [CI]"
+tab_app_text,CPED (ZH) whole prompt,C acc,"+1.0 \ci{[$-$0.5, 2.5]}",+1.0 -0.5 2.5,results/tables/text_and_shared.csv,118,target - random [CI] (目標 − 隨機)
+tab_app_text,CPED (ZH) whole prompt,C AUROC,"+0.6 \ci{[$-$0.1, 1.3]}",+0.6 -0.1 1.3,results/tables/text_and_shared.csv,119,"AUROC x100, target - random [CI]"
+tab_app_text,TREC (control) quote,n,500,500,results/tables/text_and_shared.csv,130,
+tab_app_text,TREC (control) quote,units,500,500,results/tables/text_and_shared.csv,130,
+tab_app_text,TREC (control) quote,intact acc,83.0,83.0,results/tables/text_and_shared.csv,130,
+tab_app_text,TREC (control) quote,intact AUROC,96.5,96.5,results/tables/text_and_shared.csv,131,
+tab_app_text,TREC (control) quote,B acc,"+0.2 \ci{[$-$1.1, 1.5]}",+0.2 -1.1 1.5,results/tables/text_and_shared.csv,130,target - random [CI] (目標 − 隨機)
+tab_app_text,TREC (control) quote,B AUROC,"+0.1 \ci{[$-$0.1, 0.2]}",+0.1 -0.1 0.2,results/tables/text_and_shared.csv,131,"AUROC x100, target - random [CI]"
+tab_app_text,TREC (control) quote,C acc,"+0.3 \ci{[$-$0.7, 1.2]}",+0.3 -0.7 1.2,results/tables/text_and_shared.csv,136,target - random [CI] (目標 − 隨機)
+tab_app_text,TREC (control) quote,C AUROC,"$-$0.2 \ci{[$-$0.3, 0.0]}",-0.2 -0.3 0.0,results/tables/text_and_shared.csv,137,"AUROC x100, target - random [CI]"
+tab_app_text,TREC (control) whole prompt,n,500,500,results/tables/text_and_shared.csv,133,
+tab_app_text,TREC (control) whole prompt,units,500,500,results/tables/text_and_shared.csv,133,
+tab_app_text,TREC (control) whole prompt,intact acc,83.0,83.0,results/tables/text_and_shared.csv,133,
+tab_app_text,TREC (control) whole prompt,intact AUROC,96.5,96.5,results/tables/text_and_shared.csv,134,
+tab_app_text,TREC (control) whole prompt,B acc,"+0.9 \ci{[$-$1.3, 3.0]}",+0.9 -1.3 3.0,results/tables/text_and_shared.csv,133,target - random [CI] (目標 − 隨機)
+tab_app_text,TREC (control) whole prompt,B AUROC,"$-$0.9 \ci{[$-$1.6, $-$0.3]}",-0.9 -1.6 -0.3,results/tables/text_and_shared.csv,134,"AUROC x100, target - random [CI]"
+tab_app_text,TREC (control) whole prompt,C acc,"+1.0 \ci{[$-$0.3, 2.5]}",+1.0 -0.3 2.5,results/tables/text_and_shared.csv,139,target - random [CI] (目標 − 隨機)
+tab_app_text,TREC (control) whole prompt,C AUROC,"+0.6 \ci{[0.0, 1.4]}",+0.6 0.0 1.4,results/tables/text_and_shared.csv,140,"AUROC x100, target - random [CI]"

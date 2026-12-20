@@ -190,3 +190,27 @@ class Vals:
             w = csv.writer(fh)
             w.writerow(["key", "printed", "source", "line", "note"])
             w.writerows(self.items)
+
+
+# ---- figures -------------------------------------------------------------------------------------
+COL_W = 3.25      # CVPR column width, inches
+TEXT_W = 6.875    # CVPR text width, inches
+
+
+def setup_mpl():
+    """Matplotlib defaults for every figure: vector PDF, embedded TrueType fonts, Times-like serif,
+    8 pt text at final size (never below 7 pt). Draw at final size: COL_W or TEXT_W wide."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({
+        "pdf.fonttype": 42, "ps.fonttype": 42,
+        "font.family": "serif", "font.serif": ["Liberation Serif", "Times New Roman", "Nimbus Roman", "TeX Gyre Termes", "STIXGeneral", "DejaVu Serif"],
+        "mathtext.fontset": "stix",
+        "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7,
+        "xtick.labelsize": 7, "ytick.labelsize": 7,
+        "axes.linewidth": 0.6, "lines.linewidth": 1.2, "lines.markersize": 4,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "legend.frameon": False, "savefig.bbox": "tight", "savefig.pad_inches": 0.01,
+    })
+    return plt

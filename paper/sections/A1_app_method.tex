@@ -1,1 +1,324 @@
-% A1_app_method -- stub
+\section{Method and setup details}
+\label{app:method}
+
+Internal experiment identifiers (T7, T16, \ldots) appear only in this appendix; Sec.~\ref{app:log} maps them to the main text.
+
+\subsection{Prompts and options}
+\label{app:prompts}
+
+\paragraph{Layout.}
+Every prompt is built with the model's chat template:
+a system turn with the default system message
+``You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of perceiving auditory and visual inputs, as well as generating text and speech.'',
+then a user turn holding the media item(s) followed by the text, then the assistant header.
+For the nine tasks and their RAVDESS versions the text is
+\begin{quote}\small
+\textit{question}\\
+\texttt{1:} \textit{option}\\
+\ldots\\
+\texttt{K:} \textit{option}\\
+\texttt{Answer with the option index only.}
+\end{quote}
+The order of options is a permutation drawn by Python's \texttt{random.Random} seeded with the string ``\textit{task}\texttt{|}\textit{item id}'', so it differs across items and is identical across all lesion conditions of one item.
+
+\paragraph{Questions.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Scene: ``Look at the image and choose the type of place shown:''
+\item Object: ``Look at the image and choose the object shown:''
+\item Facial emotion: ``Watch the video of the person's face and choose the emotion the person is expressing:''
+\item Vocal emotion: ``Listen to the speech clip and choose the correct emotion of the speaker:''
+\item Face sex: ``Watch the video and choose the sex of the person:''
+\item Voice sex: ``Listen to the speech clip and choose the sex of the speaker:''
+\item Face age: ``Watch the video and choose the age group of the person:''
+\item Voice age: ``Listen to the speech clip and choose the age group of the speaker:''
+\item Sentence: ``Listen to the speech clip and choose the sentence the speaker said:''
+\item Audio-visual emotion (silent video, then its audio track): ``Watch the video of the person's face, listen to the speech, and choose the emotion the person is expressing:''
+\item RAVDESS expression intensity (descriptive only): ``Watch the video of the person's face and choose how strongly the person expresses the emotion:'' and ``Listen to the speech clip and choose how strongly the speaker expresses the emotion:'', with options ``normal intensity'' and ``strong intensity''.
+\end{itemize}
+The RAVDESS emotion, sex, sentence, and audio-visual tasks use the CREMA-D wording unchanged.
+
+\paragraph{Options.}
+Emotion: anger, disgust, fear, happiness, neutral, sadness.
+Sex: male, female.
+Age group: ``20 to 29 years old'', ``30 to 44 years old'', ``45 years old or older''.
+CREMA-D sentences: ``It's eleven o'clock.'', ``That is exactly what happened.'', ``I'm on my way to the meeting.'', ``I wonder what this is about.'', ``The airplane is almost full.'', ``Maybe tomorrow it will be cold.'', ``I would like a new alarm clock.'', ``I think I have a doctor's appointment.'', ``Don't forget a jacket.'', ``I think I've seen this before.'', ``The surface is slick.'', ``We'll stop in a couple of minutes.''
+RAVDESS sentences: ``Kids are talking by the door.'', ``Dogs are sitting by the door.''
+Scenes (Places365 categories written as options): art school, beach, bus station (indoor), crevasse, drugstore, embassy, fire station, galley, house, japanese garden, landing deck, living room, office, operating room, pasture, pet shop, porch, server room, stage (outdoor), windmill.
+Objects (Caltech-101 classes, underscores replaced by spaces): airplanes, buddha, car side, chair, chandelier, electric guitar, euphonium, ewer, grand piano, helicopter, lamp, laptop, menorah, Motorbikes, revolver, soccer ball, stop sign, umbrella, watch, yin yang.
+
+\paragraph{Answer parsing.}
+The reply is lower-cased, whitespace is collapsed, and surrounding punctuation is stripped.
+The answer is the last integer in $[1,K]$.
+If there is none, it is the last spelled-out number word in range (``one'' to ``twenty''); this step is skipped when an option text itself contains such a word, as in ``It's eleven o'clock.'', so that an echoed sentence is not misread.
+Failing both, it is the option whose text occurs last in the reply.
+Otherwise the item is invalid and counts as wrong.
+
+\paragraph{Localizer prompts.}
+The activation contrast uses the text ``Describe the image.'', ``Describe the video.'', or ``Describe the audio.'' after the media, with no options and no generation.
+
+\paragraph{Daily-Omni.}
+We follow the benchmark's own \model{} script (input mode ``all''): the video and its waveform as two media items, and the text
+\begin{quote}\small
+Your task is to accurately answer multiple-choice questions based on the given video and audio together.
+Select the single most accurate answer from the given choices.
+Question: \textit{question}
+Choices: \textit{choices}
+Your answer should be a capital letter representing your choice: A, B, C, or D. Don't generate any other text.
+\end{quote}
+where \textit{choices} is the Python list of the four choice strings.
+Decoding is greedy for at most 10 tokens; the answer is the first character if it is a letter A--D, otherwise the first standalone letter A--D.
+Frames are decoded at 2 fps as for CREMA-D.
+To fit 60\,s clips in memory, the vision encoder's attention is computed segment by segment; attention never crosses segments, and we checked on the shortest clip that the outputs agree with the original implementation up to bfloat16 rounding.
+
+\paragraph{Text emotion.}
+For MELD the user turn is ``A: \textit{utterance}'', a blank line, and the question ``Which emotion is speaker A expressing?'' with the six emotion options in the layout above; CPED uses the same layout with a Chinese question and Chinese option words.
+The lesion acts on the tokens of the utterance.
+These items are scored by the option logits at the first answer step, without generation.
+% CHECK: CPED split: adl/emotion_probe.py reads a file named cped.csv; the split it was taken from is not recorded in the code.
+
+\subsection{Datasets and splits}
+\label{app:data}
+
+\paragraph{CREMA-D.}
+The 91 actors are assigned to localization, validation, and test in proportion 50/25/25 separately within each sex, with a fixed seed, giving 46, 23, and 22 actors.
+Of the 7,442 clips, 58 have a video and an audio track whose durations differ by more than one second (for example a 61.8\,s video with a 4.1\,s utterance); they are removed from every task.
+This leaves 3,733 localization, 1,870 validation, and 1,781 test clips.
+Age groups are 20--29, 30--44, and 45 years or older.
+Facial tasks see the silent video (Flash video decoded with PyAV, frames kept at 2 fps); vocal tasks see the WAV file.
+
+\paragraph{Images.}
+The 20 scene classes are drawn from the 365 Places365 categories with a fixed seed (seed 0), and their 100 validation images per class are split 50/25/25 (1,000/500/500 images).
+The 20 object classes of Caltech-101 were chosen by hand among man-made, object-centred classes with at least 60 images, because a random draw included landscapes, animals, and plants that would blur the scene--object distinction.
+Each class keeps at most 80 images, split 50/25/25 (743/372/370 images).
+
+\paragraph{RAVDESS.}
+We use the speech recordings of the six emotions shared with CREMA-D (calm and surprised are dropped) from all 24 actors.
+The video-only file of each recording is center-cropped to 4:3 and resized to $480\times360$, the size of CREMA-D clips; the audio-only file is used unchanged.
+Sex follows the actor number.
+There are no age labels.
+
+\paragraph{Item sampling.}
+A task samples a fixed number of items per class from a split: the items of each class are sorted by id and shuffled with a seed derived from the task name and the class, and the first $n$ are kept.
+Since the seed includes the task name, two tasks on the same split draw different clips.
+Tab.~\ref{tab:items} lists the per-class numbers.
+The repeat of the \LC{} lesion on unused test items skips, in each class, the items used before and takes the next ones (voice age: 100 per class).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Task & $K$ & Classes & Loc. & Val. & Test \\
+\midrule
+Scene          & 20 & 20 & 15 & 10 & 15 (300) \\
+Object         & 20 & 20 & 15 & 10 & 10 (200) \\
+Facial emotion &  6 &  6 & 50 & 50 & 100 (600) \\
+Vocal emotion  &  6 &  6 & 50 & 50 & 100 (600) \\
+Face sex       &  2 &  2 & -- & 75 & 75 (150) \\
+Voice sex      &  2 &  2 & 75 & 75 & 75 (150) \\
+Sentence       & 12 & 12 & -- & 10 & 10 (120) \\
+Face age       &  3 &  3 & -- & 50 & 50 (150) \\
+Voice age      &  3 &  3 & 50 & 50 & 50 (150) \\
+\bottomrule
+\end{tabular}
+\caption{Items per class for attribution (Loc.), validation, and test, with test totals in parentheses. The voice-age ``answering'' attribution uses the same 50 items per class as voice age. Not every validation run used every task (Sec.~\ref{app:masks}).}
+\label{tab:items}
+\end{table}
+
+\subsection{Attribution}
+\label{app:attribution}
+
+\paragraph{The scalar $m$.}
+With $K\le9$ options, $m$ is the log-softmax of the correct index digit among the $K$ index digits at the answer position (Eq.~\ref{eq:m}).
+With $K>9$ (scene and object, $K=20$), an index has one or two digits.
+The first digit is scored by a softmax over the possible first digits 1--9.
+That digit is then appended to the prompt, and the next token is scored by a softmax over two kinds of outcome: ``end of number'', whose probability pools all non-digit tokens, and each digit that completes a valid index.
+The log-probabilities of the two steps are added.
+The probabilities of all valid indices sum to one under this scheme.
+The same scheme gives the per-option scores of $K>9$ tasks used by the AUROC readout.
+
+\paragraph{The answering score.}
+$m_{\mathrm{ans}}$ is the log-odds that the first answer token is a valid first index digit rather than any other token (Sec.~\ref{sec:method}).
+It is low when the reply begins a refusal, such as ``I'm not sure \ldots'', instead of a number.
+
+\paragraph{Computation.}
+For each item we run one forward pass with the prompt and shuffled options exactly as in evaluation, compute $m$, and backpropagate once.
+A forward hook makes the output of every layer's gate projection a leaf tensor that keeps its gradient, and stores $g_{i,t}\,\partial m/\partial g_{i,t}$ summed over each of the three position groups (Eq.~\ref{eq:attr}).
+Because each gate output is detached from the computation that produced it, the gradient for a unit in layer $\ell$ flows through attention, the up projections, and the residual stream of later layers, but not through the gate projections of later layers; their pre-activations are held at their clean values.
+% CHECK: this follows adl/attribute.py (GateGrads); docs/test-plan.md T11 calls it attribution patching
+% without this qualification.
+Products are formed in float32 from bfloat16 activations and gradients.
+The ``before'' group holds the system turn and the template tokens before the media; the ``after'' group holds the end-of-media token, the question, the options, the instruction, the assistant header, and, for $K>9$, the appended digit.
+Attribution is averaged over all sampled items, whether or not the intact model answered them correctly.
+
+\paragraph{Split-half stability.}
+For every mask we also select on two halves of the attribution items, split by actor (CREMA-D) or by image, and report the Jaccard index of the two selections next to that of two independent layer-matched random masks.
+
+\subsection{The final masks}
+\label{app:masks}
+
+All three masks are built on CPU from saved attribution files with \texttt{python -m adl.select attr --group media}, which ranks all 530,432 units jointly and keeps $\mathrm{round}(530{,}432\cdot r)$ of them: 5,304 at 1\% and 26,522 at 5\%.
+Excluded units receive a score of $-\infty$, so the size refers to all units, not to the remainder.
+Tab.~\ref{tab:masks} summarizes the recipes.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Lesion & Own attribution (loc.) & Specificity step & Excluded & Split-half $J$ 1\%/5\% & Sizes \\
+\midrule
+\LA{} & scene, 300 images (15/class) & minus object attribution (300 images, 15/class), each divided by its s.d.\ over all units & -- & 0.13 / 0.15 (rand.\ 0.01 / 0.06) & 5\% (main, pre-reg.) \\
+\LB{} & facial emotion, 300 clips (50/class), 46 actors & exclude top 10\% of $|a|$ for vocal emotion (300 clips) & 53,043 (10.0\%) & 0.55 / 0.55 (rand.\ 0.01 / 0.05) & 1\% (main, post hoc); 5\% (pre-reg.) \\
+\LC{} & vocal emotion, 300 clips (50/class), 46 actors & exclude top 10\% of $|a|$ for facial emotion (300 clips), voice sex (150), voice age (150), and voice-age answering (150) & 132,685 (25.0\%) & 0.39 / 0.45 (rand.\ 0.01 / 0.04) & 1\% (main, secondary); 5\% (pre-reg., fails) \\
+\bottomrule
+\end{tabular}
+\caption{Recipes of the three final masks. All attributions are media attributions on the localization split, each at the media tokens of its own task. ``Excluded'' counts the units removed before ranking. Split-half $J$: Jaccard index of masks selected on two halves of the items, with two independent layer-matched random masks in parentheses.}
+\label{tab:masks}
+\end{table*}
+
+\paragraph{Commands.}
+With \texttt{A=runs/t11/attr} (one directory per task and split):
+\begin{quote}\scriptsize
+\begin{verbatim}
+# Scene
+select attr --group media --attr A/scene.loc
+       --minus A/object.loc
+# Face
+select attr --group media --attr A/face_emotion.loc
+       --exclude A/voice_emotion.loc --exclude-top 0.1
+# Voice
+select attr --group media --attr A/voice_emotion.loc
+       --exclude A/face_emotion.loc A/voice_sex.loc
+         A/voice_age.loc A/voice_age_answers.loc
+       --exclude-top 0.1
+\end{verbatim}
+\end{quote}
+Each command writes the score array, target masks at 0.1--10\%, and three random masks per size.
+Sizes 0.01\%, 20\%, and 50\% for the sweep were added later from the saved scores by the same rule; the tool first rebuilds the 10\% target and random masks and stops unless they match bit for bit.
+At large sizes the \LB{} and \LC{} masks reach units with scores near or below zero, so those sizes mean ``many units'' rather than ``the most important units''.
+
+\paragraph{Size selection on validation.}
+Each family was evaluated on validation at 1\% and 5\%, lesioned at media tokens, with three random masks.
+A size passed if the own task dropped by at least 5 points with an interval excluding 0, and the checked other tasks stayed within the bound of the criterion; among passing sizes the one with the largest own-task drop went to test.
+The validation tasks were scene, object, vocal emotion, sentence, and voice sex for \LA{} (10, 10, 50, 10, 75 items per class); facial emotion, vocal emotion, and scene for \LB{} (50, 50, 10); and vocal emotion, facial emotion, scene, voice sex, sentence, and voice age for \LC{} (50, 50, 10, 75, 10, 50).
+This rule selected 5\% for all three families.
+The 1\% \LC{} mask was added as a secondary test run before the 5\% test result was read; the 1\% \LB{} mask was evaluated on test as part of the size sweep and chosen as the main size afterwards.
+
+\paragraph{Why exclusion and not contrast for \LB{}.}
+On media tokens, facial and vocal attributions are almost uncorrelated in sign but related in magnitude: many units with large facial attribution also have large vocal attribution of either sign.
+A contrast score ($z_{\text{face}}-z_{\text{voice}}$) therefore favours units with strongly negative vocal attribution; in the 1\% contrast mask most units lie in the top 10\% of vocal $|a|$.
+On validation this mask changed vocal emotion accuracy beyond the 5-point bound (in the direction of improvement), so it failed.
+Excluding by magnitude removes such units in both directions.
+For \LC{} we used exclusion from the start; a voice-minus-face contrast at media tokens was not tested.
+
+\subsection{Random masks, intervals, and the criterion}
+\label{app:controls}
+
+\paragraph{Random masks.}
+For a target mask with $n_\ell$ units in layer $\ell$, random mask $s\in\{0,1,2\}$ draws $n_\ell$ of the 18,944 units of layer $\ell$ uniformly without replacement, for every layer, using NumPy's \texttt{default\_rng(s)}.
+Random masks are lesioned at the same positions as their target and evaluated on the same items.
+A union of two target masks gets its own three random masks matched to the union.
+
+\paragraph{Bootstrap.}
+For one task, let the items shared by the target run and the three random runs be grouped by unit: actor for CREMA-D and RAVDESS, image for Places365 and Caltech-101, video for Daily-Omni.
+Each of 2,000 draws samples as many units as there are, with replacement, takes all their items, and recomputes $\D$ on that sample for target and random runs together; the three random seeds are held fixed.
+The 95\% interval is the 2.5th to 97.5th percentile of the draws.
+In most reports one generator (seed 0) serves all cells in sequence, so the same cell can differ by about 0.1 to 0.2 points between reports that contain different cells.
+As a descriptive check we also computed intervals that resample the three random seeds; they are not used by the criterion.
+
+\paragraph{Criterion.}
+Own task: $\D\le-5$ and the interval lies below 0.
+Every other task among the nine: $|\D|\le5$, or the interval contains 0.
+A lesion passes if both hold.
+The bound does not depend on direction, so an improvement larger than 5 points with an interval excluding 0 also fails a lesion.
+No correction for multiple comparisons is applied; Sec.~\ref{app:log} lists every test evaluation.
+% CHECK: in the first round (T8, Welch-t masks) the pre-registered rule and adl/test_report.py exclude the
+% face<->voice emotion cell from the off-target check ("reported apart"); from T13 on, all eight other
+% tasks are checked (adl/t11_report.py). Reported to the editor.
+
+\subsection{AUROC readout}
+\label{app:auroc}
+
+For tasks with at most nine options, the option scores are the logits of the index digits at the first generation step, mapped to labels through the item's option order.
+For tasks with more options they are the log-probabilities of the full indices (Sec.~\ref{app:attribution}).
+For label $k$, the AUROC compares $s_k$ (Sec.~\ref{sec:method}) on items of label $k$ with items of all other labels, using average ranks for ties.
+The macro AUROC averages over labels.
+$\Dauc$ is computed with the same 2,000-draw bootstrap over units.
+% CHECK: adl/logit_report.py (unit_of) groups CREMA-D items by actor but treats every RAVDESS item as its own
+% unit; adl/test_report.py and adl/emotion_auc.py group RAVDESS by actor. Affects RAVDESS AUROC intervals only.
+Because the option order is shuffled per item, a constant preference for one index position spreads over all labels, whereas a preference for one label, such as ``neutral'', is a constant shift of that label's score and leaves the AUROC unchanged.
+
+\subsection{Activation-contrast localizer}
+\label{app:welch}
+
+Activations are captured in one forward pass of the describe prompt on the localization split.
+For each item and unit, the statistic is the mean gate pre-activation over the valid prompt positions: all non-special tokens plus the media tokens.
+The target and control groups are: \LA{}, all 1,000 localization scene images against all 743 localization object images; \LB{}, 300 silent videos per emotion, the 1,500 emotional against the 300 neutral ones; \LC{}, the same design on audio, with its own sample of 300 clips per emotion.
+% CHECK: docs/test-plan.md says C uses "the audio of the same clips"; in the code the face and voice
+% captures sample clips with seeds that include the task name (adl/evaluate.py load_rows), so the clips differ.
+Welch's $t$ is computed per unit, with sample variances, and the top $r\%$ of units by $t$ (largest positive values) are ranked over all layers together.
+Sizes 0.1, 0.25, 0.5, 1, 2, 5, and 10\% were compared on validation against one random mask each.
+The pre-registered rule took, among sizes where every restriction task (facial and vocal emotion for \LA{}; scene for \LB{} and \LC{}) changed by at most 5 points, the size with the largest own-task drop.
+It chose 5\% for \LA{}, 0.1\% for \LB{}, and 5\% for \LC{}; \LB{} at 5\% was added as an exploratory size.
+On test, each mask was lesioned at all positions and compared with three random masks on the nine tasks.
+
+\subsection{Hardware and reproducibility}
+\label{app:repro}
+
+The Thinker is loaded alone with the Hugging Face Transformers implementation, in bfloat16 with SDPA attention, at a fixed model revision.
+% CHECK: docs/test-plan.md T27c records the revision ae9e169 for the Daily-Omni runs; confirm it holds for all runs.
+Before any experiment we checked the hooks: with an empty mask, generated tokens and first-step logits are bitwise identical to a run without hooks; zeroing a whole layer changes the logits; and the hook fires at the prompt pass and at every decoding step.
+For position-restricted lesions we checked that a media lesion leaves the logits before the media unchanged and that an after-media lesion leaves the logits up to the end of the media unchanged.
+
+Runs used several GPU types: RTX 4090 and RTX PRO 5000 for the first two rounds, RTX A6000 for the test evaluations of the final masks at their registered sizes, L40 for the size sweep (including the 1\% \LB{} mask), RTX 4090 for RAVDESS and the audio-visual task, RTX 3090 for Daily-Omni and the exclusion-threshold check, and RTX 4500 Ada for lesions at all positions.
+For the main lesions the target and its random masks ran on the same GPU type; some first-round and sweep comparisons mixed two types.
+Since $\D$ compares target and random runs on the same items, the intact model does not enter it.
+% CHECK: confirm that the three random masks of the 1% Face lesion (T27d) also ran on L40 (cells.csv lists one GPU per row).
+Bfloat16 results can differ slightly across GPU types.
+Before the exclusion-threshold check we reran the final \LB{} (5\%) and \LC{} (1\%) target masks on an RTX 3090 and compared answers item by item with the A6000 runs.
+Agreement was at least 98\% on every task except voice age under \LC{} (\val{app.repro.voiceage}\%); as fixed in advance, the \LC{} random masks were then rerun on the same card and that check uses only RTX 3090 numbers.
+All 13 Daily-Omni runs used one GPU type.
+Attribution recomputed on different GPUs, with the model split over two cards, rebuilt the 5\% \LB{} mask with a Jaccard index of \val{app.attr.rebuild.jaccard} to the original.
+
+\subsection{Experiment log}
+\label{app:log}
+
+Tab.~\ref{tab:log} lists the experiments in the order they were registered.
+``Pre-reg.'' means that the design and criterion were committed before the result was read; ``post hoc'' that the experiment was designed after a related result was read; ``descriptive'' that no pass/fail criterion applies.
+The test split of CREMA-D was read many times across these experiments, for different masks; each final mask was selected without reading its own test result, except where the table says otherwise.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+ID & Question & Positions & Split & Status & Outcome / role in the paper \\
+\midrule
+T7, T8 & Welch-$t$ masks for scene, face, voice; size chosen on validation & all & val, test & pre-reg.\ (face 5\% exploratory) & none selective; Sec.~\ref{sec:localizer} \\
+T10 & bugs and robustness of T8: code audit, AUROC readout, length control & all & val, test & pre-reg. & AUROC readout introduced \\
+T11 & per-item attribution for face and voice emotion; last-token $t$; face$-$voice contrast & all & val, test & pre-reg.\ (contrast added after val) & attribution finds shared answer units \\
+T12 & attribution for scene; scene$-$object contrast & all & val, test & pre-reg. & contrast passes on four tasks \\
+T13 & scene$-$object contrast (1\%) on all nine tasks & all & test & pre-reg. & fails two off-target tasks \\
+T14 & face attribution at video tokens only; sizes 0.1--5\% & media / post / all & val & pre-reg.\ (small sizes added later) & not face-specific \\
+T15 & scene and scene$-$object at image tokens & media & val, test & pre-reg. & 5\% contrast passes: \LA{} \\
+T16 & face at video tokens: exclusion of vocal units \vs contrast & media & val, test & pre-reg. & 5\% exclusion passes: \LBs{5} \\
+T17 & voice at audio tokens, excluding facial units & media & val, test & pre-reg. & fails on voice age \\
+T18 & voice with four exclusion sets & media & val, test & pre-reg.\ 5\%; 1\% secondary & 5\% fails; 1\% passes: \LCs{1} \\
+T19 & \LCs{1} on test items not used in T18 & media & test & post hoc design, pre-reg.\ criterion & passes \\
+T20 & \LBs{5}$\,\cup\,$\LCs{1}; RAVDESS actors; expression intensity & media & test & pre-reg.\ (intensity descriptive) & new-actor check \\
+T21 & audio-visual emotion (face and voice together) & media & test & pre-reg. & audio-visual asymmetry \\
+T22--T26 & AUROC and neutral bias; text emotion; cross-modal emotion candidates & various & test & exploratory & no cross-modal set passes \\
+T27a & final masks lesioned at all positions & all & test & pre-reg. & only \LA{} passes \\
+T27b & exclusion threshold 5\% and 20\% & media & test & pre-reg. & threshold robustness \\
+T27c & Daily-Omni & media & all items & pre-reg. & general ability \\
+T27d & size sweep 0.01--50\% (0.01\% and 50\% added later) & media & test & descriptive & source of \LBs{1} \\
+T28 & face mask with exclusion per position group, all positions & all & val, test (T19 items) & post hoc design, pre-reg.\ criterion & passes \\
+\bottomrule
+\end{tabular}
+\caption{Experiment log. IDs follow the repository's test plan (\texttt{docs/test-plan.md}).}
+\label{tab:log}
+\end{table*}

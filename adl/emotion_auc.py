@@ -1,6 +1,10 @@
 """T22: do class scores still separate emotions when generated answers collapse to neutral?
 
     python -m adl.emotion_auc results/runs > doc/codex/t22_auc.json
+    python -m adl.emotion_auc results/runs B=1 C=1 face_emotion voice_emotion
+
+Extra arguments are optional. NAME=SIZE runs only the named masks of av_report.MASKS, at that size,
+with output keys such as "B_1". Other words keep only those tasks (fresh_* for the T19 items).
 
 All estimates and paired actor-bootstrap intervals are in points. The effect is
 target minus mean random, i.e. the sign used on the site. The primary score is
@@ -69,12 +73,12 @@ def measure(rows, logits, ids, y, groups, weights):
     return np.column_stack([rate_draws, auc.mean(1), prob_auc.mean(1), auc])
 
 
-def compare(runs, task, base, prefix, mask):
+def compare(runs, task, base, prefix, mask, size=None):
     reference = read(runs / base / f"{task}.test.jsonl")
     ids = sorted(reference)
     logit_base = "logit_test_baseline" if base == "baseline" else base
     intact = read(runs / logit_base / f"{task}.test.jsonl")
-    arms = [intact] + [read(p) for p in paths(runs, prefix, *MASKS[mask], task)]
+    arms = [intact] + [read(p) for p in paths(runs, prefix, MASKS[mask][0], size or MASKS[mask][1], task)]
     for arm in arms:
         if arm.keys() != reference.keys():
             raise ValueError(f"{task} {mask}: incomplete pairing")
@@ -105,15 +109,22 @@ def compare(runs, task, base, prefix, mask):
     return out
 
 
-def main(runs):
+def main(runs, sizes=None, tasks=None):
+    masks = sizes or dict.fromkeys(MASKS)
+    name = (lambda m, s: m) if sizes is None else (lambda m, s: f"{m}_{s}")
     out = {}
     for av, ap, ab, face, voice, p, b in SETS.values():
         for task, prefix, base in [(face, p, b), (voice, p, b), (av, ap, ab)]:
-            out[task] = {m: compare(runs, task, base, prefix, m) for m in MASKS}
+            if tasks is None or task in tasks:
+                out[task] = {name(m, s): compare(runs, task, base, prefix, m, s) for m, s in masks.items()}
     for task in ["face_emotion", "voice_emotion"]:
-        out[f"fresh_{task}"] = {"C": compare(runs, task, "t19_test_fresh_baseline", "t19_test_fresh", "C")}
+        if "C" in masks and (tasks is None or f"fresh_{task}" in tasks):
+            out[f"fresh_{task}"] = {name("C", masks["C"]): compare(
+                runs, task, "t19_test_fresh_baseline", "t19_test_fresh", "C", masks["C"])}
     print(json.dumps(out, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    extra = sys.argv[2:]
+    main(Path(sys.argv[1]), dict(a.split("=") for a in extra if "=" in a) or None,
+         [a for a in extra if "=" not in a] or None)
