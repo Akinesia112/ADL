@@ -1,0 +1,39 @@
+% Advanced Digital Lesions -- CVPR camera-ready format. This file only wires the pieces together.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\PassOptionsToPackage{table}{xcolor}
+\input{preamble}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\inputvals{main}\inputvals{e12}\inputvals{e3}\inputvals{e45}\inputvals{b1}\inputvals{app}
+
+\title{Advanced Digital Lesions: Dissociating Facial and Vocal Emotion Recognition\\in an Omni-Modal Language Model}
+
+% TODO(owner): real names and student IDs.
+\author{Author names and student IDs to be filled in}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_setup}
+\input{sections/05_results_localizer_selective}
+\input{sections/06_results_robustness}
+\input{sections/07_results_what_breaks}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+
+\clearpage
+\appendix
+\input{sections/A1_app_method}
+\input{sections/A2_app_results}
+\input{sections/A3_app_clinical}
+\end{document}

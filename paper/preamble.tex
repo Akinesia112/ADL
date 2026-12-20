@@ -1,0 +1,46 @@
+% Packages and macros shared by the whole paper. Camera-ready CVPR format (no [review] option).
+\usepackage{cvpr}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{colortbl}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{placeins}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---- generated values: \val{key} prints a number produced by paper/scripts (see tables/vals_*.prov.csv)
+\makeatletter
+\newcommand{\val}[1]{\@ifundefined{adlval@#1}{\textbf{??#1??}}{\csname adlval@#1\endcsname}}
+\makeatother
+\newcommand{\inputvals}[1]{\IfFileExists{tables/vals_#1.tex}{\input{tables/vals_#1.tex}}{}}
+
+% ---- the three lesions; fixed colours (Okabe-Ito), the same as in every figure
+\definecolor{lesA}{HTML}{0072B2}
+\definecolor{lesB}{HTML}{D55E00}
+\definecolor{lesC}{HTML}{009E73}
+\definecolor{ctrl}{HTML}{7F7F7F}
+\newcommand{\LA}{\textsc{Scene}}   % lesion A: scene recognition (A_media_spec)
+\newcommand{\LB}{\textsc{Face}}    % lesion B: facial emotion recognition (B_media_excl)
+\newcommand{\LC}{\textsc{Voice}}   % lesion C: vocal emotion recognition (C_media_excl2)
+\newcommand{\LAs}[1]{\LA-#1\%}     % \LAs{5} -> Scene-5%
+\newcommand{\LBs}[1]{\LB-#1\%}
+\newcommand{\LCs}[1]{\LC-#1\%}
+
+% ---- notation
+\newcommand{\D}{\Delta}                       % target accuracy minus mean random-mask accuracy, in points
+\newcommand{\Dauc}{\Delta_{\mathrm{AUC}}}
+\newcommand{\pt}{\,pt}
+\newcommand{\model}{Qwen2.5-Omni-7B}
+
+% ---- table cells
+\definecolor{ceilgray}{gray}{0.55}             % text colour: task at ceiling in the intact model
+\definecolor{exclgray}{gray}{0.88}             % cell colour: task used when selecting the lesion
+\newcommand{\ceil}[1]{\textcolor{ceilgray}{#1}}
+\newcommand{\excl}{\cellcolor{exclgray}}
+\newcommand{\own}[1]{\textbf{#1}}
+\newcommand{\ci}[1]{{\scriptsize #1}}
