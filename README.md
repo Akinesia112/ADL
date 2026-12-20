@@ -25,6 +25,28 @@
 
 **正負號要注意。** `docs/results-report.md` 和 `results/runs/*report*` 裡的 G 是正值代表變差。網頁、簡報和這份 README 把下降寫成負值。
 
+## 查實驗數據
+
+所有實驗的結果都在 [`results/tables/ADL_實驗總表.xlsx`](results/tables/ADL_實驗總表.xlsx)，下載後用 Excel 篩選。
+
+| 工作表 | 一列是什麼 | 對應的 CSV |
+|---|---|---|
+| 總表 | 一個條件（哪組神經元 × 關多少 × 哪次實驗），各題的 G 並排，附判準、負責人和資料夾連結 | `conditions.csv` |
+| 逐格明細 | 一個條件的一題：題數、正確率、G 和 95% 區間、AUROC、答中性比例 | `cells.csv` |
+| 原始結果 | 一次評測的一題：正確率、顯卡、資料夾 | `runs.csv` |
+| 文字與共用神經元 | T22 到 T26 的統計 | `text_and_shared.csv` |
+| 實驗索引 | T0 到 T28 各問什麼、結論、負責人、重跑指令 | `experiments.csv` |
+| 欄位說明 | 名詞、正負號、判準 | |
+
+- 總表的 G 統一成**正值代表變差**，和 `docs/results-report.md` 相同，和這份 README 相反。
+- 「可引用」是「否」的列，是檢查用的重跑、試跑或舊資料，同一條件另有正式紀錄。
+- 數字都由程式從逐題結果重算。**不要直接改 Excel**，重跑會蓋掉。
+- 加新實驗：在 `adl/results_table.py` 的 `RULES` 加一行，在 `results/tables/experiments.csv` 加一列，再執行下面的指令（不用 GPU，約 1 到 2 分鐘，需要 numpy、scipy、openpyxl）。沒有登記的結果資料夾會讓程式停下來並提示。
+
+```bash
+python -m adl.results_table
+```
+
 ## 第一次接手，照這個順序看
 
 1. `doc/handoff/handoff.pdf`：44 頁交接簡報，講稿在 `doc/handoff/講稿.md`。
@@ -135,6 +157,7 @@ python -m adl.evaluate \
 |---|---|
 | 程式、文件、簡報 | git |
 | 逐題預測和摘要 | git，`results/runs/` |
+| 全部實驗的總表（Excel 和 CSV） | git，`results/tables/` |
 | 遮罩和挑選用的分數 | git，`results/runs/masks/` |
 | 逐題的歸因分數（七個檔案，共 10.5 GB） | GitHub Release `attr-t11` |
 | 資料集、模型權重 | 不在 repo，用 `scripts/` 裡的腳本下載 |

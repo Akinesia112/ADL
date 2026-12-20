@@ -1,0 +1,31 @@
+編號,日期,問題,做法,結論,狀態,負責人,報表或重跑指令,文件位置
+T0、T1,2026-11-30,環境和關神經元的 hook 有沒有做對,只載入 Thinker；空遮罩、整層歸零、逐步觸發四項檢查,四項都通過；空遮罩時輸出逐位元相同,通過,rayhuang,python -m adl.smoke（要 GPU）,docs/test-plan.md「T0、T1」
+T2,2026-11-30,資料清單和切分對不對,CREMA-D 依演員切 46／23／22；剔除 58 段影音長度不符的片段,演員沒有跨切分；剩 7384 段,通過,rayhuang,python -m adl.manifest,docs/test-plan.md「T2」
+T3,2026-11-30,原模型會不會做這些題,驗證集上跑全部題目,都高於機率；情緒題嚴重偏向回答中性,通過,rayhuang,python -m adl.report results/runs/baseline,docs/test-plan.md「T3 基線」
+T4,2026-11-30,能不能重現 Zhao 的單一情緒神經元,ConAct 對每種情緒取前 0.5%，配一個隨機遮罩,方向正確但很弱：自身掉 3.7 點，Zhao 報告 13.5 點,效應弱,rayhuang,python -m adl.report results/runs/t4_conact_ANG（換情緒代號）,docs/test-plan.md「T4 流程驗證」
+T5、T6,2026-11-30,挑出來的神經元穩不穩定,Welch t 比較兩組活化，定位集拆兩半各挑一次,A、B、C 的 split-half Jaccard 都遠高於隨機,通過,rayhuang,results/runs/masks/*/masks.json,docs/test-plan.md「T5、T6 定位」
+T7,2026-11-30,要關多少比例,驗證集掃 0.1% 到 10%，隨機只有 1 組,依規則選 A 5%、B 0.1%、C 5%,完成,rayhuang,python -m adl.sweep_report results/runs,docs/test-plan.md「T7 驗證集掃描結果」
+T8,2026-11-30,第一輪的 A、B、C 有沒有選擇性,測試集九題，各配 3 組隨機,A 和 B 0.1% 沒有效果。C 5% 讓聽聲情緒掉 10.3 點，但聽聲年齡也掉 9.3 點。B 5% 傷的反而是聽聲,沒通過,rayhuang,python -m adl.test_report results/runs B:5 B_resid:5 B_modal:5,docs/results-report.md「主要結果」
+T9,,結論會不會因為標籤文字、音量、強度而變,換標籤、音量正規化、低強度片段重挑,還沒做,未做,,,docs/test-plan.md「測試單元」
+T10,2026-11-30,T8 的意外結果是不是錯誤造成的,程式稽核；存選項分數算 AUROC；控制片長重挑,沒找到錯誤。B 對看臉仍然沒有效果。控制片長後 B 對聽聲仍顯著，但可能小一半,完成,rayhuang,python -m adl.t10_report results/runs,docs/results-report.md「結果有沒有錯」
+T11,2026-12-03,B 為什麼不傷看臉,改用逐題歸因挑神經元（B_attr、C_attr），另試換位置和相減,B 挑錯了神經元。B_attr 1% 讓看臉掉 21.1 點，但聽聲一起掉，是共用的神經元,找到共用的,rayhuang,python -m adl.t11_report results/runs val（或 test）,docs/results-report.md「B 是不是挑錯了神經元」
+T12,2026-12-03,A 是不是也挑錯了神經元,場景歸因（A_attr）、場景減物體（A_spec）,A 也挑錯了。A_spec 1% 讓場景掉 22.8 點，物體和兩個情緒題在範圍內,找到候選,rayhuang,python -m adl.t11_report results/runs val A（或 test A）,docs/results-report.md「A 是不是也挑錯了神經元」
+T13,2026-12-13,A_spec 1% 有沒有傷到其他題,補跑 T8 的其他題,聽句子掉 7.5 點、聽聲性別好了 6.7 點,沒通過,rayhuang,python -m adl.t11_report results/runs test A13,docs/test-plan.md「T13 結果」
+T14,2026-12-14,只看影片 token 找不找得到看臉專屬的神經元,歸因只算媒體 token，也只在媒體 token 上關；大小 0.1% 到 5%,看臉掉很多，但五個大小都同時傷聽聲,沒通過,rayhuang,python -m adl.t11_report results/runs val B14,docs/test-plan.md「T14」
+T15,2026-12-15,只看圖片 token 找不找得到只傷場景的神經元,場景減物體，只算圖片 token（A_media_spec）,5% 讓場景掉 6.4 點，其他八題都在範圍內。這是 A 的最終版,通過,rayhuang,python -m adl.t11_report results/runs test A15,docs/results-report.md「只在圖片 token 上找」
+T16,2026-12-15,排除對聽聲重要的神經元後 B 會不會只傷看臉,看臉歸因排除聽聲前 10%（B_media_excl）,5% 讓看臉掉 20.8 點，其他八題都在 ±2.2 點以內。這是 B 的最終版,通過,rayhuang,python -m adl.t11_report results/runs test B16,docs/results-report.md「B：只傷看臉辨情緒的神經元」
+T17,2026-12-15,同一套做法用在 C,聽聲歸因排除看臉前 10%（C_media_excl）,聽聲掉很多，但聽聲年齡因為拒答也超出範圍,沒通過,rayhuang,python -m adl.t11_report results/runs test C17,docs/results-report.md「C：只傷聽聲辨情緒的神經元」
+T18,2026-12-15,C 多排除幾項後會不會通過,再排除聽聲性別、聽聲年齡、作答（C_media_excl2）,主要結果 5% 沒通過（聽聲年齡 +10.0）。次要結果 1% 通過，聽聲掉 13.9 點,主要沒通過、次要通過,rayhuang,python -m adl.t11_report results/runs test C18,docs/results-report.md「C：只傷聽聲辨情緒的神經元」
+T19,2026-12-15,C 的 1% 換題目還成不成立,同一組遮罩換 T18 沒用過的題目，聽聲年齡題數加倍,聽聲掉 14.0 點，其他八題在範圍內。C 算不算通過由團隊決定,通過,rayhuang,python -m adl.t11_report results/runs test C19,docs/test-plan.md「T19 結果」
+T20,2026-12-15,B 和 C 一起關會怎樣；換一批演員還成不成立,T20a 一起關；T20b 換 RAVDESS 24 位新演員；T20c 加表情強度題（只描述）,一起關等於各自關。新演員上 B 讓看臉掉 36.5 點、C 讓聽聲掉 12.8 點。強度題也掉，傷的是讀表情,通過,rayhuang,python -m adl.t11_report results/runs test BC20（或 R20）,docs/results-report.md「B 和 C 一起關、換演員」
+T21,2026-12-15,臉和聲音一起給時會不會互相補位,同一段影片給影像和聲音，關 B、C、B+C,不對稱。關 B 補不回來，關 C 大部分被臉補上,完成,rayhuang,python -m adl.av_report results/runs,docs/test-plan.md「T21」
+T22,2026-12-16,幾乎都答中性時還剩多少辨識力,用選項分數重算 AUROC 和校正偏好,B 關掉後看臉 AUROC 仍有 0.577；校正偏好後新演員正確率 17.7% 回到 35.9%,探索,Codex（rayhuang 核對）,python -m adl.emotion_auc results/runs,doc/codex/t22_auc.md
+T23,2026-12-16,關 B、C 還懂不懂文字情緒,英文 300 句、中文 600 句、文字分類 500 題,大致保留，AUROC 最多多掉 0.018,探索,Codex（rayhuang 核對）,doc/codex/t23_t24.json,doc/codex/text.md
+T24,2026-12-16,有沒有臉和聲音共用的情緒判斷神經元,取兩種歸因較小的那個排序，得到 D（530 個）、D1（5304 個）,D1 讓三種輸入的正確率都掉，但文字 AUROC 沒到門檻,探索，未達門檻,Codex（rayhuang 核對）,doc/codex/t23_t24.json,doc/codex/shared.md
+T25,2026-12-16,加入文字定位能不能找到共用的神經元,三種歸因取最小，再扣控制題，得到 E（530 個）,四項情緒題都掉超過 5 點，但文字 AUROC 沒到門檻,探索，未達門檻,Codex（rayhuang 核對）,doc/codex/t25.json,doc/codex/shared.md
+T26,2026-12-17,E 是情緒判斷，還是別的東西,拿掉中性選項、不用情緒詞的配對、非情緒配對,效果大多是讓模型偏向回答中性。配對題原模型就做不到，無法判讀,沒通過,rayhuang,python -m adl.t26_report results/runs/t26,docs/test-plan.md「T26 結果」
+T27a,2026-12-18,整段輸入都關時選擇性還在不在,A 5%、B 5%、C 1% 改成所有位置都關，題目同 T14 到 T18,只有 A 通過（場景掉 11.9 點）。B 影響聽聲情緒和聽聲年齡。C 卡在聽聲性別，是隨機遮罩傷得比較多,A 通過，B、C 沒通過,jtss9,python -m adl.t11_report results/runs test T27a,docs/test-plan.md「T27a」
+T27b,2026-12-18,排除門檻 10% 是不是調出來的,B、C 的排除門檻換成 5%、20% 重挑,B 三個門檻都通過。C 1% 在 10%、20% 通過，5% 卡在聽聲年齡（+5.3）,B 通過，C 部分通過,ericson180312,python -m adl.t27b_report results/runs,docs/test-plan.md「T27b」
+T27c,2026-12-18,關掉 A、B、C 後模型有沒有整體變笨,Daily-Omni 1197 題四選一,三組和隨機相差都在 1 點以內,沒有整體變笨,rayhuang,python -m adl.t27c_report results/runs,docs/test-plan.md「T27c」
+T27d,2026-12-18,最少要關多少、到哪裡飽和,三組最終版掃 0.01% 到 50%,B 從 0.1% 起都通過；C 在 0.25% 到 2% 通過；A 在 5% 到 20% 通過。換卡重跑 9 格判定都一樣,完成,劉正皓（L40）、rayhuang（0.01%、50%、換卡重跑）,python -m adl.size_sweep_report results/runs,docs/size-sweep.md
+T28,2026-12-18,B 換一種排除方式，整段都關能不能通過,前文、媒體、題目三段各自排除五份聲音歸因（B_all_excl）,2% 在新題目上讓看臉掉 14.4 點，其他八題在範圍內。看過 T27a 才設計,通過（事後設計）,jtss9,python -m adl.t11_report results/runs test T28,docs/test-plan.md「T28」
