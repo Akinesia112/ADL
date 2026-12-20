@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T27: every step of the size sweep that needs no GPU, in order, so the sweep starts the moment the card
+# T27d: every step of the size sweep that needs no GPU, in order, so the sweep starts the moment the card
 # is free (docs/size-sweep.md). Safe beside another job on the card: CUDA is hidden from every step and
 # the steps run at low CPU priority. Rerun-safe: each step skips or redoes its work deterministically.
 # Usage: ADL_ROOT=... bash scripts/prep_cpu.sh   Ends with PREP_OK, or stops at the failing step.

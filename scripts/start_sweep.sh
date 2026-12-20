@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T27: start both sweep streams in the background (scripts/run_sweep.sh); they outlive the terminal.
+# T27d: start both sweep streams in the background (scripts/run_sweep.sh); they outlive the terminal.
 # Usage: WAIT_PID=<PID of the job now on the card> bash scripts/start_sweep.sh   or NOW=1 to start at once.
 # Without WAIT_PID a stream starts as soon as the card has room, which slows the job already on it.
 # Rerun-safe: a stream whose process is still alive is left alone.

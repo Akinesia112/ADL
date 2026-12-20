@@ -1,4 +1,4 @@
-"""T27 size sweep table: G of A_media_spec, B_media_excl and C_media_excl2 at every mask size, T8 test items.
+"""T27d size sweep table: G of A_media_spec, B_media_excl and C_media_excl2 at every mask size, T8 test items.
 
     python -m adl.size_sweep_report results/runs [PREFIX]
 

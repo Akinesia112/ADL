@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T27 size sweep (docs/size-sweep.md): A_media_spec, B_media_excl and C_media_excl2 at more mask sizes,
+# T27d size sweep (docs/size-sweep.md): A_media_spec, B_media_excl and C_media_excl2 at more mask sizes,
 # zeroed at the media tokens, on the T8 test items exactly as their 1% / 5% runs (run_t14.sh test).
 # Usage: STREAM=1|2 [SIZES="10 0.25 1 2 0.1 0.5 20"] [FAMILIES=...] [WAIT_PID=<pid>] run_sweep.sh
 #   Two streams share one card. Stream 1 runs each size's target and random seed 0, stream 2 seeds 1 and 2,

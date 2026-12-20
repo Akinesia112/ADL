@@ -18,7 +18,7 @@ from .test_report import TASKS as T8_TASKS
 from .test_report import cell
 
 SIZES = ["1", "5"]
-SWEEP_SIZES = ["0.1", "0.25", "0.5", "1", "2", "5", "10", "20"]  # T27
+SWEEP_SIZES = ["0.1", "0.25", "0.5", "1", "2", "5", "10", "20"]  # T27d
 RAV_TASKS = ["rav_face_emotion", "rav_voice_emotion", "rav_face_sex", "rav_voice_sex", "rav_voice_sentence"]
 RAV_DESC = ["rav_face_intensity", "rav_voice_intensity"]  # T20c: descriptive, outside the verdicts
 # family -> (run prefix, sizes). The original masks: B and C were run on val with 3 seeds in T10
@@ -109,7 +109,7 @@ STUDIES = {
             "test": {"B_media_excl@media": ("t20_rav_media", ["5"]), "C_media_excl2@media": ("t20_rav_media", ["1"]),
                      "BC_media@media": ("t20_rav_media", ["u"])},
             "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
-    # T27: the three passing families over every mask size, on the T8 test items (docs/size-sweep.md).
+    # T27d: the three passing families over every mask size, on the T8 test items (docs/size-sweep.md).
     "SW": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
            "test": {f"{X}@media": ("t14_test_media", SWEEP_SIZES)
                     for X in ("A_media_spec", "B_media_excl", "C_media_excl2")},
@@ -185,7 +185,7 @@ def verdicts(study, res, split="val"):
         for X, (_, sizes) in STUDIES[study]["test"].items():
             if any(res.get((X, sizes[0], t)) for t in tasks):
                 lesion_verdict(res, X, sizes[0], own[X], tasks)
-    elif study == "SW":  # T27: the T8 rule at every size that has all tasks run
+    elif study == "SW":  # T27d: the T8 rule at every size that has all tasks run
         own = {"A_media_spec@media": "scene", "B_media_excl@media": "face_emotion",
                "C_media_excl2@media": "voice_emotion"}
         for X, (_, sizes) in STUDIES[study]["test"].items():

@@ -1,6 +1,6 @@
-# T27 遮罩大小掃描：在 Lab402 的 L40 上跑
+# T27d 遮罩大小掃描：在 Lab402 的 L40 上跑
 
-A_media_spec、B_media_excl、C_media_excl2 三組，在更多遮罩比例上評測。設定和 T14 的測試集確認一樣，預先登記的內容在 `docs/test-plan.md` 的 T27。
+A_media_spec、B_media_excl、C_media_excl2 三組，在更多遮罩比例上評測。設定和 T14 的測試集確認一樣，預先登記的內容在 `docs/test-plan.md` 的 T27d。
 
 ## 優先順序
 
@@ -148,7 +148,7 @@ python -m adl.t11_report results/runs test SW       # 每題的 G、兩種區間
 
 ## 0.01% 和 50%，以及換卡重跑（2026-12-20，RTX 3090 和 RTX 4500 Ada）
 
-0.01%（53 個神經元）和 50% 是看過上面的結果之後才加的，不算預先登記，見 `docs/test-plan.md` 的 T27 增補。遮罩用 `python -m adl.extend_masks DIR --fracs 0.0001 0.5` 產生，重建 10% 的檢查通過。表格由 `python3 -m adl.size_sweep_report results/runs` 產生。0.01 和 50 這兩列的 bootstrap 排在其他比例之後，所以上面那些列的數字逐字不變。
+0.01%（53 個神經元）和 50% 是看過上面的結果之後才加的，不算預先登記，見 `docs/test-plan.md` 的 T27d 增補。遮罩用 `python -m adl.extend_masks DIR --fracs 0.0001 0.5` 產生，重建 10% 的檢查通過。表格由 `python3 -m adl.size_sweep_report results/runs` 產生。0.01 和 50 這兩列的 bootstrap 排在其他比例之後，所以上面那些列的數字逐字不變。
 
 | 比例 | A scene | B face_emotion | C voice_emotion |
 |---|---|---|---|

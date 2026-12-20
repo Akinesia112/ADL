@@ -1,4 +1,4 @@
-"""T27 pre-flight, CPU only: run on the GPU host after adl.manifest, before scripts/run_sweep.sh.
+"""T27d pre-flight, CPU only: run on the GPU host after adl.manifest, before scripts/run_sweep.sh.
 
 1. The host's manifests pick exactly the test items of the committed 1% / 5% runs, so the new sizes
    line up with them and with the committed baseline, and every media file of those items is on disk.
