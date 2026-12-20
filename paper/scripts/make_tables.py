@@ -294,7 +294,7 @@ def tab_main():
     t.add(r"\midrule")
     lesion_row("B5", stack(LES["B5"][0], r"\ci{pre-registered size}", align="l"))
     t.add(r"\midrule")
-    cells = [r"\ci{$n$ (units)}"]
+    cells = [r"\ci{$n$ (actors/images)}"]
     for r in INTACT:
         cells.append(t.cell("n", TASK_LABEL[r[C_TASK]], f"\\ci{{{r[C_N]} ({r[C_UNITS]})}}", [r],
                             note=f"items ({units_word(r)} as resampling units)"))
@@ -429,7 +429,7 @@ Step i rows are full nine-task test results (cells.csv {span([r for e in ladder_
 def tab_robust():
     t = Tab("robust", r"@{}>{\raggedright\arraybackslash}p{0.8in}ccc@{}", size=r"\small", colsep="2.4pt")
     t.add(r"\toprule")
-    t.row(["Check", r"\LA{} (5\%)", r"\LB{} (1\%)", r"\LC{} (1\%)"])
+    t.row(["Check", r"\LAs{5}", r"\LB{}", r"\LCs{1}"])
     t.add(r"\midrule")
     MAIN_SIZE = {"A": "5.0", "B": "1.0", "C": "1.0"}
 
@@ -461,7 +461,7 @@ def tab_robust():
            cell("T27a", "A", nine("T27a", "A_media_spec", "5.0", where="all"), "scene", "5.0"),
            cell("T27a", "B", nine("T27a", "B_media_excl", "5.0", where="all"), "face_emotion", "5.0"),
            cell("T27a", "C", nine("T27a", "C_media_excl2", "1.0", where="all"), "voice_emotion", "1.0")])
-    t.row([r"Redesigned Face mask, all positions", dash,
+    t.row([r"Redesigned Face, all positions", dash,
            cell("T28", "B", nine("T28", "B_all_excl", "2.0", where="all"), "face_emotion", "2.0",
                 extra_note="B_all_excl 2%, all positions, unused (T19) items"),
            dash])
@@ -479,7 +479,7 @@ def tab_robust():
     # a little air between the checks (header row is body[1])
     rows_idx = [i for i, x in enumerate(t.body) if x.endswith(r"\\")][1:-1]
     for i in reversed(rows_idx):
-        t.body.insert(i + 1, r"\addlinespace[3pt]")
+        t.body.insert(i + 1, r"\addlinespace[1pt]")
     t.add(r"\bottomrule")
     t.write()
 
@@ -525,7 +525,9 @@ def tab_app_full():
             txt = dci(r)
             if task == LES[k][2]:
                 txt = f"\\own{{{dtxt(r)}}} \\ci{{{citxt(r)}}}"
-            cells.append(t.cell(f"{task} acc", k, txt, [r], note="Delta accuracy [95% CI]"))
+            elif not within_limit(r):
+                txt = f"\\underline{{{dtxt(r)}}} \\ci{{{citxt(r)}}}"
+            cells.append(t.cell(f"{task} acc", k, txt, [r], note="Delta accuracy [95% CI]; underlined = outside the off-target limit"))
         t.row(cells)
         cells = ["", r"\ci{AUROC}", "", ""]
         for k, r in zip(keys, rows):
@@ -632,7 +634,7 @@ def tab_app_threshold():
         ("B", r"\LBs{5}", "face_emotion", "voice_emotion",
          [("5", "T27b", "B_media_excl_top5", "5.0"), ("10", "T16", "B_media_excl", "5.0"), ("20", "T27b", "B_media_excl_top20", "5.0")]),
         ("C", r"\LCs{1}", "voice_emotion", "voice_age",
-         [("5", "T27b", "C_media_excl2_top5", "1.0"), ("10", "T18", "C_media_excl2", "1.0"), ("20", "T27b", "C_media_excl2_top20", "1.0")]),
+         [("5", "T27b", "C_media_excl2_top5", "1.0"), ("10", "T27b", "C_media_excl2", "1.0"), ("20", "T27b", "C_media_excl2_top20", "1.0")]),
     ]
     t = Tab("app_threshold", "@{}llccc@{}", size=r"\footnotesize", colsep="4pt")
     t.add(r"\toprule")
@@ -642,7 +644,17 @@ def tab_app_threshold():
     t.add(r"\midrule")
     rerun_notes = []
     for fam, lab, own, crit, cols in cfg:
-        data = [(thr, exp, nine(exp, m, s)) for thr, exp, m, s in cols]
+        data = []
+        for thr, exp, m, s in cols:
+            if (exp, m) == ("T27b", "C_media_excl2"):
+                # rerun of target and random masks on RTX 3090, the GPU type of the 5% and 20% columns
+                # (可引用 = 否 in cells.csv because it repeats the main T18 run on other hardware)
+                rows = find(exp=exp, mask=m, size=s, citable=False)
+                assert sorted(r[C_TASK] for r in rows) == sorted(TASKS9), len(rows)
+                rows = [by_task(rows)[k] for k in TASKS9]
+            else:
+                rows = nine(exp, m, s)
+            data.append((thr, exp, rows))
         for what in ("own", "crit", "worst", "pass"):
             cells = [lab if what == "own" else "", {"own": TASK_LABEL[own] + " (own)", "crit": TASK_LABEL[crit],
                                                      "worst": "Worst other", "pass": "Pass"}[what]]
@@ -680,7 +692,8 @@ Exclusion threshold (top fraction of the other task's |attribution| that is neve
 test set, media tokens, nine tasks. **Face is Face-5%** (only size run in T27b); Voice is Voice-1%.
 Rows per lesion: own Δ [CI]; the critical off-target task (voice emotion for Face, voice age for Voice;
 underlined when outside the limit); worst off-target task; pass. 5% and 20% columns = T27b (citable);
-10% column = the citable T16 (Face) and T18 (Voice) rows, as in claims.md. T27b also re-ran the 10% masks
+10% column = the citable T16 row for Face and, for Voice, the T27b rerun of the main mask and its random
+masks on RTX 3090 (the GPU type of the 5% and 20% columns), as the T27b plan fixed. T27b also re-ran the 10% masks
 on another machine (cml27; cells.csv lines {b_lines} for Face-5%, {c_lines} for Voice-1%, 可引用 = 否).
 The Face-5% rerun rows store only target accuracy (no G or interval); its target accuracies differ from T16 by
 at most {b_diff:.1f} points. The Voice-1% rerun differs from T18 by at most {c_dd:.1f} points in Δ over the
@@ -816,6 +829,7 @@ def tab_app_dailyomni():
     t.row(["Question type", "$n$", "Videos", "Intact", r"\LAs{5}", r"\LBs{5}", r"\LCs{1}"])
     t.add(r"\midrule")
     masks = [("A", "A_media_spec", "5.0"), ("B", "B_media_excl", "5.0"), ("C", "C_media_excl2", "1.0")]
+    INTACT_DO = json.loads((REPO / "results" / "runs" / "t27_intact" / "daily_omni.summary.json").read_text())
     rows = {m: find(exp="T27c", mask=mm, size=s, split="all", bank="Daily-Omni") for m, mm, s in masks}
     names = [r[C_TASKNAME] for r in rows["A"]]
     order = ["Daily-Omni"] + sorted(n for n in names if n != "Daily-Omni")
@@ -827,8 +841,13 @@ def tab_app_dailyomni():
         for m in rr:
             assert (rr[m][C_N], rr[m][C_BASE]) == (r0[C_N], r0[C_BASE])
         label = "All questions" if name == "Daily-Omni" else name.split("：", 1)[1]
+        # cells.csv stores the intact accuracy to four decimals; format from the exact value in the
+        # intact run's summary so a value like 0.58549 is not rounded twice.
+        exact = INTACT_DO["accuracy"] if name == "Daily-Omni" else INTACT_DO["by_type"][label][1]
+        assert abs(exact - float(r0[C_BASE])) < 6e-5, (name, exact, r0[C_BASE])
         cells = [label, t.cell(name, "n", f"{int(r0[C_N]):,}", [r0]), t.cell(name, "videos", r0[C_UNITS], [r0]),
-                 t.cell(name, "Intact", pct(r0, C_BASE), [r0])]
+                 t.cell(name, "Intact", f"{100 * exact:.1f}", [r0],
+                        note="exact value from results/runs/t27_intact/daily_omni.summary.json")]
         for m in ("A", "B", "C"):
             cells.append(t.cell(label, m, dci(rr[m]), [rr[m]], note="Delta [95% CI], videos resampled"))
         t.row(cells)

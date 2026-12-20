@@ -29,7 +29,7 @@ Line numbers are 1-based lines of `results/tables/cells.csv` unless another file
 | Scene | 5% | T15, 271–279 | pre-registered, test set, passes |
 | Face | 1% | T27d, 643–651 | **post hoc size**: rows are part of the size sweep (`性質` = 只描述). Chosen after the sweep |
 | Face | 5% | T16, 292–300 | pre-registered, test set, passes. Supplementary row / appendix |
-| Voice | 1% | T18, 334–342 | secondary (post hoc: read after the 5% primary failed); confirmed on unused items T19, 352–360 (pre-registered criterion, designed after seeing 1% pass) |
+| Voice | 1% | T18, 334–342 | **secondary test**: added after the validation results and written into `docs/test-plan.md` before any T18 test result was read (2026-12-15 09:16); read while the 5% primary run was still going; two Voice sizes were tried on test without correction; the primary 5% failed. `cells.csv` marks the rows 看過結果才加 (= after seeing validation). Confirmed on unused items T19, 352–360 (pre-registered criterion, designed after seeing 1% pass) |
 | Voice | 5% | T18, 343–351 | pre-registered primary, **fails** (voice age Δ = −10.0) |
 
 Reasons for Face-1% over Face-5% (state all three, they are the owner's):
@@ -61,7 +61,7 @@ Reasons for Face-1% over Face-5% (state all three, they are the owner's):
 | C14 | The Face lesion also removes expression intensity (RAVDESS): face intensity → 50% = chance; Voice lowers vocal intensity −10.7 | T20c | **Face-5**, Voice-1 | 383–384, 391–392 | descriptive |
 | C15 | Audio-visual asymmetry: with face and voice together, Face-5 lesion is not compensated by voice (−23.4 CREMA-D, −45.9 RAVDESS); Voice-1 lesion is mostly compensated by the face (−3.7, −2.4) | T21 | **Face-5**, Voice-1 | 395–396, 385, 393 | pre-registered; predicted compensation did not occur |
 | C16 | Accuracy misleads because the intact model already answers "neutral" on 55–56% of items; lesions push this to 79–100%. AUROC from option logits shows remaining discrimination | T22 + main rows | Face-1 (offline), Face-5, Voice-1 | neutral rates: 294, 645, 337; AUROC columns same rows; T&S 2–81 | exploratory |
-| C17 | Bias correction on new actors: Face-5 17.7% → 35.9%, still 14.2 below equally corrected random | T22 | **Face-5**, Voice-1 | `doc/codex/bias.json`, `doc/codex/t22_auc.md` | exploratory |
+| C17 | Bias correction on new actors: Face-5 17.7% → 35.9%, still 14.1 below equally corrected random (bias.json gives −14.1; the internal note rounds to 14.2) | T22 | **Face-5**, Voice-1 | `doc/codex/bias.json`, `doc/codex/t22_auc.md` | exploratory |
 | C18 | Text emotion (MELD, CPED) is largely preserved under Face-5 / Voice-1 | T23 | **Face-5**, Voice-1, zeroed on the quoted sentence | T&S 82–141 | exploratory |
 | C19 | Negative: no cross-modal "emotion judgement" neurons found; candidates mostly shift answers to neutral and fail without the neutral option | T24–T26 | D, D1, E | T&S 98–317 | exploratory, negative |
 | C20 | Per-emotion profile of the Face-1 lesion | offline from T27d option logits | Face-1 | `paper/analysis/` (phase 1 output) | exploratory, offline |
@@ -111,13 +111,25 @@ CREMA-D test set only (22 actors, 600 items per task, 100 per emotion).
 
 | # | Claim | Values |
 |---|---|---|
-| C16a | Face-1%: macro AUROC 0.725 → 0.636 (random 0.725), Δ −0.089 [−0.116, −0.065]; neutral answers 56.0% → 93.8% | `b1.face.auc.*`, `b1.face.dauc`, `b1.face.neutral.*` |
+| C16a | Face-1%: macro AUROC 0.725 → 0.636 (random 0.725), Δ −0.089 [−0.114, −0.065] (interval from cells.csv, `rev.B.dauc.ci`; the offline stream gives [−0.116, −0.065]); neutral answers 56.0% → 93.8% | `b1.face.auc.*`, `b1.face.dauc`, `b1.face.neutral.*` |
 | C16b | Without neutral (five-way), the deficit remains: Face-1% Δ AUROC −0.093; Voice-1% −0.088 | `b1.face.five.*`, `c1.voice.five.*` |
 | C17a | Cross-fitted correction: Face-1% 21.3 → 28.8, still −11.7 [−16.5, −7.1] below equally corrected random | `b1.face.cf.*` |
-| C20 | Per emotion, Face-1%: happy is the only emotion still recognised (recall 74.0 → 24.0); Face-5% answers neutral to everything. Voice-1%: anger and fear drop most | `*.recall.*`, `*.drecall.*`, Fig. per-emotion |
+| C20 | Per emotion, Face-1%: happy is the only non-neutral emotion still recognised (recall 74.0 under random lesions → 24.0; intact 73.0); Face-5% answers neutral to everything. Voice-1%: anger and fear drop most | `*.recall.*`, `*.drecall.*`, Fig. per-emotion |
 
 ## Editor rulings (phase 2)
 
 - AUROC and ΔAUROC are printed on the 0–1 scale in the text and figures; the nine-task appendix table prints ΔAUROC ×100 and says so in its caption.
 - Daily-Omni per-type intervals: under cells.csv none of the 18 type-by-lesion intervals excludes 0 beyond the limit; the internal report's "2 of 18 exclude 0" is not used.
 - The first-round criterion reported the face–voice cell apart; the paper applies the eight-task rule to every round (stated in the method appendix).
+
+## Editor rulings (phase 4, after review)
+
+- **Voice-1% status, one account everywhere:** a secondary test, added after validation and written down before any Voice test result was read; the pre-registered primary size (5%) failed. Never "chosen after seeing test results"; that phrase is for Face-1% only. The `*` in the localizer table means "not a pre-registered primary analysis".
+- **Stricter off-target rule** (whole 95% interval within ±5; `rev.strict.*`, post hoc, descriptive): Scene-5% and Face-1% pass; Voice-1% misses on voice age, Face-5% on face age. Sweep ranges under it are in Appendix B.2.
+- **Interaction of the double dissociation** (`inter.*`, post hoc, actor bootstrap from saved predictions): −28.1 [−33.1, −23.2].
+- **What the dissociation shows:** a face-specific and a voice-specific remainder at media tokens, partly by construction. Not "the model separates the two abilities".
+- **Negative result wording:** without a neutral option the larger candidate set (D1) still lowers faces and voices but not text; a shared audio-visual stage after the stimulus is not excluded.
+- **Random lesions:** "no task lowered by more than 6.7" is the mean of three seeds; a single seed reaches 11.2 (`rev.rnd.single.maxdrop`).
+- **Exclusion-threshold table:** the Voice-1% 10% column is the same-GPU rerun (T27b rows marked 可引用=否), as the T27b plan fixed; the main T18 run is quoted in the caption.
+- **Notation:** exclusion set 𝒮 (K is the number of options); option score q_k; mean media attribution ā in text and Fig. 2.
+- Not done, stated as limitations: magnitude-matched random lesions, mean ablation, more than three random masks, a null-dissociation control, validation of the first-order attribution.

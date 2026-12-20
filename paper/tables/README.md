@@ -90,7 +90,8 @@ Exclusion threshold (top fraction of the other task's |attribution| that is neve
 test set, media tokens, nine tasks. **Face is Face-5%** (only size run in T27b); Voice is Voice-1%.
 Rows per lesion: own Δ [CI]; the critical off-target task (voice emotion for Face, voice age for Voice;
 underlined when outside the limit); worst off-target task; pass. 5% and 20% columns = T27b (citable);
-10% column = the citable T16 (Face) and T18 (Voice) rows, as in claims.md. T27b also re-ran the 10% masks
+10% column = the citable T16 row for Face and, for Voice, the T27b rerun of the main mask and its random
+masks on RTX 3090 (the GPU type of the 5% and 20% columns), as the T27b plan fixed. T27b also re-ran the 10% masks
 on another machine (cml27; cells.csv lines 424–432 for Face-5%, 433–441 for Voice-1%, 可引用 = 否).
 The Face-5% rerun rows store only target accuracy (no G or interval); its target accuracies differ from T16 by
 at most 0.7 points. The Voice-1% rerun differs from T18 by at most 0.9 points in Δ over the

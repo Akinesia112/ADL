@@ -89,7 +89,7 @@ Facial tasks see the silent video (Flash video decoded with PyAV, frames kept at
 
 \paragraph{Images.}
 The 20 scene classes are drawn from the 365 Places365 categories with a fixed seed (seed 0), and their 100 validation images per class are split 50/25/25 (1,000/500/500 images).
-The 20 object classes of Caltech-101 were chosen by hand among man-made, object-centred classes with at least 60 images, because a random draw included landscapes, animals, and plants that would blur the scene--object distinction.
+The 20 object classes of Caltech-101 were chosen by hand among man-made, object-centered classes with at least 60 images, because a random draw included landscapes, animals, and plants that would blur the scene--object distinction.
 Each class keeps at most 80 images, split 50/25/25 (743/372/370 images).
 
 \paragraph{RAVDESS.}
@@ -131,7 +131,7 @@ Voice age      &  3 &  3 & 50 & 50 & 50 (150) \\
 \label{app:attribution}
 
 \paragraph{The scalar $m$.}
-With $K\le9$ options, $m$ is the log-softmax of the correct index digit among the $K$ index digits at the answer position (Eq.~\ref{eq:m}).
+With $K\le9$ options, $m$ is the log-softmax of the correct index digit among the $K$ index digits at the answer position (Sec.~\ref{sec:method}).
 With $K>9$ (scene and object, $K=20$), an index has one or two digits.
 The first digit is scored by a softmax over the possible first digits 1--9.
 That digit is then appended to the prompt, and the next token is scored by a softmax over two kinds of outcome: ``end of number'', whose probability pools all non-digit tokens, and each digit that completes a valid index.
@@ -149,6 +149,8 @@ It is low when the reply begins a refusal, such as ``I'm not sure \ldots'', inst
 For each item we run one forward pass with the prompt and shuffled options exactly as in evaluation, compute $m$, and backpropagate once.
 A forward hook makes the output of every layer's gate projection a leaf tensor that keeps its gradient, and stores $g_{i,t}\,\partial m/\partial g_{i,t}$ summed over each of the three position groups (Eq.~\ref{eq:attr}).
 Because each gate output is detached from the computation that produced it, the gradient for a unit in layer $\ell$ flows through attention, the up projections, and the residual stream of later layers, but not through the gate projections of later layers; their pre-activations are held at their clean values.
+The score is therefore neither the total-effect gradient nor a direct effect, and we did not compare it with the full gradient or with measured single-unit effects.
+It also linearizes at the gate pre-activation: SiLU is not monotone, so for a pre-activation below about $-1.28$ the first-order estimate of zeroing has the wrong sign.
 Products are formed in float32 from bfloat16 activations and gradients.
 The ``before'' group holds the system turn and the template tokens before the media; the ``after'' group holds the end-of-media token, the question, the options, the instruction, the assistant header, and, for $K>9$, the appended digit.
 Attribution is averaged over all sampled items, whether or not the intact model answered them correctly.
@@ -180,24 +182,8 @@ Lesion & Own attribution (loc.) & Specificity step & Excluded & Split-half $J$ 1
 \label{tab:masks}
 \end{table*}
 
-\paragraph{Commands.}
-With \texttt{A=runs/t11/attr} (one directory per task and split):
-\begin{quote}\scriptsize
-\begin{verbatim}
-# Scene
-select attr --group media --attr A/scene.loc
-       --minus A/object.loc
-# Face
-select attr --group media --attr A/face_emotion.loc
-       --exclude A/voice_emotion.loc --exclude-top 0.1
-# Voice
-select attr --group media --attr A/voice_emotion.loc
-       --exclude A/face_emotion.loc A/voice_sex.loc
-         A/voice_age.loc A/voice_age_answers.loc
-       --exclude-top 0.1
-\end{verbatim}
-\end{quote}
-Each command writes the score array, target masks at 0.1--10\%, and three random masks per size.
+\paragraph{Masks and sizes.}
+For each recipe of Tab.~\ref{tab:masks}, the selection tool writes the score array, target masks at 0.1--10\%, and three random masks per size.
 Sizes 0.01\%, 20\%, and 50\% for the sweep were added later from the saved scores by the same rule; the tool first rebuilds the 10\% target and random masks and stops unless they match bit for bit.
 At large sizes the \LB{} and \LC{} masks reach units with scores near or below zero, so those sizes mean ``many units'' rather than ``the most important units''.
 
@@ -206,11 +192,13 @@ Each family was evaluated on validation at 1\% and 5\%, lesioned at media tokens
 A size passed if the own task dropped by at least 5 points with an interval excluding 0, and the checked other tasks stayed within the bound of the criterion; among passing sizes the one with the largest own-task drop went to test.
 The validation tasks were scene, object, vocal emotion, sentence, and voice sex for \LA{} (10, 10, 50, 10, 75 items per class); facial emotion, vocal emotion, and scene for \LB{} (50, 50, 10); and vocal emotion, facial emotion, scene, voice sex, sentence, and voice age for \LC{} (50, 50, 10, 75, 10, 50).
 This rule selected 5\% for all three families.
-The 1\% \LC{} mask was added as a secondary test run before the 5\% test result was read; the 1\% \LB{} mask was evaluated on test as part of the size sweep and chosen as the main size afterwards.
+After the validation results, the 1\% \LC{} mask was added as a secondary test; this was written into the test plan before any \LC{} test result was read, with the rule that a pass at 1\% alone counts as ``secondary passes, primary fails''.
+Its result was read while the 5\% run was still in progress.
+The 1\% \LB{} mask was evaluated on test as part of the size sweep and chosen as the main size afterwards.
 
 \paragraph{Why exclusion and not contrast for \LB{}.}
 On media tokens, facial and vocal attributions are almost uncorrelated in sign but related in magnitude: many units with large facial attribution also have large vocal attribution of either sign.
-A contrast score ($z_{\text{face}}-z_{\text{voice}}$) therefore favours units with strongly negative vocal attribution; in the 1\% contrast mask most units lie in the top 10\% of vocal $|a|$.
+A contrast score ($z_{\text{face}}-z_{\text{voice}}$) therefore favors units with strongly negative vocal attribution; in the 1\% contrast mask most units lie in the top 10\% of vocal $|a|$.
 On validation this mask changed vocal emotion accuracy beyond the 5-point bound (in the direction of improvement), so it failed.
 Excluding by magnitude removes such units in both directions.
 For \LC{} we used exclusion from the start; a voice-minus-face contrast at media tokens was not tested.
@@ -221,6 +209,8 @@ For \LC{} we used exclusion from the start; a voice-minus-face contrast at media
 \paragraph{Random masks.}
 For a target mask with $n_\ell$ units in layer $\ell$, random mask $s\in\{0,1,2\}$ draws $n_\ell$ of the 18,944 units of layer $\ell$ uniformly without replacement, for every layer, using NumPy's \texttt{default\_rng(s)}.
 Random masks are lesioned at the same positions as their target and evaluated on the same items.
+Three masks are few: on the own task, their accuracies ranged over \val{rev.rnd.A.min}--\val{rev.rnd.A.max}\% for \LAs{5}, \val{rev.rnd.B.min}--\val{rev.rnd.B.max}\% for \LBs{1}, and \val{rev.rnd.C.min}--\val{rev.rnd.C.max}\% for \LCs{1}; over the size sweep, a single random mask lowered a task by up to \val{rev.rnd.single.maxdrop} points below the intact model (the mean of three by up to \val{ar.sweep.rnd.maxdrop}).
+Random masks match the target in the number of units per layer, not in activation magnitude.
 A union of two target masks gets its own three random masks matched to the union.
 
 \paragraph{Bootstrap.}
@@ -244,7 +234,7 @@ This paper applies the eight-task rule to every round, which is the stricter rea
 
 For tasks with at most nine options, the option scores are the logits of the index digits at the first generation step, mapped to labels through the item's option order.
 For tasks with more options they are the log-probabilities of the full indices (Sec.~\ref{app:attribution}).
-For label $k$, the AUROC compares $s_k$ (Sec.~\ref{sec:method}) on items of label $k$ with items of all other labels, using average ranks for ties.
+For label $k$, the AUROC compares $q_k$ (Sec.~\ref{sec:method}) on items of label $k$ with items of all other labels, using average ranks for ties.
 The macro AUROC averages over labels.
 $\Dauc$ is computed with the same 2,000-draw bootstrap over units.
 Because the option order is shuffled per item, a constant preference for one index position spreads over all labels, whereas a preference for one label, such as ``neutral'', is a constant shift of that label's score and leaves the AUROC unchanged.
@@ -268,7 +258,7 @@ The Thinker is loaded alone with the Hugging Face Transformers implementation, i
 Before any experiment we checked the hooks: with an empty mask, generated tokens and first-step logits are bitwise identical to a run without hooks; zeroing a whole layer changes the logits; and the hook fires at the prompt pass and at every decoding step.
 For position-restricted lesions we checked that a media lesion leaves the logits before the media unchanged and that an after-media lesion leaves the logits up to the end of the media unchanged.
 
-Runs used several GPU types: RTX 4090 and RTX PRO 5000 for the first two rounds, RTX A6000 for the test evaluations of the final masks at their registered sizes, L40 for the size sweep (including the 1\% \LB{} mask), RTX 4090 for RAVDESS and the audio-visual task, RTX 3090 for Daily-Omni and the exclusion-threshold check, and RTX 4500 Ada for lesions at all positions.
+Runs used several GPU types: RTX 4090, RTX PRO 5000, and RTX A6000 for the experiments before the final masks, RTX A6000 for the test evaluations of the final masks at their registered sizes, L40 for most of the size sweep (including the 1\% \LB{} mask; the 0.01\% and 50\% sizes ran on RTX 4500 Ada, and some runs at 0.1\%, 0.5\%, and 20\% on RTX 3090 or RTX 4500 Ada), RTX 4090 for RAVDESS and the audio-visual task, RTX 3090 for Daily-Omni and the exclusion-threshold check, and RTX 4500 Ada for lesions at all positions.
 For the main lesions the target and its random masks ran on the same GPU type; some first-round and sweep comparisons mixed two types.
 Since $\D$ compares target and random runs on the same items, the intact model does not enter it.
 Bfloat16 results can differ slightly across GPU types.

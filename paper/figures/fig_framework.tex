@@ -5,6 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{times}
 \usepackage{amsmath,amssymb}
+\DeclareMathSizes{7}{7}{6}{6}
 \usepackage{tikz}
 \usetikzlibrary{positioning,calc,decorations.pathreplacing,arrows.meta,patterns,shapes.geometric}
 \input{fig_framework_vals.tex}
@@ -39,7 +40,7 @@
 
 % ---------------- (a) attribution ----------------
 \begin{scope}[shift={(0.12,0)}]
-  \node[txt=3.0cm] at (0,4.42) {$a_i^{(P)} = \displaystyle\sum_{t\in P} g_{i,t}\,\frac{\partial m}{\partial g_{i,t}}$};
+  \node[txt=3.0cm] at (0,4.42) {$a_i^{P} = \displaystyle\sum_{t\in P} g_{i,t}\,\frac{\partial m}{\partial g_{i,t}}$};
   \node[txt=3.0cm] at (0,3.62) {$g_{i,t}$: gate of MLP neuron $i$ at token $t$\\
     $m=\log P(\text{correct option})$};
   % token strip: before / media / after
@@ -57,7 +58,7 @@
 
 % ---------------- (b) media score ----------------
 \begin{scope}[shift={({\W+\G+0.12},0)}]
-  \node[txt=3.0cm] at (0,4.42) {$s_i = \operatorname{mean}_{\text{items}}\; a_i^{(\text{media})}$};
+  \node[txt=3.0cm] at (0,4.42) {$\bar a_i = \operatorname{mean}_{\text{items}}\; a_i^{\text{media}}$};
   \node[txt=3.0cm] at (0,3.98) {over \nItems{} localizer items\\(actors and images not used\\for testing)};
   % neuron grid: layers x neurons, shaded by a made-up score pattern (schematic)
   \foreach \r in {0,...,6}{
@@ -75,11 +76,11 @@
 % ---------------- (c) specific ----------------
 \begin{scope}[shift={({2*(\W+\G)+0.12},0)}]
   \node[mA] at (0.06,4.355) {};
-  \node[txt=2.8cm] at (0.2,4.42) {\textbf{Scene}: $z(s^{\text{scene}}) - z(s^{\text{object}})$,\\ with $z(s)=s/\mathrm{sd}(s)$};
+  \node[txt=2.8cm] at (0.2,4.42) {\textbf{Scene}: $z(\bar a^{\text{scene}}) - z(\bar a^{\text{object}})$,\\ with $z(x)=x/\mathrm{sd}(x)$};
   \node[mB] at (0.06,3.42) {};
-  \node[txt=2.8cm] at (0.2,3.49) {\textbf{Face}: drop the top \exclPct\% of $|s|$ for voice emotion};
+  \node[txt=2.8cm] at (0.2,3.49) {\textbf{Face}: drop the top \exclPct\% of $|\bar a|$ for voice emotion};
   \node[mC] at (0.06,2.78) {};
-  \node[txt=2.8cm] at (0.2,2.86) {\textbf{Voice}: drop the top \exclPct\% of $|s|$ for face emotion, voice sex, voice age, and answering at all};
+  \node[txt=2.8cm] at (0.2,2.86) {\textbf{Voice}: drop the top \exclPct\% of $|\bar a|$ for face emotion, voice sex, voice age, and answering at all};
   \draw[black!40, line width=0.3pt] (0,1.74) -- (3.0,1.74);
   \node[txt=3.0cm] at (0,1.64) {Keep the top $r\%$ of the remaining neurons:\\[1pt]
     \begin{tabular}{@{}l@{\ \ }r@{\ \ }r@{}}

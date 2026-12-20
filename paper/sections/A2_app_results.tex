@@ -28,7 +28,7 @@ Its intervals here come from the results table; the offline analysis of Sec.~\re
 \LAs{5}: main Scene lesion, pre-registered.
 \LBs{1}: main Face lesion; its size was chosen post hoc from the size sweep.
 \LBs{5}: pre-registered Face size.
-\LCs{1}: main Voice lesion, a secondary analysis read after the 5\% lesion failed.
+\LCs{1}: main Voice lesion, a secondary test written down before any Voice test result was read (Appendix~\ref{app:masks}).
 \LCs{5}: pre-registered primary Voice size; it fails on voice age.
 For each task the first line is the accuracy $\D$ [95\% CI] and the second line $\Dauc$ $\times100$ [95\% CI] from the option logits, both lesion minus the mean of three layer-matched random lesions; negative values mean the lesion hurts more.
 $n$: items/resampling units (images for Scene and Object, CREMA-D actors otherwise).
@@ -46,6 +46,7 @@ Tab.~\ref{tab:app-sweep} lists the runs behind Fig.~\ref{fig:sweep} (experiment 
 The criterion holds for \LA{} at \val{ar.sweep.A.range}\%, for \LB{} at \val{ar.sweep.B.range}\%, and for \LC{} at \val{ar.sweep.C.range}\%.
 Both Face sizes we report, 1\% and 5\%, lie inside the passing range of \LB{}, so the choice between them does not decide whether the Face lesion is selective.
 \LB{} passes at 10--50\% although face age moves by up to \val{ar.sweep.B.faceage.max} points, because those intervals contain 0.
+Under a stricter off-target rule, where the whole 95\% interval of every other task must lie within $\pm5$ points, the passing ranges shrink to \val{rev.strict.range.B}\% for \LB{}, \val{rev.strict.range.C}\% for \LC{}, and \val{rev.strict.range.A}\% for \LA{}; this rule was not fixed in advance and is demanding with only 120--150 items per control task.
 From 5\% upward \LC{} fails on voice age or voice sex (largest $|\D|$ \val{ar.sweep.C.failmax}), and \LA{} fails at 50\% on voice sex (\val{ar.sweep.A50.sex.d} \val{ar.sweep.A50.sex.ci}).
 Random lesions are not harmless at large sizes: across the sweep, their mean accuracy lies up to \val{ar.sweep.rnd.maxdrop} points below the intact model.
 
@@ -78,7 +79,7 @@ Sparing voice age therefore requires excluding enough voice-age units, in line w
 The threshold is the share of units with the largest $|$attribution$|$ for each spared ability that is removed before ranking; the main lesions use 10\%.
 Face is \LBs{5}, the only Face size run in this check; Voice is \LCs{1}.
 Rows per lesion: own-task $\D$ [95\% CI]; the critical off-target task (vocal emotion for Face, voice age for Voice), underlined when outside the limit; the worst off-target task; the criterion.
-The 10\% column repeats the main runs (Tab.~\ref{tab:app-full}).}
+The 10\% column is the main run for \LBs{5} (Tab.~\ref{tab:app-full}) and, for \LCs{1}, a rerun of the main mask and its random masks on the GPU type of the other two columns (Appendix~\ref{app:repro}); the main run gives \val{main.C.d} \val{main.C.ci}.}
 \label{tab:app-threshold}
 \end{table*}
 
@@ -114,7 +115,7 @@ Tab.~\ref{tab:app-ravdess} uses \LBs{5}, the only Face size run on RAVDESS and o
 On 24 new actors, \LBs{5} lowers facial emotion ($\D={}$\val{main.rav.B5.d} \val{main.rav.B5.ci}) and \LCs{1} lowers vocal emotion ($\D={}$\val{main.rav.C.d} \val{main.rav.C.ci}); both pass on the five pre-registered tasks.
 RAVDESS has no age labels, so voice age, the task on which Voice lesions failed on CREMA-D, is not checked there.
 Zeroing both masks together reproduces each single lesion on its own task: on CREMA-D $\D$ under the union is \val{ar.rav.union.face.d} on facial and \val{ar.rav.union.voice.d} on vocal emotion, against \val{main.B5.d} and \val{main.C.d} for the single lesions.
-Each lesion also lowers the judgement of expression intensity in its own modality (descriptive): under \LBs{5} face-intensity accuracy falls to \val{ar.rav.B5.fint.acc}\%, chance for two options, and \LCs{1} lowers voice intensity ($\D={}$\val{ar.rav.C.vint.d} \val{ar.rav.C.vint.ci}).
+Each lesion also lowers the judgment of expression intensity in its own modality (descriptive): under \LBs{5} face-intensity accuracy falls to \val{ar.rav.B5.fint.acc}\%, chance for two options, and \LCs{1} lowers voice intensity ($\D={}$\val{ar.rav.C.vint.d} \val{ar.rav.C.vint.ci}).
 With face and voice together, the intact voice does not compensate for the Face lesion (\val{main.av.B5.d} on CREMA-D, \val{ar.rav.av.B5.d} on RAVDESS), contrary to the pre-registered prediction, whereas the face largely compensates for the Voice lesion (\val{main.av.C.d} and \val{ar.rav.av.C.d}).
 Both masks act on both media spans in this task, so the Face result does not separate a broken facial read-out from an effect of \LBs{5} at the audio tokens.
 
@@ -169,7 +170,7 @@ $\D$ [95\% CI], resampling videos; $n$: questions; Intact: accuracy (\%).}
 
 Text input has no media tokens, so Tab.~\ref{tab:app-text} zeroes the Face and Voice neurons on the tokens of the quoted utterance, which, like media, precede the question, and, as a stress test, on the whole prompt (part of experiments T22--T26 in the log, Tab.~\ref{tab:log}).
 This analysis is exploratory; it uses \LBs{5} and \LCs{1}.
-With the utterance zeroed, no accuracy changes by more than \val{ar.text.quote.acc.maxabs} points, and every $\Dauc$ interval on MELD and CPED lies above \val{ar.text.quote.auc.lowest}, inside the retention bound of $-0.05$ fixed before the analysis.
+With the utterance zeroed, no accuracy changes by more than \val{ar.text.quote.acc.maxabs} points, and no $\Dauc$ interval on MELD and CPED reaches below \val{ar.text.quote.auc.lowest}, inside the retention bound of $-0.05$ fixed before the analysis.
 The one measurable effect is \LCs{1} on MELD: $\Dauc={}$\val{ar.text.meld.C.auc.d} \val{ar.text.meld.C.auc.ci} and \val{ar.text.meld.C.neu.d} \val{ar.text.meld.C.neu.ci} points more ``neutral'' answers.
 Its accuracy interval (\val{ar.text.meld.C.acc.d} \val{ar.text.meld.C.acc.ci}) does not exclude a drop of 5 points.
 With the whole prompt zeroed, the largest AUROC change is \LBs{5} on MELD ($\Dauc={}$\val{ar.text.meld.B5.whole.auc.d} \val{ar.text.meld.B5.whole.auc.ci}).
@@ -188,10 +189,10 @@ $n$: items; Units: resampling units (dialogues for MELD and CPED, questions for 
 \end{table*}
 
 % ---------------------------------------------------------------------------------------------------
-\subsection{No cross-modal emotion-judgement neurons}
+\subsection{No cross-modal emotion-judgment neurons}
 \label{app:shared}
 
-We asked whether one set of neurons serves emotion judgement across modalities, so that zeroing it lowers facial, vocal, and text emotion together.
+We asked whether one set of neurons serves emotion judgment across modalities, so that zeroing it lowers facial, vocal, and text emotion together.
 This search is exploratory, and its result is negative (part of experiments T22--T26 in the log, Tab.~\ref{tab:log}).
 
 \paragraph{Candidate sets.}
@@ -215,7 +216,7 @@ All three sets raise the share of ``neutral'' answers on facial and vocal emotio
 
 \paragraph{Follow-up without the neutral option.}
 To test whether E does more than shift answers toward ``neutral'', a follow-up with pre-registered criteria used data never used to select E (Tab.~\ref{tab:app-shared-nn}).
-E would count as an emotion-judgement set only if it lowered five-option emotion questions without a neutral option (criterion 1) and emotion matching without emotion words (criterion 2) on face, voice, and MELD by at least 5 points with intervals below 0, while non-emotion matching stayed within the limit (criterion 3).
+E would count as an emotion-judgment set only if it lowered five-option emotion questions without a neutral option (criterion 1) and emotion matching without emotion words (criterion 2) on face, voice, and MELD by at least 5 points with intervals below 0, while non-emotion matching stayed within the limit (criterion 3).
 Without the neutral option, most of E's effect disappears: $\D$ was \val{ar.sh.E.voice.d} for six-option vocal emotion on CREMA-D and \val{ar.sh.E.meld.d} on MELD (Tab.~\ref{tab:app-shared}), but \val{ar.t26.E.voice.d} \val{ar.t26.E.voice.ci} for five-option vocal emotion on RAVDESS and \val{ar.t26.E.meld.d} \val{ar.t26.E.meld.ci} on MELD; only facial emotion keeps a drop (\val{ar.t26.E.face.d} \val{ar.t26.E.face.ci}).
 D1 keeps its drops on face (\val{ar.t26.D1.face.d}) and voice (\val{ar.t26.D1.voice.d}) but not on MELD (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}); it shares \val{ar.sh.D1.B5.overlap} units with \LBs{5}, which may account for its facial effect.
 Criterion 2 cannot be evaluated: the intact model matched emotions at \val{ar.t26.b.intact.min}--\val{ar.t26.b.intact.max}\%, below the pre-registered floor of 60\%.
@@ -224,7 +225,7 @@ The main lesions, in contrast, keep their dissociation without the neutral optio
 \begin{table*}[t]
 \centering
 \input{tables/tab_app_shared}
-\caption{Search for cross-modal emotion-judgement neurons (exploratory, negative).
+\caption{Search for cross-modal emotion-judgment neurons (exploratory, negative).
 Candidate sets D (\val{ar.sh.n.D} units) and D1 (\val{ar.sh.n.D1}), selected jointly on facial and vocal attribution, and E (\val{ar.sh.n.E}), selected on facial, vocal, and MELD-training-set text attribution (see text); all zeroed at the positions after the stimulus.
 Inputs: CREMA-D facial and vocal emotion (300 items each, 22 actors), MELD (300 utterances, 165 dialogues), CPED (600 utterances, 488 dialogues).
 Accuracy is the first-step choice among the six option indices, not the generated answer of the main tables.
@@ -246,7 +247,7 @@ E and D1 are zeroed after the stimulus; the positive controls \LBs{5} and \LCs{1
 First-step accuracy over the option indices; $\D$ [95\% CI], set minus the mean of three layer-matched random sets, resampling actors, dialogues, or questions.
 Grey: intact accuracy below the pre-registered floor (35\% for a, 60\% for b and c), not interpretable; all of (b) is grey, so criterion 2 is not interpretable (n/i).
 $^\ast$Chinese rows are descriptive.
-Criterion rows apply the pre-registered rules to E and D1; a set would count as an emotion-judgement set only if criteria 1--3 all held.}
+Criterion rows apply the pre-registered rules to E and D1; a set would count as an emotion-judgment set only if criteria 1--3 all held.}
 \label{tab:app-shared-nn}
 \end{table*}
 
@@ -255,7 +256,7 @@ Criterion rows apply the pre-registered rules to E and D1; a set would count as 
 \label{app:peremotion}
 
 Fig.~\ref{fig:peremotion} breaks the own-task drops down by emotion (exploratory).
-Under \LBs{1}, happiness is the only emotion still recognized (recall \val{b1.face.recall.HAP.random}\% under random lesions, \val{b1.face.recall.HAP.target}\% under the lesion; $\D$ \val{b1.face.drecall.HAP} \val{b1.face.drecall.HAP.ci}); anger, disgust, fear, and sadness fall to at most \val{ar.pe.b1.face.other.max}\%.
+Under \LBs{1}, happiness is the only non-neutral emotion still recognized (recall \val{b1.face.recall.HAP.random}\% under random lesions, \val{b1.face.recall.HAP.target}\% under the lesion; $\D$ \val{b1.face.drecall.HAP} \val{b1.face.drecall.HAP.ci}); anger, disgust, fear, and sadness fall to at most \val{ar.pe.b1.face.other.max}\%.
 Under \LBs{5}, recall is \val{ar.pe.b5.face.nonneu.max}\% for every emotion except neutral.
 \LCs{1} lowers all five non-neutral vocal emotions, most strongly anger (\val{c1.voice.drecall.ANG} \val{c1.voice.drecall.ANG.ci}) and fear (\val{c1.voice.drecall.FEA} \val{c1.voice.drecall.FEA.ci}).
 The errors go to ``neutral'': \LBs{1} answers ``neutral'' on \val{ar.conf.b1.nn2neu.target}\% of the 500 non-neutral facial items (random lesions \val{ar.conf.b1.nn2neu.random}\%), and \LCs{1} on \val{ar.conf.c1.nn2neu.target}\% of the non-neutral vocal items (random lesions \val{ar.conf.c1.nn2neu.random}\%).
@@ -266,7 +267,7 @@ The errors go to ``neutral'': \LBs{1} answers ``neutral'' on \val{ar.conf.b1.nn2
 \caption{Per-emotion recall on the CREMA-D test split (exploratory; 100 items per emotion, 22 actors).
 Left: facial emotion under \LBs{1} (filled squares) and \LBs{5} (open squares).
 Right: vocal emotion under \LCs{1}.
-Bars: intact model; crosses: mean of the three layer-matched random lesions of \LBs{1} (left) or \LCs{1} (right); vertical lines join the random mean and the lesion.
+Horizontal ticks: intact model; crosses: mean of the three layer-matched random lesions of \LBs{1} (left) or \LCs{1} (right); vertical lines join the random mean and the lesion.
 Recall is the share of an emotion's items answered correctly in the generated answer; invalid answers count as wrong.
 Per-emotion differences are not corrected for multiple comparisons.}
 \label{fig:peremotion}

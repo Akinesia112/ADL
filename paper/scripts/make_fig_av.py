@@ -55,7 +55,7 @@ def main():
                 x = i + j * bw   # intact at i - bw, Face at i, Voice at i + bw
                 st = STYLE[fam]
                 a.bar(x, tgt, bw, color=st["color"], edgecolor="black", lw=0.5, hatch=HATCH[fam], zorder=2)
-                a.plot([x - bw / 2, x + bw / 2], [rnd, rnd], color="0.35", lw=1.3, zorder=3,
+                a.plot([x - bw * 0.3, x + bw * 0.3], [rnd, rnd], color="0.35", lw=1.3, zorder=3,
                        solid_capstyle="butt")
                 for q, v in (("random mean", rnd), ("lesion", tgt)):
                     prov.append(dict(figure=NAME, dataset=ds, condition=cond, series=f"{lab}: {q}",

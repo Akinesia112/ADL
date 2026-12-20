@@ -2,15 +2,16 @@
 \label{sec:discussion}
 
 \paragraph{Comparison with patients.}
-In behavior, the two lesions mirror the two sides of the clinical pattern: impaired facial with spared vocal emotion recognition~\cite{anderson1998sp,adolphs1999prosody}, and impaired prosody with relatively spared faces~\cite{sheppard2021aprosodia}.
-But patients' deficits are often specific to one emotion, such as fear~\cite{adolphs1994sm} or disgust~\cite{calder2000nk}, and usually spare happiness~\cite{adolphs1996cortical}; our lesions affect all non-neutral emotions, happiness last.
-Our lesions remove units scattered over layers, not contiguous tissue, and lesioned language models produce symptom profiles unlike patients'~\cite{roll2026aphasias}.
-A double dissociation also does not imply separate modules~\cite{plaut1995double}: we show only that, at media positions, units exist whose removal impairs one ability and not the other, while units at the answer stage are shared (item-by-item comparison in Appendix~\ref{app:clinical}).
+In direction, the two lesions mirror the clinical pattern: impaired facial with spared vocal emotion recognition~\cite{anderson1998sp,adolphs1999prosody}, and impaired prosody with relatively spared faces~\cite{sheppard2021aprosodia}.
+But patients' deficits are often specific to one emotion, such as fear~\cite{adolphs1994sm} or disgust~\cite{calder2000nk}, and usually spare happiness~\cite{adolphs1996cortical}; ours affect all non-neutral emotions, and the intact model recognizes fear, anger, and sadness in faces too poorly to test emotion-specific patterns.
+Our lesions silence scattered units only while the stimulus is read, not contiguous tissue for good.
+A double dissociation also does not imply separate modules~\cite{plaut1995double}: we show only that, at media positions, units exist whose removal impairs one ability and not the other, while units at the answer stage are shared (Appendix~\ref{app:clinical}, Tab.~\ref{tab:clinical}).
 
 \paragraph{Limitations.}
 We studied one model, and each ability on one main dataset.
-The 1\% \LB{} size was chosen after the size sweep, and the 1\% \LC{} lesion was a secondary analysis after the pre-registered 5\% failed; the test set was read several times without correction for multiple comparisons.
-Exclusion makes part of the sparing true by construction.
+The 1\% \LB{} size was chosen post hoc, and \LCs{1} was a secondary test whose primary size, 5\%, failed.
+The test set was read many times without correction, and test results of earlier designs shaped later ones.
+Exclusion builds part of the sparing into the selection, and no control shows that the procedure cannot split two tasks that share machinery.
 Three control tasks are at ceiling and others have only 120--150 items, so small off-target effects can go unseen.
-We only zeroed activations: mean ablation and random lesions matched in activation magnitude were not run.
-Selectivity holds only at media tokens for \LB{} and \LC{}.
+We used only three random lesions, matched in layer but not in activation magnitude, and only zero ablation; the attribution was not checked against measured single-unit effects.
+\LB{} is the most robust lesion; \LC{} holds in a narrow size range, \LA{} is marginal, and \LB{} and \LC{} are selective only at media tokens.

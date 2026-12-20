@@ -63,11 +63,11 @@ def main():
                Line2D([], [], marker=STYLE["random"]["marker"], color=STYLE["random"]["color"], ls="none", ms=4,
                       mew=1.0, label="Random"),
                Line2D([], [], marker=STYLE["B"]["marker"], color=STYLE["B"]["color"], ls="none", ms=4.2,
-                      label="Face 1%"),
+                      label="Face-1%"),
                Line2D([], [], marker=STYLE["B"]["marker"], mfc="white", mec=STYLE["B"]["color"], alpha=0.6,
-                      ls="none", ms=3.6, mew=0.8, label="Face 5%"),
+                      ls="none", ms=3.6, mew=0.8, label="Face-5%"),
                Line2D([], [], marker=STYLE["C"]["marker"], color=STYLE["C"]["color"], ls="none", ms=4.2,
-                      label="Voice 1%")]
+                      label="Voice-1%")]
     fig.legend(handles=handles, loc="upper center", ncol=5, bbox_to_anchor=(0.53, 1.08), handletextpad=0.1,
                columnspacing=0.7, fontsize=7)
     fig.subplots_adjust(wspace=0.08)

@@ -73,7 +73,7 @@ def main():
     cv.add_patch(FancyBboxPatch((0.03, yb - 0.25), W - 0.06, 0.53, boxstyle="round,pad=0,rounding_size=0.05",
                                 fc="0.96", ec="0.75", lw=0.5))
     cv.text(0.10, yb + 0.16, "Neuropsychology", fontsize=7, ha="left", va="center", weight="bold")
-    cv.text(0.10, yb - 0.04, "double dissociation\n$\\Rightarrow$ separable functions", fontsize=7, ha="left",
+    cv.text(0.10, yb - 0.04, "double dissociation\n(schematic patients)", fontsize=7, ha="left",
             va="center", linespacing=0.95)
     for x0, who, face_ok in ((1.25, "Patient X", False), (2.38, "Patient Y", True)):
         head_icon(cv, x0, yb + 0.06, 0.19)
@@ -148,7 +148,7 @@ def main():
     ax.set_xlim(-0.75, 1.75)
     ax.set_ylim(-23.5, 2)
     ax.set_yticks([-20, -15, -10, -5, 0])
-    ax.set_ylabel(r"$\Delta$ accuracy (pt)", labelpad=1)
+    ax.set_ylabel(r"$\Delta$ accuracy (points)", labelpad=1)
     ax.tick_params(axis="x", length=0, pad=2)
     cv.text(pl + pw / 2 - 0.12, 1.56, "Measured (CREMA-D test set)", fontsize=7, ha="center", va="center", weight="bold")
 

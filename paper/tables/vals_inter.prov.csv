@@ -1,0 +1,3 @@
+key,printed,source,line,note
+inter.d,$-$28.1,results/runs,,"interaction of Face-1%/Voice-1% x facial/vocal emotion, points"
+inter.ci,"[$-$33.1, $-$23.2]",results/runs,,"2,000 bootstrap resamples of 22 test actors, seed 0"

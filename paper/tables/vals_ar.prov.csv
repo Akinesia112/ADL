@@ -22,7 +22,7 @@ ar.sweep.A50.sex.d,+5.8,results/tables/cells.csv,603,
 ar.sweep.A50.sex.ci,"[0.2, 12.9]",results/tables/cells.csv,603,
 ar.sweep.rnd.maxdrop,6.7,results/tables/cells.csv,592,max (intact acc - mean random acc) over 234 T27d rows: A_media_spec 20.0% voice_emotion
 ar.thr.B.own.spread,0.9,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [462, 294, 453]"
-ar.thr.C.own.spread,0.4,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [490, 337, 472]"
+ar.thr.C.own.spread,0.2,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [490, 436, 472]"
 ar.thr.C5pct.age.d,$-$5.3,results/tables/cells.csv,495,
 ar.thr.C5pct.age.ci,"[$-$8.5, $-$2.3]",results/tables/cells.csv,495,
 ar.allpos.B5.voice.d,+8.0,results/tables/cells.csv,409,

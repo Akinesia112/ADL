@@ -42,7 +42,7 @@ def main():
     plt.rcParams["savefig.bbox"] = "standard"  # keep the exact final size; axes are placed in inches
     from matplotlib.lines import Line2D
 
-    W, H = COL_W, 1.85
+    W, H = COL_W, 1.72
     fig = plt.figure(figsize=(W, H))
     L, R, B, T, gap = 0.74, 0.05, 0.42, 0.25, 0.12
     pw = (W - L - R - 2 * gap) / 3
@@ -82,14 +82,16 @@ def main():
     axes[0].axvline(chance_acc, color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)
     axes[0].text(chance_acc + 1, 4.05, "chance", fontsize=7, color="0.3", ha="left", va="center")
     axes[2].axvline(0.5, color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)
+    axes[1].axvline(chance_acc, color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)  # one sixth of the items are neutral
+    axes[1].text(chance_acc + 3, 4.05, "true share", fontsize=7, color="0.3", ha="left", va="center")
     axes[2].text(0.51, 4.05, "chance", fontsize=7, color="0.3", ha="left", va="center")
 
     axes[0].set_xlim(10, 47)
     axes[0].set_xticks([chance_acc, 30, 40], [f"{chance_acc:.1f}", "30", "40"])
-    axes[1].set_xlim(45, 103)
-    axes[1].set_xticks([50, 75, 100])
+    axes[1].set_xlim(8, 104)
+    axes[1].set_xticks([chance_acc, 50, 100], [f"{chance_acc:.1f}", "50", "100"])
     axes[2].set_xlim(0.47, 0.82)
-    axes[2].set_xticks([0.5, 0.6, 0.7, 0.8], ["0.5", ".6", ".7", ".8"])
+    axes[2].set_xticks([0.5, 0.6, 0.7, 0.8], ["0.5", "0.6", "0.7", "0.8"])
     for a, t in zip(axes, ["Accuracy\n(%)", "\u201cNeutral\u201d\nanswers (%)", "Macro\nAUROC"]):
         a.set_xlabel(t, labelpad=2, linespacing=1.0)
         a.set_ylim(-0.75, 4.35)

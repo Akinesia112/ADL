@@ -93,7 +93,7 @@ def main():
         ax.plot(xs, ys, color=st["color"], ls=st["ls"], lw=1.0, zorder=2)
 
     # main operating points: ring + label
-    offsets = {"Scene-5%": (20, 11), "Face-1%": (-27, -15), "Face-5%\n(pre-reg.)": (-33, -21),
+    offsets = {"Scene-5%": (20, 11), "Face-1%": (-27, -15), "Face-5%\n(pre-reg.)": (-34, -15),
                "Voice-1%": (32, 2)}
     for f, s, lab in POINTS:
         exp, rows = data[f][s]
@@ -106,7 +106,7 @@ def main():
                     arrowprops=dict(arrowstyle="-", lw=0.5, color="0.2", shrinkA=0, shrinkB=4.5))
 
     ax.set_ylabel(r"Own-task $\Delta$ (pt)")
-    ax.set_ylim(-31, 3.5)
+    ax.set_ylim(-34, 3.5)
     ax.set_yticks([-20, -10, -5, 0])
     ax.tick_params(axis="x", which="both", length=0)
 

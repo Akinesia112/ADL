@@ -6,13 +6,12 @@ We run the Thinker of \model{}~\cite{xu2025qwen25omni} in bfloat16; video is giv
 Nine multiple-choice tasks cover the three target abilities and six others.
 Scene recognition uses 20 Places365 classes~\cite{zhou2017places} and object recognition 20 man-made Caltech-101 classes~\cite{feifei2004caltech101}.
 Seven tasks use CREMA-D~\cite{cao2014cremad}: facial emotion from silent video and vocal emotion from audio (anger, disgust, fear, happiness, neutral, sadness), sex from face and from voice, the spoken sentence (twelve options), and age group from face and from voice (three).
-Test sets are balanced over classes; Tab.~\ref{tab:main} gives their sizes.
-CREMA-D tasks share actors but not necessarily clips (prompts in Appendix~\ref{app:prompts}).
+Test sets are balanced over classes, and CREMA-D tasks share actors but not necessarily clips (Appendices~\ref{app:data} and~\ref{app:prompts}).
 
 \paragraph{Splits.}
 CREMA-D is split by actor into localization (46 actors), validation (23), and test (\val{setup.actors.test}) sets; images are split 50/25/25 per class.
-Attribution and activation contrasts use only the localization split, and validation selects sizes and guides design.
-Appendix~\ref{app:log} lists every test evaluation, including failed candidates.
+Attribution and activation contrasts use only the localization split, and validation selects sizes.
+Appendix~\ref{app:log} lists every test evaluation, including the failed candidates whose results informed later designs.
 
 \paragraph{Additional data.}
 RAVDESS~\cite{livingstone2018ravdess} adds 24 new actors with the emotion, sex, and sentence questions; it has no age labels.
@@ -22,4 +21,4 @@ For text emotion we use MELD~\cite{poria2019meld} and CPED~\cite{chen2022cped} a
 \paragraph{Scoring and pre-registration.}
 We decode greedily and parse the option index; the order of options is shuffled per item, identically across conditions.
 Pre-registered here means that the criterion and the analysis were committed to the repository's test plan before the result was read; it is not an entry in a public registry.
-Sec.~\ref{sec:selective} states the status of each lesion size.
+A choice is post hoc if it was made after a related result was read; descriptive and exploratory analyses have no pass criterion fixed in the plan.

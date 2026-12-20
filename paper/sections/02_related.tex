@@ -5,30 +5,27 @@
   \centering
   \includegraphics[width=\textwidth]{fig_framework}
   \caption{\textbf{Method.}
-  (a)~The log-probability $m$ of the correct option is attributed to every gate neuron, separately for the tokens before, at, and after the media.
-  (b)~A neuron's score is its mean attribution at the media tokens.
-  (c)~The score is made specific by a contrast (\LA{}) or by excluding neurons that matter for the abilities to be spared (\LB{}, \LC{}).
-  (d)~The chosen neurons are zeroed only at media tokens and compared with three layer-matched random lesions.
-  (e)~The selectivity criterion (schematic bars).}
+  (a)~The log-probability $m$ of the correct option is attributed to every gate neuron, separately before, at, and after the media.
+  (b, c)~The mean attribution at media tokens is made specific by a contrast (\LA{}) or by excluding neurons that matter for the abilities to be spared (\LB{}, \LC{}).
+  (d)~The chosen neurons are zeroed only at media tokens and compared with random lesions.
+  (e)~Criterion (schematic).}
   \label{fig:framework}
 \end{figure*}
 
 \paragraph{Lesion studies of language models.}
 Neuroscience-style localizers contrast unit activations between conditions and ablate the most selective units.
-Ablating language-selective units in LLMs, but not random units, impairs language tasks~\cite{alkhamissi2025language}, and ablating visual-word-form-selective gate units in a vision-language model impairs reading while sparing general abilities~\cite{honarmand2025dyslexia}.
+Ablating language-selective units in LLMs, but not random units, impairs language tasks~\cite{alkhamissi2025language}, and ablating visual-word-form-selective gate units in a vision-language model impairs reading while sparing general abilities~\cite{honarmand2025dyslexia}; lesioned models have also been compared with aphasia~\cite{yang2026aphasia,wang2026aphasia,roll2026aphasias}.
 In vision networks, lesioning category-selective units yields dissociable deficits~\cite{dobs2022brainlike,prince2024contrastive}.
 Multimodal~\cite{goh2021multimodal,schwettmann2023multimodal,pan2024multimodal}, modality-specific~\cite{huang2024miner}, emotion-sensitive~\cite{zhao2026emotion}, and audio-text concept neurons~\cite{lin2026crossmodal} have been reported.
-Lesioned language models have been compared with aphasia~\cite{yang2026aphasia,wang2026aphasia}, with symptom profiles largely distinct from patients'~\cite{roll2026aphasias}.
 These studies mostly report one deficit against spared general abilities.
 
 \paragraph{Attribution, controls, and response bias.}
-Activation times gradient is a first-order estimate of the effect of zeroing a unit, as in attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp}; integrated gradients~\cite{sundararajan2017ig} were used to find knowledge neurons~\cite{dai2022knowledge}.
-Zeroing creates out-of-distribution activations~\cite{hase2021ood,chan2022scrubbing}, and localization depends on the corruption and the metric~\cite{zhang2024patching}.
+Activation $\times$ gradient gives a first-order estimate of the effect of zeroing a unit, as in attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp} and related attribution methods~\cite{sundararajan2017ig,dai2022knowledge}.
+Zeroing creates out-of-distribution activations~\cite{hase2021ood,chan2022scrubbing,zhang2024patching}.
 Lesion studies already compare against random units~\cite{alkhamissi2025language,zhao2026emotion,wang2026aphasia}, also matched per layer~\cite{honarmand2025dyslexia}.
 Multiple-choice readouts add a confound: LLMs prefer some options regardless of content~\cite{zheng2024selectors,pezeshkpour2024order,zhao2021calibrate}.
-We add control tasks that share the input modality, such as sex and age from the same actors, a criterion fixed in advance, and an AUROC from option logits.
+We add three things: control tasks on the same inputs (sex and age of the same actors), a criterion fixed in advance, and an AUROC from option logits.
 
 \paragraph{Double dissociation and emotion.}
-A double dissociation can arise without separate modules~\cite{plaut1995double}.
-Some patients are impaired for both faces and voices~\cite{sheppard2021aprosodia,scott1997dr,calder2000nk}, and scene and object perception also dissociate~\cite{robin2017scene}.
-Clinical dissociations come from different patients; we produce the facial--vocal pair in one model and compare behavior only.
+Deficits for facial and vocal expressions need not co-occur~\cite{hornak1996face}, though some patients show both~\cite{sheppard2021aprosodia,scott1997dr,calder2000nk}; scene and object perception also dissociate~\cite{robin2017scene}.
+We produce the facial--vocal pair in one model and compare behavior only.

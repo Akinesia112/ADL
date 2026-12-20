@@ -12,14 +12,14 @@ tab_app_threshold,B thr5,5% pass,\checkmark,,results/tables/cells.csv,460;461;46
 tab_app_threshold,B thr10,10% pass,\checkmark,,results/tables/cells.csv,292;293;294;295;296;297;298;299;300,T16
 tab_app_threshold,B thr20,20% pass,\checkmark,,results/tables/cells.csv,451;452;453;454;455;456;457;458;459,T27b
 tab_app_threshold,C thr5,5% own,"$-$14.3 \ci{[$-$17.8, $-$10.8]}",-14.3 -17.8 -10.8,results/tables/cells.csv,490,T27b
-tab_app_threshold,C thr10,10% own,"$-$13.9 \ci{[$-$17.3, $-$10.4]}",-13.9 -17.3 -10.4,results/tables/cells.csv,337,T18
+tab_app_threshold,C thr10,10% own,"$-$14.5 \ci{[$-$17.7, $-$11.2]}",-14.5 -17.7 -11.2,results/tables/cells.csv,436,T27b
 tab_app_threshold,C thr20,20% own,"$-$14.3 \ci{[$-$17.2, $-$11.3]}",-14.3 -17.2 -11.3,results/tables/cells.csv,472,T27b
 tab_app_threshold,C thr5,5% voice_age,"\underline{$-$5.3} \ci{[$-$8.5, $-$2.3]}",-5.3 -8.5 -2.3,results/tables/cells.csv,495,T27b; underlined = outside limit
-tab_app_threshold,C thr10,10% voice_age,"$-$3.1 \ci{[$-$6.3, 0.2]}",-3.1 -6.3 0.2,results/tables/cells.csv,342,T18; underlined = outside limit
+tab_app_threshold,C thr10,10% voice_age,"$-$2.4 \ci{[$-$5.1, 0.5]}",-2.4 -5.1 0.5,results/tables/cells.csv,441,T27b; underlined = outside limit
 tab_app_threshold,C thr20,20% voice_age,"$-$1.3 \ci{[$-$3.3, 0.5]}",-1.3 -3.3 0.5,results/tables/cells.csv,477,T27b; underlined = outside limit
 tab_app_threshold,C thr5,5% worst,Voice age $-$5.3,-5.3,results/tables/cells.csv,495,T27b
-tab_app_threshold,C thr10,10% worst,Voice age $-$3.1,-3.1,results/tables/cells.csv,342,T18
+tab_app_threshold,C thr10,10% worst,Voice age $-$2.4,-2.4,results/tables/cells.csv,441,T27b
 tab_app_threshold,C thr20,20% worst,Face age $-$1.3,-1.3,results/tables/cells.csv,476,T27b
 tab_app_threshold,C thr5,5% pass,$\times$,,results/tables/cells.csv,487;488;489;490;491;492;493;494;495,T27b
-tab_app_threshold,C thr10,10% pass,\checkmark,,results/tables/cells.csv,334;335;336;337;338;339;340;341;342,T18
+tab_app_threshold,C thr10,10% pass,\checkmark,,results/tables/cells.csv,433;434;435;436;437;438;439;440;441,T27b
 tab_app_threshold,C thr20,20% pass,\checkmark,,results/tables/cells.csv,469;470;471;472;473;474;475;476;477,T27b

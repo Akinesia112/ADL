@@ -6,7 +6,7 @@ The comparison is at the level of behavior only.
 Our lesions remove functionally selected units that are scattered over layers; they do not model the anatomy of a stroke or a resection, and no layer or set of units is claimed to correspond to a brain region.
 We rely on the abstracts of the clinical papers except for the stroke study of \citet{sheppard2021aprosodia}, which we read in full, and we state only what those sources report.
 
-\begin{table*}[t]
+\begin{table*}[!tp]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -14,8 +14,12 @@ We rely on the abstracts of the clinical papers except for the stroke study of \
 \toprule
 Clinical observation & In the model ($\D$ in points against random lesions) & Agreement \\
 \midrule
-Facial emotion impaired, vocal emotion spared, after amygdala damage~\cite{anderson1998sp,adolphs1999prosody} &
+Fear in faces impaired after amygdala damage~\cite{adolphs1994sm}, with vocal emotion spared in some patients~\cite{anderson1998sp,adolphs1999prosody} but not in another~\cite{scott1997dr} &
 \LBs{1}: facial emotion \val{clin.B.face.emotion.d} \val{clin.B.face.emotion.ci}; vocal emotion \val{clin.B.voice.emotion.d} \val{clin.B.voice.emotion.ci} &
+Same direction; the clinical deficit is specific to fear, ours is not \\
+\addlinespace
+Facial and vocal expression deficits that do not necessarily co-occur after ventral frontal damage~\cite{hornak1996face} &
+\LBs{1} and \LCs{1} each impair one modality (rows above and below) &
 Same pattern \\
 \addlinespace
 Emotional prosody impaired, facial expressions relatively spared, in a subgroup after right-hemisphere stroke~\cite{sheppard2021aprosodia} &
@@ -26,17 +30,17 @@ Both impaired~\cite{scott1997dr,sheppard2021aprosodia} &
 \LBs{5} and \LCs{1} together: facial emotion \val{clin.BC.face.emotion.d}, vocal emotion \val{clin.BC.voice.emotion.d}. The two sets share no units, so this follows from the single lesions &
 Same pattern, by construction \\
 \addlinespace
-Deficits specific to one emotion: fear~\cite{adolphs1994sm}, disgust in face and voice~\cite{calder2000nk} &
-Both lesions lower recall of every non-neutral emotion (Fig.~\ref{fig:peremotion}). We did not search for units of a single emotion &
-Differs \\
+Deficits specific to one emotion: fear~\cite{adolphs1994sm}, disgust in face and voice~\cite{calder2000nk}, fear and anger in the voice~\cite{scott1997dr} &
+Faces: not testable, because the intact model recalls only \val{b1.face.recall.FEA.intact}\% of fearful, \val{b1.face.recall.ANG.intact}\% of angry, and \val{b1.face.recall.SAD.intact}\% of sad faces. Voices: \LCs{1} lowers recall of every non-neutral emotion, anger (\val{c1.voice.drecall.ANG}) and fear (\val{c1.voice.drecall.FEA}) most. We did not search for units of a single emotion &
+Not comparable for faces; no single-emotion deficit for voices \\
 \addlinespace
 Happiness recognized normally by all patients in a study of 37 focal lesions~\cite{adolphs1996cortical} &
-Happy faces: recall \val{b1.face.recall.HAP.random}\% under random lesions, \val{b1.face.recall.HAP.target}\% under \LBs{1}, \val{b5.face.recall.HAP.target}\% under \LBs{5}. Happiness is the last emotion to be lost, but it is lost &
-Differs in degree \\
+Happy faces: recall \val{b1.face.recall.HAP.random}\% under random lesions, \val{b1.face.recall.HAP.target}\% under \LBs{1}, \val{b5.face.recall.HAP.target}\% under \LBs{5}. Happiness is the only facial emotion the intact model recognizes well, so it is also the one with the largest drop &
+Differs \\
 \addlinespace
 Voice conjectured to compensate for impaired face reading after temporal lobectomy~\cite{milesi2014atl} &
-Face and voice together: \LBs{5} \val{clin.av.B5.d} (CREMA-D), \val{clin.av.rav.B5.d} (new actors), so no compensation by the voice; \LCs{1} \val{clin.av.C.d} and \val{clin.av.rav.C.d}, so the face compensates &
-Differs for the face lesion \\
+Face and voice together: \LBs{5} \val{clin.av.B5.d} (CREMA-D), \val{clin.av.rav.B5.d} (new actors), so no compensation by the voice; \LCs{1} \val{clin.av.C.d} and \val{clin.av.rav.C.d}, so the face compensates. \LBs{5} also acted at the audio tokens in this test &
+Not interpretable for the face lesion \\
 \addlinespace
 Identity recognized from faces despite impaired fear recognition~\cite{adolphs1994sm} &
 \LBs{1}: face sex \val{clin.B.face.sex.d} (at ceiling in the intact model), face age \val{clin.B.face.age.d} \val{clin.B.face.age.ci}. Identity was not tested &
@@ -55,9 +59,11 @@ Same direction, weak control \\
 \label{tab:clinical}
 \end{table*}
 
-Three observations do not transfer.
-First, the clinical deficits that motivate the comparison are often specific to one emotion, whereas our lesions were selected for emotion recognition as a whole and affect all non-neutral emotions.
-Second, the lesioned model does not fall back on the intact modality when the facial read-out is lesioned; it answers ``neutral''.
-This is the opposite of the compensation conjectured for patients, with the caveat that in this test the \LBs{5} lesion was also applied at the audio tokens.
-Third, the dissociation in the model holds for units that act at media positions.
-Units that matter after the media, where the question is read and the answer is produced, are shared between facial and vocal emotion and with other multiple-choice tasks (Sec.~\ref{sec:localizer}), and our search for a cross-modal stage specific to emotion judgement gave no candidate that met the criterion (Sec.~\ref{sec:pitfall}).
+Four cautions apply.
+First, the lesions were selected so that the other emotion task would be spared (Sec.~\ref{sec:method}), whereas the site of a patient's lesion is independent of the tests given; the model result shows that such units exist, not that the two abilities are separate modules.
+Second, the clinical deficits that motivate the comparison are often specific to one emotion and differ between patients with similar damage~\cite{anderson1998sp,scott1997dr}.
+The model cannot show a fear-specific facial deficit, because the intact model already answers ``neutral'' for most fearful, angry, and sad faces; its facial emotion recognition rests mostly on telling happy from neutral faces.
+A collapse toward ``neutral'' is also what any loss of evidence predicts in a forced choice that offers this option, so it is not by itself a difference from patients.
+Third, zeroing units only at media positions is a transient inactivation locked to the stimulus, with weights unchanged and no reorganization afterwards; patients are tested after recovery and plasticity, with batteries built to equate difficulty.
+Fourth, the dissociation in the model holds for units that act at media positions.
+Units that matter after the media, where the question is read and the answer is produced, are shared between facial and vocal emotion and with other multiple-choice tasks (Sec.~\ref{sec:localizer}), and our search for a cross-modal stage specific to emotion judgment gave no candidate that met the criterion (Sec.~\ref{sec:pitfall}).

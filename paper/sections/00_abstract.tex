@@ -1,9 +1,9 @@
 \begin{abstract}
 Neuropsychology infers that two abilities rely on separable machinery when damage can impair either one while sparing the other.
-We apply this double-dissociation logic to an omni-modal language model.
-In the Thinker of \model{}, we zero small sets of MLP gate neurons only at image, video, or audio token positions, and judge each such \emph{digital lesion} against layer-matched random lesions on nine tasks, under a selectivity criterion fixed before the test data were read.
-Neurons chosen by activation contrasts give no selective deficit, and neurons chosen by attribution over the whole prompt belong mostly to shared answering machinery.
-Selecting and zeroing neurons at media tokens, after excluding neurons that matter for the other abilities, yields three selective lesions: facial emotion recognition drops by \val{main.B.d} points (1\% of gate neurons), vocal emotion recognition by \val{main.C.d} (1\%), and scene recognition by \val{main.A.d} (5\%), with every other task within \val{main.maxoff.main} points of the random lesions.
-The facial and vocal lesions form a double dissociation; it holds on new actors for the pre-registered 5\% facial lesion, and the 1\% sizes were chosen after seeing results.
+We apply this double-dissociation logic to an omni-modal language model, the Thinker of \model{}: we zero small sets of MLP gate neurons only at image, video, or audio token positions, and judge each such \emph{digital lesion} against layer-matched random lesions on nine tasks, under a selectivity criterion fixed before the test data were read.
+Activation contrasts give no selective deficit, and attribution over the whole prompt finds mostly shared answering machinery.
+Selecting and zeroing neurons at media tokens, with a contrast or an exclusion of neurons that matter for the abilities to be spared, yields three selective lesions: facial emotion accuracy changes by \val{main.B.d} points (1\% of gate neurons), vocal emotion by \val{main.C.d} (1\%), and scene by \val{main.A.d} (5\%), with every other task within \val{main.maxoff.main} points of the random lesions.
+The facial and vocal lesions form a double dissociation, in part by construction, since each excludes neurons that matter for the other task.
+Of the pre-registered 5\% sizes, the facial lesion passes, also on new actors, and the vocal lesion fails; the 1\% facial size was chosen post hoc.
 Accuracy alone misleads here: the intact model answers ``neutral'' on more than half of the emotion items, so we also report an AUROC from option scores.
 \end{abstract}

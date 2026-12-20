@@ -22,19 +22,14 @@ Our first localizer follows prior work~\cite{honarmand2025dyslexia}: under a fix
 The mask keeps the top $r\%$ of units by $t$ over all layers.
 
 \paragraph{Per-item attribution.}
-For an item whose correct option has index $k^\star$, let $m$ be the log-probability of $k^\star$ among the $K$ valid indices at the answer position,
-\begin{equation}
-  m = z_{k^\star} - \log \textstyle\sum_{k=1}^{K}\exp z_{k},
-  \label{eq:m}
-\end{equation}
-where $z_k$ is the logit of the token for index $k$ (Appendix~\ref{app:attribution} treats $K>9$).
+For an item whose correct option has index $k^\star$, let $m = z_{k^\star} - \log \sum_{k=1}^{K}\exp z_{k}$ be the log-probability of $k^\star$ among the $K$ valid indices at the answer position, where $z_k$ is the logit of the token for index $k$ (Appendix~\ref{app:attribution} treats $K>9$).
 The attribution of unit $i$ in a group $P$ of positions is
 \begin{equation}
   a_i^{P} = \sum_{t\in P} g_{i,t}\,\frac{\partial m}{\partial g_{i,t}} ,
   \label{eq:attr}
 \end{equation}
 so $-a_i^P$ is a first-order estimate of the change in $m$ when unit $i$ is zeroed at $P$.
-This is attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp} with zero as the patched value.
+This is activation $\times$ gradient with a zero baseline, the linearization used in attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp}.
 In our implementation the gradient is not propagated through the gate pre-activations of later layers, which are held at their observed values (Appendix~\ref{app:attribution}).
 We record $a_i^P$ for three groups, the positions before, at, and after the media, and average over the items of the localization split.
 Our second localizer keeps the top $r\%$ of units by the sum over groups and lesions them at all positions.
@@ -43,14 +38,14 @@ Our second localizer keeps the top $r\%$ of units by the sum over groups and les
 The final lesions select by the media attribution alone and zero the units only at media positions (both spans for audio-visual inputs).
 Let $\bar a^{k}_i$ be the mean media attribution of unit $i$ for task $k$.
 For the \LA{} lesion we contrast scenes with objects, $s_i = \bar a_i^{\mathrm{scn}}/\sigma_{\mathrm{scn}} - \bar a_i^{\mathrm{obj}}/\sigma_{\mathrm{obj}}$, with $\sigma$ the standard deviation over units, and keep the top $r\%$.
-For \LB{}, the same contrast with vocal emotion changed the vocal task (Appendix~\ref{app:masks}), so for \LB{} and \LC{} we exclude instead: for each ability $k$ in a set $\mathcal{K}$ we remove the top 10\% of units by $|\bar a^{k}_i|$ and keep the $r\%$ of all units with the largest own attribution among the rest,
+For \LB{}, the same contrast with vocal emotion changed the vocal task (Appendix~\ref{app:masks}), so for \LB{} and \LC{} we exclude instead: for each ability $k$ in a set $\mathcal{S}$ we remove the top 10\% of units by $|\bar a^{k}_i|$ and keep the $r\%$ of all units with the largest own attribution among the rest,
 \begin{equation}
-  M = \operatorname{top}_{r\%}\Bigl\{\bar a_i^{\mathrm{own}} : i\notin \textstyle\bigcup_{k\in\mathcal{K}} \operatorname{top}_{10\%}\bigl|\bar a^{k}\bigr|\Bigr\}.
+  M = \operatorname{top}_{r\%}\Bigl\{\bar a_i^{\mathrm{own}} : i\notin \textstyle\bigcup_{k\in\mathcal{S}} \operatorname{top}_{10\%}\bigl|\bar a^{k}\bigr|\Bigr\}.
   \label{eq:excl}
 \end{equation}
-For \LB{}, $\mathcal{K}$ is vocal emotion.
-For \LC{}, $\mathcal{K}$ is facial emotion, voice sex, voice age, and answering the voice-age question at all (the log-odds of an option index as the next token), added because an earlier \LC{} mask made the model decline that question.
-Since $\mathcal{K}$ names tasks that the criterion checks, part of their sparing is built into the selection.
+For \LB{}, $\mathcal{S}$ is vocal emotion.
+For \LC{}, $\mathcal{S}$ is facial emotion, voice sex, voice age, and answering the voice-age question at all (the log-odds of an option index as the next token), added because an earlier \LC{} mask made the model decline that question.
+Since $\mathcal{S}$ names tasks that the criterion checks, part of their sparing is built into the selection.
 
 \paragraph{Controls and criterion.}
 For each mask $M$ we draw three random masks $R_0,R_1,R_2$ with the same number of units in every layer and lesion them at the same positions.
@@ -64,8 +59,6 @@ The 95\% interval is the percentile interval of 2,000 bootstrap resamples of act
 A lesion is \emph{selective} if its own task has $\D\le-5$ with an interval excluding 0, and each of the other eight tasks has $|\D|\le5$ or an interval containing 0.
 
 \paragraph{Bias-robust readout.}
-Accuracy also falls when a lesion merely shifts answers toward one option, so we also score each option by the logit of its index at the first answer step.
-With $l_k$ the score of the option labelled $k$, let $s_k = l_k - \frac{1}{K-1}\sum_{j\neq k} l_j$.
-For each label we compute the AUROC of $s_k$ between items of that label and all others, and average over labels.
-A constant added to one label's score on every item leaves this AUROC unchanged.
-$\Dauc$ is the macro AUROC under the lesion minus the mean under the random lesions, on the 0--1 scale, with the same bootstrap; it is descriptive.
+Accuracy also falls when a lesion merely shifts answers toward one option, so we also score each option by the logit $l_k$ of its index at the first answer step.
+With $q_k = l_k - \frac{1}{K-1}\sum_{j\neq k} l_j$ for the option labeled $k$, we compute for each label the AUROC of $q_k$ between items of that label and all others, and average over labels; a constant added to one label's score on every item leaves it unchanged.
+$\Dauc$ is this macro AUROC under the lesion minus its mean under the random lesions (0--1 scale, same bootstrap); it is descriptive.

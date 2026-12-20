@@ -97,7 +97,9 @@ v.add("sweep.rnd.maxdrop", num(acc(w, C_BASE) - acc(w, C_RND)), w,
 THR = {"B": ("B_media_excl", "5.0", "T16", "face_emotion"), "C": ("C_media_excl2", "1.0", "T18", "voice_emotion")}
 for k, (mask, size, exp10, own) in THR.items():
     owns = [one(exp="T27b", mask=f"{mask}_top5", size=size, task=own),
-            one(exp=exp10, mask=mask, size=size, task=own),
+            # Voice 10%: the T27b rerun on the GPU type of the other two columns (as in tab_app_threshold)
+            (one(exp="T27b", mask=mask, size=size, task=own, citable=False) if k == "C"
+             else one(exp=exp10, mask=mask, size=size, task=own)),
             one(exp="T27b", mask=f"{mask}_top20", size=size, task=own)]
     ds = [delta(r)[0] for r in owns]
     v.add(f"thr.{k}.own.spread", num(max(ds) - min(ds)), None, source=CELLS,
