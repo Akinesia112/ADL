@@ -9,15 +9,18 @@ mkdir -p "$ROOT"/hf "$ROOT"/uv-cache "$ROOT"/data "$ROOT"/runs
 export UV_CACHE_DIR="$ROOT/uv-cache" HF_HOME="$ROOT/hf"
 
 UV=$(command -v uv || echo "$HOME/.local/bin/uv")
-[ -x "$UV" ] || pip3 install --user --quiet uv
+[ -x "$UV" ] || { pip3 install --user --quiet uv; UV=$(command -v uv || echo "$(python3 -m site --user-base)/bin/uv"); }
 
 PY="$ROOT/venv/bin/python"
-[ -x "$PY" ] || "$UV" venv --python /usr/bin/python3.10 "$ROOT/venv"
+[ -x "$PY" ] || "$UV" venv --python 3.10 "$ROOT/venv"
 
 # cu128 wheels run on every card we use (A6000, 6000 Ada, PRO 5000 Blackwell sm_120).
-"$UV" pip install --python "$PY" --index-url https://download.pytorch.org/whl/cu128 \
+# TORCH_CUDA=cu126 for a host whose driver is too old for CUDA 12.8.
+"$UV" pip install --python "$PY" --index-url "https://download.pytorch.org/whl/${TORCH_CUDA:-cu128}" \
   torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1
-"$UV" pip install --python "$PY" \
+# The constraints pin every other package to the versions the committed runs used: a newer librosa
+# drops audioread, which qwen-omni-utils imports.
+"$UV" pip install --python "$PY" --constraint "$(dirname "$0")/constraints.txt" \
   transformers==4.52.4 accelerate qwen-omni-utils librosa soundfile av \
   numpy scipy pandas pillow "huggingface_hub<1.0"
 

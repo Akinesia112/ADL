@@ -32,18 +32,30 @@ def run_main(main):
 
 
 def load(model=MODEL):
-    want = os.environ.get("CUDA_VISIBLE_DEVICES", "")
-    got = str(torch.cuda.get_device_properties(0).uuid)
-    if want.startswith("GPU-") and want[4:] != got:  # never run on a card gpu_run.sh did not pick
-        raise RuntimeError(f"on GPU-{got}, expected {want}")
-    budget = os.environ.get("ADL_MEM_BUDGET_MB")
-    if budget:  # an over-budget run should hit OOM here, not get killed by the lab's VRAM cap
-        total = torch.cuda.get_device_properties(0).total_memory
-        torch.cuda.set_per_process_memory_fraction(min(1.0, int(budget) * 2**20 / total))
+    """One card as gpu_run.sh picks it. With two or more visible cards (CUDA_VISIBLE_DEVICES=uuid,uuid and
+    ADL_MEM_BUDGET_MB=a,b, one budget per card) the layers are split over them: each card then holds part
+    of the weights and of the activations, for jobs that do not fit on one card (T28 video attribution)."""
+    want = [w for w in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if w.startswith("GPU-")]
+    for i, w in enumerate(want):  # never run on a card the launcher did not pick
+        got = str(torch.cuda.get_device_properties(i).uuid)
+        if w[4:] != got:
+            raise RuntimeError(f"device {i} is GPU-{got}, expected {w}")
+    n = torch.cuda.device_count()
+    budgets = [int(b) for b in os.environ.get("ADL_MEM_BUDGET_MB", "").split(",") if b]
+    assert len(budgets) in (0, 1, n), f"{len(budgets)} budgets for {n} cards"
+    for i, b in enumerate(budgets):  # an over-budget run should hit OOM here, not get killed by the lab's VRAM cap
+        total = torch.cuda.get_device_properties(i).total_memory
+        torch.cuda.set_per_process_memory_fraction(min(1.0, b * 2**20 / total), i)
+    placement = {"device_map": "cuda"}
+    if n > 1:  # weights fill each card up to this share of its budget; the rest is left for activations
+        share = float(os.environ.get("ADL_WEIGHT_SHARE", "0.65"))
+        placement = {"device_map": "auto", "max_memory": {i: f"{int(b * share)}MiB" for i, b in enumerate(budgets)}}
     processor = Qwen2_5OmniProcessor.from_pretrained(model)
     thinker, info = Qwen2_5OmniThinkerForConditionalGeneration.from_pretrained(
-        model, torch_dtype=torch.bfloat16, device_map="cuda", attn_implementation="sdpa",
-        output_loading_info=True)
+        model, torch_dtype=torch.bfloat16, attn_implementation="sdpa", output_loading_info=True, **placement)
+    offloaded = {k: v for k, v in (getattr(thinker, "hf_device_map", None) or {}).items() if v in ("cpu", "disk")}
+    if offloaded:  # weights that did not fit went to the CPU: far too slow, and not what the budgets meant
+        raise RuntimeError(f"weights offloaded off the GPUs, raise ADL_WEIGHT_SHARE: {list(offloaded)[:5]}")
     if info["missing_keys"]:  # a missing key means randomly initialised weights
         raise RuntimeError(f"Thinker weights missing from checkpoint: {info['missing_keys'][:5]}")
     return thinker.eval(), processor

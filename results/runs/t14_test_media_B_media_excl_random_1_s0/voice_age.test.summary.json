@@ -1,0 +1,23 @@
+{
+ "n": 150,
+ "accuracy": 0.44,
+ "balanced_accuracy": 0.44,
+ "per_class": {
+  "20-29": 0.34,
+  "30-44": 0.2,
+  "45+": 0.78
+ },
+ "invalid_rate": 0.006666666666666667,
+ "errors": 0,
+ "chance": 0.3333333333333333,
+ "p_above_chance": 0.0041839891114368545,
+ "sec_per_item": 0.21221110979715982,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.44666666666666666,
+ "task": "voice_age",
+ "split": "test",
+ "tag": "t14_test_media_B_media_excl_random_1_s0",
+ "mask": "/workspace/adl_final/root/runs/masks/B_media_excl/random_1_s0.npy",
+ "where": "media",
+ "gpu": "NVIDIA L40"
+}

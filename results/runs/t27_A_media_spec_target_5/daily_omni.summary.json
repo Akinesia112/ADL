@@ -1,0 +1,55 @@
+{
+ "n": 1197,
+ "accuracy": 0.6023391812865497,
+ "logit_accuracy": 0.6023391812865497,
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "pred_share": {
+  "A": 0.23976608187134502,
+  "B": 0.2781954887218045,
+  "C": 0.23642439431913115,
+  "D": 0.24561403508771928
+ },
+ "sec_per_item": 7.475121136173767,
+ "peak_mem_gb": 20.26,
+ "by_type": {
+  "AV Event Alignment": [
+   238,
+   0.4789915966386555
+  ],
+  "Comparative": [
+   131,
+   0.6641221374045801
+  ],
+  "Context understanding": [
+   193,
+   0.5492227979274611
+  ],
+  "Event Sequence": [
+   306,
+   0.5588235294117647
+  ],
+  "Inference": [
+   154,
+   0.7467532467532467
+  ],
+  "Reasoning": [
+   175,
+   0.7314285714285714
+  ]
+ },
+ "by_duration": {
+  "30s": [
+   647,
+   0.6027820710973725
+  ],
+  "60s": [
+   550,
+   0.6018181818181818
+  ]
+ },
+ "tag": "t27_A_media_spec_target_5",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/A_media_spec/target_5.npy",
+ "where": "media",
+ "gpu": "NVIDIA GeForce RTX 3090"
+}
