@@ -1299,6 +1299,8 @@ T0 到 T3 都通過，T4 的方向正確但效應很弱。原始預測和摘要�
 | T27d | 遮罩大小 0.01%～50% | `size-sweep` | `t14_test_media_{A_media_spec,B_media_excl,C_media_excl2}_*` 的新比例（L40 為正式紀錄，0.01% 和 50% 除外），`t27rep_test_media_*`（換卡重跑） |
 | T28 | B 的排除改成三段分開看 | `all-position-ablation` | `t28_*` |
 
+T27d 補上了 A_media_spec 和 B_media_excl 的 1%，所以現在重跑 T15、T16 的測試集報表（`test A15`、`test B16`）會多出原本寫「not run」的 1% 那幾列。報表的重抽共用一個亂數串流，多了這些列之後，5% 的區間會差 0.1 到 0.2 點。G 和判定都沒有變，已提交的 `t15_report_test.txt`、`t16_report_test.txt` 保留原樣。
+
 ### T27a 最終遮罩在所有位置歸零（2026-12-18 15:59，任何 T27a 結果出來之前寫下）
 
 **問題。** 通過 T8 判準的三組遮罩都只在媒體 token 上歸零。同一群神經元在所有位置歸零（`--where all`）時，選擇性還在不在？
