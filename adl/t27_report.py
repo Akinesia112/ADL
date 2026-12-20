@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 FAMILIES = {"A": ("A_media_spec", "5", "scene"), "B": ("B_media_excl", "5", "face_emotion"),
-            "C": ("C_media_excl2", "1", "voice_emotion")}
+            "C": ("C_media_excl2", "1", "voice_emotion"), "B 1%": ("B_media_excl", "1", "face_emotion")}
 TYPES = ["Event Sequence", "AV Event Alignment", "Context understanding", "Reasoning", "Inference", "Comparative"]
 TYPE_ZH = {"Event Sequence": "事件順序", "AV Event Alignment": "影音事件對齊", "Context understanding": "情境理解",
            "Reasoning": "推理", "Inference": "推論", "Comparative": "比較"}
