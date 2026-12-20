@@ -53,9 +53,9 @@ Reasons for Face-1% over Face-5% (state all three, they are the owner's):
 | C6 | Voice-1% replicates on unused test items: voice −14.0, others in range | T19 | Voice-1 | 352–360 | pre-registered criterion, post hoc design |
 | C7 | New actors (RAVDESS, 24 actors): Face-5 lowers face emotion −36.5; Voice-1 lowers voice emotion −12.8; others in range | T20b | **Face-5**, Voice-1 | 378–393 | pre-registered; Voice is candidate-grade; no age labels in RAVDESS. Face-1 pending |
 | C8 | Lesioning Face and Voice together equals the two alone | T20a | Face-5 ∪ Voice-1 | 361–369 | pre-registered |
-| C9 | Size sweep 0.01–50%: Face passes from 0.1% to 50% (so both 1% and 5% are inside the passing range); Voice passes 0.25–2%; Scene passes 5–20%. Layer-matched random masks stay harmless up to 50% at media tokens | T27d (+T15, T16, T18 rows for the sizes not rerun) | all three | 526–759 (citable rows), plus 271–279, 292–300, 334–351 | descriptive; 0.01% and 50% post hoc |
+| C9 | Size sweep 0.01–50%: Face passes from 0.1% to 50% (so both 1% and 5% are inside the passing range); Voice passes 0.25–2%; Scene passes 5–20%. Layer-matched random masks do far less damage but are not harmless at 50% (largest drop below the intact model 6.4 points, voice sex, Scene family's random masks) — do not write "harmless" | T27d (+T15, T16, T18 rows for the sizes not rerun) | all three | 526–759 (citable rows), plus 271–279, 292–300, 334–351 | descriptive; 0.01% and 50% post hoc |
 | C10 | Exclusion threshold 5/10/20%: Face-5 passes at all three; Voice-1 passes at 10 and 20, fails at 5 (voice age −5.3) | T27b | **Face-5**, Voice-1 | 451–468, 469–477, 487–495 (10% rerun rows 424–441 are check-only, not citable; cite T16/T18 for 10%) | pre-registered |
-| C11 | Zeroing at all positions: only Scene-5 still passes (scene −11.9); Face-5 and Voice-1 fail | T27a | Scene-5, **Face-5**, Voice-1, all positions | 397–423 | pre-registered, mostly negative |
+| C11 | Zeroing at all positions: only Scene-5 still passes (scene −11.9); Face-5 and Voice-1 fail. Two of the three off-target violations are gains, not losses: Face-5 voice emotion +8.0, Voice-1 voice sex +5.8; the third is Face-5 voice age −10.9 | T27a | Scene-5, **Face-5**, Voice-1, all positions | 397–423 | pre-registered, mostly negative |
 | C12 | A redesigned Face mask (three-segment exclusion) passes at all positions: face −14.4 | T28 | `B_all_excl` 2%, all positions, unused items | 859–867 | pre-registered criterion, designed after C11 |
 | C13 | No general damage: Daily-Omni (1,197 items) Δ within 1 pt for Scene-5, **Face-5**, Voice-1 | T27c | Scene-5, Face-5, Voice-1; zeroed at video and audio tokens | 505, 512, 519 (overall); 506–511, 513–518, 520–525 (types) | pre-registered. Face-1 pending |
 | C14 | The Face lesion also removes expression intensity (RAVDESS): face intensity → 50% = chance; Voice lowers vocal intensity −10.7 | T20c | **Face-5**, Voice-1 | 383–384, 391–392 | descriptive |
@@ -115,3 +115,9 @@ CREMA-D test set only (22 actors, 600 items per task, 100 per emotion).
 | C16b | Without neutral (five-way), the deficit remains: Face-1% Δ AUROC −0.093; Voice-1% −0.088 | `b1.face.five.*`, `c1.voice.five.*` |
 | C17a | Cross-fitted correction: Face-1% 21.3 → 28.8, still −11.7 [−16.5, −7.1] below equally corrected random | `b1.face.cf.*` |
 | C20 | Per emotion, Face-1%: happy is the only emotion still recognised (recall 74.0 → 24.0); Face-5% answers neutral to everything. Voice-1%: anger and fear drop most | `*.recall.*`, `*.drecall.*`, Fig. per-emotion |
+
+## Editor rulings (phase 2)
+
+- AUROC and ΔAUROC are printed on the 0–1 scale in the text and figures; the nine-task appendix table prints ΔAUROC ×100 and says so in its caption.
+- Daily-Omni per-type intervals: under cells.csv none of the 18 type-by-lesion intervals excludes 0 beyond the limit; the internal report's "2 of 18 exclude 0" is not used.
+- The first-round criterion reported the face–voice cell apart; the paper applies the eight-task rule to every round (stated in the method appendix).

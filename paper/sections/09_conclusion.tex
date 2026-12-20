@@ -1,7 +1,4 @@
 \section{Conclusion}
 \label{sec:conclusion}
-Selective digital lesions are possible in an omni-modal language model, but only under conditions that the usual recipe does not meet.
-Contrasting activations between conditions did not find neurons whose removal impairs one ability, and attribution over the whole prompt mostly found neurons shared by every multiple-choice task.
-Restricting both selection and ablation to media tokens, and excluding neurons that matter for other abilities, produced a scene lesion and a double dissociation between facial and vocal emotion recognition in \model{}.
-The dissociation survived new items, new actors, a range of lesion sizes, and a general benchmark, and it did not survive zeroing at every position.
-We recommend that lesion studies of foundation models report off-target control tasks, size-matched random lesions with intervals, and a bias-robust readout next to accuracy, and that they state which choices were made after seeing results.
+Selective digital lesions are possible in an omni-modal language model, but not with the usual recipe: only selection and zeroing at media tokens, with exclusion of neurons that matter for other abilities, gave a scene lesion and a double dissociation between facial and vocal emotion recognition.
+We recommend that lesion studies report same-modality control tasks, random lesions with intervals, a bias-robust readout, and which choices were made after seeing results.

@@ -2,12 +2,15 @@
 \label{sec:discussion}
 
 \paragraph{Comparison with patients.}
-% CLINICAL PARAGRAPH: written after the literature check (paper/analysis/refs_status.md).
+In behavior, the two lesions mirror the two sides of the clinical pattern: impaired facial with spared vocal emotion recognition~\cite{anderson1998sp,adolphs1999prosody}, and impaired prosody with relatively spared faces~\cite{sheppard2021aprosodia}.
+But patients' deficits are often specific to one emotion, such as fear~\cite{adolphs1994sm} or disgust~\cite{calder2000nk}, and usually spare happiness~\cite{adolphs1996cortical}; our lesions affect all non-neutral emotions, happiness last.
+Our lesions remove units scattered over layers, not contiguous tissue, and lesioned language models produce symptom profiles unlike patients'~\cite{roll2026aphasias}.
+A double dissociation also does not imply separate modules~\cite{plaut1995double}: we show only that, at media positions, units exist whose removal impairs one ability and not the other, while units at the answer stage are shared (item-by-item comparison in Appendix~\ref{app:clinical}).
 
 \paragraph{Limitations.}
-We studied one model, and each ability with one main dataset; CREMA-D emotions are acted and use twelve sentences.
-The main size of the \LB{} lesion (1\%) was chosen after the size sweep, and the 1\% \LC{} lesion was a secondary analysis after the pre-registered 5\% lesion failed; the test set was read several times during development without correction for multiple comparisons, which unused items and new actors only partly offset.
-Exclusion makes part of the sparing true by construction: the \LB{} lesion avoids neurons important for vocal emotion, and the \LC{} lesion avoids neurons important for voice sex and voice age, which are also control tasks.
-Several control tasks are at ceiling in the intact model and the sex, age, and sentence tasks have only 120--150 items each, so small off-target effects can go unseen.
-We only zeroed activations; mean ablation, random lesions matched in activation magnitude, and random lesions unconstrained by layer remain to be tested, as do checks with reworded labels, loudness-normalized audio, and low-intensity clips.
-Finally, selectivity holds when neurons are zeroed at media tokens; zeroed at every position, only the \LA{} lesion stays selective, and the \LB{} lesion passes in that setting only after a redesign made once the failure was known.
+We studied one model, and each ability on one main dataset.
+The 1\% \LB{} size was chosen after the size sweep, and the 1\% \LC{} lesion was a secondary analysis after the pre-registered 5\% failed; the test set was read several times without correction for multiple comparisons.
+Exclusion makes part of the sparing true by construction.
+Three control tasks are at ceiling and others have only 120--150 items, so small off-target effects can go unseen.
+We only zeroed activations: mean ablation and random lesions matched in activation magnitude were not run.
+Selectivity holds only at media tokens for \LB{} and \LC{}.

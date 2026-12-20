@@ -1,0 +1,140 @@
+key,printed,source,line,note
+ar.full.A.dauc,$-$0.022,results/tables/cells.csv,271,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.A.dauc.ci,"[$-$0.032, $-$0.013]",results/tables/cells.csv,271,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.full.B.dauc,$-$0.089,results/tables/cells.csv,645,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.B.dauc.ci,"[$-$0.114, $-$0.065]",results/tables/cells.csv,645,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.full.B5.dauc,$-$0.146,results/tables/cells.csv,294,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.B5.dauc.ci,"[$-$0.177, $-$0.116]",results/tables/cells.csv,294,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.full.C.dauc,$-$0.094,results/tables/cells.csv,337,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.C.dauc.ci,"[$-$0.107, $-$0.079]",results/tables/cells.csv,337,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.full.C5.dauc,$-$0.233,results/tables/cells.csv,346,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.C5.dauc.ci,"[$-$0.253, $-$0.210]",results/tables/cells.csv,346,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.full.C5.d,$-$23.9,results/tables/cells.csv,346,
+ar.full.C5.ci,"[$-$28.4, $-$19.3]",results/tables/cells.csv,346,
+ar.full.C5.age.dauc,$-$0.056,results/tables/cells.csv,351,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.C5.age.dauc.ci,"[$-$0.093, $-$0.016]",results/tables/cells.csv,351,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.sweep.A.range,5--20,results/tables/cells.csv,,"sizes passing the criterion: ['5.0', '10.0', '20.0']; rows 271..597 (T27d plus T15/T16/T18 for the main sizes)"
+ar.sweep.B.range,0.1--50,results/tables/cells.csv,,"sizes passing the criterion: ['0.1', '0.25', '0.5', '1.0', '2.0', '5.0', '10.0', '20.0', '50.0']; rows 292..687 (T27d plus T15/T16/T18 for the main sizes)"
+ar.sweep.C.range,0.25--2,results/tables/cells.csv,,"sizes passing the criterion: ['0.25', '0.5', '1.0', '2.0']; rows 334..732 (T27d plus T15/T16/T18 for the main sizes)"
+ar.sweep.B.faceage.max,8.7,results/tables/cells.csv,686,largest off-target |Delta| of Face at 10-50% (face age); interval contains 0
+ar.sweep.C.failmax,19.6,results/tables/cells.csv,747,largest failing off-target |Delta| of Voice at 5-50%: voice_sex 20.0%
+ar.sweep.A50.sex.d,+5.8,results/tables/cells.csv,603,
+ar.sweep.A50.sex.ci,"[0.2, 12.9]",results/tables/cells.csv,603,
+ar.sweep.rnd.maxdrop,6.7,results/tables/cells.csv,592,max (intact acc - mean random acc) over 234 T27d rows: A_media_spec 20.0% voice_emotion
+ar.thr.B.own.spread,0.9,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [462, 294, 453]"
+ar.thr.C.own.spread,0.4,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [490, 337, 472]"
+ar.thr.C5pct.age.d,$-$5.3,results/tables/cells.csv,495,
+ar.thr.C5pct.age.ci,"[$-$8.5, $-$2.3]",results/tables/cells.csv,495,
+ar.allpos.B5.voice.d,+8.0,results/tables/cells.csv,409,
+ar.allpos.B5.voice.ci,"[5.1, 11.0]",results/tables/cells.csv,409,
+ar.allpos.B5.voice.acc,50.0,results/tables/cells.csv,409,
+ar.allpos.B5.voice.base,42.3,results/tables/cells.csv,409,
+ar.allpos.B5.age.d,$-$10.9,results/tables/cells.csv,414,
+ar.allpos.B5.age.ci,"[$-$20.7, $-$1.8]",results/tables/cells.csv,414,
+ar.allpos.C.sex.d,+5.8,results/tables/cells.csv,420,
+ar.allpos.C.sex.ci,"[1.2, 12.6]",results/tables/cells.csv,420,
+ar.allpos.C.sex.acc,97.3,results/tables/cells.csv,420,
+ar.allpos.C.sex.rnd,91.6,results/tables/cells.csv,420,
+ar.allpos.C.sex.base,94.7,results/tables/cells.csv,420,
+ar.t28.face.d,$-$14.4,results/tables/cells.csv,861,
+ar.t28.face.ci,"[$-$18.0, $-$11.0]",results/tables/cells.csv,861,
+ar.t28.neutral.base,54,results/tables/cells.csv,861,"intact neutral-answer rate, unused test items"
+ar.t28.neutral.target,89,results/tables/cells.csv,861,neutral-answer rate under the redesigned Face mask
+ar.t28.maxoff,2.4,results/tables/cells.csv,867,largest off-target |Delta|: voice_age
+ar.t28.n,"10{,}609",results/runs/masks/B_all_excl/target_2.npy,,units in the mask
+ar.n.r1,"5{,}304","results/runs/masks/{B_media_excl,C_media_excl2}/target_1.npy",,units in a 1% mask
+ar.n.r5,"26{,}522","results/runs/masks/{B_media_excl,C_media_excl2}/target_5.npy",,units in a 5% mask
+ar.rav.union.face.d,$-$20.3,results/tables/cells.csv,363,
+ar.rav.union.face.ci,"[$-$23.8, $-$17.3]",results/tables/cells.csv,363,
+ar.rav.union.voice.d,$-$14.7,results/tables/cells.csv,364,
+ar.rav.union.voice.ci,"[$-$18.1, $-$11.2]",results/tables/cells.csv,364,
+ar.rav.new.union.face.d,$-$36.3,results/tables/cells.csv,370,
+ar.rav.new.union.face.ci,"[$-$40.3, $-$32.0]",results/tables/cells.csv,370,
+ar.rav.new.union.voice.d,$-$15.9,results/tables/cells.csv,371,
+ar.rav.new.union.voice.ci,"[$-$17.9, $-$13.7]",results/tables/cells.csv,371,
+ar.rav.B5.fint.d,$-$14.7,results/tables/cells.csv,383,
+ar.rav.B5.fint.ci,"[$-$23.9, $-$4.9]",results/tables/cells.csv,383,
+ar.rav.B5.fint.acc,50.0,results/tables/cells.csv,383,two options: chance is 50%
+ar.rav.C.vint.d,$-$10.7,results/tables/cells.csv,392,
+ar.rav.C.vint.ci,"[$-$16.7, $-$4.4]",results/tables/cells.csv,392,
+ar.rav.av.B5.d,$-$45.9,results/tables/cells.csv,385,
+ar.rav.av.B5.ci,"[$-$50.4, $-$41.6]",results/tables/cells.csv,385,
+ar.rav.av.C.d,$-$2.4,results/tables/cells.csv,393,
+ar.rav.av.C.ci,"[$-$3.5, $-$1.3]",results/tables/cells.csv,393,
+ar.do.types.min,$-$2.2,results/tables/cells.csv,517,most negative Delta over the 18 type-by-lesion cells
+ar.do.only.excl.d,+1.7,results/tables/cells.csv,525,
+ar.do.only.excl.ci,"[0.4, 3.4]",results/tables/cells.csv,525,
+ar.text.quote.acc.maxabs,2.6,results/tables/text_and_shared.csv,90,"largest |Delta acc| with the quote zeroed (MELD, CPED, TREC x Face-5%, Voice-1%): 英文情緒句（MELD） C"
+ar.text.quote.auc.lowest,$-$0.027,results/tables/text_and_shared.csv,91,(0-1 scale) lowest lower bound of Delta AUROC on MELD/CPED with the quote zeroed: 英文情緒句（MELD） C
+ar.text.meld.C.auc.d,$-$0.018,results/tables/text_and_shared.csv,91,AUROC (0-1 scale)
+ar.text.meld.C.auc.ci,"[$-$0.027, $-$0.010]",results/tables/text_and_shared.csv,91,AUROC (0-1 scale)
+ar.text.meld.C.acc.d,$-$2.6,results/tables/text_and_shared.csv,90,正確率
+ar.text.meld.C.acc.ci,"[$-$5.4, 0.1]",results/tables/text_and_shared.csv,90,正確率
+ar.text.meld.C.neu.d,+6.2,results/tables/text_and_shared.csv,92,答中性
+ar.text.meld.C.neu.ci,"[3.8, 8.9]",results/tables/text_and_shared.csv,92,答中性
+ar.text.meld.B5.whole.auc.d,$-$0.026,results/tables/text_and_shared.csv,87,AUROC (0-1 scale)
+ar.text.meld.B5.whole.auc.ci,"[$-$0.042, $-$0.011]",results/tables/text_and_shared.csv,87,AUROC (0-1 scale)
+ar.sh.n.D,530,doc/codex/ranking.tsv,,"first 0.1% of 530,432 units in the D ranking"
+ar.sh.n.D1,"5{,}304",results/runs/masks/shared/D1.npy,,
+ar.sh.n.E,530,results/runs/masks/shared/E.npy,,
+ar.sh.D1.B5.overlap,501,"results/runs/masks/{shared/D1,B_media_excl/target_5}.npy",,units shared by D1 and Face-5%
+ar.sh.D1.meld.auc.d,$-$0.048,results/tables/text_and_shared.csv,103,AUROC (0-1 scale)
+ar.sh.D1.meld.auc.ci,"[$-$0.067, $-$0.030]",results/tables/text_and_shared.csv,103,AUROC (0-1 scale)
+ar.sh.D1.invalid.d,+7.1,results/tables/text_and_shared.csv,193,無效回答
+ar.sh.D1.invalid.ci,"[4.0, 10.4]",results/tables/text_and_shared.csv,193,無效回答
+ar.sh.neu.min,+14.0,results/tables/text_and_shared.csv,150,"smallest neutral-rate rise, face/voice x D/D1/E"
+ar.sh.neu.max,+42.3,results/tables/text_and_shared.csv,162,"largest neutral-rate rise, face/voice x D/D1/E"
+ar.sh.E.face.d,$-$10.0,results/tables/text_and_shared.csv,217,正確率
+ar.sh.E.voice.d,$-$19.0,results/tables/text_and_shared.csv,221,正確率
+ar.sh.E.meld.d,$-$9.3,results/tables/text_and_shared.csv,206,正確率
+ar.t26.E.face.d,$-$6.3,results/tables/text_and_shared.csv,246,正確率
+ar.t26.E.face.ci,"[$-$10.1, $-$3.2]",results/tables/text_and_shared.csv,246,正確率
+ar.t26.D1.face.d,$-$7.7,results/tables/text_and_shared.csv,248,正確率
+ar.t26.D1.face.ci,"[$-$12.3, $-$3.9]",results/tables/text_and_shared.csv,248,正確率
+ar.t26.E.voice.d,$-$3.3,results/tables/text_and_shared.csv,254,正確率
+ar.t26.E.voice.ci,"[$-$8.4, 1.8]",results/tables/text_and_shared.csv,254,正確率
+ar.t26.D1.voice.d,$-$7.5,results/tables/text_and_shared.csv,256,正確率
+ar.t26.D1.voice.ci,"[$-$13.0, $-$2.0]",results/tables/text_and_shared.csv,256,正確率
+ar.t26.E.meld.d,$-$2.4,results/tables/text_and_shared.csv,262,正確率
+ar.t26.E.meld.ci,"[$-$7.1, 2.7]",results/tables/text_and_shared.csv,262,正確率
+ar.t26.D1.meld.d,$-$3.2,results/tables/text_and_shared.csv,264,正確率
+ar.t26.D1.meld.ci,"[$-$7.5, 1.0]",results/tables/text_and_shared.csv,264,正確率
+ar.t26.B5.face.d,$-$15.3,results/tables/text_and_shared.csv,250,正確率
+ar.t26.B5.face.ci,"[$-$20.7, $-$10.4]",results/tables/text_and_shared.csv,250,正確率
+ar.t26.C.face.d,+1.7,results/tables/text_and_shared.csv,252,正確率
+ar.t26.C.face.ci,"[$-$0.2, 3.6]",results/tables/text_and_shared.csv,252,正確率
+ar.t26.B5.voice.d,+3.5,results/tables/text_and_shared.csv,258,正確率
+ar.t26.B5.voice.ci,"[0.3, 6.7]",results/tables/text_and_shared.csv,258,正確率
+ar.t26.C.voice.d,$-$7.8,results/tables/text_and_shared.csv,260,正確率
+ar.t26.C.voice.ci,"[$-$12.5, $-$3.7]",results/tables/text_and_shared.csv,260,正確率
+ar.t26.b.intact.min,41.0,results/tables/text_and_shared.csv,,"intact accuracy of the four emotion-matching groups, lines [278, 283, 288, 293]"
+ar.t26.b.intact.max,55.5,results/tables/text_and_shared.csv,,"intact accuracy of the four emotion-matching groups, lines [278, 283, 288, 293]"
+ar.pe.b1.face.other.max,2.0,paper/analysis/per_emotion.csv,3,"Face-1%: largest recall among anger, disgust, fear, sadness"
+ar.pe.b5.face.nonneu.max,0.0,paper/analysis/per_emotion.csv,99,Face-5%: largest recall among the five non-neutral emotions
+ar.conf.b1.nn2neu.target,92.6,paper/analysis/confusion.csv,,b1 face_emotion target: % of the 500 non-neutral items answered neutral
+ar.conf.b1.nn2neu.random,48.9,paper/analysis/confusion.csv,,b1 face_emotion random_mean: % of the 500 non-neutral items answered neutral
+ar.conf.b5.nn2neu.target,99.8,paper/analysis/confusion.csv,,b5 face_emotion target: % of the 500 non-neutral items answered neutral
+ar.conf.b5.nn2neu.random,47.2,paper/analysis/confusion.csv,,b5 face_emotion random_mean: % of the 500 non-neutral items answered neutral
+ar.conf.c1.nn2neu.target,75.2,paper/analysis/confusion.csv,,c1 voice_emotion target: % of the 500 non-neutral items answered neutral
+ar.conf.c1.nn2neu.random,47.7,paper/analysis/confusion.csv,,c1 voice_emotion random_mean: % of the 500 non-neutral items answered neutral
+ar.conf.b1.hapmiss2neu,100,paper/analysis/confusion.csv,,Face-1%: % of missed happy items answered neutral
+ar.bias.B5.face.intact.raw,55.0,doc/codex/bias.json,face_B.intact.acc,
+ar.bias.B5.face.intact.adj,51.2,doc/codex/bias.json,face_B.intact.adjusted,
+ar.bias.B5.face.target.raw,17.7,doc/codex/bias.json,face_B.target.acc,
+ar.bias.B5.face.target.adj,35.9,doc/codex/bias.json,face_B.target.adjusted,
+ar.bias.B5.face.random.raw,54.2,doc/codex/bias.json,face_B.random.acc,
+ar.bias.B5.face.random.adj,50.1,doc/codex/bias.json,face_B.random.adjusted,
+ar.bias.B5.face.gain,+18.2,doc/codex/bias.json,face_B.target.gain,
+ar.bias.B5.face.gain.ci,"[15.3, 21.3]",doc/codex/bias.json,face_B.target.gain_ci,
+ar.bias.B5.face.gap,$-$14.1,doc/codex/bias.json,face_B.target.adjusted - face_B.random.adjusted,corrected target - corrected random mean; no interval in the source
+ar.bias.C.voice.intact.raw,46.0,doc/codex/bias.json,voice_C.intact.acc,
+ar.bias.C.voice.intact.adj,50.3,doc/codex/bias.json,voice_C.intact.adjusted,
+ar.bias.C.voice.target.raw,33.0,doc/codex/bias.json,voice_C.target.acc,
+ar.bias.C.voice.target.adj,42.9,doc/codex/bias.json,voice_C.target.adjusted,
+ar.bias.C.voice.random.raw,45.8,doc/codex/bias.json,voice_C.random.acc,
+ar.bias.C.voice.random.adj,50.2,doc/codex/bias.json,voice_C.random.adjusted,
+ar.bias.C.voice.gain,+9.9,doc/codex/bias.json,voice_C.target.gain,
+ar.bias.C.voice.gain.ci,"[6.8, 12.9]",doc/codex/bias.json,voice_C.target.gain_ci,
+ar.bias.C.voice.gap,$-$7.3,doc/codex/bias.json,voice_C.target.adjusted - voice_C.random.adjusted,corrected target - corrected random mean; no interval in the source
+ar.bias.B5.face.neu.raw,96.9,doc/codex/bias.json,face_B.target.neutral,
+ar.bias.B5.face.neu.adj,10.4,doc/codex/bias.json,face_B.target.adjusted_neutral,

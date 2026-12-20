@@ -47,6 +47,7 @@ Scenes (Places365 categories written as options): art school, beach, bus station
 Objects (Caltech-101 classes, underscores replaced by spaces): airplanes, buddha, car side, chair, chandelier, electric guitar, euphonium, ewer, grand piano, helicopter, lamp, laptop, menorah, Motorbikes, revolver, soccer ball, stop sign, umbrella, watch, yin yang.
 
 \paragraph{Answer parsing.}
+Decoding is greedy for at most 20 new tokens.
 The reply is lower-cased, whitespace is collapsed, and surrounding punctuation is stripped.
 The answer is the last integer in $[1,K]$.
 If there is none, it is the last spelled-out number word in range (``one'' to ``twenty''); this step is skipped when an option text itself contains such a word, as in ``It's eleven o'clock.'', so that an echoed sentence is not misread.
@@ -74,7 +75,7 @@ To fit 60\,s clips in memory, the vision encoder's attention is computed segment
 For MELD the user turn is ``A: \textit{utterance}'', a blank line, and the question ``Which emotion is speaker A expressing?'' with the six emotion options in the layout above; CPED uses the same layout with a Chinese question and Chinese option words.
 The lesion acts on the tokens of the utterance.
 These items are scored by the option logits at the first answer step, without generation.
-% CHECK: CPED split: adl/emotion_probe.py reads a file named cped.csv; the split it was taken from is not recorded in the code.
+The split of CPED from which the items were drawn was not recorded.
 
 \subsection{Datasets and splits}
 \label{app:data}
@@ -139,15 +140,15 @@ The probabilities of all valid indices sum to one under this scheme.
 The same scheme gives the per-option scores of $K>9$ tasks used by the AUROC readout.
 
 \paragraph{The answering score.}
-$m_{\mathrm{ans}}$ is the log-odds that the first answer token is a valid first index digit rather than any other token (Sec.~\ref{sec:method}).
+$m_{\mathrm{ans}} = \log \sum_{d\in D} p(d) - \log \sum_{v\notin D} p(v)$ is the log-odds that the first answer token is a valid first index digit rather than any other token, where $p$ is the next-token distribution at the answer position and $D$ the set of valid first index digits.
+We use log-odds because the intact model almost always answers, so the log-probability is near zero and has almost no gradient.
+Exclusion ranks units by the magnitude of their attribution because the signed first-order effects of a mask's units on another task can cancel in sum even when zeroing them together changes that task.
 It is low when the reply begins a refusal, such as ``I'm not sure \ldots'', instead of a number.
 
 \paragraph{Computation.}
 For each item we run one forward pass with the prompt and shuffled options exactly as in evaluation, compute $m$, and backpropagate once.
 A forward hook makes the output of every layer's gate projection a leaf tensor that keeps its gradient, and stores $g_{i,t}\,\partial m/\partial g_{i,t}$ summed over each of the three position groups (Eq.~\ref{eq:attr}).
 Because each gate output is detached from the computation that produced it, the gradient for a unit in layer $\ell$ flows through attention, the up projections, and the residual stream of later layers, but not through the gate projections of later layers; their pre-activations are held at their clean values.
-% CHECK: this follows adl/attribute.py (GateGrads); docs/test-plan.md T11 calls it attribution patching
-% without this qualification.
 Products are formed in float32 from bfloat16 activations and gradients.
 The ``before'' group holds the system turn and the template tokens before the media; the ``after'' group holds the end-of-media token, the question, the options, the instruction, the assistant header, and, for $K>9$, the appended digit.
 Attribution is averaged over all sampled items, whether or not the intact model answered them correctly.
@@ -235,9 +236,8 @@ Every other task among the nine: $|\D|\le5$, or the interval contains 0.
 A lesion passes if both hold.
 The bound does not depend on direction, so an improvement larger than 5 points with an interval excluding 0 also fails a lesion.
 No correction for multiple comparisons is applied; Sec.~\ref{app:log} lists every test evaluation.
-% CHECK: in the first round (T8, Welch-t masks) the pre-registered rule and adl/test_report.py exclude the
-% face<->voice emotion cell from the off-target check ("reported apart"); from T13 on, all eight other
-% tasks are checked (adl/t11_report.py). Reported to the editor.
+In the first round (activation-contrast masks), the rule fixed in advance reported the facial--vocal emotion cell apart from the off-target check; from the attribution masks on, all eight other tasks were checked.
+This paper applies the eight-task rule to every round, which is the stricter reading.
 
 \subsection{AUROC readout}
 \label{app:auroc}
@@ -247,8 +247,6 @@ For tasks with more options they are the log-probabilities of the full indices (
 For label $k$, the AUROC compares $s_k$ (Sec.~\ref{sec:method}) on items of label $k$ with items of all other labels, using average ranks for ties.
 The macro AUROC averages over labels.
 $\Dauc$ is computed with the same 2,000-draw bootstrap over units.
-% CHECK: adl/logit_report.py (unit_of) groups CREMA-D items by actor but treats every RAVDESS item as its own
-% unit; adl/test_report.py and adl/emotion_auc.py group RAVDESS by actor. Affects RAVDESS AUROC intervals only.
 Because the option order is shuffled per item, a constant preference for one index position spreads over all labels, whereas a preference for one label, such as ``neutral'', is a constant shift of that label's score and leaves the AUROC unchanged.
 
 \subsection{Activation-contrast localizer}
@@ -257,8 +255,6 @@ Because the option order is shuffled per item, a constant preference for one ind
 Activations are captured in one forward pass of the describe prompt on the localization split.
 For each item and unit, the statistic is the mean gate pre-activation over the valid prompt positions: all non-special tokens plus the media tokens.
 The target and control groups are: \LA{}, all 1,000 localization scene images against all 743 localization object images; \LB{}, 300 silent videos per emotion, the 1,500 emotional against the 300 neutral ones; \LC{}, the same design on audio, with its own sample of 300 clips per emotion.
-% CHECK: docs/test-plan.md says C uses "the audio of the same clips"; in the code the face and voice
-% captures sample clips with seeds that include the task name (adl/evaluate.py load_rows), so the clips differ.
 Welch's $t$ is computed per unit, with sample variances, and the top $r\%$ of units by $t$ (largest positive values) are ranked over all layers together.
 Sizes 0.1, 0.25, 0.5, 1, 2, 5, and 10\% were compared on validation against one random mask each.
 The pre-registered rule took, among sizes where every restriction task (facial and vocal emotion for \LA{}; scene for \LB{} and \LC{}) changed by at most 5 points, the size with the largest own-task drop.
@@ -268,15 +264,13 @@ On test, each mask was lesioned at all positions and compared with three random 
 \subsection{Hardware and reproducibility}
 \label{app:repro}
 
-The Thinker is loaded alone with the Hugging Face Transformers implementation, in bfloat16 with SDPA attention, at a fixed model revision.
-% CHECK: docs/test-plan.md T27c records the revision ae9e169 for the Daily-Omni runs; confirm it holds for all runs.
+The Thinker is loaded alone with the Hugging Face Transformers implementation, in bfloat16 with SDPA attention; the code does not pin a model revision.
 Before any experiment we checked the hooks: with an empty mask, generated tokens and first-step logits are bitwise identical to a run without hooks; zeroing a whole layer changes the logits; and the hook fires at the prompt pass and at every decoding step.
 For position-restricted lesions we checked that a media lesion leaves the logits before the media unchanged and that an after-media lesion leaves the logits up to the end of the media unchanged.
 
 Runs used several GPU types: RTX 4090 and RTX PRO 5000 for the first two rounds, RTX A6000 for the test evaluations of the final masks at their registered sizes, L40 for the size sweep (including the 1\% \LB{} mask), RTX 4090 for RAVDESS and the audio-visual task, RTX 3090 for Daily-Omni and the exclusion-threshold check, and RTX 4500 Ada for lesions at all positions.
 For the main lesions the target and its random masks ran on the same GPU type; some first-round and sweep comparisons mixed two types.
 Since $\D$ compares target and random runs on the same items, the intact model does not enter it.
-% CHECK: confirm that the three random masks of the 1% Face lesion (T27d) also ran on L40 (cells.csv lists one GPU per row).
 Bfloat16 results can differ slightly across GPU types.
 Before the exclusion-threshold check we reran the final \LB{} (5\%) and \LC{} (1\%) target masks on an RTX 3090 and compared answers item by item with the A6000 runs.
 Agreement was at least 98\% on every task except voice age under \LC{} (\val{app.repro.voiceage}\%); as fixed in advance, the \LC{} random masks were then rerun on the same card and that check uses only RTX 3090 numbers.

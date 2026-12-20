@@ -1,0 +1,33 @@
+key,printed,source,line,note
+e12.t.A5.own,$-$1.3,results/tables/cells.csv,65,
+e12.t.B01.own,$-$1.2,results/tables/cells.csv,76,
+e12.t.B5.own,$-$0.2,results/tables/cells.csv,85,
+e12.t.ownmax,1.3,results/tables/cells.csv,65,"largest |own Delta| of the Scene 5%, Face 0.1% and Face 5% t-masks"
+e12.t.B5.voice,$-$9.3,results/tables/cells.csv,86,
+e12.t.C5.own,$-$10.3,results/tables/cells.csv,95,
+e12.t.C5.own.ci,"[$-$12.6, $-$8.1]",results/tables/cells.csv,95,
+e12.t.C5.age,$-$9.3,results/tables/cells.csv,100,
+e12.t.C5.age.ci,"[$-$17.3, $-$1.5]",results/tables/cells.csv,100,
+e12.attr.B.face,$-$21.1,results/tables/cells.csv,156,
+e12.attr.B.voice,$-$26.3,results/tables/cells.csv,157,
+e12.attr.B.scene,$-$8.6,results/tables/cells.csv,155,
+e12.attr.A.scene,$-$56.7,results/tables/cells.csv,185,
+e12.attr.A.object,$-$30.0,results/tables/cells.csv,186,
+e12.share.post.A,93,results/runs/masks/A_attr/masks.json,,top5_share_by_position.post (adl/select.py)
+e12.share.post.B,91,results/runs/masks/B_attr/masks.json,,top5_share_by_position.post (adl/select.py)
+e12.spec.A.scene,$-$23.7,results/tables/cells.csv,201,
+e12.spec.A.sentence,$-$7.5,results/tables/cells.csv,205,
+e12.spec.A.vsex,+6.7,results/tables/cells.csv,204,
+e12.media.A.faceage,$-$5.3,results/tables/cells.csv,269,
+e12.media.B.voice,$-$9.8,results/tables/cells.csv,224,
+e12.media.C.vsex,$-$8.4,results/tables/cells.csv,231,
+e12.media.B.nother,2,results/tables/cells.csv,222,"off-target tasks measured (val), lines 222;223;224"
+e12.media.C.nother,5,results/tables/cells.csv,228,"off-target tasks measured (val), lines 228;229;230;231;232;233"
+e12.B.voice,$-$0.9,results/tables/cells.csv,646,
+e12.B.voice.ci,"[$-$2.2, 0.4]",results/tables/cells.csv,646,
+e12.C.face,$-$1.1,results/tables/cells.csv,336,
+e12.C.face.ci,"[$-$1.9, $-$0.2]",results/tables/cells.csv,336,
+e12.sweep.A2,$-$4.6,results/tables/cells.csv,571,
+e12.A.dauc,$-$0.022,results/tables/cells.csv,271,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"
+e12.B.dauc,$-$0.089,results/tables/cells.csv,645,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"
+e12.C.dauc,$-$0.094,results/tables/cells.csv,337,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"

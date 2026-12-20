@@ -441,8 +441,7 @@ def tab_robust():
         ok = sel(crit, own)
         w, n_bad, n_other = worst_other(crit, own)
         size_txt = "" if size == MAIN_SIZE[fam] else f"\\ci{{{size.rstrip('0').rstrip('.')}\\%:}} "
-        text = stack(f"{size_txt}{dtxt(ownr)}\\,{mark(ok)}", f"\\ci{{{citxt(ownr)}}}",
-                     f"\\ci{{{short(w[C_TASK])} {dtxt(w)}}}")
+        text = stack(f"{size_txt}{dtxt(ownr)}\\,{mark(ok)}", f"\\ci{{{citxt(ownr)}}}")
         return t.cell(key, fam, text, [ownr, w] + [r for r in crit if r not in (ownr, w)],
                       note=f"own {own} Delta, mark, CI; worst other ({w[C_TASK]}) among {len(crit)} tasks; {extra_note}")
 

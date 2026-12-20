@@ -1,39 +1,25 @@
 \section{Experimental Setup}
 \label{sec:setup}
 
-\paragraph{Model.}
-We run the Thinker of \model{}~\cite{xu2025qwen25omni}, without the speech Talker, in bfloat16 with its default system message.
-Video is given as frames at 2 per second without sound; audio is given separately.
-
-\paragraph{Tasks.}
+\paragraph{Model and tasks.}
+We run the Thinker of \model{}~\cite{xu2025qwen25omni} in bfloat16; video is given as silent frames at 2 per second.
 Nine multiple-choice tasks cover the three target abilities and six others.
-Scene recognition uses 20 Places365 classes~\cite{zhou2017places} and object recognition 20 man-made Caltech-101 classes~\cite{feifei2004caltech101}, 20 options each.
-Seven tasks use CREMA-D~\cite{cao2014cremad}: facial emotion from silent video and vocal emotion from audio (six options: anger, disgust, fear, happiness, neutral, sadness), sex from face and from voice (two), the spoken sentence (twelve), and age group from face and from voice (three).
-The test sets hold \val{setup.n.scene}, \val{setup.n.object}, \val{setup.n.face.emotion}, \val{setup.n.voice.emotion}, \val{setup.n.face.sex}, \val{setup.n.voice.sex}, \val{setup.n.sentence}, \val{setup.n.face.age}, and \val{setup.n.voice.age} items in this order, balanced over classes.
-Each task samples its own items, so CREMA-D tasks share actors but not necessarily clips.
-Appendix~\ref{app:prompts} gives all prompts and classes.
+Scene recognition uses 20 Places365 classes~\cite{zhou2017places} and object recognition 20 man-made Caltech-101 classes~\cite{feifei2004caltech101}.
+Seven tasks use CREMA-D~\cite{cao2014cremad}: facial emotion from silent video and vocal emotion from audio (anger, disgust, fear, happiness, neutral, sadness), sex from face and from voice, the spoken sentence (twelve options), and age group from face and from voice (three).
+Test sets are balanced over classes; Tab.~\ref{tab:main} gives their sizes.
+CREMA-D tasks share actors but not necessarily clips (prompts in Appendix~\ref{app:prompts}).
 
 \paragraph{Splits.}
-CREMA-D is split by actor, within each sex, into localization (46 actors), validation (23), and test (22) splits.
-We remove 58 clips whose video and audio durations differ by more than one second.
-Images are split 50/25/25 per class.
-Attribution and the activation contrast use only the localization split; the validation split selects mask sizes and guides design.
-A mask that passes on validation is then evaluated on test; Appendix~\ref{app:log} lists every test evaluation, including failed candidates.
+CREMA-D is split by actor into localization (46 actors), validation (23), and test (\val{setup.actors.test}) sets; images are split 50/25/25 per class.
+Attribution and activation contrasts use only the localization split, and validation selects sizes and guides design.
+Appendix~\ref{app:log} lists every test evaluation, including failed candidates.
 
 \paragraph{Additional data.}
-RAVDESS~\cite{livingstone2018ravdess} adds 24 new actors with the same questions on emotion, sex, and sentence; it has no age labels.
-Daily-Omni~\cite{zhou2025dailyomni} has 1,197 four-option questions on 684 videos with sound and tests general audio-visual understanding; lesions act on both video and audio tokens.
-For text emotion we use MELD~\cite{poria2019meld} and CPED~\cite{chen2022cped} and lesion the tokens of the quoted utterance, which, like media, precede the question.
+RAVDESS~\cite{livingstone2018ravdess} adds 24 new actors with the emotion, sex, and sentence questions; it has no age labels.
+Daily-Omni~\cite{zhou2025dailyomni} tests general audio-visual understanding (1,197 questions).
+For text emotion we use MELD~\cite{poria2019meld} and CPED~\cite{chen2022cped} and lesion the tokens of the quoted utterance.
 
-\paragraph{Decoding and scoring.}
-We decode greedily for at most 20 tokens.
-The mapping of option indices to classes is shuffled per item with a seed derived from the task and the item, identical across conditions.
-The answer is the last integer in the valid range, failing that a spelled-out number or an option text; an unparsable answer counts as wrong.
-
-\paragraph{Pre-registration.}
-In this paper, pre-registered means that the criterion and the analysis were written into the repository's test plan and committed before the corresponding result was read.
-This is an internal registration, not an entry in a public registry.
-Deviations are marked where they occur.
-The \LA{} size (5\%) was pre-registered.
-For \LB{}, the pre-registered size was 5\%; the main size of 1\% was chosen after a size sweep, and we report both.
-For \LC{}, the pre-registered 5\% failed; the 1\% lesion was a secondary analysis that we then repeated on test items its first run had not used.
+\paragraph{Scoring and pre-registration.}
+We decode greedily and parse the option index; the order of options is shuffled per item, identically across conditions.
+Pre-registered here means that the criterion and the analysis were committed to the repository's test plan before the result was read; it is not an entry in a public registry.
+Sec.~\ref{sec:selective} states the status of each lesion size.

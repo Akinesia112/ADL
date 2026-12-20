@@ -1,1 +1,63 @@
-% A3_app_clinical -- stub
+\section{Comparison with patient reports}
+\label{app:clinical}
+
+Table~\ref{tab:clinical} sets our results next to patient reports, one clinical observation per row.
+The comparison is at the level of behavior only.
+Our lesions remove functionally selected units that are scattered over layers; they do not model the anatomy of a stroke or a resection, and no layer or set of units is claimed to correspond to a brain region.
+We rely on the abstracts of the clinical papers except for the stroke study of \citet{sheppard2021aprosodia}, which we read in full, and we state only what those sources report.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.47\textwidth}p{0.20\textwidth}@{}}
+\toprule
+Clinical observation & In the model ($\D$ in points against random lesions) & Agreement \\
+\midrule
+Facial emotion impaired, vocal emotion spared, after amygdala damage~\cite{anderson1998sp,adolphs1999prosody} &
+\LBs{1}: facial emotion \val{clin.B.face.emotion.d} \val{clin.B.face.emotion.ci}; vocal emotion \val{clin.B.voice.emotion.d} \val{clin.B.voice.emotion.ci} &
+Same pattern \\
+\addlinespace
+Emotional prosody impaired, facial expressions relatively spared, in a subgroup after right-hemisphere stroke~\cite{sheppard2021aprosodia} &
+\LCs{1}: vocal emotion \val{clin.C.voice.emotion.d} \val{clin.C.voice.emotion.ci}; facial emotion \val{clin.C.face.emotion.d} \val{clin.C.face.emotion.ci} &
+Same pattern \\
+\addlinespace
+Both impaired~\cite{scott1997dr,sheppard2021aprosodia} &
+\LBs{5} and \LCs{1} together: facial emotion \val{clin.BC.face.emotion.d}, vocal emotion \val{clin.BC.voice.emotion.d}. The two sets share no units, so this follows from the single lesions &
+Same pattern, by construction \\
+\addlinespace
+Deficits specific to one emotion: fear~\cite{adolphs1994sm}, disgust in face and voice~\cite{calder2000nk} &
+Both lesions lower recall of every non-neutral emotion (Fig.~\ref{fig:peremotion}). We did not search for units of a single emotion &
+Differs \\
+\addlinespace
+Happiness recognized normally by all patients in a study of 37 focal lesions~\cite{adolphs1996cortical} &
+Happy faces: recall \val{b1.face.recall.HAP.random}\% under random lesions, \val{b1.face.recall.HAP.target}\% under \LBs{1}, \val{b5.face.recall.HAP.target}\% under \LBs{5}. Happiness is the last emotion to be lost, but it is lost &
+Differs in degree \\
+\addlinespace
+Voice conjectured to compensate for impaired face reading after temporal lobectomy~\cite{milesi2014atl} &
+Face and voice together: \LBs{5} \val{clin.av.B5.d} (CREMA-D), \val{clin.av.rav.B5.d} (new actors), so no compensation by the voice; \LCs{1} \val{clin.av.C.d} and \val{clin.av.rav.C.d}, so the face compensates &
+Differs for the face lesion \\
+\addlinespace
+Identity recognized from faces despite impaired fear recognition~\cite{adolphs1994sm} &
+\LBs{1}: face sex \val{clin.B.face.sex.d} (at ceiling in the intact model), face age \val{clin.B.face.age.d} \val{clin.B.face.age.ci}. Identity was not tested &
+Weak evidence, same direction \\
+\addlinespace
+Fear recognition restored when the patient is told to look at the eyes~\cite{adolphs2005eyes} &
+Not tested (prompting the lesioned model to attend to the eyes and mouth) &
+Open \\
+\addlinespace
+Scene layout impaired, object perception intact~\cite{robin2017scene} &
+\LAs{5}: scene \val{clin.A.scene.d} \val{clin.A.scene.ci}; object \val{clin.A.object.d}, but object recognition is at ceiling (\val{clin.A.object.acc}\% under the lesion), so the control is insensitive &
+Same direction, weak control \\
+\bottomrule
+\end{tabular}
+\caption{Patient reports and the corresponding model results. $\D$ is the accuracy under the lesion minus the mean accuracy under three layer-matched random lesions, with 95\% intervals where given. Rows on face and voice together and on both lesions together use the pre-registered 5\% \LB{} lesion, because the 1\% lesion was not run in those tests. Recall per emotion is exploratory.}
+\label{tab:clinical}
+\end{table*}
+
+Three observations do not transfer.
+First, the clinical deficits that motivate the comparison are often specific to one emotion, whereas our lesions were selected for emotion recognition as a whole and affect all non-neutral emotions.
+Second, the lesioned model does not fall back on the intact modality when the facial read-out is lesioned; it answers ``neutral''.
+This is the opposite of the compensation conjectured for patients, with the caveat that in this test the \LBs{5} lesion was also applied at the audio tokens.
+Third, the dissociation in the model holds for units that act at media positions.
+Units that matter after the media, where the question is read and the answer is produced, are shared between facial and vocal emotion and with other multiple-choice tasks (Sec.~\ref{sec:localizer}), and our search for a cross-modal stage specific to emotion judgement gave no candidate that met the criterion (Sec.~\ref{sec:pitfall}).
