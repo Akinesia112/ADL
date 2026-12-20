@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# T27 (docs/test-plan.md): Daily-Omni with the final A, B and C masks at the media tokens, and their
+# T27c (docs/test-plan.md): Daily-Omni with the final A, B and C masks at the media tokens, and their
 # layer-matched random masks. Needs $ADL_ROOT/data/daily_omni (qa.json and Videos/ from the Hugging Face
 # dataset liarliar/Daily-Omni). One model load per part; two parts can run on two hosts at once.
-# Usage: run_t27.sh PART
+# Usage: run_t27c.sh PART
 #   1  intact model, A and C targets, A's three random masks, C's first random mask
 #   2  B target, B's three random masks, C's other two random masks
 # Every part is rerun-safe: finished questions are skipped. NEED sets the VRAM budget in MiB.

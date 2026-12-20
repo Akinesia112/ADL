@@ -1,6 +1,6 @@
-"""T27 report: Daily-Omni under A, B and C versus their random masks, with the pre-registered verdicts.
+"""T27c report: Daily-Omni under A, B and C versus their random masks, with the pre-registered verdicts.
 
-    python -m adl.t27_report results/runs > results/runs/t27_report.md
+    python -m adl.t27c_report results/runs > results/runs/t27c_report.md
 Reads runs/t27_intact, runs/t27_<family>_{target,random}_*/daily_omni.jsonl, and results/runs/t27/{meta,tags}.json.
 G = target accuracy - mean of the 3 random masks, in points; drops are negative. 95% intervals: 2,000
 bootstrap draws over videos (all questions of a drawn video come along). Families with missing runs are skipped.
@@ -86,10 +86,10 @@ def main(runs):
     if intact is None:
         sys.exit("t27_intact is incomplete")
     intact_logit = correct(runs / "t27_intact/daily_omni.jsonl", ids, "logit_pred")
-    print("# T27 Daily-Omni 報告\n")
+    print("# T27c Daily-Omni 報告\n")
     print(f"{len(ids):,} 題，{len(np.unique(videos))} 段影片。完整模型正確率 {100 * intact.mean():.1f}%"
           f"（第一個 token 的字母分數 {100 * intact_logit.mean():.1f}%；官方報告 62.07%；機率 25%）。")
-    print(f"判準 0（完整模型至少 50%）：{'成立' if intact.mean() >= FLOOR else '不成立，整個 T27 無法判讀'}。\n")
+    print(f"判準 0（完整模型至少 50%）：{'成立' if intact.mean() >= FLOOR else '不成立，整個 T27c 無法判讀'}。\n")
     print("G = 目標正確率 − 3 組隨機的平均，單位是百分點，負的表示掉。區間是以影片為單位重抽 2,000 次的 95% 區間。\n")
 
     rows, verdicts = [], {}

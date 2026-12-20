@@ -1,4 +1,4 @@
-"""T27: Daily-Omni, 1,197 four-option questions on 684 YouTube clips (30 s or 60 s) with their sound,
+"""T27c: Daily-Omni, 1,197 four-option questions on 684 YouTube clips (30 s or 60 s) with their sound,
 for the intact model and under neuron masks.
 
 Input follows the benchmark's own Qwen2.5-Omni script (test_model/Qwen2.5-Omni/testmodel.py, input mode
