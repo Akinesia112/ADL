@@ -8,7 +8,7 @@ This project studies how ablating MLP gate neurons in the Qwen2.5-Omni-7B Thinke
 - `scripts/` contains Bash launchers for data preparation and GPU experiments.
 - `docs/test-plan.md` defines numbered experiments and pass criteria. Record findings in `docs/results-report.md`.
 - `results/runs/` holds predictions, summaries, and reports. Raw media, model weights, and activations are not in the repository. Masks, scores, and t-maps (`.npy`) under `results/runs/` are tracked; per-item attributions are in the `attr-t11` GitHub release.
-- `results/tables/` holds one searchable table of every result, written by `python -m adl.results_table`. After adding runs, register them in that module's `RULES` and in `results/tables/experiments.csv`, then rerun it.
+- `results/tables/` holds one searchable table of every result, written by `python -m adl.results_table`. After adding runs, register them in that module's `RULES` and in `results/tables/experiments.csv`, then rerun it. `python -m adl.accuracy_tables` then writes the small accuracy tables from its CSV files; a new condition needs a column in that module's `TABLES`.
 - `external/VWFA-Localization/` is a Git submodule.
 
 ## Development Commands
