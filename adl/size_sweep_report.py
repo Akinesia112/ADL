@@ -1,6 +1,8 @@
 """T27 size sweep table: G of A_media_spec, B_media_excl and C_media_excl2 at every mask size, T8 test items.
 
-    python -m adl.size_sweep_report results/runs
+    python -m adl.size_sweep_report results/runs [PREFIX]
+
+PREFIX defaults to t14_test_media; t27rep_test_media is the same sweep at 0.1, 0.5 and 20% rerun on other GPUs.
 
 G = target drop - mean random drop, in points (positive = worse), with the pre-registered actor/image
 bootstrap CI. Unlike adl.t11_report it also reports a size whose random seeds are not all done yet,
@@ -15,6 +17,7 @@ import numpy as np
 from .test_report import correct, unit
 
 SIZES = ["0.1", "0.25", "0.5", "1", "2", "5", "10", "20"]
+ADDED = ["0.01", "50"]  # bootstrapped after every SIZES row, so the committed SIZES CIs keep their draws
 TASKS = ["scene", "object", "face_emotion", "voice_emotion", "face_sex", "voice_sex", "voice_sentence",
          "face_age", "voice_age"]
 OWN = {"A_media_spec": "scene", "B_media_excl": "face_emotion", "C_media_excl2": "voice_emotion"}
@@ -42,29 +45,33 @@ def g_cell(runs, X, r, task, rng):
     return {"G": g(np.arange(len(ids))), "ci": np.percentile(boots, [2.5, 97.5]), "seeds": len(seeds), "n": len(ids)}
 
 
-def main(runs):
-    runs, rng = Path(runs), np.random.default_rng(0)
+def row(runs, X, own, r, rng):
+    cells = {t: g_cell(runs, X, r, t, rng) for t in TASKS}
+    if cells[own] is None:
+        return f"| {r} | - | not run | | | |"
+    o = cells[own]
+    others = {t: c for t, c in cells.items() if t != own and c is not None}
+    worst = max(others, key=lambda t: abs(others[t]["G"])) if others else None
+    over = [t for t, c in others.items() if not (abs(c["G"]) <= LIMIT or c["ci"][0] <= 0 <= c["ci"][1])]
+    seeds = min(c["seeds"] for c in cells.values() if c is not None)
+    done = seeds == 3 and len(others) == len(TASKS) - 1
+    meaningful = o["G"] >= LIMIT and o["ci"][0] > 0
+    verdict = ("yes" if meaningful and not over else "no") if done else "(needs 3 seeds, all tasks)"
+    return (f"| {r} | {seeds} | {o['G']:+.1f} [{o['ci'][0]:+.1f}, {o['ci'][1]:+.1f}] | "
+            + (f"{worst} {others[worst]['G']:+.1f}" if worst else "-")
+            + f" | {', '.join(over) or '-'} | {verdict} |")
+
+
+def main(runs, prefix=PREFIX):
+    global PREFIX
+    PREFIX, runs, rng = prefix, Path(runs), np.random.default_rng(0)
+    rows = {(X, r): row(runs, X, own, r, rng) for sizes in (SIZES, ADDED) for X, own in OWN.items() for r in sizes}
     for X, own in OWN.items():
         print(f"\n### {X} (own task {own}), zeroed at the media tokens, T8 test items\n")
         print("| size % | seeds | own G [95% CI] | largest other |G| | off-target over limit | selective (T8 rule) |")
         print("|---|---|---|---|---|---|")
-        for r in SIZES:
-            cells = {t: g_cell(runs, X, r, t, rng) for t in TASKS}
-            if cells[own] is None:
-                print(f"| {r} | - | not run | | | |")
-                continue
-            o = cells[own]
-            others = {t: c for t, c in cells.items() if t != own and c is not None}
-            worst = max(others, key=lambda t: abs(others[t]["G"])) if others else None
-            over = [t for t, c in others.items() if not (abs(c["G"]) <= LIMIT or c["ci"][0] <= 0 <= c["ci"][1])]
-            seeds = min(c["seeds"] for c in cells.values() if c is not None)
-            done = seeds == 3 and len(others) == len(TASKS) - 1
-            meaningful = o["G"] >= LIMIT and o["ci"][0] > 0
-            verdict = ("yes" if meaningful and not over else "no") if done else "(needs 3 seeds, all tasks)"
-            print(f"| {r} | {seeds} | {o['G']:+.1f} [{o['ci'][0]:+.1f}, {o['ci'][1]:+.1f}] | "
-                  + (f"{worst} {others[worst]['G']:+.1f}" if worst else "-")
-                  + f" | {', '.join(over) or '-'} | {verdict} |")
-
+        for r in sorted(SIZES + ADDED, key=float):
+            print(rows[X, r])
 
 if __name__ == "__main__":
     main(*sys.argv[1:])

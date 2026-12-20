@@ -6,7 +6,7 @@
    in tokens equal the committed run's, and the prompt holds one media span per media input. A missing
    decoder or a changed preprocessing library fails here instead of turning GPU runs into error rows.
 3. Every mask the sweep reads is in $ADL_ROOT/runs/masks with the size masks.json records.
-    CUDA_VISIBLE_DEVICES= python -m adl.sweep_check [--sizes 0.1 0.25 0.5 1 2 10 20]
+    CUDA_VISIBLE_DEVICES= python -m adl.sweep_check [--sizes 0.01 0.1 0.25 0.5 1 2 10 20 50]
 """
 import argparse
 import json
@@ -70,7 +70,7 @@ def mask_problems(root, sizes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sizes", nargs="+", default=["0.1", "0.25", "0.5", "1", "2", "10", "20"])
+    ap.add_argument("--sizes", nargs="+", default=["0.01", "0.1", "0.25", "0.5", "1", "2", "10", "20", "50"])
     a = ap.parse_args()
     root, bad = data_root(), []
     thinker, processor = cpu_thinker(), Qwen2_5OmniProcessor.from_pretrained(omni.MODEL)
