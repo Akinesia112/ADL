@@ -1,0 +1,26 @@
+{
+ "n": 600,
+ "accuracy": 0.3,
+ "balanced_accuracy": 0.3,
+ "per_class": {
+  "ANG": 0.06,
+  "DIS": 0.15,
+  "FEA": 0.02,
+  "HAP": 0.56,
+  "NEU": 1.0,
+  "SAD": 0.01
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 4.705258758100823e-16,
+ "sec_per_item": 0.993532634973526,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.3,
+ "task": "face_emotion",
+ "split": "test",
+ "tag": "t14_test_media_B_media_excl_target_0.1",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B_media_excl/target_0.1.npy",
+ "where": "media",
+ "gpu": "NVIDIA GeForce RTX 3090"
+}

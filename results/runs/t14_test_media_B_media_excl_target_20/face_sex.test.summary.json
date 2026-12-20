@@ -1,0 +1,22 @@
+{
+ "n": 150,
+ "accuracy": 0.9866666666666667,
+ "balanced_accuracy": 0.9866666666666667,
+ "per_class": {
+  "Female": 0.9733333333333334,
+  "Male": 1.0
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 7.935553203471439e-42,
+ "sec_per_item": 1.0623907470703124,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.9866666666666667,
+ "task": "face_sex",
+ "split": "test",
+ "tag": "t14_test_media_B_media_excl_target_20",
+ "mask": "/workspace/adl_final/root/runs/masks/B_media_excl/target_20.npy",
+ "where": "media",
+ "gpu": "NVIDIA L40"
+}

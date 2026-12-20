@@ -1,6 +1,6 @@
 """T11 (B), T12 (A), T13 (A_spec, every T8 task), T14 (B at the video tokens) and T15 (A at the image tokens)
 numbers in one place (docs/test-plan.md).
-    python -m adl.t11_report results/runs [val|test] [B|A|A13|B14|A15]
+    python -m adl.t11_report results/runs [val|test] [B|A|A13|B14|A15|SW]
 1. Mask facts: split-half Jaccard, layers, where the attribution comes from (before / in / after the media).
 2. G with actor- or image-bootstrap CIs (pre-registered) and seed-resampled CIs, per mask family and size.
 3. Bias-robust G_AUROC on every task whose runs saved option scores.
@@ -18,6 +18,7 @@ from .test_report import TASKS as T8_TASKS
 from .test_report import cell
 
 SIZES = ["1", "5"]
+SWEEP_SIZES = ["0.1", "0.25", "0.5", "1", "2", "5", "10", "20"]  # T27d
 RAV_TASKS = ["rav_face_emotion", "rav_voice_emotion", "rav_face_sex", "rav_voice_sex", "rav_voice_sentence"]
 RAV_DESC = ["rav_face_intensity", "rav_voice_intensity"]  # T20c: descriptive, outside the verdicts
 # family -> (run prefix, sizes). The original masks: B and C were run on val with 3 seeds in T10
@@ -108,6 +109,11 @@ STUDIES = {
             "test": {"B_media_excl@media": ("t20_rav_media", ["5"]), "C_media_excl2@media": ("t20_rav_media", ["1"]),
                      "BC_media@media": ("t20_rav_media", ["u"])},
             "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
+    # T27d: the three passing families over every mask size, on the T8 test items (docs/size-sweep.md).
+    "SW": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
+           "test": {f"{X}@media": ("t14_test_media", SWEEP_SIZES)
+                    for X in ("A_media_spec", "B_media_excl", "C_media_excl2")},
+           "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
     # T15: A at the image tokens, zeroed only on the media tokens.
     "A15": {"tasks": ["scene", "object", "voice_emotion", "voice_sentence", "voice_sex"],
             "test_tasks": T8_TASKS,
@@ -214,6 +220,13 @@ def verdicts(study, res, split="val"):
             for r in sizes:
                 if any(res.get((X, r, t)) for t in T8_TASKS):
                     t8_verdict(res, X, r, "face_emotion", T8_TASKS)
+    elif study == "SW":  # T27d: the T8 rule at every size that has all tasks run
+        own = {"A_media_spec@media": "scene", "B_media_excl@media": "face_emotion",
+               "C_media_excl2@media": "voice_emotion"}
+        for X, (_, sizes) in STUDIES[study]["test"].items():
+            for r in sizes:
+                if any(res.get((X, r, t)) for t in T8_TASKS):
+                    t8_verdict(res, X, r, own[X], T8_TASKS)
     elif study in ("B14", "A15", "B16", "C17", "C18", "C19") and split == "test":
         own_task = {"A15": "scene", "C17": "voice_emotion", "C18": "voice_emotion",
                     "C19": "voice_emotion"}.get(study, "face_emotion")
@@ -334,7 +347,7 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "T27a", "T28"):
+    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "T27a", "T28", "SW"):
         verdicts(study, res, split)
     if study == "R20":  # T20b pre-check: the intact model must beat chance on both emotion tasks
         for t in RAV_TASKS + RAV_DESC:

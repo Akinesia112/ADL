@@ -1,0 +1,26 @@
+{
+ "n": 600,
+ "accuracy": 0.36,
+ "balanced_accuracy": 0.36000000000000004,
+ "per_class": {
+  "ANG": 0.09,
+  "DIS": 0.28,
+  "FEA": 0.09,
+  "HAP": 0.69,
+  "NEU": 0.97,
+  "SAD": 0.04
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.16666666666666666,
+ "p_above_chance": 3.151124672168011e-30,
+ "sec_per_item": 1.2920528654257457,
+ "peak_mem_gb": 19.36,
+ "logit_accuracy": 0.36,
+ "task": "face_emotion",
+ "split": "test",
+ "tag": "t14_test_media_B_media_excl_target_0.01",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B_media_excl/target_0.01.npy",
+ "where": "media",
+ "gpu": "NVIDIA RTX 4500 Ada Generation"
+}
