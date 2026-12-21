@@ -83,6 +83,14 @@ The 10\% column is the main run for \LBs{5} (Tab.~\ref{tab:app-full}) and, for \
 \label{tab:app-threshold}
 \end{table*}
 
+% Fig. of Sec. app:ravdess, defined here so that it is placed next to that section and not after the wide tables.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_av}
+\caption{Face and voice together. Emotion accuracy given the face only, the voice only, or both (CREMA-D test; RAVDESS, 24 new actors). Bars: intact model, \LBs{5} lesion, \LCs{1} lesion. Grey lines: mean of each lesion's three random lesions. Dotted line: chance. In the audio-visual condition both masks are zeroed at video and audio tokens. \LBs{1} was not run in this test.}
+\label{fig:av}
+\end{figure}
+
 % ---------------------------------------------------------------------------------------------------
 \subsection{Zeroing at all positions}
 \label{app:allpos}
@@ -119,12 +127,6 @@ Each lesion also lowers the judgment of expression intensity in its own modality
 With face and voice together, the intact voice does not compensate for the Face lesion (\val{main.av.B5.d} on CREMA-D, \val{ar.rav.av.B5.d} on RAVDESS), contrary to the pre-registered prediction, whereas the face largely compensates for the Voice lesion (\val{main.av.C.d} and \val{ar.rav.av.C.d}).
 Both masks act on both media spans in this task, so the Face result does not separate a broken facial read-out from an effect of \LBs{5} at the audio tokens.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig_av}
-\caption{Face and voice together. Emotion accuracy given the face only, the voice only, or both (CREMA-D test; RAVDESS, 24 new actors). Bars: intact model, \LBs{5} lesion, \LCs{1} lesion. Grey lines: mean of each lesion's three random lesions. Dotted line: chance. In the audio-visual condition both masks are zeroed at video and audio tokens. \LBs{1} was not run in this test.}
-\label{fig:av}
-\end{figure}
 
 \begin{table*}[t]
 \centering
@@ -188,6 +190,19 @@ $\D$ [95\% CI], lesion minus the mean of three layer-matched random lesions.
 $n$: items; Units: resampling units (dialogues for MELD and CPED, questions for TREC).}
 \label{tab:app-text}
 \end{table*}
+
+% Fig. of Sec. app:peremotion, defined here so that it is placed next to that section.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_per_emotion}
+\caption{Per-emotion recall on the CREMA-D test split (exploratory; 100 items per emotion, 22 actors).
+Left: facial emotion under \LBs{1} (filled squares) and \LBs{5} (open squares).
+Right: vocal emotion under \LCs{1}.
+Horizontal ticks: intact model; crosses: mean of the three layer-matched random lesions of \LBs{1} (left) or \LCs{1} (right); vertical lines join the random mean and the lesion.
+Recall is the share of an emotion's items answered correctly in the generated answer; invalid answers count as wrong.
+Per-emotion differences are not corrected for multiple comparisons.}
+\label{fig:peremotion}
+\end{figure}
 
 % ---------------------------------------------------------------------------------------------------
 \subsection{No cross-modal emotion-judgment neurons}
@@ -262,17 +277,8 @@ Under \LBs{5}, recall is \val{ar.pe.b5.face.nonneu.max}\% for every emotion exce
 \LCs{1} lowers all five non-neutral vocal emotions, most strongly anger (\val{c1.voice.drecall.ANG} \val{c1.voice.drecall.ANG.ci}) and fear (\val{c1.voice.drecall.FEA} \val{c1.voice.drecall.FEA.ci}).
 The errors go to ``neutral'': \LBs{1} answers ``neutral'' on \val{ar.conf.b1.nn2neu.target}\% of the 500 non-neutral facial items (random lesions \val{ar.conf.b1.nn2neu.random}\%), and \LCs{1} on \val{ar.conf.c1.nn2neu.target}\% of the non-neutral vocal items (random lesions \val{ar.conf.c1.nn2neu.random}\%).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig_per_emotion}
-\caption{Per-emotion recall on the CREMA-D test split (exploratory; 100 items per emotion, 22 actors).
-Left: facial emotion under \LBs{1} (filled squares) and \LBs{5} (open squares).
-Right: vocal emotion under \LCs{1}.
-Horizontal ticks: intact model; crosses: mean of the three layer-matched random lesions of \LBs{1} (left) or \LCs{1} (right); vertical lines join the random mean and the lesion.
-Recall is the share of an emotion's items answered correctly in the generated answer; invalid answers count as wrong.
-Per-emotion differences are not corrected for multiple comparisons.}
-\label{fig:peremotion}
-\end{figure}
+
+\input{sections/A3_tab_clinical}
 
 % ---------------------------------------------------------------------------------------------------
 \subsection{Bias-corrected accuracy}
@@ -298,4 +304,3 @@ This procedure gives intervals for the gain only, not for the difference from ra
 
 In both procedures a fixed per-option offset recovers part of the lost accuracy but leaves a clear difference from random lesions, consistent with the AUROC results: the lesions remove information, not only add a preference for ``neutral''.
 
-\FloatBarrier

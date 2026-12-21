@@ -105,9 +105,9 @@ def main():
                     ha="center", va="center", linespacing=0.9,
                     arrowprops=dict(arrowstyle="-", lw=0.5, color="0.2", shrinkA=0, shrinkB=4.5))
 
-    ax.set_ylabel(r"Own-task $\Delta$ (pt)")
+    ax.set_ylabel(r"Own-task $\Delta$ (points)")
     ax.set_ylim(-34, 3.5)
-    ax.set_yticks([-20, -10, -5, 0])
+    ax.set_yticks([-30, -20, -10, 0])
     ax.tick_params(axis="x", which="both", length=0)
 
     handles = [Line2D([], [], color=STYLE[f]["color"], ls=STYLE[f]["ls"], marker=STYLE[f]["marker"],

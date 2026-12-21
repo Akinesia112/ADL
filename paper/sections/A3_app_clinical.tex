@@ -6,58 +6,6 @@ The comparison is at the level of behavior only.
 Our lesions remove functionally selected units that are scattered over layers; they do not model the anatomy of a stroke or a resection, and no layer or set of units is claimed to correspond to a brain region.
 We rely on the abstracts of the clinical papers except for the stroke study of \citet{sheppard2021aprosodia}, which we read in full, and we state only what those sources report.
 
-\begin{table*}[!tp]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.27\textwidth}p{0.47\textwidth}p{0.20\textwidth}@{}}
-\toprule
-Clinical observation & In the model ($\D$ in points against random lesions) & Agreement \\
-\midrule
-Fear in faces impaired after amygdala damage~\cite{adolphs1994sm}, with vocal emotion spared in some patients~\cite{anderson1998sp,adolphs1999prosody} but not in another~\cite{scott1997dr} &
-\LBs{1}: facial emotion \val{clin.B.face.emotion.d} \val{clin.B.face.emotion.ci}; vocal emotion \val{clin.B.voice.emotion.d} \val{clin.B.voice.emotion.ci} &
-Same direction; the clinical deficit is specific to fear, ours is not \\
-\addlinespace
-Facial and vocal expression deficits that do not necessarily co-occur after ventral frontal damage~\cite{hornak1996face} &
-\LBs{1} and \LCs{1} each impair one modality (rows above and below) &
-Same pattern \\
-\addlinespace
-Emotional prosody impaired, facial expressions relatively spared, in a subgroup after right-hemisphere stroke~\cite{sheppard2021aprosodia} &
-\LCs{1}: vocal emotion \val{clin.C.voice.emotion.d} \val{clin.C.voice.emotion.ci}; facial emotion \val{clin.C.face.emotion.d} \val{clin.C.face.emotion.ci} &
-Same pattern \\
-\addlinespace
-Both impaired~\cite{scott1997dr,sheppard2021aprosodia} &
-\LBs{5} and \LCs{1} together: facial emotion \val{clin.BC.face.emotion.d}, vocal emotion \val{clin.BC.voice.emotion.d}. The two sets share no units, so this follows from the single lesions &
-Same pattern, by construction \\
-\addlinespace
-Deficits specific to one emotion: fear~\cite{adolphs1994sm}, disgust in face and voice~\cite{calder2000nk}, fear and anger in the voice~\cite{scott1997dr} &
-Faces: not testable, because the intact model recalls only \val{b1.face.recall.FEA.intact}\% of fearful, \val{b1.face.recall.ANG.intact}\% of angry, and \val{b1.face.recall.SAD.intact}\% of sad faces. Voices: \LCs{1} lowers recall of every non-neutral emotion, anger (\val{c1.voice.drecall.ANG}) and fear (\val{c1.voice.drecall.FEA}) most. We did not search for units of a single emotion &
-Not comparable for faces; no single-emotion deficit for voices \\
-\addlinespace
-Happiness recognized normally by all patients in a study of 37 focal lesions~\cite{adolphs1996cortical} &
-Happy faces: recall \val{b1.face.recall.HAP.random}\% under random lesions, \val{b1.face.recall.HAP.target}\% under \LBs{1}, \val{b5.face.recall.HAP.target}\% under \LBs{5}. Happiness is the only facial emotion the intact model recognizes well, so it is also the one with the largest drop &
-Differs \\
-\addlinespace
-Voice conjectured to compensate for impaired face reading after temporal lobectomy~\cite{milesi2014atl} &
-Face and voice together: \LBs{5} \val{clin.av.B5.d} (CREMA-D), \val{clin.av.rav.B5.d} (new actors), so no compensation by the voice; \LCs{1} \val{clin.av.C.d} and \val{clin.av.rav.C.d}, so the face compensates. \LBs{5} also acted at the audio tokens in this test &
-Not interpretable for the face lesion \\
-\addlinespace
-Identity recognized from faces despite impaired fear recognition~\cite{adolphs1994sm} &
-\LBs{1}: face sex \val{clin.B.face.sex.d} (at ceiling in the intact model), face age \val{clin.B.face.age.d} \val{clin.B.face.age.ci}. Identity was not tested &
-Weak evidence, same direction \\
-\addlinespace
-Fear recognition restored when the patient is told to look at the eyes~\cite{adolphs2005eyes} &
-Not tested (prompting the lesioned model to attend to the eyes and mouth) &
-Open \\
-\addlinespace
-Scene layout impaired, object perception intact~\cite{robin2017scene} &
-\LAs{5}: scene \val{clin.A.scene.d} \val{clin.A.scene.ci}; object \val{clin.A.object.d}, but object recognition is at ceiling (\val{clin.A.object.acc}\% under the lesion), so the control is insensitive &
-Same direction, weak control \\
-\bottomrule
-\end{tabular}
-\caption{Patient reports and the corresponding model results. $\D$ is the accuracy under the lesion minus the mean accuracy under three layer-matched random lesions, with 95\% intervals where given. Rows on face and voice together and on both lesions together use the pre-registered 5\% \LB{} lesion, because the 1\% lesion was not run in those tests. Recall per emotion is exploratory.}
-\label{tab:clinical}
-\end{table*}
 
 Four cautions apply.
 First, the lesions were selected so that the other emotion task would be spared (Sec.~\ref{sec:method}), whereas the site of a patient's lesion is independent of the tests given; the model result shows that such units exist, not that the two abilities are separate modules.

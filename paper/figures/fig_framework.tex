@@ -48,9 +48,9 @@
   \foreach \j in {0,...,6}{\node[tok, fill=media] at ({0.55+\j*0.19},2.55) {};}
   \foreach \j in {0,...,4}{\node[tok, fill=white] at ({1.98+\j*0.19},2.55) {};}
   \draw[decorate,decoration={brace,amplitude=2.5pt,mirror}] (0.0,2.40) -- (0.39,2.40)
-     node[midway,below=2.5pt,align=center] {before};
+     node[midway,below=2.5pt,align=center,xshift=4pt] {before};
   \draw[decorate,decoration={brace,amplitude=2.5pt,mirror}] (0.45,2.40) -- (1.79,2.40)
-     node[midway,below=2.5pt,align=center] {media\\[-1pt](image, video\\[-1pt]or audio)};
+     node[midway,below=2.5pt,align=center] {media\\[-1pt](image,\\[-1pt]video,\\[-1pt]audio)};
   \draw[decorate,decoration={brace,amplitude=2.5pt,mirror}] (1.88,2.40) -- (2.84,2.40)
      node[midway,below=2.5pt,align=center] {after\\[-1pt](question,\\[-1pt]options,\\[-1pt]answer)};
   \node[txt=3.0cm] at (0,1.10) {Summed separately over the three position groups $P$; one backward pass per item.};
@@ -128,21 +128,21 @@
   \node[txt=3.0cm] at (0,4.42) {$\Delta$ = accuracy with the lesion $-$ mean accuracy with the random masks, on nine tasks.};
   % schematic bars: own task far below -5, others within +-5
   \def\yz{2.55}\def\sc{0.075}
-  \fill[black!10] (0.25,{\yz-5*\sc}) rectangle (2.95,{\yz+5*\sc});
-  \draw[black!60, line width=0.3pt] (0.25,\yz) -- (2.95,\yz);
-  \draw[black!45, densely dotted, line width=0.4pt] (0.25,{\yz-5*\sc}) -- (2.95,{\yz-5*\sc});
-  \node[anchor=east, inner sep=1pt] at (0.25,{\yz+5*\sc}) {$+5$};
-  \node[anchor=east, inner sep=1pt] at (0.25,{\yz-5*\sc}) {$-5$};
-  \node[anchor=east, inner sep=1pt] at (0.25,\yz) {0};
+  \fill[black!10] (0.36,{\yz-5*\sc}) rectangle (2.95,{\yz+5*\sc});
+  \draw[black!60, line width=0.3pt] (0.36,\yz) -- (2.95,\yz);
+  \draw[black!45, densely dotted, line width=0.4pt] (0.36,{\yz-5*\sc}) -- (2.95,{\yz-5*\sc});
+  \node[anchor=east, inner sep=1pt] at (0.36,{\yz+5*\sc}) {$+5$};
+  \node[anchor=east, inner sep=1pt] at (0.36,{\yz-5*\sc}) {$-5$};
+  \node[anchor=east, inner sep=1pt] at (0.36,\yz) {0};
   \foreach \i/\v in {0/1.2,1/-0.8,2/-15,3/0.6,4/-1.5,5/2.1,6/-0.4,7/1.0,8/-2.2}{
     \ifnum\i=2
-      \fill[lesB] ({0.4+\i*0.29},\yz) rectangle ++(0.19,{\v*\sc});
-      \draw[black, line width=0.4pt] ({0.495+\i*0.29},{\yz+(\v-2.5)*\sc}) -- ++(0,{5*\sc});
+      \fill[lesB] ({0.45+\i*0.275},\yz) rectangle ++(0.19,{\v*\sc});
+      \draw[black, line width=0.4pt] ({0.545+\i*0.275},{\yz+(\v-2.5)*\sc}) -- ++(0,{5*\sc});
     \else
-      \fill[ctrl] ({0.4+\i*0.29},\yz) rectangle ++(0.19,{\v*\sc});
+      \fill[ctrl] ({0.45+\i*0.275},\yz) rectangle ++(0.19,{\v*\sc});
     \fi
   }
-  \node[anchor=west, inner sep=1pt, text=black] at (1.18,{\yz-12*\sc}) {own task};
+  \node[anchor=west, inner sep=1pt, text=black] at (1.20,{\yz-12*\sc}) {own task};
   \node[anchor=north east, inner sep=1pt, text=black!55] at (2.95,{\yz+9*\sc}) {(schematic)};
   \node[txt=3.0cm] at (0,1.12) {Own task: $\Delta\le-5$ and the 95\% CI excludes 0.\\[1pt]
     Every other task: $|\Delta|\le5$ or the CI contains 0.};
