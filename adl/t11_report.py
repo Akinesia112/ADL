@@ -109,6 +109,10 @@ STUDIES = {
             "test": {"B_media_excl@media": ("t20_rav_media", ["5"]), "C_media_excl2@media": ("t20_rav_media", ["1"]),
                      "BC_media@media": ("t20_rav_media", ["u"])},
             "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
+    # T20b again with B at 1%, the size the paper reports (added after T27d; R20 stays as recorded).
+    "R20B1": {"tasks": RAV_TASKS + RAV_DESC, "test_tasks": RAV_TASKS + RAV_DESC, "base": "t20_rav_baseline",
+              "test": {"B_media_excl@media": ("t20_rav_media", ["1"])},
+              "masks": [], "pairs": [], "ranks": [], "scores": [], "first_order": []},
     # T27d: the three passing families over every mask size, on the T8 test items (docs/size-sweep.md).
     "SW": {"tasks": T8_TASKS, "test_tasks": T8_TASKS,
            "test": {f"{X}@media": ("t14_test_media", SWEEP_SIZES)
@@ -198,8 +202,8 @@ def verdicts(study, res, split="val"):
             print(f"  F1 {X}: hurts {own} while sparing {other} at sizes {ok}")
     elif study == "A13":
         t8_verdict(res, "A_spec", "1", "scene", STUDIES["A13"]["tasks"])
-    elif study in ("BC20", "R20"):  # T20: own tasks per family; B+C must hurt both emotion tasks
-        tasks = RAV_TASKS if study == "R20" else T8_TASKS
+    elif study in ("BC20", "R20", "R20B1"):  # T20: own tasks per family; B+C must hurt both emotion tasks
+        tasks = RAV_TASKS if study.startswith("R20") else T8_TASKS
         face, voice = [t for t in tasks if t.endswith("face_emotion")], [t for t in tasks if t.endswith("voice_emotion")]
         own = {"B_media_excl@media": face, "C_media_excl2@media": voice, "BC_media@media": face + voice}
         for X, (_, sizes) in STUDIES[study]["test"].items():
@@ -347,9 +351,9 @@ def main(runs, split="val", study="B"):
             print(f"  {X:12s} 5%        " + "       ".join(cols))
 
     print(f"\n== 5. pre-registered verdicts ({split})")
-    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "T27a", "T28", "SW"):
+    if split == "val" or study in ("A13", "B14", "A15", "B16", "C17", "C18", "C19", "BC20", "R20", "R20B1", "T27a", "T28", "SW"):
         verdicts(study, res, split)
-    if study == "R20":  # T20b pre-check: the intact model must beat chance on both emotion tasks
+    if study in ("R20", "R20B1"):  # T20b pre-check: the intact model must beat chance on both emotion tasks
         for t in RAV_TASKS + RAV_DESC:
             p = runs / S["base"] / f"{t}.test.summary.json"
             if p.exists():
