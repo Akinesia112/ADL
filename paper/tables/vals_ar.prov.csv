@@ -1,8 +1,8 @@
 key,printed,source,line,note
 ar.full.A.dauc,$-$0.022,results/tables/cells.csv,271,"AUROC 0-1 scale, -G_AUROC/100"
 ar.full.A.dauc.ci,"[$-$0.032, $-$0.013]",results/tables/cells.csv,271,"AUROC 0-1 scale, flipped G_AUROC interval/100"
-ar.full.B.dauc,$-$0.089,results/tables/cells.csv,645,"AUROC 0-1 scale, -G_AUROC/100"
-ar.full.B.dauc.ci,"[$-$0.114, $-$0.065]",results/tables/cells.csv,645,"AUROC 0-1 scale, flipped G_AUROC interval/100"
+ar.full.B.dauc,$-$0.089,results/tables/cells.csv,652,"AUROC 0-1 scale, -G_AUROC/100"
+ar.full.B.dauc.ci,"[$-$0.114, $-$0.065]",results/tables/cells.csv,652,"AUROC 0-1 scale, flipped G_AUROC interval/100"
 ar.full.B5.dauc,$-$0.146,results/tables/cells.csv,294,"AUROC 0-1 scale, -G_AUROC/100"
 ar.full.B5.dauc.ci,"[$-$0.177, $-$0.116]",results/tables/cells.csv,294,"AUROC 0-1 scale, flipped G_AUROC interval/100"
 ar.full.C.dauc,$-$0.094,results/tables/cells.csv,337,"AUROC 0-1 scale, -G_AUROC/100"
@@ -13,14 +13,14 @@ ar.full.C5.d,$-$23.9,results/tables/cells.csv,346,
 ar.full.C5.ci,"[$-$28.4, $-$19.3]",results/tables/cells.csv,346,
 ar.full.C5.age.dauc,$-$0.056,results/tables/cells.csv,351,"AUROC 0-1 scale, -G_AUROC/100"
 ar.full.C5.age.dauc.ci,"[$-$0.093, $-$0.016]",results/tables/cells.csv,351,"AUROC 0-1 scale, flipped G_AUROC interval/100"
-ar.sweep.A.range,5--20,results/tables/cells.csv,,"sizes passing the criterion: ['5.0', '10.0', '20.0']; rows 271..597 (T27d plus T15/T16/T18 for the main sizes)"
-ar.sweep.B.range,0.1--50,results/tables/cells.csv,,"sizes passing the criterion: ['0.1', '0.25', '0.5', '1.0', '2.0', '5.0', '10.0', '20.0', '50.0']; rows 292..687 (T27d plus T15/T16/T18 for the main sizes)"
-ar.sweep.C.range,0.25--2,results/tables/cells.csv,,"sizes passing the criterion: ['0.25', '0.5', '1.0', '2.0']; rows 334..732 (T27d plus T15/T16/T18 for the main sizes)"
-ar.sweep.B.faceage.max,8.7,results/tables/cells.csv,686,largest off-target |Delta| of Face at 10-50% (face age); interval contains 0
-ar.sweep.C.failmax,19.6,results/tables/cells.csv,747,largest failing off-target |Delta| of Voice at 5-50%: voice_sex 20.0%
-ar.sweep.A50.sex.d,+5.8,results/tables/cells.csv,603,
-ar.sweep.A50.sex.ci,"[0.2, 12.9]",results/tables/cells.csv,603,
-ar.sweep.rnd.maxdrop,6.7,results/tables/cells.csv,592,max (intact acc - mean random acc) over 234 T27d rows: A_media_spec 20.0% voice_emotion
+ar.sweep.A.range,5--20,results/tables/cells.csv,,"sizes passing the criterion: ['5.0', '10.0', '20.0']; rows 271..604 (T27d plus T15/T16/T18 for the main sizes)"
+ar.sweep.B.range,0.1--50,results/tables/cells.csv,,"sizes passing the criterion: ['0.1', '0.25', '0.5', '1.0', '2.0', '5.0', '10.0', '20.0', '50.0']; rows 292..694 (T27d plus T15/T16/T18 for the main sizes)"
+ar.sweep.C.range,0.25--2,results/tables/cells.csv,,"sizes passing the criterion: ['0.25', '0.5', '1.0', '2.0']; rows 334..739 (T27d plus T15/T16/T18 for the main sizes)"
+ar.sweep.B.faceage.max,8.7,results/tables/cells.csv,693,largest off-target |Delta| of Face at 10-50% (face age); interval contains 0
+ar.sweep.C.failmax,19.6,results/tables/cells.csv,754,largest failing off-target |Delta| of Voice at 5-50%: voice_sex 20.0%
+ar.sweep.A50.sex.d,+5.8,results/tables/cells.csv,610,
+ar.sweep.A50.sex.ci,"[0.2, 12.9]",results/tables/cells.csv,610,
+ar.sweep.rnd.maxdrop,6.7,results/tables/cells.csv,599,max (intact acc - mean random acc) over 234 T27d rows: A_media_spec 20.0% voice_emotion
 ar.thr.B.own.spread,0.9,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [462, 294, 453]"
 ar.thr.C.own.spread,0.2,results/tables/cells.csv,,"max - min own-task Delta over thresholds 5/10/20%, lines [490, 436, 472]"
 ar.thr.C5pct.age.d,$-$5.3,results/tables/cells.csv,495,
@@ -36,11 +36,11 @@ ar.allpos.C.sex.ci,"[1.2, 12.6]",results/tables/cells.csv,420,
 ar.allpos.C.sex.acc,97.3,results/tables/cells.csv,420,
 ar.allpos.C.sex.rnd,91.6,results/tables/cells.csv,420,
 ar.allpos.C.sex.base,94.7,results/tables/cells.csv,420,
-ar.t28.face.d,$-$14.4,results/tables/cells.csv,861,
-ar.t28.face.ci,"[$-$18.0, $-$11.0]",results/tables/cells.csv,861,
-ar.t28.neutral.base,54,results/tables/cells.csv,861,"intact neutral-answer rate, unused test items"
-ar.t28.neutral.target,89,results/tables/cells.csv,861,neutral-answer rate under the redesigned Face mask
-ar.t28.maxoff,2.4,results/tables/cells.csv,867,largest off-target |Delta|: voice_age
+ar.t28.face.d,$-$14.4,results/tables/cells.csv,868,
+ar.t28.face.ci,"[$-$18.0, $-$11.0]",results/tables/cells.csv,868,
+ar.t28.neutral.base,54,results/tables/cells.csv,868,"intact neutral-answer rate, unused test items"
+ar.t28.neutral.target,89,results/tables/cells.csv,868,neutral-answer rate under the redesigned Face mask
+ar.t28.maxoff,2.4,results/tables/cells.csv,874,largest off-target |Delta|: voice_age
 ar.t28.n,"10{,}609",results/runs/masks/B_all_excl/target_2.npy,,units in the mask
 ar.n.r1,"5{,}304","results/runs/masks/{B_media_excl,C_media_excl2}/target_1.npy",,units in a 1% mask
 ar.n.r5,"26{,}522","results/runs/masks/{B_media_excl,C_media_excl2}/target_5.npy",,units in a 5% mask
@@ -61,9 +61,9 @@ ar.rav.av.B5.d,$-$45.9,results/tables/cells.csv,385,
 ar.rav.av.B5.ci,"[$-$50.4, $-$41.6]",results/tables/cells.csv,385,
 ar.rav.av.C.d,$-$2.4,results/tables/cells.csv,393,
 ar.rav.av.C.ci,"[$-$3.5, $-$1.3]",results/tables/cells.csv,393,
-ar.do.types.min,$-$2.2,results/tables/cells.csv,517,most negative Delta over the 18 type-by-lesion cells
-ar.do.only.excl.d,+1.7,results/tables/cells.csv,525,
-ar.do.only.excl.ci,"[0.4, 3.4]",results/tables/cells.csv,525,
+ar.do.types.min,$-$2.2,results/tables/cells.csv,524,most negative Delta over the 24 type-by-lesion cells
+ar.do.only.excl.d,+1.7,results/tables/cells.csv,532,
+ar.do.only.excl.ci,"[0.4, 3.4]",results/tables/cells.csv,532,
 ar.text.quote.acc.maxabs,2.6,results/tables/text_and_shared.csv,90,"largest |Delta acc| with the quote zeroed (MELD, CPED, TREC x Face-5%, Voice-1%): 英文情緒句（MELD） C"
 ar.text.quote.auc.lowest,$-$0.027,results/tables/text_and_shared.csv,91,(0-1 scale) lowest lower bound of Delta AUROC on MELD/CPED with the quote zeroed: 英文情緒句（MELD） C
 ar.text.meld.C.auc.d,$-$0.018,results/tables/text_and_shared.csv,91,AUROC (0-1 scale)

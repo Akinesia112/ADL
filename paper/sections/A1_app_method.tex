@@ -264,7 +264,7 @@ Since $\D$ compares target and random runs on the same items, the intact model d
 Bfloat16 results can differ slightly across GPU types.
 Before the exclusion-threshold check we reran the final \LB{} (5\%) and \LC{} (1\%) target masks on an RTX 3090 and compared answers item by item with the A6000 runs.
 Agreement was at least 98\% on every task except voice age under \LC{} (\val{app.repro.voiceage}\%); as fixed in advance, the \LC{} random masks were then rerun on the same card and that check uses only RTX 3090 numbers.
-All 13 Daily-Omni runs used one GPU type.
+The 13 pre-registered Daily-Omni runs used one GPU type; the four \LBs{1} runs added later (target and three random masks) used another, RTX 4500 Ada.
 Attribution recomputed on different GPUs, with the model split over two cards, rebuilt the 5\% \LB{} mask with a Jaccard index of \val{app.attr.rebuild.jaccard} to the original.
 
 \subsection{Experiment log}

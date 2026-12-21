@@ -11,7 +11,7 @@
 \begin{table}[t]
   \centering
   \input{tables/tab_robust}
-  \caption{Robustness checks: own-task $\D$ (points) with 95\% interval; \checkmark/$\times$: selectivity criterion (Daily-Omni: $\D\ge-5$ or interval contains 0). \LB{} entries state their size: \LBs{1} was not run in these checks.}
+  \caption{Robustness checks: own-task $\D$ (points) with 95\% interval; \checkmark/$\times$: selectivity criterion (Daily-Omni: $\D\ge-5$ or interval contains 0). \LB{} entries state their size; \LBs{1} was run only on Daily-Omni (post hoc).}
   \label{tab:robust}
 \end{table}
 
@@ -28,7 +28,7 @@ On test items unused by its first evaluation, \LCs{1} met the criterion again (T
 On 24 new RAVDESS actors, \LBs{5} and \LCs{1} both met it on the five available tasks; \LBs{1} was not run there.
 This check is weaker for \LC{}: RAVDESS cannot test voice age, where larger \LC{} lesions fail.
 With exclusion thresholds of 5\%, 10\% (default), or 20\%, \LBs{5} passed at all three and \LCs{1} at 10\% and 20\%, but not at 5\%, where voice age fell (\val{e3.thr5.C.vage.d}; Tab.~\ref{tab:app-threshold}).
-On the Daily-Omni benchmark, \LAs{5}, \LBs{5}, and \LCs{1} changed accuracy by at most \val{e3.do.maxabs} points.
+On the Daily-Omni benchmark, \LAs{5}, \LBs{5}, \LCs{1}, and \LBs{1} (added post hoc) changed accuracy by at most \val{e3.do.maxabs} points.
 
 \paragraph{Zeroing at all positions.}
 Zeroed at every position, only \LAs{5} still passed, with a larger effect (\val{e3.allpos.A.d} \vs \val{main.A.d} points).

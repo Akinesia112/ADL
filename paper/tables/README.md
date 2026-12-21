@@ -11,7 +11,7 @@ interval contains 0. Own-task rule: Δ ≤ −5 and the interval excludes 0.
 
 Nine-task result of the three main lesions on the CREMA-D/Places365/Caltech-101 **test** items, zeroed
 at media tokens only. Rows: intact accuracy; `\LAs{5}` = A_media_spec 5% (T15, cells.csv lines
-271–279); `\LBs{1}` = B_media_excl 1% (T27d, lines 643–651);
+271–279); `\LBs{1}` = B_media_excl 1% (T27d, lines 650–658);
 `\LCs{1}` = C_media_excl2 1% (T18, lines 334–342); below a rule, the pre-registered
 `\LBs{5}` (T16, lines 292–300). Cells: target accuracy % (Δ), Δ = target − mean of
 three layer-matched random masks, in points. Own-task cell bold with its 95% bootstrap interval below.
@@ -62,13 +62,13 @@ problem task (voice age) is not checked here. Face-1% RAVDESS rows are pending (
 (3) Zero at all positions = T27a, **Face-5%**, Scene-5%, Voice-1%, nine tasks, test set.
 (3b) Redesigned Face mask = T28 B_all_excl **2%** (exclusion done separately in pre/media/post), zeroed at
 all positions, on the unused T19 items; criterion pre-registered but the design came after seeing T27a.
-(4) Daily-Omni = T27c, 1,197 four-choice questions, 684 videos as resampling units, **Face-5%**; masks
+(4) Daily-Omni = T27c, 1,197 four-choice questions, 684 videos as resampling units, **Face-1%** (post hoc; Face-5% in tab_app_dailyomni); masks
 zeroed at video and audio tokens; mark = pre-registered T27c criterion 1 (Δ ≥ −5 or interval contains 0),
 one-sided unlike the off-target rule. The Face column of rows 2–4 is Face-5%; the caption must say so.
 
 ## tab_app_full.tex (appendix, `table*`)
 
-Full nine-task results, test set, media tokens: \LAs{5} = T15 A_media_spec 5.0% lines 271–279; \LBs{1} = T27d B_media_excl 1.0% lines 643–651; \LBs{5} = T16 B_media_excl 5.0% lines 292–300; \LCs{1} = T18 C_media_excl2 1.0% lines 334–342; \LCs{5} = T18 C_media_excl2 5.0% lines 343–351.
+Full nine-task results, test set, media tokens: \LAs{5} = T15 A_media_spec 5.0% lines 271–279; \LBs{1} = T27d B_media_excl 1.0% lines 650–658; \LBs{5} = T16 B_media_excl 5.0% lines 292–300; \LCs{1} = T18 C_media_excl2 1.0% lines 334–342; \LCs{5} = T18 C_media_excl2 5.0% lines 343–351.
 Per task two lines: accuracy Δ [95% CI] (own task bold) and AUROC Δ ×100 [95% CI] from option logits
 (G_AUROC, sign flipped like accuracy). n = items/resampling units (images for Scene and Object, CREMA-D
 actors otherwise); Intact = intact accuracy %. AUROC is 100 at ceiling tasks, so its Δ is 0 there.
@@ -123,8 +123,9 @@ Units: actors (CREMA-D 22, RAVDESS 24) except Scene/Object (images). AV rows are
 ## tab_app_dailyomni.tex (appendix)
 
 Daily-Omni (T27c): 1,197 four-choice questions on 684 videos (four options), masks zeroed at video and audio
-tokens, **Face-5%** (Face-1% pending). First row = all questions (pre-registered criterion 1: Δ ≥ −5 or
-interval contains 0; met by all three); the six question types are descriptive (criterion 2, no correction).
+tokens. Columns: Scene-5%, Face-1% (added post hoc after the 5% result was read; RTX 4500 Ada, the other
+13 runs RTX 3090), Face-5% (pre-registered), Voice-1%. First row = all questions (pre-registered criterion 1: Δ ≥ −5 or
+interval contains 0; met by all four); the six question types are descriptive (criterion 2, no correction).
 Δ [95% CI], intervals resample videos. Question-type names are Daily-Omni's own (English in the source).
 
 ## tab_app_text.tex (appendix, `table*`)

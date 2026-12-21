@@ -11,16 +11,16 @@ rev.strict.sizes.C,"0.25, 0.5",results/tables/cells.csv,,sizes (%) meeting the s
 rev.strict.range.C,0.25--0.5,results/tables/cells.csv,,range of sizes (%) meeting the stricter rule
 rev.rnd.A.min,85.0,results/tables/runs.csv,864,
 rev.rnd.A.max,85.7,results/tables/runs.csv,882,
-rev.rnd.B.min,37.0,results/tables/runs.csv,1122,
-rev.rnd.B.max,38.0,results/tables/runs.csv,1140,
+rev.rnd.B.min,37.0,results/tables/runs.csv,1158,
+rev.rnd.B.max,38.0,results/tables/runs.csv,1176,
 rev.rnd.C.min,41.0,results/tables/runs.csv,1523,
 rev.rnd.C.max,42.0,results/tables/runs.csv,1541,
-rev.rnd.B5.min,37.2,results/tables/runs.csv,1230,
-rev.rnd.B5.max,38.0,results/tables/runs.csv,1248,
+rev.rnd.B5.min,37.2,results/tables/runs.csv,1266,
+rev.rnd.B5.max,38.0,results/tables/runs.csv,1284,
 rev.rnd.single.maxdrop,11.2,results/tables/runs.csv,857,largest (intact - single random lesion) over 702 T27d random runs x tasks: A_media_spec 50.0% seed 2.0 voice_emotion
 rev.thr10.C.own.d,$-$14.5,results/tables/cells.csv,436,"RTX 3090 rerun, exclusion 10%"
 rev.thr10.C.own.ci,"[$-$17.7, $-$11.2]",results/tables/cells.csv,436,"RTX 3090 rerun, exclusion 10%"
 rev.thr10.C.vage.d,$-$2.4,results/tables/cells.csv,441,"RTX 3090 rerun, exclusion 10%"
 rev.thr10.C.vage.ci,"[$-$5.1, 0.5]",results/tables/cells.csv,441,"RTX 3090 rerun, exclusion 10%"
-rev.B.dauc,$-$0.089,results/tables/cells.csv,645,"Face-1% Delta AUROC on facial emotion, 0-1 scale"
-rev.B.dauc.ci,"[$-$0.114, $-$0.065]",results/tables/cells.csv,645,"its 95% interval, 0-1 scale"
+rev.B.dauc,$-$0.089,results/tables/cells.csv,652,"Face-1% Delta AUROC on facial emotion, 0-1 scale"
+rev.B.dauc.ci,"[$-$0.114, $-$0.065]",results/tables/cells.csv,652,"its 95% interval, 0-1 scale"

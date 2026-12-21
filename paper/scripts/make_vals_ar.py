@@ -148,13 +148,13 @@ add_d("rav.av.C", one(exp="T20", mask="C_media_excl2", size="1.0", task="rav_av_
 
 # ---- Tab. app-dailyomni (T27c question types) ----------------------------------------------------
 types = []
-for m in (MAIN["A"], B5, MAIN["C"]):
+for m in (MAIN["A"], MAIN["B"], B5, MAIN["C"]):
     rows = find(exp="T27c", mask=m["mask"], size=m["size"], task="daily_omni", split="all")
     assert len(rows) == 7
     types += [r for r in rows if r[C_N] != "1197"]
-assert len(types) == 18
+assert len(types) == 24
 w = min(types, key=lambda r: delta(r)[0])
-v.add("do.types.min", signed(delta(w)[0]), w, note="most negative Delta over the 18 type-by-lesion cells")
+v.add("do.types.min", signed(delta(w)[0]), w, note="most negative Delta over the 24 type-by-lesion cells")
 excl = [r for r in types if delta(r)[1] > 0 or delta(r)[2] < 0]
 assert len(excl) == 1 and delta(excl[0])[0] > 0, [x["_line"] for x in excl]
 add_d("do.only.excl", excl[0])  # Voice-1%, Reasoning: the only type cell whose interval excludes 0 (an improvement)

@@ -1,29 +1,29 @@
 key,printed,source,line,note
 e3.sweep.A.lo,5,results/tables/cells.csv,,smallest size passing selective() over nine rows; rows 271 272 273 274 275 276 277 278 279
-e3.sweep.A.hi,20,results/tables/cells.csv,,largest size passing selective() over nine rows; rows 589 590 591 592 593 594 595 596 597
-e3.sweep.B.lo,0.1,results/tables/cells.csv,,smallest size passing selective() over nine rows; rows 616 617 618 619 620 621 622 623 624
-e3.sweep.B.hi,50,results/tables/cells.csv,,largest size passing selective() over nine rows; rows 679 680 681 682 683 684 685 686 687
-e3.sweep.C.lo,0.25,results/tables/cells.csv,,smallest size passing selective() over nine rows; rows 706 707 708 709 710 711 712 713 714
-e3.sweep.C.hi,2,results/tables/cells.csv,,largest size passing selective() over nine rows; rows 724 725 726 727 728 729 730 731 732
-e3.sweep.B.floor.acc,16.7,results/tables/cells.csv,,max target face-emotion accuracy over Face sizes >= 5%; lines 294 663 672 681
-e3.sweep.B.floor.neutral,99.8,results/tables/cells.csv,,min target neutral-answer rate over Face sizes >= 5%; lines 294 663 672 681
-e3.sweep.B.faceage.min,$-$8.7,results/tables/cells.csv,686,most negative face-age Delta of Face at sizes > 5% (interval contains 0)
-e3.sweep.C.vsex.min,$-$19.6,results/tables/cells.csv,747,most negative voice-sex Delta of Voice above its passing range
-e3.sweep.C.vsex.min.size,20,results/tables/cells.csv,747,
-e3.sweep.C.vage.min,$-$11.8,results/tables/cells.csv,759,most negative voice-age Delta of Voice above its passing range
-e3.sweep.C.vage.min.size,50,results/tables/cells.csv,759,
-e3.sweep.A50.vsex.d,+5.8,results/tables/cells.csv,603,
-e3.sweep.A50.vsex.ci,"[0.2, 12.9]",results/tables/cells.csv,603,
-e3.sweep.A50.vsex.acc,94.0,results/tables/cells.csv,603,Scene-50% target accuracy on voice sex
-e3.sweep.A50.vsex.rnd,88.2,results/tables/cells.csv,603,mean random accuracy on voice sex
-e3.sweep.A50.vsex.base,94.7,results/tables/cells.csv,603,intact accuracy on voice sex
-e3.sweep.A50.own.d,$-$14.4,results/tables/cells.csv,598,
-e3.sweep.A50.own.ci,"[$-$18.7, $-$10.6]",results/tables/cells.csv,598,
-e3.rnd50.maxdrop,6.4,results/tables/cells.csv,603,"max over 3 families x 9 tasks of (intact - mean random) accuracy at 50%, from item counts: A_media_spec voice_sex; lines 598 599 600 601 602 603 604 605 606 679 680 681 682 683 684 685 686 687 751 752 753 754 755 756 757 758 759"
-e3.sweep.B50.own.d,$-$18.6,results/tables/cells.csv,681,
-e3.sweep.B50.own.ci,"[$-$21.9, $-$15.3]",results/tables/cells.csv,681,
-e3.sweep.C50.own.d,$-$24.2,results/tables/cells.csv,754,
-e3.sweep.C50.own.ci,"[$-$28.6, $-$19.7]",results/tables/cells.csv,754,
+e3.sweep.A.hi,20,results/tables/cells.csv,,largest size passing selective() over nine rows; rows 596 597 598 599 600 601 602 603 604
+e3.sweep.B.lo,0.1,results/tables/cells.csv,,smallest size passing selective() over nine rows; rows 623 624 625 626 627 628 629 630 631
+e3.sweep.B.hi,50,results/tables/cells.csv,,largest size passing selective() over nine rows; rows 686 687 688 689 690 691 692 693 694
+e3.sweep.C.lo,0.25,results/tables/cells.csv,,smallest size passing selective() over nine rows; rows 713 714 715 716 717 718 719 720 721
+e3.sweep.C.hi,2,results/tables/cells.csv,,largest size passing selective() over nine rows; rows 731 732 733 734 735 736 737 738 739
+e3.sweep.B.floor.acc,16.7,results/tables/cells.csv,,max target face-emotion accuracy over Face sizes >= 5%; lines 294 670 679 688
+e3.sweep.B.floor.neutral,99.8,results/tables/cells.csv,,min target neutral-answer rate over Face sizes >= 5%; lines 294 670 679 688
+e3.sweep.B.faceage.min,$-$8.7,results/tables/cells.csv,693,most negative face-age Delta of Face at sizes > 5% (interval contains 0)
+e3.sweep.C.vsex.min,$-$19.6,results/tables/cells.csv,754,most negative voice-sex Delta of Voice above its passing range
+e3.sweep.C.vsex.min.size,20,results/tables/cells.csv,754,
+e3.sweep.C.vage.min,$-$11.8,results/tables/cells.csv,766,most negative voice-age Delta of Voice above its passing range
+e3.sweep.C.vage.min.size,50,results/tables/cells.csv,766,
+e3.sweep.A50.vsex.d,+5.8,results/tables/cells.csv,610,
+e3.sweep.A50.vsex.ci,"[0.2, 12.9]",results/tables/cells.csv,610,
+e3.sweep.A50.vsex.acc,94.0,results/tables/cells.csv,610,Scene-50% target accuracy on voice sex
+e3.sweep.A50.vsex.rnd,88.2,results/tables/cells.csv,610,mean random accuracy on voice sex
+e3.sweep.A50.vsex.base,94.7,results/tables/cells.csv,610,intact accuracy on voice sex
+e3.sweep.A50.own.d,$-$14.4,results/tables/cells.csv,605,
+e3.sweep.A50.own.ci,"[$-$18.7, $-$10.6]",results/tables/cells.csv,605,
+e3.rnd50.maxdrop,6.4,results/tables/cells.csv,610,"max over 3 families x 9 tasks of (intact - mean random) accuracy at 50%, from item counts: A_media_spec voice_sex; lines 605 606 607 608 609 610 611 612 613 686 687 688 689 690 691 692 693 694 758 759 760 761 762 763 764 765 766"
+e3.sweep.B50.own.d,$-$18.6,results/tables/cells.csv,688,
+e3.sweep.B50.own.ci,"[$-$21.9, $-$15.3]",results/tables/cells.csv,688,
+e3.sweep.C50.own.d,$-$24.2,results/tables/cells.csv,761,
+e3.sweep.C50.own.ci,"[$-$28.6, $-$19.7]",results/tables/cells.csv,761,
 e3.fresh.C.d,$-$14.0,results/tables/cells.csv,355,
 e3.fresh.C.ci,"[$-$17.5, $-$10.6]",results/tables/cells.csv,355,
 e3.fresh.C.maxoff,1.7,results/tables/cells.csv,360,largest |Delta| among the other eight tasks: voice_age
@@ -54,8 +54,8 @@ e3.allpos.B5.voiceemotion.base,42.3,results/tables/cells.csv,409,intact accuracy
 e3.allpos.C.voicesex.acc,97.3,results/tables/cells.csv,420,Voice-1% all positions: target accuracy on voice sex
 e3.allpos.C.voicesex.rnd,91.6,results/tables/cells.csv,420,mean random accuracy on voice sex
 e3.allpos.C.voicesex.base,94.7,results/tables/cells.csv,420,intact accuracy on voice sex
-e3.allpos.B2.d,$-$14.4,results/tables/cells.csv,861,
-e3.allpos.B2.ci,"[$-$18.0, $-$11.0]",results/tables/cells.csv,861,
-e3.allpos.B2.maxoff,2.4,results/tables/cells.csv,867,largest |Delta| among the other eight tasks: voice_age
-e3.do.maxabs,0.8,results/tables/cells.csv,,max |Delta| of the three overall rows; lines 505 512 519
-e3.do.types.maxabs,3.8,results/tables/cells.csv,506,max |Delta| over 3 lesions x 6 question types; lines 506 507 508 509 510 511 513 514 515 516 517 518 520 521 522 523 524 525
+e3.allpos.B2.d,$-$14.4,results/tables/cells.csv,868,
+e3.allpos.B2.ci,"[$-$18.0, $-$11.0]",results/tables/cells.csv,868,
+e3.allpos.B2.maxoff,2.4,results/tables/cells.csv,874,largest |Delta| among the other eight tasks: voice_age
+e3.do.maxabs,0.8,results/tables/cells.csv,,"max |Delta| of the four overall rows (Scene-5%, Face-1%, Face-5%, Voice-1%); lines 505 512 519 526"
+e3.do.types.maxabs,3.8,results/tables/cells.csv,506,max |Delta| over 3 lesions x 6 question types; lines 506 507 508 509 510 511 513 514 515 516 517 518 520 521 522 523 524 525 527 528 529 530 531 532

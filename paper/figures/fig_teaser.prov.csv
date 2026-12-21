@@ -1,5 +1,5 @@
 figure,series,task,quantity,value,lo,hi,experiment,source,line
-fig_teaser,Face-1%,face_emotion,delta,-16.1667,-19.2055,-13.1666,T27d,results/tables/cells.csv,645
-fig_teaser,Face-1%,voice_emotion,delta,-0.8889,-2.2153,0.3857,T27d,results/tables/cells.csv,646
+fig_teaser,Face-1%,face_emotion,delta,-16.1667,-19.2055,-13.1666,T27d,results/tables/cells.csv,652
+fig_teaser,Face-1%,voice_emotion,delta,-0.8889,-2.2153,0.3857,T27d,results/tables/cells.csv,653
 fig_teaser,Voice-1%,face_emotion,delta,-1.0556,-1.8610,-0.2186,T18,results/tables/cells.csv,336
 fig_teaser,Voice-1%,voice_emotion,delta,-13.8889,-17.3187,-10.4444,T18,results/tables/cells.csv,337

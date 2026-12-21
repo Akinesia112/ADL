@@ -187,16 +187,16 @@ v.add("allpos.B2.maxoff", num(abs(delta(w)[0])), w, note=f"largest |Delta| among
 
 # ---- (6) Daily-Omni: overall (n = 1197) and the six question types
 overall, types = [], []
-for key, m in [("A", MAIN["A"]), ("B5", B5), ("C", MAIN["C"])]:
+for key, m in [("A", MAIN["A"]), ("B", MAIN["B"]), ("B5", B5), ("C", MAIN["C"])]:
     rows = find(exp="T27c", mask=m["mask"], size=m["size"], task="daily_omni", split="all")
     assert len(rows) == 7, (key, len(rows))
     o = [x for x in rows if x[C_N] == "1197"]
     assert len(o) == 1
     overall += o
     types += [x for x in rows if x[C_N] != "1197"]
-assert len(types) == 18
+assert len(types) == 24
 v.add("do.maxabs", num(max(abs(delta(x)[0]) for x in overall)), None,
-      note=f"max |Delta| of the three overall rows; lines {lines(overall)}")
+      note=f"max |Delta| of the four overall rows (Scene-5%, Face-1%, Face-5%, Voice-1%); lines {lines(overall)}")
 wt = max(types, key=lambda x: abs(delta(x)[0]))
 assert all(abs(delta(x)[0]) <= 5 for x in types)
 v.add("do.types.maxabs", num(abs(delta(wt)[0])), wt, note=f"max |Delta| over 3 lesions x 6 question types; lines {lines(types)}")

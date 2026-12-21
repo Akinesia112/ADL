@@ -3,41 +3,48 @@ tab_app_dailyomni,Daily-Omni,n,"1,197",1 197,results/tables/cells.csv,505,
 tab_app_dailyomni,Daily-Omni,videos,684,684,results/tables/cells.csv,505,
 tab_app_dailyomni,Daily-Omni,Intact,60.6,60.6,results/tables/cells.csv,505,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,All questions,A,"+0.2 \ci{[$-$1.2, 1.6]}",+0.2 -1.2 1.6,results/tables/cells.csv,505,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,All questions,B,"$-$0.8 \ci{[$-$1.9, 0.4]}",-0.8 -1.9 0.4,results/tables/cells.csv,512,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,All questions,C,"+0.3 \ci{[$-$0.2, 0.9]}",+0.3 -0.2 0.9,results/tables/cells.csv,519,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,All questions,B1,"+0.4 \ci{[$-$0.6, 1.3]}",+0.4 -0.6 1.3,results/tables/cells.csv,512,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,All questions,B,"$-$0.8 \ci{[$-$1.9, 0.4]}",-0.8 -1.9 0.4,results/tables/cells.csv,519,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,All questions,C,"+0.3 \ci{[$-$0.2, 0.9]}",+0.3 -0.2 0.9,results/tables/cells.csv,526,"Delta [95% CI], videos resampled"
 tab_app_dailyomni,Daily-Omni：AV Event Alignment,n,238,238,results/tables/cells.csv,506,
 tab_app_dailyomni,Daily-Omni：AV Event Alignment,videos,236,236,results/tables/cells.csv,506,
 tab_app_dailyomni,Daily-Omni：AV Event Alignment,Intact,44.1,44.1,results/tables/cells.csv,506,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,AV Event Alignment,A,"+3.8 \ci{[0.0, 7.3]}",+3.8 0.0 7.3,results/tables/cells.csv,506,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,AV Event Alignment,B,"$-$0.1 \ci{[$-$3.3, 3.1]}",-0.1 -3.3 3.1,results/tables/cells.csv,513,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,AV Event Alignment,C,"+0.1 \ci{[$-$1.5, 1.7]}",+0.1 -1.5 1.7,results/tables/cells.csv,520,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,AV Event Alignment,B1,"+0.6 \ci{[$-$1.9, 3.0]}",+0.6 -1.9 3.0,results/tables/cells.csv,513,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,AV Event Alignment,B,"$-$0.1 \ci{[$-$3.3, 3.1]}",-0.1 -3.3 3.1,results/tables/cells.csv,520,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,AV Event Alignment,C,"+0.1 \ci{[$-$1.5, 1.7]}",+0.1 -1.5 1.7,results/tables/cells.csv,527,"Delta [95% CI], videos resampled"
 tab_app_dailyomni,Daily-Omni：Comparative,n,131,131,results/tables/cells.csv,507,
 tab_app_dailyomni,Daily-Omni：Comparative,videos,131,131,results/tables/cells.csv,507,
 tab_app_dailyomni,Daily-Omni：Comparative,Intact,68.7,68.7,results/tables/cells.csv,507,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,Comparative,A,"$-$2.0 \ci{[$-$4.6, 0.0]}",-2.0 -4.6 0.0,results/tables/cells.csv,507,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Comparative,B,"$-$1.8 \ci{[$-$4.8, 0.8]}",-1.8 -4.8 0.8,results/tables/cells.csv,514,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Comparative,C,"+0.8 \ci{[$-$0.8, 2.8]}",+0.8 -0.8 2.8,results/tables/cells.csv,521,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Comparative,B1,"$-$1.3 \ci{[$-$3.6, 0.8]}",-1.3 -3.6 0.8,results/tables/cells.csv,514,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Comparative,B,"$-$1.8 \ci{[$-$4.8, 0.8]}",-1.8 -4.8 0.8,results/tables/cells.csv,521,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Comparative,C,"+0.8 \ci{[$-$0.8, 2.8]}",+0.8 -0.8 2.8,results/tables/cells.csv,528,"Delta [95% CI], videos resampled"
 tab_app_dailyomni,Daily-Omni：Context understanding,n,193,193,results/tables/cells.csv,508,
 tab_app_dailyomni,Daily-Omni：Context understanding,videos,193,193,results/tables/cells.csv,508,
 tab_app_dailyomni,Daily-Omni：Context understanding,Intact,58.5,58.5,results/tables/cells.csv,508,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,Context understanding,A,"$-$1.6 \ci{[$-$5.9, 2.9]}",-1.6 -5.9 2.9,results/tables/cells.csv,508,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Context understanding,B,"$-$0.2 \ci{[$-$2.8, 2.4]}",-0.2 -2.8 2.4,results/tables/cells.csv,515,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Context understanding,C,"+0.3 \ci{[$-$1.0, 1.7]}",+0.3 -1.0 1.7,results/tables/cells.csv,522,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Context understanding,B1,"+0.7 \ci{[$-$2.4, 3.8]}",+0.7 -2.4 3.8,results/tables/cells.csv,515,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Context understanding,B,"$-$0.2 \ci{[$-$2.8, 2.4]}",-0.2 -2.8 2.4,results/tables/cells.csv,522,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Context understanding,C,"+0.3 \ci{[$-$1.0, 1.7]}",+0.3 -1.0 1.7,results/tables/cells.csv,529,"Delta [95% CI], videos resampled"
 tab_app_dailyomni,Daily-Omni：Event Sequence,n,306,306,results/tables/cells.csv,509,
 tab_app_dailyomni,Daily-Omni：Event Sequence,videos,301,301,results/tables/cells.csv,509,
 tab_app_dailyomni,Daily-Omni：Event Sequence,Intact,55.9,55.9,results/tables/cells.csv,509,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,Event Sequence,A,"+0.5 \ci{[$-$2.4, 3.6]}",+0.5 -2.4 3.6,results/tables/cells.csv,509,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Event Sequence,B,"$-$0.3 \ci{[$-$2.2, 1.6]}",-0.3 -2.2 1.6,results/tables/cells.csv,516,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Event Sequence,C,"0.0 \ci{[$-$1.1, 1.1]}",0.0 -1.1 1.1,results/tables/cells.csv,523,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Event Sequence,B1,"+0.5 \ci{[$-$1.1, 2.2]}",+0.5 -1.1 2.2,results/tables/cells.csv,516,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Event Sequence,B,"$-$0.3 \ci{[$-$2.2, 1.6]}",-0.3 -2.2 1.6,results/tables/cells.csv,523,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Event Sequence,C,"0.0 \ci{[$-$1.1, 1.1]}",0.0 -1.1 1.1,results/tables/cells.csv,530,"Delta [95% CI], videos resampled"
 tab_app_dailyomni,Daily-Omni：Inference,n,154,154,results/tables/cells.csv,510,
 tab_app_dailyomni,Daily-Omni：Inference,videos,151,151,results/tables/cells.csv,510,
 tab_app_dailyomni,Daily-Omni：Inference,Intact,76.6,76.6,results/tables/cells.csv,510,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,Inference,A,"$-$1.7 \ci{[$-$4.7, 1.1]}",-1.7 -4.7 1.1,results/tables/cells.csv,510,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Inference,B,"$-$2.2 \ci{[$-$4.7, 0.0]}",-2.2 -4.7 0.0,results/tables/cells.csv,517,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Inference,C,"$-$0.6 \ci{[$-$2.3, 0.9]}",-0.6 -2.3 0.9,results/tables/cells.csv,524,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Inference,B1,"$-$0.2 \ci{[$-$2.0, 1.3]}",-0.2 -2.0 1.3,results/tables/cells.csv,517,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Inference,B,"$-$2.2 \ci{[$-$4.7, 0.0]}",-2.2 -4.7 0.0,results/tables/cells.csv,524,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Inference,C,"$-$0.6 \ci{[$-$2.3, 0.9]}",-0.6 -2.3 0.9,results/tables/cells.csv,531,"Delta [95% CI], videos resampled"
 tab_app_dailyomni,Daily-Omni：Reasoning,n,175,175,results/tables/cells.csv,511,
 tab_app_dailyomni,Daily-Omni：Reasoning,videos,175,175,results/tables/cells.csv,511,
 tab_app_dailyomni,Daily-Omni：Reasoning,Intact,73.1,73.1,results/tables/cells.csv,511,exact value from results/runs/t27_intact/daily_omni.summary.json
 tab_app_dailyomni,Reasoning,A,"$-$0.2 \ci{[$-$3.4, 2.9]}",-0.2 -3.4 2.9,results/tables/cells.csv,511,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Reasoning,B,"$-$1.0 \ci{[$-$3.6, 1.3]}",-1.0 -3.6 1.3,results/tables/cells.csv,518,"Delta [95% CI], videos resampled"
-tab_app_dailyomni,Reasoning,C,"+1.7 \ci{[0.4, 3.4]}",+1.7 0.4 3.4,results/tables/cells.csv,525,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Reasoning,B1,"+1.1 \ci{[$-$1.0, 3.4]}",+1.1 -1.0 3.4,results/tables/cells.csv,518,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Reasoning,B,"$-$1.0 \ci{[$-$3.6, 1.3]}",-1.0 -3.6 1.3,results/tables/cells.csv,525,"Delta [95% CI], videos resampled"
+tab_app_dailyomni,Reasoning,C,"+1.7 \ci{[0.4, 3.4]}",+1.7 0.4 3.4,results/tables/cells.csv,532,"Delta [95% CI], videos resampled"

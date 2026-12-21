@@ -59,11 +59,11 @@ tab_localizer,(v) M LAs5,Worst other Delta,+1.5,+1.5,results/tables/cells.csv,27
 tab_localizer,(v) M LAs5,Worst other task,Face emo.,,results/tables/cells.csv,273,
 tab_localizer,(v) M LAs5,Out,0/8,0 8,results/tables/cells.csv,271;272;273;274;275;276;277;278;279,off-target tasks outside the limit / off-target tasks measured
 tab_localizer,(v) M LAs5,Pass,\checkmark,,results/tables/cells.csv,271;272;273;274;275;276;277;278;279,"criterion; (check) = met on the tasks measured, not all nine"
-tab_localizer,(v) M LBs1,Own Delta,\own{$-$16.2},-16.2,results/tables/cells.csv,645,own task face_emotion
-tab_localizer,(v) M LBs1,Worst other Delta,$-$1.3,-1.3,results/tables/cells.csv,651,task voice_age; bold = outside limit
-tab_localizer,(v) M LBs1,Worst other task,Voice age,,results/tables/cells.csv,651,
-tab_localizer,(v) M LBs1,Out,0/8,0 8,results/tables/cells.csv,643;644;645;646;647;648;649;650;651,off-target tasks outside the limit / off-target tasks measured
-tab_localizer,(v) M LBs1,Pass,\checkmark,,results/tables/cells.csv,643;644;645;646;647;648;649;650;651,"criterion; (check) = met on the tasks measured, not all nine"
+tab_localizer,(v) M LBs1,Own Delta,\own{$-$16.2},-16.2,results/tables/cells.csv,652,own task face_emotion
+tab_localizer,(v) M LBs1,Worst other Delta,$-$1.3,-1.3,results/tables/cells.csv,658,task voice_age; bold = outside limit
+tab_localizer,(v) M LBs1,Worst other task,Voice age,,results/tables/cells.csv,658,
+tab_localizer,(v) M LBs1,Out,0/8,0 8,results/tables/cells.csv,650;651;652;653;654;655;656;657;658,off-target tasks outside the limit / off-target tasks measured
+tab_localizer,(v) M LBs1,Pass,\checkmark,,results/tables/cells.csv,650;651;652;653;654;655;656;657;658,"criterion; (check) = met on the tasks measured, not all nine"
 tab_localizer,(v) M LCs1,Own Delta,\own{$-$13.9},-13.9,results/tables/cells.csv,337,own task voice_emotion
 tab_localizer,(v) M LCs1,Worst other Delta,$-$3.1,-3.1,results/tables/cells.csv,342,task voice_age; bold = outside limit
 tab_localizer,(v) M LCs1,Worst other task,Voice age,,results/tables/cells.csv,342,

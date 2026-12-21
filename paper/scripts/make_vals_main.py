@@ -69,15 +69,15 @@ for key, mask, size, task in [("rav.B5", "B_media_excl", "5.0", "rav_face_emotio
     v.add(f"{key}.d", signed(d), r)
     v.add(f"{key}.ci", fmt_ci(lo, hi), r)
 
-# Daily-Omni overall (n = 1197); Face is 5% here.
+# Daily-Omni overall (n = 1197): the three pre-registered lesions (Face-5%) and Face-1%, added post hoc.
 worst = 0
-for key, m in [("A", MAIN["A"]), ("B5", B5), ("C", MAIN["C"])]:
+for key, m in [("A", MAIN["A"]), ("B", MAIN["B"]), ("B5", B5), ("C", MAIN["C"])]:
     r = one(exp="T27c", mask=m["mask"], size=m["size"], task="daily_omni", split="all", n=1197)
     d, lo, hi = delta(r)
     v.add(f"do.{key}.d", signed(d), r)
     v.add(f"do.{key}.ci", fmt_ci(lo, hi), r)
     worst = max(worst, abs(d))
-v.add("do.maxabs", num(worst), None, note="max |Delta| of the three overall Daily-Omni rows above")
+v.add("do.maxabs", num(worst), None, note="max |Delta| of the four overall Daily-Omni rows above")
 
 # Audio-visual (CREMA-D, T21): Face-5% and Voice-1%.
 for key, mask, size in [("av.B5", "B_media_excl", "5.0"), ("av.C", "C_media_excl2", "1.0")]:

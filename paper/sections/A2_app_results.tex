@@ -147,19 +147,20 @@ $n$: items; Units: resampling units (actors, or images for Scene and Object); In
 \label{app:dailyomni}
 
 Tab.~\ref{tab:app-dailyomni} tests whether the lesions damage general audio-visual question answering on Daily-Omni (experiment T27c in the log, Tab.~\ref{tab:log}).
-No lesion lowers overall accuracy: $\D$ is \val{main.do.A.d} for \LAs{5}, \val{main.do.B5.d} for \LBs{5}, and \val{main.do.C.d} for \LCs{1}, all within the pre-registered bound.
+No lesion lowers overall accuracy beyond the pre-registered bound: $\D$ is \val{main.do.A.d} for \LAs{5}, \val{main.do.B5.d} for \LBs{5}, and \val{main.do.C.d} for \LCs{1}.
+\LBs{1} was added after these results had been read (post hoc) and also stays within the bound ($\D={}$\val{main.do.B.d} \val{main.do.B.ci}).
 Across the six question types the most negative $\D$ is \val{ar.do.types.min}.
 The only type-level interval that excludes 0 is an improvement (\LCs{1}, Reasoning, \val{ar.do.only.excl.d} \val{ar.do.only.excl.ci}).
-The 18 type-by-lesion cells are descriptive and not corrected for multiple comparisons.
+The 24 type-by-lesion cells are descriptive and not corrected for multiple comparisons.
 
 \begin{table*}[t]
 \centering
 \input{tables/tab_app_dailyomni}
 \caption{Daily-Omni: four-option questions on videos with sound; all items.
 Masks zeroed at video and audio tokens; random lesions likewise.
-Face is \LBs{5}; this check was run only for that size.
-First row: all questions, with the pre-registered criterion ($\D\ge-5$ or interval containing 0), met by all three lesions.
-Question types are Daily-Omni's own categories and are descriptive; the 18 type-by-lesion cells are not corrected for multiple comparisons.
+\LBs{5} is the pre-registered Face size; $^\ast$\LBs{1} was added post hoc and ran on a different GPU type (Appendix~\ref{app:repro}).
+First row: all questions, with the pre-registered criterion ($\D\ge-5$ or interval containing 0), met by all four lesions.
+Question types are Daily-Omni's own categories and are descriptive; the 24 type-by-lesion cells are not corrected for multiple comparisons.
 $\D$ [95\% CI], resampling videos; $n$: questions; Intact: accuracy (\%).}
 \label{tab:app-dailyomni}
 \end{table*}

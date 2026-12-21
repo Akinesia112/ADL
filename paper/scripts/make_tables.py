@@ -440,7 +440,7 @@ def tab_robust():
         ownr = tb[own]
         ok = sel(crit, own)
         w, n_bad, n_other = worst_other(crit, own)
-        size_txt = "" if size == MAIN_SIZE[fam] else f"\\ci{{{size.rstrip('0').rstrip('.')}\\%:}} "
+        size_txt = "" if (size == MAIN_SIZE[fam] and fam != "B") else f"\\ci{{{size.rstrip('0').rstrip('.')}\\%:}} "
         text = stack(f"{size_txt}{dtxt(ownr)}\\,{mark(ok)}", f"\\ci{{{citxt(ownr)}}}")
         return t.cell(key, fam, text, [ownr, w] + [r for r in crit if r not in (ownr, w)],
                       note=f"own {own} Delta, mark, CI; worst other ({w[C_TASK]}) among {len(crit)} tasks; {extra_note}")
@@ -467,12 +467,13 @@ def tab_robust():
            dash])
     # 4. Daily-Omni overall (T27c): Delta, CI; pre-registered rule: Delta >= -5 or CI contains 0
     cells = [r"Daily-Omni benchmark"]
-    for fam, m, s in (("A", "A_media_spec", "5.0"), ("B", "B_media_excl", "5.0"), ("C", "C_media_excl2", "1.0")):
+    # Face: the main size, 1% (added post hoc after the pre-registered 5% run; 5% is in tab_app_dailyomni)
+    for fam, m, s in (("A", "A_media_spec", "5.0"), ("B", "B_media_excl", "1.0"), ("C", "C_media_excl2", "1.0")):
         r = one(exp="T27c", mask=m, size=s, split="all", bank="Daily-Omni", n=1197)
         assert r[C_TASKNAME] == "Daily-Omni"
         d, lo, hi = delta(r)
         ok = d >= -5 or lo <= 0 <= hi
-        size_txt = "" if s == MAIN_SIZE[fam] else f"\\ci{{{s.rstrip('0').rstrip('.')}\\%:}} "
+        size_txt = "" if (s == MAIN_SIZE[fam] and fam != "B") else f"\\ci{{{s.rstrip('0').rstrip('.')}\\%:}} "
         cells.append(t.cell("T27c", fam, stack(f"{size_txt}{dtxt(r)}\\,{mark(ok)}", f"\\ci{{{citxt(r)}}}"), [r],
                             note="overall Delta (1,197 questions), CI; T27c criterion 1: Delta >= -5 or CI contains 0"))
     t.row(cells)
@@ -496,7 +497,7 @@ problem task (voice age) is not checked here. Face-1% RAVDESS rows are pending (
 (3) Zero at all positions = T27a, **Face-5%**, Scene-5%, Voice-1%, nine tasks, test set.
 (3b) Redesigned Face mask = T28 B_all_excl **2%** (exclusion done separately in pre/media/post), zeroed at
 all positions, on the unused T19 items; criterion pre-registered but the design came after seeing T27a.
-(4) Daily-Omni = T27c, {int(do[C_N]):,} four-choice questions, {do[C_UNITS]} videos as resampling units, **Face-5%**; masks
+(4) Daily-Omni = T27c, {int(do[C_N]):,} four-choice questions, {do[C_UNITS]} videos as resampling units, **Face-1%** (post hoc; Face-5% in tab_app_dailyomni); masks
 zeroed at video and audio tokens; mark = pre-registered T27c criterion 1 (Δ ≥ −5 or interval contains 0),
 one-sided unlike the off-target rule. The Face column of rows 2–4 is Face-5%; the caption must say so.
 """)
@@ -824,11 +825,12 @@ Units: actors (CREMA-D {u_cr}, RAVDESS {u_rv}) except Scene/Object (images). AV 
 
 
 def tab_app_dailyomni():
-    t = Tab("app_dailyomni", "@{}lrrrccc@{}", size=r"\footnotesize", colsep="4pt")
+    t = Tab("app_dailyomni", "@{}lrrrcccc@{}", size=r"\footnotesize", colsep="4pt")
     t.add(r"\toprule")
-    t.row(["Question type", "$n$", "Videos", "Intact", r"\LAs{5}", r"\LBs{5}", r"\LCs{1}"])
+    t.row(["Question type", "$n$", "Videos", "Intact", r"\LAs{5}", r"\LBs{1}$^\ast$", r"\LBs{5}", r"\LCs{1}"])
     t.add(r"\midrule")
-    masks = [("A", "A_media_spec", "5.0"), ("B", "B_media_excl", "5.0"), ("C", "C_media_excl2", "1.0")]
+    masks = [("A", "A_media_spec", "5.0"), ("B1", "B_media_excl", "1.0"), ("B", "B_media_excl", "5.0"),
+             ("C", "C_media_excl2", "1.0")]
     INTACT_DO = json.loads((REPO / "results" / "runs" / "t27_intact" / "daily_omni.summary.json").read_text())
     rows = {m: find(exp="T27c", mask=mm, size=s, split="all", bank="Daily-Omni") for m, mm, s in masks}
     names = [r[C_TASKNAME] for r in rows["A"]]
@@ -848,7 +850,7 @@ def tab_app_dailyomni():
         cells = [label, t.cell(name, "n", f"{int(r0[C_N]):,}", [r0]), t.cell(name, "videos", r0[C_UNITS], [r0]),
                  t.cell(name, "Intact", f"{100 * exact:.1f}", [r0],
                         note="exact value from results/runs/t27_intact/daily_omni.summary.json")]
-        for m in ("A", "B", "C"):
+        for m in ("A", "B1", "B", "C"):
             cells.append(t.cell(label, m, dci(rr[m]), [rr[m]], note="Delta [95% CI], videos resampled"))
         t.row(cells)
         if name == "Daily-Omni":
@@ -858,8 +860,9 @@ def tab_app_dailyomni():
     r0 = one(exp="T27c", mask="A_media_spec", size="5.0", split="all", bank="Daily-Omni", n=1197)
     readme("tab_app_dailyomni.tex (appendix)", f"""
 Daily-Omni (T27c): {int(r0[C_N]):,} four-choice questions on {r0[C_UNITS]} videos (four options), masks zeroed at video and audio
-tokens, **Face-5%** (Face-1% pending). First row = all questions (pre-registered criterion 1: Δ ≥ −5 or
-interval contains 0; met by all three); the six question types are descriptive (criterion 2, no correction).
+tokens. Columns: Scene-5%, Face-1% (added post hoc after the 5% result was read; RTX 4500 Ada, the other
+13 runs RTX 3090), Face-5% (pre-registered), Voice-1%. First row = all questions (pre-registered criterion 1: Δ ≥ −5 or
+interval contains 0; met by all four); the six question types are descriptive (criterion 2, no correction).
 Δ [95% CI], intervals resample videos. Question-type names are Daily-Omni's own (English in the source).
 """)
 

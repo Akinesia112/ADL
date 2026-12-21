@@ -1,5 +1,7 @@
 # Claims map
 
+> **Line numbers after 2026-12-21.** Merging origin/main (c1305a6) inserted seven Daily-Omni Face-1% rows at `cells.csv` lines 512–518. Line numbers ≥ 512 written in this file before that date are 7 too low (e.g. Face-5 Daily-Omni overall is now 519, Voice-1 526, Face-1 sweep rows 650–658). The regenerated `tables/*.prov.csv` files are authoritative.
+
 Every claim in the paper, the experiment behind it, which lesion and size, and where the numbers live.
 Line numbers are 1-based lines of `results/tables/cells.csv` unless another file is named
 (`T&S` = `results/tables/text_and_shared.csv`).
@@ -57,7 +59,7 @@ Reasons for Face-1% over Face-5% (state all three, they are the owner's):
 | C10 | Exclusion threshold 5/10/20%: Face-5 passes at all three; Voice-1 passes at 10 and 20, fails at 5 (voice age −5.3) | T27b | **Face-5**, Voice-1 | 451–468, 469–477, 487–495 (10% rerun rows 424–441 are check-only, not citable; cite T16/T18 for 10%) | pre-registered |
 | C11 | Zeroing at all positions: only Scene-5 still passes (scene −11.9); Face-5 and Voice-1 fail. Two of the three off-target violations are gains, not losses: Face-5 voice emotion +8.0, Voice-1 voice sex +5.8; the third is Face-5 voice age −10.9 | T27a | Scene-5, **Face-5**, Voice-1, all positions | 397–423 | pre-registered, mostly negative |
 | C12 | A redesigned Face mask (three-segment exclusion) passes at all positions: face −14.4 | T28 | `B_all_excl` 2%, all positions, unused items | 859–867 | pre-registered criterion, designed after C11 |
-| C13 | No general damage: Daily-Omni (1,197 items) Δ within 1 pt for Scene-5, **Face-5**, Voice-1 | T27c | Scene-5, Face-5, Voice-1; zeroed at video and audio tokens | 505, 512, 519 (overall); 506–511, 513–518, 520–525 (types) | pre-registered. Face-1 pending |
+| C13 | No general damage: Daily-Omni (1,197 items) Δ within 1 pt for Scene-5, **Face-5**, Voice-1 | T27c | Scene-5, Face-5, Voice-1; zeroed at video and audio tokens | 505, 512, 519 (overall); 506–511, 513–518, 520–525 (types) | pre-registered for Scene-5, Face-5, Voice-1. **Face-1 arrived 2026-12-21** (origin/main c1305a6): Δ +0.4 [−0.6, 1.3], cells.csv line 512, post hoc (性質 = 看過結果才加), RTX 4500 Ada while the other 13 runs used RTX 3090. Main-text Tab. 3 now shows Face-1; the appendix table shows both sizes |
 | C14 | The Face lesion also removes expression intensity (RAVDESS): face intensity → 50% = chance; Voice lowers vocal intensity −10.7 | T20c | **Face-5**, Voice-1 | 383–384, 391–392 | descriptive |
 | C15 | Audio-visual asymmetry: with face and voice together, Face-5 lesion is not compensated by voice (−23.4 CREMA-D, −45.9 RAVDESS); Voice-1 lesion is mostly compensated by the face (−3.7, −2.4) | T21 | **Face-5**, Voice-1 | 395–396, 385, 393 | pre-registered; predicted compensation did not occur |
 | C16 | Accuracy misleads because the intact model already answers "neutral" on 55–56% of items; lesions push this to 79–100%. AUROC from option logits shows remaining discrimination | T22 + main rows | Face-1 (offline), Face-5, Voice-1 | neutral rates: 294, 645, 337; AUROC columns same rows; T&S 2–81 | exploratory |
@@ -70,13 +72,15 @@ Reasons for Face-1% over Face-5% (state all three, they are the owner's):
 
 - Face-1% on RAVDESS: `results/runs/t20_rav_media_B_media_excl_*_1` — not on `origin/main` at ddda2e1.
 - Face-1% audio-visual: `results/runs/t21_test_media_B_media_excl_*_1` — not on `origin/main`.
-- Face-1% Daily-Omni column in `ADL_正確率表.xlsx` sheet 5 — not on `origin/main`.
+- Face-1% Daily-Omni — **arrived** on `origin/main` at c1305a6 (2026-12-21), merged into `paper`; see C13.
 
 - Face lesion zeroed only at the video span on audio-visual items (owner, 2026-12-21: run in another
   session, merged into main together with the Face-1% runs). Answers whether the broken face read-out
   overrides an intact voice, or whether zeroing at the audio span also contributes (C15).
 
-Until they land, C7, C13, C14, C15 use Face-5% and say so in text and captions.
+T29 (Face-1% zeroed only at the video span on audio-visual items) is pre-registered in `docs/test-plan.md` at c1305a6 but has no results yet.
+
+Until they land, C7, C14, C15 use Face-5% and say so in text and captions. C13 (Daily-Omni) uses Face-1% in the main text since 2026-12-21.
 
 Not run (owner decision 2026-12-21): activation-magnitude-matched random masks and mean ablation.
 State both as limitations.
