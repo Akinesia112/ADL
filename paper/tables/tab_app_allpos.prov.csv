@@ -1,44 +1,44 @@
 table,row,column,printed,values,source,line,note
-tab_app_allpos,scene,A5,"\own{$-$11.9} \ci{[$-$15.8, $-$7.9]}",-11.9 -15.8 -7.9,results/tables/cells.csv,397,T27a; underlined = outside the off-target limit
-tab_app_allpos,scene,B5,"+1.6 \ci{[$-$0.6, 3.4]}",+1.6 -0.6 3.4,results/tables/cells.csv,406,T27a; underlined = outside the off-target limit
-tab_app_allpos,scene,C1,"$-$0.8 \ci{[$-$2.0, 0.3]}",-0.8 -2.0 0.3,results/tables/cells.csv,415,T27a; underlined = outside the off-target limit
-tab_app_allpos,scene,B2all,"$-$1.5 \ci{[$-$3.5, 0.5]}",-1.5 -3.5 0.5,results/tables/cells.csv,866,T28; underlined = outside the off-target limit
-tab_app_allpos,object,A5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,398,T27a; underlined = outside the off-target limit
-tab_app_allpos,object,B5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,407,T27a; underlined = outside the off-target limit
-tab_app_allpos,object,C1,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,416,T27a; underlined = outside the off-target limit
-tab_app_allpos,object,B2all,"+0.3 \ci{[0.0, 1.0]}",+0.3 0.0 1.0,results/tables/cells.csv,867,T28; underlined = outside the off-target limit
-tab_app_allpos,face_emotion,A5,"+0.4 \ci{[$-$2.1, 3.1]}",+0.4 -2.1 3.1,results/tables/cells.csv,399,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_emotion,B5,"\own{$-$18.7} \ci{[$-$21.1, $-$16.2]}",-18.7 -21.1 -16.2,results/tables/cells.csv,408,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_emotion,C1,"$-$2.2 \ci{[$-$3.4, $-$1.1]}",-2.2 -3.4 -1.1,results/tables/cells.csv,417,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_emotion,B2all,"\own{$-$14.4} \ci{[$-$18.0, $-$11.0]}",-14.4 -18.0 -11.0,results/tables/cells.csv,868,T28; underlined = outside the off-target limit
-tab_app_allpos,voice_emotion,A5,"+2.3 \ci{[$-$0.5, 4.9]}",+2.3 -0.5 4.9,results/tables/cells.csv,400,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_emotion,B5,"\underline{+8.0} \ci{[5.1, 11.0]}",+8.0 5.1 11.0,results/tables/cells.csv,409,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_emotion,C1,"\own{$-$13.1} \ci{[$-$16.0, $-$10.0]}",-13.1 -16.0 -10.0,results/tables/cells.csv,418,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_emotion,B2all,"$-$1.7 \ci{[$-$3.1, $-$0.4]}",-1.7 -3.1 -0.4,results/tables/cells.csv,869,T28; underlined = outside the off-target limit
-tab_app_allpos,face_sex,A5,"$-$0.9 \ci{[$-$2.8, 0.0]}",-0.9 -2.8 0.0,results/tables/cells.csv,401,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_sex,B5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,410,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_sex,C1,"+0.2 \ci{[0.0, 0.7]}",+0.2 0.0 0.7,results/tables/cells.csv,419,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_sex,B2all,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,870,T28; underlined = outside the off-target limit
-tab_app_allpos,voice_sex,A5,"$-$1.1 \ci{[$-$3.8, 1.8]}",-1.1 -3.8 1.8,results/tables/cells.csv,402,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_sex,B5,"+4.7 \ci{[2.1, 8.2]}",+4.7 2.1 8.2,results/tables/cells.csv,411,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_sex,C1,"\underline{+5.8} \ci{[1.2, 12.6]}",+5.8 1.2 12.6,results/tables/cells.csv,420,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_sex,B2all,"+1.8 \ci{[0.4, 3.6]}",+1.8 0.4 3.6,results/tables/cells.csv,871,T28; underlined = outside the off-target limit
-tab_app_allpos,voice_sentence,A5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,403,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_sentence,B5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,412,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_sentence,C1,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,421,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_sentence,B2all,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,872,T28; underlined = outside the off-target limit
-tab_app_allpos,face_age,A5,"+2.4 \ci{[$-$6.6, 11.5]}",+2.4 -6.6 11.5,results/tables/cells.csv,404,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_age,B5,"$-$4.9 \ci{[$-$14.3, 3.9]}",-4.9 -14.3 3.9,results/tables/cells.csv,413,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_age,C1,"0.0 \ci{[$-$4.9, 4.8]}",0.0 -4.9 4.8,results/tables/cells.csv,422,T27a; underlined = outside the off-target limit
-tab_app_allpos,face_age,B2all,"$-$0.4 \ci{[$-$7.7, 6.6]}",-0.4 -7.7 6.6,results/tables/cells.csv,873,T28; underlined = outside the off-target limit
-tab_app_allpos,voice_age,A5,"+5.3 \ci{[$-$2.2, 12.6]}",+5.3 -2.2 12.6,results/tables/cells.csv,405,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_age,B5,"\underline{$-$10.9} \ci{[$-$20.7, $-$1.8]}",-10.9 -20.7 -1.8,results/tables/cells.csv,414,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_age,C1,"+2.0 \ci{[$-$6.1, 12.1]}",+2.0 -6.1 12.1,results/tables/cells.csv,423,T27a; underlined = outside the off-target limit
-tab_app_allpos,voice_age,B2all,"+2.4 \ci{[$-$4.3, 9.7]}",+2.4 -4.3 9.7,results/tables/cells.csv,874,T28; underlined = outside the off-target limit
-tab_app_allpos,Pass,A5,\checkmark,,results/tables/cells.csv,397;398;399;400;401;402;403;404;405,
-tab_app_allpos,Pass,B5,$\times$,,results/tables/cells.csv,406;407;408;409;410;411;412;413;414,
-tab_app_allpos,Pass,C1,$\times$,,results/tables/cells.csv,415;416;417;418;419;420;421;422;423,
-tab_app_allpos,Pass,B2all,\checkmark,,results/tables/cells.csv,866;867;868;869;870;871;872;873;874,
+tab_app_allpos,scene,A5,"\own{$-$11.9} \ci{[$-$15.8, $-$7.9]}",-11.9 -15.8 -7.9,results/tables/cells.csv,406,T27a; underlined = outside the off-target limit
+tab_app_allpos,scene,B5,"+1.6 \ci{[$-$0.6, 3.4]}",+1.6 -0.6 3.4,results/tables/cells.csv,415,T27a; underlined = outside the off-target limit
+tab_app_allpos,scene,C1,"$-$0.8 \ci{[$-$2.0, 0.3]}",-0.8 -2.0 0.3,results/tables/cells.csv,424,T27a; underlined = outside the off-target limit
+tab_app_allpos,scene,B2all,"$-$1.5 \ci{[$-$3.5, 0.5]}",-1.5 -3.5 0.5,results/tables/cells.csv,875,T28; underlined = outside the off-target limit
+tab_app_allpos,object,A5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,407,T27a; underlined = outside the off-target limit
+tab_app_allpos,object,B5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,416,T27a; underlined = outside the off-target limit
+tab_app_allpos,object,C1,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,425,T27a; underlined = outside the off-target limit
+tab_app_allpos,object,B2all,"+0.3 \ci{[0.0, 1.0]}",+0.3 0.0 1.0,results/tables/cells.csv,876,T28; underlined = outside the off-target limit
+tab_app_allpos,face_emotion,A5,"+0.4 \ci{[$-$2.1, 3.1]}",+0.4 -2.1 3.1,results/tables/cells.csv,408,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_emotion,B5,"\own{$-$18.7} \ci{[$-$21.1, $-$16.2]}",-18.7 -21.1 -16.2,results/tables/cells.csv,417,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_emotion,C1,"$-$2.2 \ci{[$-$3.4, $-$1.1]}",-2.2 -3.4 -1.1,results/tables/cells.csv,426,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_emotion,B2all,"\own{$-$14.4} \ci{[$-$18.0, $-$11.0]}",-14.4 -18.0 -11.0,results/tables/cells.csv,877,T28; underlined = outside the off-target limit
+tab_app_allpos,voice_emotion,A5,"+2.3 \ci{[$-$0.5, 4.9]}",+2.3 -0.5 4.9,results/tables/cells.csv,409,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_emotion,B5,"\underline{+8.0} \ci{[5.1, 11.0]}",+8.0 5.1 11.0,results/tables/cells.csv,418,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_emotion,C1,"\own{$-$13.1} \ci{[$-$16.0, $-$10.0]}",-13.1 -16.0 -10.0,results/tables/cells.csv,427,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_emotion,B2all,"$-$1.7 \ci{[$-$3.1, $-$0.4]}",-1.7 -3.1 -0.4,results/tables/cells.csv,878,T28; underlined = outside the off-target limit
+tab_app_allpos,face_sex,A5,"$-$0.9 \ci{[$-$2.8, 0.0]}",-0.9 -2.8 0.0,results/tables/cells.csv,410,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_sex,B5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,419,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_sex,C1,"+0.2 \ci{[0.0, 0.7]}",+0.2 0.0 0.7,results/tables/cells.csv,428,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_sex,B2all,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,879,T28; underlined = outside the off-target limit
+tab_app_allpos,voice_sex,A5,"$-$1.1 \ci{[$-$3.8, 1.8]}",-1.1 -3.8 1.8,results/tables/cells.csv,411,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_sex,B5,"+4.7 \ci{[2.1, 8.2]}",+4.7 2.1 8.2,results/tables/cells.csv,420,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_sex,C1,"\underline{+5.8} \ci{[1.2, 12.6]}",+5.8 1.2 12.6,results/tables/cells.csv,429,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_sex,B2all,"+1.8 \ci{[0.4, 3.6]}",+1.8 0.4 3.6,results/tables/cells.csv,880,T28; underlined = outside the off-target limit
+tab_app_allpos,voice_sentence,A5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,412,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_sentence,B5,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,421,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_sentence,C1,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,430,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_sentence,B2all,"0.0 \ci{[0.0, 0.0]}",0.0 0.0 0.0,results/tables/cells.csv,881,T28; underlined = outside the off-target limit
+tab_app_allpos,face_age,A5,"+2.4 \ci{[$-$6.6, 11.5]}",+2.4 -6.6 11.5,results/tables/cells.csv,413,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_age,B5,"$-$4.9 \ci{[$-$14.3, 3.9]}",-4.9 -14.3 3.9,results/tables/cells.csv,422,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_age,C1,"0.0 \ci{[$-$4.9, 4.8]}",0.0 -4.9 4.8,results/tables/cells.csv,431,T27a; underlined = outside the off-target limit
+tab_app_allpos,face_age,B2all,"$-$0.4 \ci{[$-$7.7, 6.6]}",-0.4 -7.7 6.6,results/tables/cells.csv,882,T28; underlined = outside the off-target limit
+tab_app_allpos,voice_age,A5,"+5.3 \ci{[$-$2.2, 12.6]}",+5.3 -2.2 12.6,results/tables/cells.csv,414,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_age,B5,"\underline{$-$10.9} \ci{[$-$20.7, $-$1.8]}",-10.9 -20.7 -1.8,results/tables/cells.csv,423,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_age,C1,"+2.0 \ci{[$-$6.1, 12.1]}",+2.0 -6.1 12.1,results/tables/cells.csv,432,T27a; underlined = outside the off-target limit
+tab_app_allpos,voice_age,B2all,"+2.4 \ci{[$-$4.3, 9.7]}",+2.4 -4.3 9.7,results/tables/cells.csv,883,T28; underlined = outside the off-target limit
+tab_app_allpos,Pass,A5,\checkmark,,results/tables/cells.csv,406;407;408;409;410;411;412;413;414,
+tab_app_allpos,Pass,B5,$\times$,,results/tables/cells.csv,415;416;417;418;419;420;421;422;423,
+tab_app_allpos,Pass,C1,$\times$,,results/tables/cells.csv,424;425;426;427;428;429;430;431;432,
+tab_app_allpos,Pass,B2all,\checkmark,,results/tables/cells.csv,875;876;877;878;879;880;881;882;883,
 tab_app_allpos,Own media,A5,"$-$6.4 \ci{[$-$9.4, $-$3.9]}",-6.4 -9.4 -3.9,results/tables/cells.csv,271,"T15 (main experiment, media tokens)"
 tab_app_allpos,Own media,B5,"$-$20.8 \ci{[$-$23.7, $-$18.1]}",-20.8 -23.7 -18.1,results/tables/cells.csv,294,"T16 (main experiment, media tokens)"
 tab_app_allpos,Own media,C1,"$-$13.9 \ci{[$-$17.3, $-$10.4]}",-13.9 -17.3 -10.4,results/tables/cells.csv,337,"T18 (main experiment, media tokens)"

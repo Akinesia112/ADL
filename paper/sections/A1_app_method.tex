@@ -267,6 +267,7 @@ Bfloat16 results can differ slightly across GPU types.
 Before the exclusion-threshold check we reran the final \LB{} (5\%) and \LC{} (1\%) target masks on an RTX 3090 and compared answers item by item with the A6000 runs.
 Agreement was at least 98\% on every task except voice age under \LC{} (\val{app.repro.voiceage}\%); as fixed in advance, the \LC{} random masks were then rerun on the same card and that check uses only RTX 3090 numbers.
 The 13 pre-registered Daily-Omni runs used one GPU type; the four \LBs{1} runs added later (target and three random masks) used another, RTX 4500 Ada.
+The \LBs{1} runs on RAVDESS and on audio-visual input, including those zeroed at the video span only, also used RTX 4500 Ada for target and random masks, while their intact runs used RTX 4090; since $\D$ compares target and random runs, the intact runs do not enter it.
 Attribution recomputed on different GPUs, with the model split over two cards, rebuilt the 5\% \LB{} mask with a Jaccard index of \val{app.attr.rebuild.jaccard} to the original.
 
 \subsection{Experiment log}
@@ -295,14 +296,15 @@ T16 & face at video tokens: exclusion of vocal units \vs contrast & media & val,
 T17 & voice at audio tokens, excluding facial units & media & val, test & pre-reg. & fails on voice age \\
 T18 & voice with four exclusion sets & media & val, test & pre-reg.\ 5\%; 1\% secondary & 5\% fails; 1\% passes: \LCs{1} \\
 T19 & \LCs{1} on test items not used in T18 & media & test & post hoc design, pre-reg.\ criterion & passes \\
-T20 & \LBs{5}$\,\cup\,$\LCs{1}; RAVDESS actors; expression intensity & media & test & pre-reg.\ (intensity descriptive) & new-actor check \\
-T21 & audio-visual emotion (face and voice together) & media & test & pre-reg. & audio-visual asymmetry \\
+T20 & \LBs{5}$\,\cup\,$\LCs{1}; RAVDESS actors; expression intensity & media & test & pre-reg.\ (intensity descriptive; \LBs{1} added post hoc) & new-actor check \\
+T21 & audio-visual emotion (face and voice together) & media & test & pre-reg.\ (\LBs{1} added post hoc) & audio-visual asymmetry \\
 T22--T26 & AUROC and neutral bias; text emotion; cross-modal emotion candidates & various & test & exploratory & no cross-modal set passes \\
 T27a & final masks lesioned at all positions & all & test & pre-reg. & only \LA{} passes \\
 T27b & exclusion threshold 5\% and 20\% & media & test & pre-reg. & threshold robustness \\
 T27c & Daily-Omni & media & all items & pre-reg. & general ability \\
 T27d & size sweep 0.01--50\% (0.01\% and 50\% added later) & media & test & descriptive & source of \LBs{1} \\
 T28 & face mask with exclusion per position group, all positions & all & val, test (T19 items) & post hoc design, pre-reg.\ criterion & passes \\
+T29 & \LBs{1} on audio-visual emotion, zeroed at the video span only & video span & test; RAVDESS descriptive & post hoc design, pre-reg.\ criterion & same drop as both spans \\
 \bottomrule
 \end{tabular}
 \caption{Experiment log. IDs follow the repository's test plan (\texttt{docs/test-plan.md}).}

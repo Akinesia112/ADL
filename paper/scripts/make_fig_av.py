@@ -1,5 +1,5 @@
 """Figure: what breaks when face and voice are given together. Emotion accuracy with the face only, the
-voice only, and both (audio-visual), for the intact model, the Face-5% lesion and the Voice-1% lesion, each
+voice only, and both (audio-visual), for the intact model, the Face-1% lesion and the Voice-1% lesion, each
 with the mean of its three layer-matched random masks. CREMA-D test set and RAVDESS (24 new actors).
 
 Face is the pre-registered 5% size here: the audio-visual (T21) and RAVDESS (T20) runs exist only for it.
@@ -18,8 +18,9 @@ from adlpaper import B5, C_BASE, C_RND, C_TGT, COL_W, MAIN, OUT_FIGS, STYLE, one
 NAME = "fig_av"
 N_OPTIONS = 6   # six emotion options on both datasets (adl/tasks.py EMOTIONS, adl/manifest.py RAV_EMOTIONS)
 LESIONS = [  # (label, family, mask, size, {dataset: {condition: experiment}})
-    ("Face-5% lesion", "B", B5["mask"], B5["size"],
-     {"cremad": {"face": "T16", "voice": "T16", "av": "T21"}, "ravdess": {c: "T20" for c in ("face", "voice", "av")}}),
+    # Face-1%: nine-task rows from the size sweep (T27d); audio-visual and RAVDESS rows added on 2026-12-21
+    ("Face-1% lesion", "B", MAIN["B"]["mask"], MAIN["B"]["size"],
+     {"cremad": {"face": "T27d", "voice": "T27d", "av": "T21"}, "ravdess": {c: "T20" for c in ("face", "voice", "av")}}),
     ("Voice-1% lesion", "C", MAIN["C"]["mask"], MAIN["C"]["size"],
      {"cremad": {"face": "T18", "voice": "T18", "av": "T21"}, "ravdess": {c: "T20" for c in ("face", "voice", "av")}}),
 ]
@@ -79,7 +80,7 @@ def main():
 
     handles = [Patch(facecolor="white", edgecolor="black", lw=0.6, label="Intact"),
                Patch(facecolor=STYLE["B"]["color"], edgecolor="black", lw=0.5, hatch=HATCH["B"],
-                     label="Face-5% lesion"),
+                     label=LESIONS[0][0]),
                Patch(facecolor=STYLE["C"]["color"], edgecolor="black", lw=0.5, hatch=HATCH["C"],
                      label="Voice-1% lesion"),
                Line2D([], [], color="0.35", lw=1.3, label="Random mask (mean of 3)")]

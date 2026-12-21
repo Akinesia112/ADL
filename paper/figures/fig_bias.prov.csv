@@ -1,13 +1,13 @@
 figure,series,task,quantity,value,source,line
-fig_bias,Face-1%,face_emotion,accuracy % intact,37.6700,results/tables/cells.csv,652
-fig_bias,Face-1%,face_emotion,accuracy % random mean,37.5000,results/tables/cells.csv,652
-fig_bias,Face-1%,face_emotion,accuracy % lesion,21.3300,results/tables/cells.csv,652
-fig_bias,Face-1%,face_emotion,neutral answers % intact,56.0000,results/tables/cells.csv,652
-fig_bias,Face-1%,face_emotion,neutral answers % random mean,56.1100,results/tables/cells.csv,652
-fig_bias,Face-1%,face_emotion,neutral answers % lesion,93.8300,results/tables/cells.csv,652
+fig_bias,Face-1%,face_emotion,accuracy % intact,37.6700,results/tables/cells.csv,661
+fig_bias,Face-1%,face_emotion,accuracy % random mean,37.5000,results/tables/cells.csv,661
+fig_bias,Face-1%,face_emotion,accuracy % lesion,21.3300,results/tables/cells.csv,661
+fig_bias,Face-1%,face_emotion,neutral answers % intact,56.0000,results/tables/cells.csv,661
+fig_bias,Face-1%,face_emotion,neutral answers % random mean,56.1100,results/tables/cells.csv,661
+fig_bias,Face-1%,face_emotion,neutral answers % lesion,93.8300,results/tables/cells.csv,661
 fig_bias,Face-1%,face_emotion,macro AUROC intact,0.7254,results/tables/text_and_shared.csv,3
-fig_bias,Face-1%,face_emotion,macro AUROC random mean,0.7254,results/tables/cells.csv,652
-fig_bias,Face-1%,face_emotion,macro AUROC lesion,0.6362,results/tables/cells.csv,652
+fig_bias,Face-1%,face_emotion,macro AUROC random mean,0.7254,results/tables/cells.csv,661
+fig_bias,Face-1%,face_emotion,macro AUROC lesion,0.6362,results/tables/cells.csv,661
 fig_bias,Face-5%,face_emotion,accuracy % intact,37.6700,results/tables/cells.csv,294
 fig_bias,Face-5%,face_emotion,accuracy % random mean,37.4400,results/tables/cells.csv,294
 fig_bias,Face-5%,face_emotion,accuracy % lesion,16.6700,results/tables/cells.csv,294

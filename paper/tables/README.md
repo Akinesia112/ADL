@@ -11,7 +11,7 @@ interval contains 0. Own-task rule: Δ ≤ −5 and the interval excludes 0.
 
 Nine-task result of the three main lesions on the CREMA-D/Places365/Caltech-101 **test** items, zeroed
 at media tokens only. Rows: intact accuracy; `\LAs{5}` = A_media_spec 5% (T15, cells.csv lines
-271–279); `\LBs{1}` = B_media_excl 1% (T27d, lines 650–658);
+271–279); `\LBs{1}` = B_media_excl 1% (T27d, lines 659–667);
 `\LCs{1}` = C_media_excl2 1% (T18, lines 334–342); below a rule, the pre-registered
 `\LBs{5}` (T16, lines 292–300). Cells: target accuracy % (Δ), Δ = target − mean of
 three layer-matched random masks, in points. Own-task cell bold with its 95% bootstrap interval below.
@@ -55,10 +55,10 @@ Robustness checks. Columns = lesion families; the header gives the main size; a 
 size states it first (e.g. "5%:"). Each cell: own-task Δ and pass mark; 95% interval; worst off-target
 task and its Δ (largest |Δ| outside the limit, else largest |Δ|). Rows:
 (1) Unused test items = T19, Voice-1% only, new CREMA-D test items never used before (voice age n doubled),
-nine tasks. (2) New actors = T20b, RAVDESS 24 actors, **Face-5%** and Voice-1%; criterion and worst other
+nine tasks. (2) New actors = T20b, RAVDESS 24 actors, **Face-1%** (post hoc; Face-5% pre-registered, in tab_app_ravdess) and Voice-1%; criterion and worst other
 over the five pre-registered tasks only (face/voice emotion, face/voice sex, sentence); intensity
 (T20c) and audio-visual (T21) are descriptive and excluded; RAVDESS has no age labels, so Voice's usual
-problem task (voice age) is not checked here. Face-1% RAVDESS rows are pending (not on main).
+problem task (voice age) is not checked here.
 (3) Zero at all positions = T27a, **Face-5%**, Scene-5%, Voice-1%, nine tasks, test set.
 (3b) Redesigned Face mask = T28 B_all_excl **2%** (exclusion done separately in pre/media/post), zeroed at
 all positions, on the unused T19 items; criterion pre-registered but the design came after seeing T27a.
@@ -68,7 +68,7 @@ one-sided unlike the off-target rule. The Face column of rows 2–4 is Face-5%; 
 
 ## tab_app_full.tex (appendix, `table*`)
 
-Full nine-task results, test set, media tokens: \LAs{5} = T15 A_media_spec 5.0% lines 271–279; \LBs{1} = T27d B_media_excl 1.0% lines 650–658; \LBs{5} = T16 B_media_excl 5.0% lines 292–300; \LCs{1} = T18 C_media_excl2 1.0% lines 334–342; \LCs{5} = T18 C_media_excl2 5.0% lines 343–351.
+Full nine-task results, test set, media tokens: \LAs{5} = T15 A_media_spec 5.0% lines 271–279; \LBs{1} = T27d B_media_excl 1.0% lines 659–667; \LBs{5} = T16 B_media_excl 5.0% lines 292–300; \LCs{1} = T18 C_media_excl2 1.0% lines 334–342; \LCs{5} = T18 C_media_excl2 5.0% lines 343–351.
 Per task two lines: accuracy Δ [95% CI] (own task bold) and AUROC Δ ×100 [95% CI] from option logits
 (G_AUROC, sign flipped like accuracy). n = items/resampling units (images for Scene and Object, CREMA-D
 actors otherwise); Intact = intact accuracy %. AUROC is 100 at ceiling tasks, so its Δ is 0 there.
@@ -92,13 +92,13 @@ Rows per lesion: own Δ [CI]; the critical off-target task (voice emotion for Fa
 underlined when outside the limit); worst off-target task; pass. 5% and 20% columns = T27b (citable);
 10% column = the citable T16 row for Face and, for Voice, the T27b rerun of the main mask and its random
 masks on RTX 3090 (the GPU type of the 5% and 20% columns), as the T27b plan fixed. T27b also re-ran the 10% masks
-on another machine (cml27; cells.csv lines 424–432 for Face-5%, 433–441 for Voice-1%, 可引用 = 否).
+on another machine (cml27; cells.csv lines 433–441 for Face-5%, 442–450 for Voice-1%, 可引用 = 否).
 The Face-5% rerun rows store only target accuracy (no G or interval); its target accuracies differ from T16 by
 at most 0.7 points. The Voice-1% rerun differs from T18 by at most 0.9 points in Δ over the
 nine tasks (voice emotion −14.5 vs −13.9;
 voice age −2.4 vs −3.1). The T27b report
 (`docs/test-plan.md`) compares Voice thresholds against the rerun, not T18; verdicts are the same either way.
-Voice-5% at 5/20% (T27b secondary, lines 478–504) is not in this table.
+Voice-5% at 5/20% (T27b secondary, lines 487–513) is not in this table.
 
 ## tab_app_allpos.tex (appendix)
 
@@ -111,8 +111,10 @@ after seeing T27a (criterion pre-registered before its result).
 
 ## tab_app_ravdess.tex (appendix, `table*`)
 
-Face and Voice lesions alone and together. **Face is Face-5%** throughout (Face-1% RAVDESS / audio-visual runs
-are pending). Columns: Face-5%, Voice-1%, their union (BC_media, 5+1). CREMA-D block: the nine test tasks
+Face and Voice lesions alone and together. Columns: Face-1% (CREMA-D nine tasks = T27d; RAVDESS and audio-visual
+rows added post hoc on 2026-12-21), Face-5% (pre-registered), Voice-1%, and the union Face-5% ∪ Voice-1%
+(BC_media, 5+1; no union with Face-1% was run). Rows "AV emotion, video only" (§) = T29: Face-1% zeroed
+only at the video span of the audio-visual clip. CREMA-D block: the nine test tasks
 (Face-5% = T16, Voice-1% = T18, union = T20a) and the audio-visual emotion task (‡, T21: same clip with face
 and voice, zeroed at both media segments). RAVDESS block (T20b, 24 actors never used): the five
 pre-registered tasks, the two intensity tasks (∗, T20c, descriptive, not in the criterion) and audio-visual

@@ -1,25 +1,25 @@
 table,row,column,printed,values,source,line,note
-tab_app_threshold,B thr5,5% own,"$-$19.9 \ci{[$-$23.3, $-$17.0]}",-19.9 -23.3 -17.0,results/tables/cells.csv,462,T27b
+tab_app_threshold,B thr5,5% own,"$-$19.9 \ci{[$-$23.3, $-$17.0]}",-19.9 -23.3 -17.0,results/tables/cells.csv,471,T27b
 tab_app_threshold,B thr10,10% own,"$-$20.8 \ci{[$-$23.7, $-$18.1]}",-20.8 -23.7 -18.1,results/tables/cells.csv,294,T16
-tab_app_threshold,B thr20,20% own,"$-$20.2 \ci{[$-$23.7, $-$17.0]}",-20.2 -23.7 -17.0,results/tables/cells.csv,453,T27b
-tab_app_threshold,B thr5,5% voice_emotion,"$-$3.6 \ci{[$-$5.8, $-$1.4]}",-3.6 -5.8 -1.4,results/tables/cells.csv,463,T27b; underlined = outside limit
+tab_app_threshold,B thr20,20% own,"$-$20.2 \ci{[$-$23.7, $-$17.0]}",-20.2 -23.7 -17.0,results/tables/cells.csv,462,T27b
+tab_app_threshold,B thr5,5% voice_emotion,"$-$3.6 \ci{[$-$5.8, $-$1.4]}",-3.6 -5.8 -1.4,results/tables/cells.csv,472,T27b; underlined = outside limit
 tab_app_threshold,B thr10,10% voice_emotion,"$-$2.2 \ci{[$-$4.4, $-$0.3]}",-2.2 -4.4 -0.3,results/tables/cells.csv,295,T16; underlined = outside limit
-tab_app_threshold,B thr20,20% voice_emotion,"$-$2.8 \ci{[$-$5.1, $-$0.7]}",-2.8 -5.1 -0.7,results/tables/cells.csv,454,T27b; underlined = outside limit
-tab_app_threshold,B thr5,5% worst,Voice emo. $-$3.6,-3.6,results/tables/cells.csv,463,T27b
+tab_app_threshold,B thr20,20% voice_emotion,"$-$2.8 \ci{[$-$5.1, $-$0.7]}",-2.8 -5.1 -0.7,results/tables/cells.csv,463,T27b; underlined = outside limit
+tab_app_threshold,B thr5,5% worst,Voice emo. $-$3.6,-3.6,results/tables/cells.csv,472,T27b
 tab_app_threshold,B thr10,10% worst,Voice emo. $-$2.2,-2.2,results/tables/cells.csv,295,T16
-tab_app_threshold,B thr20,20% worst,Voice age $-$2.9,-2.9,results/tables/cells.csv,459,T27b
-tab_app_threshold,B thr5,5% pass,\checkmark,,results/tables/cells.csv,460;461;462;463;464;465;466;467;468,T27b
+tab_app_threshold,B thr20,20% worst,Voice age $-$2.9,-2.9,results/tables/cells.csv,468,T27b
+tab_app_threshold,B thr5,5% pass,\checkmark,,results/tables/cells.csv,469;470;471;472;473;474;475;476;477,T27b
 tab_app_threshold,B thr10,10% pass,\checkmark,,results/tables/cells.csv,292;293;294;295;296;297;298;299;300,T16
-tab_app_threshold,B thr20,20% pass,\checkmark,,results/tables/cells.csv,451;452;453;454;455;456;457;458;459,T27b
-tab_app_threshold,C thr5,5% own,"$-$14.3 \ci{[$-$17.8, $-$10.8]}",-14.3 -17.8 -10.8,results/tables/cells.csv,490,T27b
-tab_app_threshold,C thr10,10% own,"$-$14.5 \ci{[$-$17.7, $-$11.2]}",-14.5 -17.7 -11.2,results/tables/cells.csv,436,T27b
-tab_app_threshold,C thr20,20% own,"$-$14.3 \ci{[$-$17.2, $-$11.3]}",-14.3 -17.2 -11.3,results/tables/cells.csv,472,T27b
-tab_app_threshold,C thr5,5% voice_age,"\underline{$-$5.3} \ci{[$-$8.5, $-$2.3]}",-5.3 -8.5 -2.3,results/tables/cells.csv,495,T27b; underlined = outside limit
-tab_app_threshold,C thr10,10% voice_age,"$-$2.4 \ci{[$-$5.1, 0.5]}",-2.4 -5.1 0.5,results/tables/cells.csv,441,T27b; underlined = outside limit
-tab_app_threshold,C thr20,20% voice_age,"$-$1.3 \ci{[$-$3.3, 0.5]}",-1.3 -3.3 0.5,results/tables/cells.csv,477,T27b; underlined = outside limit
-tab_app_threshold,C thr5,5% worst,Voice age $-$5.3,-5.3,results/tables/cells.csv,495,T27b
-tab_app_threshold,C thr10,10% worst,Voice age $-$2.4,-2.4,results/tables/cells.csv,441,T27b
-tab_app_threshold,C thr20,20% worst,Face age $-$1.3,-1.3,results/tables/cells.csv,476,T27b
-tab_app_threshold,C thr5,5% pass,$\times$,,results/tables/cells.csv,487;488;489;490;491;492;493;494;495,T27b
-tab_app_threshold,C thr10,10% pass,\checkmark,,results/tables/cells.csv,433;434;435;436;437;438;439;440;441,T27b
-tab_app_threshold,C thr20,20% pass,\checkmark,,results/tables/cells.csv,469;470;471;472;473;474;475;476;477,T27b
+tab_app_threshold,B thr20,20% pass,\checkmark,,results/tables/cells.csv,460;461;462;463;464;465;466;467;468,T27b
+tab_app_threshold,C thr5,5% own,"$-$14.3 \ci{[$-$17.8, $-$10.8]}",-14.3 -17.8 -10.8,results/tables/cells.csv,499,T27b
+tab_app_threshold,C thr10,10% own,"$-$14.5 \ci{[$-$17.7, $-$11.2]}",-14.5 -17.7 -11.2,results/tables/cells.csv,445,T27b
+tab_app_threshold,C thr20,20% own,"$-$14.3 \ci{[$-$17.2, $-$11.3]}",-14.3 -17.2 -11.3,results/tables/cells.csv,481,T27b
+tab_app_threshold,C thr5,5% voice_age,"\underline{$-$5.3} \ci{[$-$8.5, $-$2.3]}",-5.3 -8.5 -2.3,results/tables/cells.csv,504,T27b; underlined = outside limit
+tab_app_threshold,C thr10,10% voice_age,"$-$2.4 \ci{[$-$5.1, 0.5]}",-2.4 -5.1 0.5,results/tables/cells.csv,450,T27b; underlined = outside limit
+tab_app_threshold,C thr20,20% voice_age,"$-$1.3 \ci{[$-$3.3, 0.5]}",-1.3 -3.3 0.5,results/tables/cells.csv,486,T27b; underlined = outside limit
+tab_app_threshold,C thr5,5% worst,Voice age $-$5.3,-5.3,results/tables/cells.csv,504,T27b
+tab_app_threshold,C thr10,10% worst,Voice age $-$2.4,-2.4,results/tables/cells.csv,450,T27b
+tab_app_threshold,C thr20,20% worst,Face age $-$1.3,-1.3,results/tables/cells.csv,485,T27b
+tab_app_threshold,C thr5,5% pass,$\times$,,results/tables/cells.csv,496;497;498;499;500;501;502;503;504,T27b
+tab_app_threshold,C thr10,10% pass,\checkmark,,results/tables/cells.csv,442;443;444;445;446;447;448;449;450,T27b
+tab_app_threshold,C thr20,20% pass,\checkmark,,results/tables/cells.csv,478;479;480;481;482;483;484;485;486,T27b

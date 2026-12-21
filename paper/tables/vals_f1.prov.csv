@@ -1,0 +1,21 @@
+key,printed,source,line,note
+f1.rav.d,$-$24.7,results/tables/cells.csv,378,
+f1.rav.ci,"[$-$28.1, $-$20.9]",results/tables/cells.csv,378,
+f1.rav.voice.d,$-$0.7,results/tables/cells.csv,379,
+f1.rav.voice.ci,"[$-$1.8, 0.6]",results/tables/cells.csv,379,
+f1.rav.maxoff,3.3,results/tables/cells.csv,381,largest |Delta| among the other four tasks: rav_voice_sex
+f1.rav.fint.d,$-$11.7,results/tables/cells.csv,383,
+f1.rav.fint.ci,"[$-$18.5, $-$4.3]",results/tables/cells.csv,383,
+f1.rav.fint.acc,50.5,results/tables/cells.csv,383,two options: chance is 50%
+f1.av.d,$-$20.0,results/tables/cells.csv,403,
+f1.av.ci,"[$-$24.3, $-$16.5]",results/tables/cells.csv,403,
+f1.av.rav.d,$-$28.9,results/tables/cells.csv,385,
+f1.av.rav.ci,"[$-$32.7, $-$24.9]",results/tables/cells.csv,385,
+f1.vid.d,$-$19.9,results/tables/cells.csv,885,
+f1.vid.ci,"[$-$24.4, $-$16.1]",results/tables/cells.csv,885,
+f1.vid.rav.d,$-$28.2,results/tables/cells.csv,884,
+f1.vid.rav.ci,"[$-$32.2, $-$24.2]",results/tables/cells.csv,884,
+f1.vid.diff.d,$-$0.1,results/runs/t29_report.txt,8,"Delta(both spans) - Delta(video span only), paired actor bootstrap; sign flipped from the report's G"
+f1.vid.diff.ci,"[$-$0.8, 0.5]",results/runs/t29_report.txt,8,
+f1.vid.rav.diff.d,$-$0.6,results/runs/t29_report.txt,17,"Delta(both spans) - Delta(video span only), paired actor bootstrap; sign flipped from the report's G"
+f1.vid.rav.diff.ci,"[$-$2.0, 0.7]",results/runs/t29_report.txt,17,

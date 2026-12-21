@@ -1,31 +1,31 @@
 figure,dataset,condition,series,task,value,experiment,source,line
-fig_av,cremad,face,Face-5% lesion: random mean,face_emotion,37.4400,T16,results/tables/cells.csv,294
-fig_av,cremad,face,Face-5% lesion: lesion,face_emotion,16.6700,T16,results/tables/cells.csv,294
-fig_av,cremad,face,intact,face_emotion,37.6700,T16,results/tables/cells.csv,294
+fig_av,cremad,face,Face-1% lesion: random mean,face_emotion,37.5000,T27d,results/tables/cells.csv,661
+fig_av,cremad,face,Face-1% lesion: lesion,face_emotion,21.3300,T27d,results/tables/cells.csv,661
+fig_av,cremad,face,intact,face_emotion,37.6700,T27d,results/tables/cells.csv,661
 fig_av,cremad,face,Voice-1% lesion: random mean,face_emotion,38.3900,T18,results/tables/cells.csv,336
 fig_av,cremad,face,Voice-1% lesion: lesion,face_emotion,37.3300,T18,results/tables/cells.csv,336
-fig_av,cremad,voice,Face-5% lesion: random mean,voice_emotion,41.2200,T16,results/tables/cells.csv,295
-fig_av,cremad,voice,Face-5% lesion: lesion,voice_emotion,39.0000,T16,results/tables/cells.csv,295
-fig_av,cremad,voice,intact,voice_emotion,42.3300,T16,results/tables/cells.csv,295
+fig_av,cremad,voice,Face-1% lesion: random mean,voice_emotion,42.2200,T27d,results/tables/cells.csv,662
+fig_av,cremad,voice,Face-1% lesion: lesion,voice_emotion,41.3300,T27d,results/tables/cells.csv,662
+fig_av,cremad,voice,intact,voice_emotion,42.3300,T27d,results/tables/cells.csv,662
 fig_av,cremad,voice,Voice-1% lesion: random mean,voice_emotion,41.5600,T18,results/tables/cells.csv,337
 fig_av,cremad,voice,Voice-1% lesion: lesion,voice_emotion,27.6700,T18,results/tables/cells.csv,337
-fig_av,cremad,av,Face-5% lesion: random mean,av_emotion,40.7200,T21,results/tables/cells.csv,395
-fig_av,cremad,av,Face-5% lesion: lesion,av_emotion,17.3300,T21,results/tables/cells.csv,395
-fig_av,cremad,av,intact,av_emotion,42.0000,T21,results/tables/cells.csv,395
-fig_av,cremad,av,Voice-1% lesion: random mean,av_emotion,42.0600,T21,results/tables/cells.csv,396
-fig_av,cremad,av,Voice-1% lesion: lesion,av_emotion,38.3300,T21,results/tables/cells.csv,396
-fig_av,ravdess,face,Face-5% lesion: random mean,rav_face_emotion,54.1700,T20,results/tables/cells.csv,378
-fig_av,ravdess,face,Face-5% lesion: lesion,rav_face_emotion,17.7100,T20,results/tables/cells.csv,378
+fig_av,cremad,av,Face-1% lesion: random mean,av_emotion,42.0000,T21,results/tables/cells.csv,403
+fig_av,cremad,av,Face-1% lesion: lesion,av_emotion,22.0000,T21,results/tables/cells.csv,403
+fig_av,cremad,av,intact,av_emotion,42.0000,T21,results/tables/cells.csv,403
+fig_av,cremad,av,Voice-1% lesion: random mean,av_emotion,42.0600,T21,results/tables/cells.csv,405
+fig_av,cremad,av,Voice-1% lesion: lesion,av_emotion,38.3300,T21,results/tables/cells.csv,405
+fig_av,ravdess,face,Face-1% lesion: random mean,rav_face_emotion,55.4400,T20,results/tables/cells.csv,378
+fig_av,ravdess,face,Face-1% lesion: lesion,rav_face_emotion,30.7300,T20,results/tables/cells.csv,378
 fig_av,ravdess,face,intact,rav_face_emotion,55.0300,T20,results/tables/cells.csv,378
-fig_av,ravdess,face,Voice-1% lesion: random mean,rav_face_emotion,54.6900,T20,results/tables/cells.csv,386
-fig_av,ravdess,face,Voice-1% lesion: lesion,rav_face_emotion,55.0300,T20,results/tables/cells.csv,386
-fig_av,ravdess,voice,Face-5% lesion: random mean,rav_voice_emotion,46.0100,T20,results/tables/cells.csv,379
-fig_av,ravdess,voice,Face-5% lesion: lesion,rav_voice_emotion,43.0600,T20,results/tables/cells.csv,379
+fig_av,ravdess,face,Voice-1% lesion: random mean,rav_face_emotion,54.6900,T20,results/tables/cells.csv,394
+fig_av,ravdess,face,Voice-1% lesion: lesion,rav_face_emotion,55.0300,T20,results/tables/cells.csv,394
+fig_av,ravdess,voice,Face-1% lesion: random mean,rav_voice_emotion,45.8300,T20,results/tables/cells.csv,379
+fig_av,ravdess,voice,Face-1% lesion: lesion,rav_voice_emotion,45.1400,T20,results/tables/cells.csv,379
 fig_av,ravdess,voice,intact,rav_voice_emotion,46.0100,T20,results/tables/cells.csv,379
-fig_av,ravdess,voice,Voice-1% lesion: random mean,rav_voice_emotion,45.8300,T20,results/tables/cells.csv,387
-fig_av,ravdess,voice,Voice-1% lesion: lesion,rav_voice_emotion,32.9900,T20,results/tables/cells.csv,387
-fig_av,ravdess,av,Face-5% lesion: random mean,rav_av_emotion,65.3900,T20,results/tables/cells.csv,385
-fig_av,ravdess,av,Face-5% lesion: lesion,rav_av_emotion,19.4400,T20,results/tables/cells.csv,385
+fig_av,ravdess,voice,Voice-1% lesion: random mean,rav_voice_emotion,45.8300,T20,results/tables/cells.csv,395
+fig_av,ravdess,voice,Voice-1% lesion: lesion,rav_voice_emotion,32.9900,T20,results/tables/cells.csv,395
+fig_av,ravdess,av,Face-1% lesion: random mean,rav_av_emotion,65.6800,T20,results/tables/cells.csv,385
+fig_av,ravdess,av,Face-1% lesion: lesion,rav_av_emotion,36.8100,T20,results/tables/cells.csv,385
 fig_av,ravdess,av,intact,rav_av_emotion,65.6200,T20,results/tables/cells.csv,385
-fig_av,ravdess,av,Voice-1% lesion: random mean,rav_av_emotion,65.9100,T20,results/tables/cells.csv,393
-fig_av,ravdess,av,Voice-1% lesion: lesion,rav_av_emotion,63.5400,T20,results/tables/cells.csv,393
+fig_av,ravdess,av,Voice-1% lesion: random mean,rav_av_emotion,65.9100,T20,results/tables/cells.csv,401
+fig_av,ravdess,av,Voice-1% lesion: lesion,rav_av_emotion,63.5400,T20,results/tables/cells.csv,401

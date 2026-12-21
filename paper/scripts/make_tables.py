@@ -13,9 +13,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from adlpaper import cells as all_cells  # noqa: E402
 from adlpaper import (  # noqa: E402
     B5, C_AUC_T, C_BASE, C_CITE, C_EXP, C_GAUC, C_KIND, C_MASK, C_N, C_NEU_B, C_NEU_T, C_SIZE,
-    C_TASK, C_TASKNAME, C_TGT, C_UNITS, MAIN, OUT_TABLES, REPO, TABLES, TASK_LABEL, TASKS9,
+    C_TASK, C_TASKNAME, C_TGT, C_UNITS, C_WHERE, MAIN, OUT_TABLES, REPO, TABLES, TASK_LABEL, TASKS9,
     delta, delta_auc, find, fmt_ci, num, one, passes_own, signed, within_limit,
 )
 
@@ -454,7 +455,8 @@ def tab_robust():
     rav5 = ["rav_face_emotion", "rav_voice_emotion", "rav_face_sex", "rav_voice_sex", "rav_voice_sentence"]
     rv = lambda m, s: find(exp="T20", mask=m, size=s, bank="RAVDESS")  # noqa: E731
     t.row([r"New actors (RAVDESS)", dash,
-           cell("T20b", "B", rv("B_media_excl", "5.0"), "rav_face_emotion", "5.0", crit_tasks=rav5),
+           # Face-1% (post hoc; the pre-registered Face-5% run is in tab_app_ravdess)
+           cell("T20b", "B", rv("B_media_excl", "1.0"), "rav_face_emotion", "1.0", crit_tasks=rav5),
            cell("T20b", "C", rv("C_media_excl2", "1.0"), "rav_voice_emotion", "1.0", crit_tasks=rav5)])
     # 3. zero at all positions (T27a) and the redesigned Face mask (T28)
     t.row([r"All positions zeroed",
@@ -490,10 +492,10 @@ Robustness checks. Columns = lesion families; the header gives the main size; a 
 size states it first (e.g. "5%:"). Each cell: own-task Δ and pass mark; 95% interval; worst off-target
 task and its Δ (largest |Δ| outside the limit, else largest |Δ|). Rows:
 (1) Unused test items = T19, Voice-1% only, new CREMA-D test items never used before (voice age n doubled),
-nine tasks. (2) New actors = T20b, RAVDESS {rv("C_media_excl2", "1.0")[0][C_UNITS]} actors, **Face-5%** and Voice-1%; criterion and worst other
+nine tasks. (2) New actors = T20b, RAVDESS {rv("C_media_excl2", "1.0")[0][C_UNITS]} actors, **Face-1%** (post hoc; Face-5% pre-registered, in tab_app_ravdess) and Voice-1%; criterion and worst other
 over the five pre-registered tasks only (face/voice emotion, face/voice sex, sentence); intensity
 (T20c) and audio-visual (T21) are descriptive and excluded; RAVDESS has no age labels, so Voice's usual
-problem task (voice age) is not checked here. Face-1% RAVDESS rows are pending (not on main).
+problem task (voice age) is not checked here.
 (3) Zero at all positions = T27a, **Face-5%**, Scene-5%, Voice-1%, nine tasks, test set.
 (3b) Redesigned Face mask = T28 B_all_excl **2%** (exclusion done separately in pre/media/post), zeroed at
 all positions, on the unused T19 items; criterion pre-registered but the design came after seeing T27a.
@@ -761,15 +763,28 @@ after seeing T27a (criterion pre-registered before its result).
 
 
 def tab_app_ravdess():
-    t = Tab("app_ravdess", "@{}lrrrccc@{}", size=r"\footnotesize", colsep="4pt")
+    t = Tab("app_ravdess", "@{}lrrrcccc@{}", size=r"\footnotesize", colsep="3.5pt")
     t.add(r"\toprule")
-    t.row(["Task", "$n$", "Units", "Intact", r"\LBs{5}", r"\LCs{1}", r"\LBs{5}\,$\cup$\,\LCs{1}"])
+    t.row(["Task", "$n$", "Units", "Intact", r"\LBs{1}", r"\LBs{5}", r"\LCs{1}", r"\LBs{5}\,$\cup$\,\LCs{1}"])
     t.add(r"\midrule")
     own = {"B": {"face_emotion", "rav_face_emotion"}, "C": {"voice_emotion", "rav_voice_emotion"}}
+    own["B1"] = own["B"]
     own["BC"] = own["B"] | own["C"]
+    COLS = ("B1", "B", "C", "BC")
+    VIDEO = "只關影片 token"
 
-    def block(title, tasks, getters, crit_tasks):
-        t.add(r"\multicolumn{7}{@{}l}{\textit{%s}}\\" % title)
+    def video_only(task, label):
+        """T29: Face-1% zeroed only at the video span of the audio-visual clip."""
+        rr = [r for r in all_cells() if r[C_EXP] == "T29" and r[C_MASK] == "B_media_excl" and r[C_SIZE] == "1.0"
+              and r[C_WHERE] == VIDEO and r[C_TASK] == task and r[C_CITE] == "是"]
+        assert len(rr) == 1, (task, len(rr))
+        r = rr[0]
+        t.row([label, t.cell(task + " video", "n", r[C_N], [r]), t.cell(task + " video", "units", r[C_UNITS], [r]),
+               t.cell(task + " video", "Intact", pct(r, C_BASE), [r]),
+               t.cell(task + " video", "B1", dci(r), [r], note="T29, zeroed at the video span only"), "", "", ""])
+
+    def block(title, tasks, getters, crit_tasks, video=None):
+        t.add(r"\multicolumn{8}{@{}l}{\textit{%s}}\\" % title)
         allrows = {k: [] for k in getters}
         for task, label in tasks:
             rows = {k: g(task) for k, g in getters.items()}
@@ -780,38 +795,45 @@ def tab_app_ravdess():
                     allrows[k].append(rows[k])
             cells = [label, t.cell(task, "n", r0[C_N], [r0]), t.cell(task, "units", r0[C_UNITS], [r0]),
                      t.cell(task, "Intact", pct(r0, C_BASE), [r0], note="intact accuracy %")]
-            for k in ("B", "C", "BC"):
+            for k in COLS:
                 r = rows[k]
                 txt = f"\\own{{{dtxt(r)}}} \\ci{{{citxt(r)}}}" if task in own[k] else dci(r)
                 if task not in own[k] and task in crit_tasks and not within_limit(r):
                     txt = r"\underline{" + dtxt(r) + "}" + txt[len(dtxt(r)):]
                 cells.append(t.cell(f"{title.split()[0]} {task}", k, txt, [r], note=f"{r[C_EXP]} {r[C_MASK]} {r[C_SIZE]}"))
             t.row(cells)
+        if video:
+            video_only(*video)
         cells = [r"\quad Pass (pre-registered tasks)", "", "", ""]
-        for k in ("B", "C", "BC"):
+        for k in COLS:
             cells.append(t.cell(f"{title.split()[0]} pass", k, mark(sel(allrows[k], own[k])), allrows[k]))
         t.row(cells)
 
-    crema = {"B": lambda k: one(exp="T21", mask="B_media_excl", size="5.0", task=k) if k == "av_emotion" else by_task(LES["B5"][1])[k],
+    crema = {"B1": lambda k: one(exp="T21", mask="B_media_excl", size="1.0", task=k) if k == "av_emotion" else by_task(LES["B1"][1])[k],
+             "B": lambda k: one(exp="T21", mask="B_media_excl", size="5.0", task=k) if k == "av_emotion" else by_task(LES["B5"][1])[k],
              "C": lambda k: one(exp="T21", mask="C_media_excl2", size="1.0", task=k) if k == "av_emotion" else by_task(LES["C1"][1])[k],
              "BC": lambda k: one(exp="T21" if k == "av_emotion" else "T20", mask="BC_media", size="5+1", task=k, bank="CREMA-D")}
     block("CREMA-D test (22 actors)", [(k, TASK_LABEL[k]) for k in TASKS9] + [("av_emotion", "AV emotion$^\\ddagger$")],
-          crema, set(TASKS9))
+          crema, set(TASKS9), video=("av_emotion", "AV emotion, video only$^\\S$"))
     t.add(r"\midrule")
-    rav = {"B": lambda k: one(exp="T20", mask="B_media_excl", size="5.0", task=k, bank="RAVDESS"),
+    rav = {"B1": lambda k: one(exp="T20", mask="B_media_excl", size="1.0", task=k, bank="RAVDESS"),
+           "B": lambda k: one(exp="T20", mask="B_media_excl", size="5.0", task=k, bank="RAVDESS"),
            "C": lambda k: one(exp="T20", mask="C_media_excl2", size="1.0", task=k, bank="RAVDESS"),
            "BC": lambda k: one(exp="T20", mask="BC_media", size="5+1", task=k, bank="RAVDESS")}
     rtasks = [("rav_face_emotion", "Face emo."), ("rav_voice_emotion", "Voice emo."), ("rav_face_sex", "Face sex"),
               ("rav_voice_sex", "Voice sex"), ("rav_voice_sentence", "Sentence"),
               ("rav_face_intensity", "Face intensity$^\\ast$"), ("rav_voice_intensity", "Voice intensity$^\\ast$"),
               ("rav_av_emotion", "AV emotion$^\\ddagger$")]
-    block("RAVDESS (24 new actors)", rtasks, rav, {k for k, _ in rtasks[:5]})
+    block("RAVDESS (24 new actors)", rtasks, rav, {k for k, _ in rtasks[:5]},
+          video=("rav_av_emotion", "AV emotion, video only$^\\S$"))
     t.add(r"\bottomrule")
     t.write()
     u_cr, u_rv = by_task(LES["B5"][1])["face_emotion"][C_UNITS], rav["B"]("rav_face_emotion")[C_UNITS]
     readme("tab_app_ravdess.tex (appendix, `table*`)", f"""
-Face and Voice lesions alone and together. **Face is Face-5%** throughout (Face-1% RAVDESS / audio-visual runs
-are pending). Columns: Face-5%, Voice-1%, their union (BC_media, 5+1). CREMA-D block: the nine test tasks
+Face and Voice lesions alone and together. Columns: Face-1% (CREMA-D nine tasks = T27d; RAVDESS and audio-visual
+rows added post hoc on 2026-12-21), Face-5% (pre-registered), Voice-1%, and the union Face-5% ∪ Voice-1%
+(BC_media, 5+1; no union with Face-1% was run). Rows "AV emotion, video only" (§) = T29: Face-1% zeroed
+only at the video span of the audio-visual clip. CREMA-D block: the nine test tasks
 (Face-5% = T16, Voice-1% = T18, union = T20a) and the audio-visual emotion task (‡, T21: same clip with face
 and voice, zeroed at both media segments). RAVDESS block (T20b, 24 actors never used): the five
 pre-registered tasks, the two intensity tasks (∗, T20c, descriptive, not in the criterion) and audio-visual

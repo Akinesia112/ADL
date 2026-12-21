@@ -23,11 +23,11 @@ e12.media.B.voice,$-$9.8,results/tables/cells.csv,224,
 e12.media.C.vsex,$-$8.4,results/tables/cells.csv,231,
 e12.media.B.nother,2,results/tables/cells.csv,222,"off-target tasks measured (val), lines 222;223;224"
 e12.media.C.nother,5,results/tables/cells.csv,228,"off-target tasks measured (val), lines 228;229;230;231;232;233"
-e12.B.voice,$-$0.9,results/tables/cells.csv,653,
-e12.B.voice.ci,"[$-$2.2, 0.4]",results/tables/cells.csv,653,
+e12.B.voice,$-$0.9,results/tables/cells.csv,662,
+e12.B.voice.ci,"[$-$2.2, 0.4]",results/tables/cells.csv,662,
 e12.C.face,$-$1.1,results/tables/cells.csv,336,
 e12.C.face.ci,"[$-$1.9, $-$0.2]",results/tables/cells.csv,336,
-e12.sweep.A2,$-$4.6,results/tables/cells.csv,578,
+e12.sweep.A2,$-$4.6,results/tables/cells.csv,587,
 e12.A.dauc,$-$0.022,results/tables/cells.csv,271,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"
-e12.B.dauc,$-$0.089,results/tables/cells.csv,652,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"
+e12.B.dauc,$-$0.089,results/tables/cells.csv,661,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"
 e12.C.dauc,$-$0.094,results/tables/cells.csv,337,"Delta AUROC on the 0-1 scale (G_AUROC / 100, sign flipped)"
