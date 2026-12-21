@@ -1,0 +1,55 @@
+{
+ "n": 1197,
+ "accuracy": 0.6040100250626567,
+ "logit_accuracy": 0.6040100250626567,
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "pred_share": {
+  "A": 0.25146198830409355,
+  "B": 0.2807017543859649,
+  "C": 0.23809523809523808,
+  "D": 0.2297410192147034
+ },
+ "sec_per_item": 6.368730158730159,
+ "peak_mem_gb": 20.26,
+ "by_type": {
+  "AV Event Alignment": [
+   238,
+   0.44537815126050423
+  ],
+  "Comparative": [
+   131,
+   0.6717557251908397
+  ],
+  "Context understanding": [
+   193,
+   0.5854922279792746
+  ],
+  "Event Sequence": [
+   306,
+   0.5522875816993464
+  ],
+  "Inference": [
+   154,
+   0.7597402597402597
+  ],
+  "Reasoning": [
+   175,
+   0.7428571428571429
+  ]
+ },
+ "by_duration": {
+  "30s": [
+   647,
+   0.616692426584235
+  ],
+  "60s": [
+   550,
+   0.5890909090909091
+  ]
+ },
+ "tag": "t27_B_media_excl_target_1",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B_media_excl/target_1.npy",
+ "where": "media",
+ "gpu": "NVIDIA RTX 4500 Ada Generation"
+}

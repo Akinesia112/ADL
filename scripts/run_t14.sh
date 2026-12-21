@@ -18,6 +18,10 @@
 #   masks_BC  T20: the union of B_media_excl 5% and C_media_excl2 1% (run test with FAMILIES="BC_media:u")
 #   av      T21: video+audio emotion on CREMA-D test (PART=1/2 splits it over two cards)
 #   rav     T20b: B, C and B+C on RAVDESS after scripts/fetch_ravdess.sh (PART=1/2 splits it over two cards)
+#   b1_av, b1_rav  B_media_excl at 1% on the CREMA-D video+audio task (T21) and on RAVDESS (T20b)
+#   t29, t29_rav   T29: B_media_excl 1% on the video+audio task zeroed on the video tokens only, CREMA-D / RAVDESS
+#           For these four, PART=1 runs the target and the first random mask, PART=2 the other two.
+#           The intact runs already exist (t21_test_baseline, t20_rav_baseline).
 #   test_fresh  T19: the same on test items no T18 test run used, with the intact model on those items
 # Every step is rerun-safe: finished items are skipped.
 set -euo pipefail
@@ -28,6 +32,8 @@ PY=$ADL_ROOT/venv/bin/python
 R=$ADL_ROOT/runs
 stems() { for r in "$@"; do echo -n "target_$r random_${r}_s0 random_${r}_s1 random_${r}_s2 "; done; }
 V="face_emotion voice_emotion scene" P="50 50 10"
+RT="rav_face_emotion rav_voice_emotion rav_face_sex rav_voice_sex rav_voice_sentence rav_face_intensity rav_voice_intensity rav_av_emotion"
+RP="96 96 75 75 75 100 100 96"
 case $1 in
   masks)
     "$PY" -m adl.select attr --group media --attr "$R/t11/attr/face_emotion.loc" --out "$R/masks/B_media"
@@ -66,15 +72,22 @@ case $1 in
     esac ;;
   rav)  # T20b: RAVDESS (24 new actors): the intact model, then B, C and B+C with their random masks.
     # PART=1 and PART=2 split the 13 runs over two cards (7 and 6); no PART runs all of them.
-    T="rav_face_emotion rav_voice_emotion rav_face_sex rav_voice_sex rav_voice_sentence rav_face_intensity rav_voice_intensity rav_av_emotion"
-    PR="96 96 75 75 75 100 100 96"
-    ev() { WHERE=media ABILITIES=$1 bash scripts/run_eval_masks.sh t20_rav_media test "$2" "$T" "$PR"; }
+    ev() { WHERE=media ABILITIES=$1 bash scripts/run_eval_masks.sh t20_rav_media test "$2" "$RT" "$RP"; }
     case ${PART:-all} in  # ;;& goes on to the next pattern, so "all" runs both parts
       1|all)
         # shellcheck disable=SC2086
-        "$PY" -m adl.evaluate --split test --tag t20_rav_baseline --tasks $T --per-class $PR
+        "$PY" -m adl.evaluate --split test --tag t20_rav_baseline --tasks $RT --per-class $RP
         ev B_media_excl "$(stems 5)"; ev BC_media "target_u random_u_s0" ;;&
       2|all) ev C_media_excl2 "$(stems 1)"; ev BC_media "random_u_s1 random_u_s2" ;;
+    esac ;;
+  b1_av|b1_rav|t29|t29_rav)  # B at 1%, the size the paper reports
+    case ${PART:?set PART=1 or PART=2} in 1) S="target_1 random_1_s0" ;; 2) S="random_1_s1 random_1_s2" ;; esac
+    ev() { WHERE=$1 ABILITIES=B_media_excl bash scripts/run_eval_masks.sh "$2" test "$S" "$3" "$4"; }
+    case $1 in
+      b1_av) ev media t21_test_media av_emotion 100 ;;
+      b1_rav) ev media t20_rav_media "$RT" "$RP" ;;
+      t29) ev video t29_test_video av_emotion 100 ;;
+      t29_rav) ev video t29_rav_video rav_av_emotion 96 ;;
     esac ;;
   check)
     "$PY" -m adl.where_check ;;

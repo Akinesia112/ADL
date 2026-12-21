@@ -37,7 +37,7 @@ NAME = {"scene": "場景", "object": "物體", "face_emotion": "看臉情緒", "
         "av_emotion": "影音情緒", "daily_omni": "Daily-Omni", "voice_emotion_hba": "聽聲情緒（HBA 格式）"}
 COLS = [t for t in NAME if t != "voice_emotion_hba"]
 OWN = {"A": ["scene"], "B": ["face_emotion"], "C": ["voice_emotion"], "BC": ["face_emotion", "voice_emotion"]}
-WHERE = {None: "所有位置", "all": "所有位置", "media": "媒體 token", "post": "媒體之後"}
+WHERE = {None: "所有位置", "all": "所有位置", "media": "媒體 token", "video": "只關影片 token", "post": "媒體之後"}
 SPLIT = {"test": "測試集", "val": "驗證集", "loc": "定位集", "all": "全部題目"}
 
 MASKS = {
@@ -90,6 +90,10 @@ RULES = [
     (r"t14_test_media\|C_media_excl2\|1", "T18", POST, RAY, True, "T18 的次要結果，看過驗證集才加"),
     (r"t19_test_fresh\|.*", "T19", PRE, RAY, True, "看過 T18 的 1% 才設計，換沒用過的題目重做"),
     (r"t14_test_media\|BC_media\|u", "T20", PRE, RAY, True, "T20a"),
+    (r"t20_rav_media\|B_media_excl\|1", "T20", POST, RAY, True, "B 1% 是論文主結果的大小，看過 T27d 才補做；在 RTX 4500 Ada 上跑，原模型和 B 5% 在 RTX 4090"),
+    (r"t21_test_media\|B_media_excl\|1", "T21", POST, RAY, True, "B 1% 是論文主結果的大小，看過 T27d 才補做；在 RTX 4500 Ada 上跑，原模型和 B 5% 在 RTX 4090"),
+    (r"t29_test_video\|B_media_excl\|1", "T29", POST, RAY, True, "影音題只在影片 token 上關 B，聲音段完整；看過 T21 才設計"),
+    (r"t29_rav_video\|B_media_excl\|1", "T29", DESC, RAY, True, "T29 在 RAVDESS 上的重複，只描述"),
     (r"t20_rav_media\|.*", "T20", PRE, RAY, True, "T20b，24 位新演員。強度題是 T20c，只描述；影音情緒題屬於 T21"),
     (r"t21_test_media\|.*", "T21", PRE, RAY, True, "主要看交互作用 I，見 t21_report_test.txt"),
     (rf"t14_test_media\|{FINAL}\|(0\.01|50)", "T27d", POST, RAY, True, "看過其他大小的結果才加"),
@@ -101,6 +105,8 @@ RULES = [
     (r"t27_test_media\|C_\w+\|5", "T27b", SEC, ERIC, True, ""),
     (r"t27_test_media\|.*", "T27b", PRE, ERIC, True, ""),
     (r"t27_repro\|.*", "T27b", CHECK, ERIC, False, "在 cml27 重跑排除門檻 10%。T27b 的 C 用這組比較，其他情況以原結果為準"),
+    (r"t27\|B_media_excl\|1", "T27c", POST, RAY, True,
+     "看過 T27c 的 5% 結果才補做，配 T27d 的 B 1%；在 RTX 4500 Ada 上跑，其他 13 次在 RTX 3090"),
     (r"t27\|.*", "T27c", PRE, RAY, True, "影片和聲音的 token 都關"),
     (r"t28_val_all\|.*", "T28", PRE, JT, True, "看過 T27a 測試集才設計"),
     (r"t28_test_fresh_all\|.*", "T28", PRE, JT, True, "看過 T27a 測試集才設計，用 T19 的新題目"),
@@ -114,7 +120,8 @@ OTHER = {  # runs that are not <prefix>_<mask>_{target,random}_<size>
     "t13smoke_target_1": ("T13", "試跑", "勿引用：只有少數題目的試跑"),
 }
 BASE = {"t19_test_fresh": "t19_test_fresh_baseline", "t28_test_fresh_all": "t19_test_fresh_baseline",
-        "t20_rav_media": "t20_rav_baseline", "t21_test_media": "t21_test_baseline", "t27": "t27_intact"}
+        "t20_rav_media": "t20_rav_baseline", "t21_test_media": "t21_test_baseline", "t27": "t27_intact",
+        "t29_test_video": "t21_test_baseline", "t29_rav_video": "t20_rav_baseline"}
 
 
 def parse(run):
