@@ -2,9 +2,10 @@
 voice only, and both (audio-visual), for the intact model, the Face-1% lesion and the Voice-1% lesion, each
 with the mean of its three layer-matched random masks. CREMA-D test set and RAVDESS (24 new actors).
 
-Face is the pre-registered 5% size here: the audio-visual (T21) and RAVDESS (T20) runs exist only for it.
+Face is the main 1% size (chosen post hoc); its audio-visual (T21) and RAVDESS (T20) runs were added on
+2026-12-21. The pre-registered Face-5% runs are in tab_app_ravdess.
 Rows of cells.csv (media tokens; in the audio-visual task the mask is zeroed at both the video and the
-audio tokens): CREMA-D unimodal T16 / T18, audio-visual T21; RAVDESS T20 (rav_*).
+audio tokens): CREMA-D unimodal T27d (Face-1%) / T18 (Voice-1%), audio-visual T21; RAVDESS T20 (rav_*).
 Output: figures/fig_av.pdf + .prov.csv.
     python3 paper/scripts/make_fig_av.py      (or from paper/: python3 scripts/make_fig_av.py)
 """
@@ -13,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adlpaper import B5, C_BASE, C_RND, C_TGT, COL_W, MAIN, OUT_FIGS, STYLE, one, setup_mpl
+from adlpaper import C_BASE, C_RND, C_TGT, COL_W, MAIN, OUT_FIGS, STYLE, one, setup_mpl
 
 NAME = "fig_av"
 N_OPTIONS = 6   # six emotion options on both datasets (adl/tasks.py EMOTIONS, adl/manifest.py RAV_EMOTIONS)

@@ -116,15 +116,14 @@ Last row: own-task $\D$ of the same mask zeroed at media tokens only.}
 Tab.~\ref{tab:app-ravdess} gives the new-actor and audio-visual results (experiments T20, T21, and T29 in the log, Tab.~\ref{tab:log}).
 The pre-registered runs used \LBs{5} and \LCs{1}; the \LBs{1} runs were added post hoc, after 1\% became the main Face size.
 On 24 new actors, \LBs{5} lowers facial emotion ($\D={}$\val{main.rav.B5.d} \val{main.rav.B5.ci}), \LBs{1} does so by \val{f1.rav.d} \val{f1.rav.ci}, and \LCs{1} lowers vocal emotion ($\D={}$\val{main.rav.C.d} \val{main.rav.C.ci}); all three pass on the five pre-registered tasks (largest other $|\D|$ under \LBs{1}: \val{f1.rav.maxoff}).
-RAVDESS has no age labels, so voice age, the task on which Voice lesions failed on CREMA-D, is not checked there.
 Zeroing \LBs{5} and \LCs{1} together reproduces each single lesion on its own task: on CREMA-D $\D$ under the union is \val{ar.rav.union.face.d} on facial and \val{ar.rav.union.voice.d} on vocal emotion, against \val{main.B5.d} and \val{main.C.d} for the single lesions; no union with \LBs{1} was run.
-Each lesion also lowers the judgment of expression intensity in its own modality (descriptive): face-intensity accuracy falls to \val{ar.rav.B5.fint.acc}\% under \LBs{5} and \val{f1.rav.fint.acc}\% under \LBs{1}, chance for two options, and \LCs{1} lowers voice intensity ($\D={}$\val{ar.rav.C.vint.d} \val{ar.rav.C.vint.ci}).
+Each lesion also lowers the judgment of expression intensity in its own modality (descriptive): face-intensity accuracy falls to \val{ar.rav.B5.fint.acc}\% under \LBs{5} and \val{f1.rav.fint.acc}\% under \LBs{1}, at or near chance (50\% for two options), and \LCs{1} lowers voice intensity ($\D={}$\val{ar.rav.C.vint.d} \val{ar.rav.C.vint.ci}).
 
 \paragraph{Face and voice together.}
 With face and voice in one prompt, the intact voice does not compensate for the Face lesion ($\D={}$\val{main.av.B5.d} on CREMA-D and \val{ar.rav.av.B5.d} on RAVDESS under \LBs{5}; \val{f1.av.d} and \val{f1.av.rav.d} under \LBs{1}), contrary to the pre-registered prediction, whereas the face largely compensates for the Voice lesion (\val{main.av.C.d} and \val{ar.rav.av.C.d}).
 In these runs both masks act on both media spans, so the Face result could reflect a damaged facial signal that overrides the voice, or an effect of the Face mask at the audio tokens.
 A follow-up, designed after the \LBs{5} audio-visual result had been read, zeroed \LBs{1} and its random masks only at the video span.
-Its rule was written down before any audio-visual result for \LBs{1}: the override reading holds if the video-only $\D$ is at most $-5$ with an interval below 0 and the interval of the paired difference between the two ways of zeroing contains 0.
+Its rule was written down before any audio-visual result for \LBs{1}: the override reading holds if the video-only $\D$ is at most $-5$ with an interval below 0 and the interval of the paired difference ($\D$ with both spans zeroed minus $\D$ with the video span only) contains 0.
 On CREMA-D the video-only $\D$ is \val{f1.vid.d} \val{f1.vid.ci}, against \val{f1.av.d} \val{f1.av.ci} with both spans zeroed; the difference is \val{f1.vid.diff.d} \val{f1.vid.diff.ci}, so the rule is met.
 The RAVDESS repeat is descriptive and agrees (\val{f1.vid.rav.d} against \val{f1.av.rav.d}; difference \val{f1.vid.rav.diff.d} \val{f1.vid.rav.diff.ci}).
 
@@ -140,10 +139,9 @@ The RAVDESS repeat is descriptive and agrees (\val{f1.vid.rav.d} against \val{f1
 \centering
 \input{tables/tab_app_ravdess}
 \caption{Face and Voice lesions alone and together, zeroed at media tokens.
-\LBs{5} and \LCs{1} are the pre-registered runs; the RAVDESS and audio-visual rows of \LBs{1} were added post hoc.
+\LBs{5} is the pre-registered Face size and \LCs{1} the secondary Voice size (Sec.~\ref{sec:selective}); their RAVDESS and audio-visual rows were pre-registered, those of \LBs{1} were added post hoc.
 Union: \LBs{5} and \LCs{1} zeroed together, each at its own media tokens, compared with random lesions matched to the union.
-CREMA-D block: the nine test tasks and audio-visual emotion.
-RAVDESS block: 24 actors not used elsewhere; the five pre-registered tasks, the two expression-intensity tasks, and audio-visual emotion.
+RAVDESS: 24 actors not used elsewhere; no age labels, so voice age is not checked there.
 $^\ddagger$Audio-visual emotion: the silent video followed by its audio track in one prompt; masks are zeroed at both media spans.
 $^\S$The same task with \LBs{1} zeroed only at the video span (audio span intact).
 $^\ast$Expression intensity (normal or strong; descriptive, not part of the criterion).
@@ -305,7 +303,7 @@ Under \LCs{1}, vocal-emotion accuracy rises from \val{c1.voice.cf.acc.target}\% 
 The intact model gains as well, from \val{b1.face.cf.acc.intact}\% to \val{b1.face.cf.adj.intact}\% on facial emotion.
 
 \paragraph{Fitted on CREMA-D, applied to RAVDESS (\LBs{5}, \LCs{1}).}
-This earlier procedure fits the offsets on the CREMA-D test items of the same task and condition and subtracts them on RAVDESS; it exists only for \LBs{5} and \LCs{1}, because \LBs{1} has no RAVDESS runs.
+This earlier procedure fits the offsets on the CREMA-D test items of the same task and condition and subtracts them on RAVDESS; it was applied only to \LBs{5} and \LCs{1}; the \LBs{1} RAVDESS runs were added later and were not analysed this way.
 Under \LBs{5}, RAVDESS facial-emotion accuracy rises from \val{ar.bias.B5.face.target.raw}\% to \val{ar.bias.B5.face.target.adj}\% (gain \val{ar.bias.B5.face.gain} \val{ar.bias.B5.face.gain.ci}), and ``neutral'' answers fall from \val{ar.bias.B5.face.neu.raw}\% to \val{ar.bias.B5.face.neu.adj}\%, but the difference from equally corrected random lesions (\val{ar.bias.B5.face.random.adj}\%) remains \val{ar.bias.B5.face.gap} points.
 Under \LCs{1}, RAVDESS vocal-emotion accuracy rises from \val{ar.bias.C.voice.target.raw}\% to \val{ar.bias.C.voice.target.adj}\% (gain \val{ar.bias.C.voice.gain} \val{ar.bias.C.voice.gain.ci}), and the corrected difference from random lesions (\val{ar.bias.C.voice.random.adj}\%) is \val{ar.bias.C.voice.gap} points.
 Unlike the cross-fitted version, this transfer lowers the intact model's facial accuracy, from \val{ar.bias.B5.face.intact.raw}\% to \val{ar.bias.B5.face.intact.adj}\%.
