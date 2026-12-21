@@ -1,0 +1,22 @@
+{
+ "n": 150,
+ "accuracy": 0.86,
+ "balanced_accuracy": 0.86,
+ "per_class": {
+  "Female": 0.9333333333333333,
+  "Male": 0.7866666666666666
+ },
+ "invalid_rate": 0.02666666666666667,
+ "errors": 0,
+ "chance": 0.5,
+ "p_above_chance": 1.8748082412548397e-20,
+ "sec_per_item": 0.2434621556599935,
+ "peak_mem_gb": 20.52,
+ "logit_accuracy": 0.86,
+ "task": "rav_voice_sex",
+ "split": "test",
+ "tag": "t20_rav_media_B_media_excl_random_1_s2",
+ "mask": "/tmp2/rayhuang/adl/runs/masks/B_media_excl/random_1_s2.npy",
+ "where": "media",
+ "gpu": "NVIDIA RTX 4500 Ada Generation"
+}
