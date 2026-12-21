@@ -102,7 +102,8 @@ There are no age labels.
 A task samples a fixed number of items per class from a split: the items of each class are sorted by id and shuffled with a seed derived from the task name and the class, and the first $n$ are kept.
 Since the seed includes the task name, two tasks on the same split draw different clips.
 Tab.~\ref{tab:items} lists the per-class numbers.
-The repeat of the \LC{} lesion on unused test items skips, in each class, the items used before and takes the next ones (voice age: 100 per class).
+The repeat of the \LC{} lesion on a second draw of test items skips, in each class, the items of its first evaluation and takes the next ones (voice age: 100 per class).
+This draw shares no item with that first evaluation; its facial- and vocal-emotion items had never been evaluated, while most of its items for the other tasks, and half of its voice-age items, had been used in test evaluations of earlier masks.
 
 \begin{table}[t]
 \centering
@@ -192,7 +193,8 @@ Each family was evaluated on validation at 1\% and 5\%, lesioned at media tokens
 A size passed if the own task dropped by at least 5 points with an interval excluding 0, and the checked other tasks stayed within the bound of the criterion; among passing sizes the one with the largest own-task drop went to test.
 The validation tasks were scene, object, vocal emotion, sentence, and voice sex for \LA{} (10, 10, 50, 10, 75 items per class); facial emotion, vocal emotion, and scene for \LB{} (50, 50, 10); and vocal emotion, facial emotion, scene, voice sex, sentence, and voice age for \LC{} (50, 50, 10, 75, 10, 50).
 This rule selected 5\% for all three families.
-After the validation results, the 1\% \LC{} mask was added as a secondary test; this was written into the test plan before any \LC{} test result was read, with the rule that a pass at 1\% alone counts as ``secondary passes, primary fails''.
+After the validation results, the 1\% \LC{} mask was added as a secondary test; this was written into the test plan before any test result of this mask was read, with the rule that a pass at 1\% alone counts as ``secondary passes, primary fails''.
+The 1\% test run had been started earlier, while validation was still running and after a look at partial validation accuracies, with a note that it would be discarded if validation chose 5\%; test results of earlier Voice masks had been read before.
 Its result was read while the 5\% run was still in progress.
 The 1\% \LB{} mask was evaluated on test as part of the size sweep and chosen as the main size afterwards.
 

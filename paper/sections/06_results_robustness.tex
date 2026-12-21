@@ -24,7 +24,7 @@ Under the stricter rule of Sec.~\ref{sec:selective}, all three ranges shrink (Ap
 Across sizes, the mean of the three random lesions lowered no task by more than \val{ar.sweep.rnd.maxdrop} points below the intact model.
 
 \paragraph{Pre-registered checks.}
-On test items unused by its first evaluation, \LCs{1} met the criterion again (Tab.~\ref{tab:robust}).
+On a second draw of test items, unused by its first evaluation, \LCs{1} met the criterion again (Tab.~\ref{tab:robust}).
 On 24 new RAVDESS actors, \LBs{5} and \LCs{1} both met it on the five available tasks; \LBs{1} was not run there.
 This check is weaker for \LC{}: RAVDESS cannot test voice age, where larger \LC{} lesions fail.
 With exclusion thresholds of 5\%, 10\% (default), or 20\%, \LBs{5} passed at all three and \LCs{1} at 10\% and 20\%, but not at 5\%, where voice age fell (\val{e3.thr5.C.vage.d}; Tab.~\ref{tab:app-threshold}).
@@ -33,4 +33,4 @@ On the Daily-Omni benchmark, \LAs{5}, \LBs{5}, \LCs{1}, and \LBs{1} (added post 
 \paragraph{Zeroing at all positions.}
 Zeroed at every position, only \LAs{5} still passed, with a larger effect (\val{e3.allpos.A.d} \vs \val{main.A.d} points).
 \LBs{5} raised vocal emotion accuracy (\val{e3.allpos.B5.voiceemotion.d}) and lowered voice age (\val{e3.allpos.B5.voiceage.d}), and \LCs{1} raised voice sex (\val{e3.allpos.C.voicesex.d}; Tab.~\ref{tab:app-allpos}).
-A \LB{} mask redesigned after this failure passed at all positions (2\%, unused test items).
+A \LB{} mask redesigned after this failure passed at all positions (2\%, second draw of test items).

@@ -28,7 +28,7 @@ Its intervals here come from the results table; the offline analysis of Sec.~\re
 \LAs{5}: main Scene lesion, pre-registered.
 \LBs{1}: main Face lesion; its size was chosen post hoc from the size sweep.
 \LBs{5}: pre-registered Face size.
-\LCs{1}: main Voice lesion, a secondary test written down before any Voice test result was read (Appendix~\ref{app:masks}).
+\LCs{1}: main Voice lesion, a secondary test written down before any test result of this mask was read (Appendix~\ref{app:masks}).
 \LCs{5}: pre-registered primary Voice size; it fails on voice age.
 For each task the first line is the accuracy $\D$ [95\% CI] and the second line $\Dauc$ $\times100$ [95\% CI] from the option logits, both lesion minus the mean of three layer-matched random lesions; negative values mean the lesion hurts more.
 $n$: items/resampling units (images for Scene and Object, CREMA-D actors otherwise).
@@ -46,7 +46,7 @@ Tab.~\ref{tab:app-sweep} lists the runs behind Fig.~\ref{fig:sweep} (experiment 
 The criterion holds for \LA{} at \val{ar.sweep.A.range}\%, for \LB{} at \val{ar.sweep.B.range}\%, and for \LC{} at \val{ar.sweep.C.range}\%.
 Both Face sizes we report, 1\% and 5\%, lie inside the passing range of \LB{}, so the choice between them does not decide whether the Face lesion is selective.
 \LB{} passes at 10--50\% although face age moves by up to \val{ar.sweep.B.faceage.max} points, because those intervals contain 0.
-Under a stricter off-target rule, where the whole 95\% interval of every other task must lie within $\pm5$ points, the passing ranges shrink to \val{rev.strict.range.B}\% for \LB{}, \val{rev.strict.range.C}\% for \LC{}, and \val{rev.strict.range.A}\% for \LA{}; this rule was not fixed in advance and is demanding with only 120--150 items per control task.
+Under a stricter off-target rule, where the whole 95\% interval of every other task must lie within $\pm5$ points, the passing ranges shrink to \val{rev.strict.range.B}\% for \LB{}, \val{rev.strict.range.C}\% for \LC{}, and \val{rev.strict.range.A}\% for \LA{}; this rule was not fixed in advance and is more demanding than the pre-registered one.
 From 5\% upward \LC{} fails on voice age or voice sex (largest $|\D|$ \val{ar.sweep.C.failmax}), and \LA{} fails at 50\% on voice sex (\val{ar.sweep.A50.sex.d} \val{ar.sweep.A50.sex.ci}).
 Random lesions are not harmless at large sizes: across the sweep, their mean accuracy lies up to \val{ar.sweep.rnd.maxdrop} points below the intact model.
 
@@ -99,7 +99,7 @@ Tab.~\ref{tab:app-allpos} zeroes the same neurons at every position instead of o
 Only \LAs{5} stays selective; its scene drop grows from \val{main.A.d} to \val{main.allpos.A.d} \val{main.allpos.A.ci}.
 \LBs{5} still lowers facial emotion but fails off-target in both directions: vocal emotion improves (\val{ar.allpos.B5.voice.d} \val{ar.allpos.B5.voice.ci}; accuracy \val{ar.allpos.B5.voice.base}\% intact, \val{ar.allpos.B5.voice.acc}\% lesioned) and voice age drops (\val{ar.allpos.B5.age.d} \val{ar.allpos.B5.age.ci}).
 \LCs{1} fails on voice sex (\val{ar.allpos.C.sex.d} \val{ar.allpos.C.sex.ci}), but the lesioned model is above the intact one there (\val{ar.allpos.C.sex.acc}\% against \val{ar.allpos.C.sex.base}\%); the random lesions, at \val{ar.allpos.C.sex.rnd}\%, cause the failure.
-A Face mask redesigned after this failure, with the exclusion applied separately before, at, and after the media, passes at all positions on unused test items (facial emotion \val{ar.t28.face.d} \val{ar.t28.face.ci}, all other $|\D|\le\val{ar.t28.maxoff}$).
+A Face mask redesigned after this failure, with the exclusion applied separately before, at, and after the media, passes at all positions on the second draw of test items (facial emotion \val{ar.t28.face.d} \val{ar.t28.face.ci}, all other $|\D|\le\val{ar.t28.maxoff}$).
 As at media tokens, most of its drop is a shift to ``neutral'', from \val{ar.t28.neutral.base}\% to \val{ar.t28.neutral.target}\% of answers.
 The selectivity of the Face and Voice lesions thus depends on where the neurons are zeroed, and the Face lesion is selective at all positions only with a design chosen after the failure was known.
 
@@ -109,7 +109,7 @@ The selectivity of the Face and Voice lesions thus depends on where the neurons 
 \caption{Zeroing at all positions: system message, media, question, options, and generated tokens.
 Pre-registered; test split; nine tasks; random lesions zeroed at the same positions.
 The first three columns are \LAs{5}, \LBs{5} (the only Face size run here), and \LCs{1}, on the items of Tab.~\ref{tab:app-full}.
-Last column: a Face mask redesigned after the \LBs{5} failure (2\%, \val{ar.t28.n} neurons; the exclusion of five vocal attributions is applied separately before, at, and after the media), evaluated on unused test items, so its $n$ and intact accuracies differ from the other columns; its criterion was pre-registered, its design is post hoc.
+Last column: a Face mask redesigned after the \LBs{5} failure (2\%, \val{ar.t28.n} neurons; the exclusion of five vocal attributions is applied separately before, at, and after the media), evaluated on the second draw of test items, so its $n$ and intact accuracies differ from the other columns; its criterion was pre-registered, its design is post hoc.
 $\D$ [95\% CI].
 Last row: own-task $\D$ of the same mask zeroed at media tokens only.}
 \label{tab:app-allpos}
@@ -152,7 +152,7 @@ Tab.~\ref{tab:app-dailyomni} tests whether the lesions damage general audio-visu
 No lesion lowers overall accuracy beyond the pre-registered bound: $\D$ is \val{main.do.A.d} for \LAs{5}, \val{main.do.B5.d} for \LBs{5}, and \val{main.do.C.d} for \LCs{1}.
 \LBs{1} was added after these results had been read (post hoc) and also stays within the bound ($\D={}$\val{main.do.B.d} \val{main.do.B.ci}).
 Across the six question types the most negative $\D$ is \val{ar.do.types.min}.
-The only type-level interval that excludes 0 is an improvement (\LCs{1}, Reasoning, \val{ar.do.only.excl.d} \val{ar.do.only.excl.ci}).
+No type-level interval lies below 0; the only one that lies above 0 is an improvement (\LCs{1}, Reasoning, \val{ar.do.only.excl.d} \val{ar.do.only.excl.ci}), and three intervals end at 0.
 The 24 type-by-lesion cells are descriptive and not corrected for multiple comparisons.
 
 \begin{table*}[t]

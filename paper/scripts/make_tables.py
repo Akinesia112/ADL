@@ -447,7 +447,7 @@ def tab_robust():
 
     dash = r"\textendash"
     # 1. unused test items (T19), Voice-1 only
-    t.row([r"Unused test items",
+    t.row([r"Second draw of test items",
            dash, dash,
            cell("T19", "C", nine("T19", "C_media_excl2", "1.0"), "voice_emotion", "1.0")])
     # 2. new actors (RAVDESS, T20b): five pre-registered tasks
@@ -712,7 +712,7 @@ def tab_app_allpos():
     cols = [("A5", r"\LAs{5}", nine("T27a", "A_media_spec", "5.0", where="all"), "scene", LES["A5"][1]),
             ("B5", r"\LBs{5}", nine("T27a", "B_media_excl", "5.0", where="all"), "face_emotion", LES["B5"][1]),
             ("C1", r"\LCs{1}", nine("T27a", "C_media_excl2", "1.0", where="all"), "voice_emotion", LES["C1"][1]),
-            ("B2all", stack(r"\LB{} redesigned", r"\ci{2\%, unused items}"), nine("T28", "B_all_excl", "2.0", where="all"),
+            ("B2all", stack(r"\LB{} redesigned", r"\ci{2\%, second draw}"), nine("T28", "B_all_excl", "2.0", where="all"),
              "face_emotion", None)]
     t = Tab("app_allpos", "@{}l" + "c" * len(cols) + "@{}", size=r"\footnotesize", colsep="4pt")
     t.add(r"\toprule")
