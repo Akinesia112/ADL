@@ -105,7 +105,7 @@ CREMA-D test set only (22 actors, 600 items per task, 100 per emotion).
   `adl.emotion_auc`). The two bootstraps use different random streams; intervals differ by ≤ 0.2 pt and
   point estimates agree to four decimals. Never mix the two sources inside one sentence.
 - **Bias correction is a different procedure from T22.** T22 fits per-option offsets on CREMA-D and
-  applies them to RAVDESS. Face-1% has no RAVDESS runs, so `b1.*.cf.*` is cross-fitted within CREMA-D
+  applies them to RAVDESS. Face-1% had no RAVDESS runs when this was done (they arrived on 2026-12-21 and were not analysed this way), so `b1.*.cf.*` is cross-fitted within CREMA-D
   by actor and scores the restricted first-step choice. Label it as such; do not carry over the T22
   sentence that the correction costs the intact model accuracy (here intact goes up, 37.7 → 41.8).
 - **Two intact runs.** Recall and neutral rate use generated answers (`baseline`); AUROC uses
