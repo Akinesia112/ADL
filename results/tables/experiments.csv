@@ -29,4 +29,4 @@ T27b,2026-12-18,排除門檻 10% 是不是調出來的,B、C 的排除門檻換�
 T27c,2026-12-18,關掉 A、B、C 後模型有沒有整體變笨,Daily-Omni 1197 題四選一,三組和隨機相差都在 1 點以內；補跑的 B 1% 也是（+0.4）,沒有整體變笨,rayhuang,python -m adl.t27c_report results/runs,docs/test-plan.md「T27c」
 T27d,2026-12-18,最少要關多少、到哪裡飽和,三組最終版掃 0.01% 到 50%,B 從 0.1% 起都通過；C 在 0.25% 到 2% 通過；A 在 5% 到 20% 通過。換卡重跑 9 格判定都一樣,完成,劉正皓（L40）、rayhuang（0.01%、50%、換卡重跑）,python -m adl.size_sweep_report results/runs,docs/size-sweep.md
 T28,2026-12-18,B 換一種排除方式，整段都關能不能通過,前文、媒體、題目三段各自排除五份聲音歸因（B_all_excl）,2% 在新題目上讓看臉掉 14.4 點，其他八題在範圍內。看過 T27a 才設計,通過（事後設計）,jtss9,python -m adl.t11_report results/runs test T28,docs/test-plan.md「T28」
-T29,2026-12-21,影音題裡 B 壞掉時聲音沒補上，是壞掉的臉壓過聲音，還是 B 也弄壞了聲音,影音題只在影片 token 上關 B 1%，聲音段完整，和兩段都關比較,還沒跑完,進行中,rayhuang,python -m adl.t29_report results/runs,docs/test-plan.md「T29」
+T29,2026-12-21,影音題裡 B 壞掉時聲音沒補上，是壞掉的臉壓過聲音，還是 B 也弄壞了聲音,影音題只在影片 token 上關 B 1%，聲音段完整，和兩段都關比較,只關影片也掉 19.9 點，和兩段都關（20.0）一樣，差 +0.1 [−0.5, 0.8]；RAVDESS 也一樣。是壞掉的臉壓過聲音,通過（事後設計）,rayhuang,python -m adl.t29_report results/runs,docs/test-plan.md「T29」

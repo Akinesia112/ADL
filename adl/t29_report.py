@@ -5,7 +5,7 @@ G_m: the same masks zeroed on the video and the audio span, as in T21 (t21_test_
 Delta = G_m - G_v, the part of the drop that needs B on the audio span. Points, positive = drop, as in
 adl.av_report. 95% CIs: 2,000 draws over actors; G_v, G_m and Delta come from the same draws.
 The verdict applies the rules in docs/test-plan.md "T29" to CREMA-D; RAVDESS is described only.
-    python -m adl.t29_report results/runs
+    python -m adl.t29_report results/runs > results/runs/t29_report.txt
 """
 import json
 import sys

@@ -37,7 +37,7 @@ SHOW = {"聽句子": "聽聲句子", "影音情緒": "臉和聲音一起給", "�
 DESCRIBED = {"影音情緒", "看臉強度", "聽聲強度"}  # no pass criterion (T20c, T21): neither bold nor starred
 
 A, B, C = "A_media_spec", "B_media_excl", "C_media_excl2"
-MEDIA, ALL = "媒體 token", "所有位置"
+MEDIA, ALL, VIDEO = "媒體 token", "所有位置", "只關影片 token"
 SIZES = ["0.01", "0.1", "0.25", "0.5", "1", "2", "5", "10", "20", "50"]
 
 
@@ -59,24 +59,31 @@ def sizes(letter, mask, own, found):
 
 CHOICE = "這張表只比選項的分數，取最高的當答案，和前面讓模型直接作答的正確率算法不同，不能直接互比。"
 C_NOTE = "C 預先指定的主要結果是 5%，沒有通過（聽聲年齡也掉）。這裡用的是次要結果 1%，5% 見表 6c。"
+B1_NOTE = "B 預先指定的是 5%（T16）。論文的主結果改用 B 1%，是看過大小掃描（T27d）之後才選的。"
 
 # id, sheet name, title, questions, [(column, [(experiment, mask, size, where), ...])], notes.
 # A column with several sources takes each question from the first source that has it.
 TABLES = [
     ("1", "主要結果", "主要結果：關掉最終版的 A、B、C", NINE,
-     [("關 A（5%）", final(A, "5")), ("關 B（5%）", final(B, "5")), ("關 C（1%）", final(C, "1"))],
-     ["A 想影響場景，B 想影響看臉情緒，C 想影響聽聲情緒。", C_NOTE]),
+     [("關 A（5%）", final(A, "5")), ("關 B（5%）", final(B, "5")), ("關 B（1%）", final(B, "1")),
+      ("關 C（1%）", final(C, "1"))],
+     ["A 想影響場景，B 想影響看臉情緒，C 想影響聽聲情緒。", B1_NOTE, C_NOTE]),
     ("2", "B和C一起關", "B 和 C 一起關，和各自關比較", NINE[:3] + ["影音情緒"] + NINE[3:],
-     [("關 B（5%）", final(B, "5") + [("T21", B, "5", MEDIA)]), ("關 C（1%）", final(C, "1") + [("T21", C, "1", MEDIA)]),
+     [("關 B（5%）", final(B, "5") + [("T21", B, "5", MEDIA)]), ("關 B（1%）", final(B, "1") + [("T21", B, "1", MEDIA)]),
+      ("關 B（1%），影音題只關影片", [("T29", B, "1", VIDEO)]),
+      ("關 C（1%）", final(C, "1") + [("T21", C, "1", MEDIA)]),
       ("同時關 B＋C", [("T20a", "BC_media", "5+1", MEDIA), ("T21", "BC_media", "5+1", MEDIA)])],
-     ["「臉和聲音一起給」是同一段影片同時給影像和聲音（T21），只描述，不標粗體和＊。"]),
+     ["「臉和聲音一起給」是同一段影片同時給影像和聲音（T21），只描述，不標粗體和＊。",
+      "「影音題只關影片」是 T29：只在影片的位置關 B，聲音那段完整。", B1_NOTE]),
     ("3", "換新題目", "換一批沒用過的題目", NINE,
      [("關 C（1%）", [("T19", C, "1", MEDIA)]), ("關新版 B（2%，所有位置都關）", [("T28", "B_all_excl", "2", ALL)])],
      ["新版 B（T28）在前文、媒體、題目三段各自排除聲音神經元，是看過 T27a 的結果才設計的。"]),
     ("4", "換新演員", "換成 RAVDESS 的 24 位新演員", RAV,
-     [("關 B（5%）", [("T20b", B, "5", MEDIA)]), ("關 C（1%）", [("T20b", C, "1", MEDIA)]),
-      ("同時關 B＋C", [("T20b", "BC_media", "5+1", MEDIA)])],
-     ["「臉和聲音一起給」和兩個強度題只描述，不標粗體和＊。"]),
+     [("關 B（5%）", [("T20b", B, "5", MEDIA)]), ("關 B（1%）", [("T20b", B, "1", MEDIA)]),
+      ("關 B（1%），影音題只關影片", [("T29 RAVDESS", B, "1", VIDEO)]),
+      ("關 C（1%）", [("T20b", C, "1", MEDIA)]), ("同時關 B＋C", [("T20b", "BC_media", "5+1", MEDIA)])],
+     ["「臉和聲音一起給」和兩個強度題只描述，不標粗體和＊。",
+      "「影音題只關影片」是 T29 在 RAVDESS 上的重複：只在影片的位置關 B，聲音那段完整。", B1_NOTE]),
     ("5", "整體能力", "整體能力：Daily-Omni 四選一", [f"Daily-Omni{k}" for k in OMNI],
      [("關 A（5%）", [("T27c", A, "5", MEDIA)]), ("關 B（5%）", [("T27c", B, "5", MEDIA)]),
       ("關 B（1%）", [("T27c", B, "1", MEDIA)]), ("關 C（1%）", [("T27c", C, "1", MEDIA)])],
@@ -169,6 +176,8 @@ def load():
             exp = r["實驗"]
             if exp == "T20":  # two question banks with the same task names
                 exp += "b" if r["題庫"] == "RAVDESS" else "a"
+            elif exp == "T29" and r["題庫"] == "RAVDESS":
+                exp += " RAVDESS"
             put((exp, r["遮罩"], r["大小 %"].removesuffix(".0"), r["歸零位置"], r["任務"]), int(r["題數"]),
                 *(100 * float(r[k]) for k in ("原模型正確率", "目標正確率", "隨機平均正確率")),
                 *(float(r[k]) for k in ("G", "G 下界", "G 上界")))
