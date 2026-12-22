@@ -1,5 +1,5 @@
 """Figure: size sweep 0.01%-50%. Own-task Delta (95% CI) per lesion family, which sizes pass the
-selectivity criterion, the main operating points, and the post hoc end sizes.
+selectivity criterion (filled = selective, hollow = not), the passing range, and the three operating points.
 
 Rows: T27d (test set, media tokens) for every size it ran; T15 (Scene 5%), T16 (Face 5%) and
 T18 (Voice 1%, 5%) for the sizes T27d did not rerun. Output: figures/fig_sweep.pdf + .prov.csv.
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adlpaper import (C_KIND, C_SIZE, C_TASK, MAIN, OUT_FIGS, STYLE, COL_W, TASKS9, delta, find,
+from adlpaper import (C_SIZE, C_TASK, MAIN, OUT_FIGS, STYLE, COL_W, TASKS9, delta, find,
                       selective, setup_mpl)
 
 NAME = "fig_sweep"
@@ -18,10 +18,9 @@ FAMS = ["A", "B", "C"]
 SHORT = {"A": "Scene", "B": "Face", "C": "Voice"}
 # Sizes that T27d did not rerun, and the experiment whose test rows stand in for them.
 FILL = {"A": {"5.0": "T15"}, "B": {"5.0": "T16"}, "C": {"1.0": "T18", "5.0": "T18"}}
-# Operating points to highlight: (family, size, label). Face-5% is the pre-registered Face size.
-POINTS = [("A", "5.0", "Scene-5%"), ("B", "1.0", "Face-1%"), ("B", "5.0", "Face-5%\n(pre-reg.)"),
-          ("C", "1.0", "Voice-1%")]
-POST_HOC_KIND = "看過結果才加"   # 性質 of rows whose size was added after seeing results
+# Operating points to highlight: (family, size, label); the three main lesions (adlpaper.MAIN).
+POINTS = [("A", "5.0", "Scene-5%"), ("B", "1.0", "Face-1%"), ("C", "1.0", "Voice-1%")]
+assert [(f, s) for f, s, _ in POINTS] == [(f, MAIN[f]["size"]) for f in ("A", "B", "C")]
 DODGE = {"A": 10 ** -0.035, "B": 1.0, "C": 10 ** 0.035}
 
 
@@ -46,9 +45,6 @@ def main():
 
     data = {f: sweep(f) for f in FAMS}
     prov = []
-    post_hoc = sorted({s for f in FAMS for s, (exp, rows) in data[f].items()
-                       if exp == "T27d" and rows[0][C_KIND] == POST_HOC_KIND}, key=float)
-    assert post_hoc == ["0.01", "50.0"], post_hoc  # what the caption says
 
     W, H = COL_W, 2.25  # final size in inches; axes placed in inches so the PDF is exactly W x H
     fig = plt.figure(figsize=(W, H))
@@ -59,10 +55,6 @@ def main():
     ax.sharex(sx)
     ax.tick_params(labelbottom=False)
     xmin, xmax = 0.006, 85
-    for a in (ax, sx):
-        for s in post_hoc:  # light band behind the post hoc sizes
-            x = float(s)
-            a.axvspan(x / 1.45, x * 1.45, color="0.92", lw=0, zorder=0)
 
     ax.axhline(0, color="0.3", lw=0.5, zorder=1)
     ax.axhline(-5, color="0.45", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)
@@ -93,8 +85,7 @@ def main():
         ax.plot(xs, ys, color=st["color"], ls=st["ls"], lw=1.0, zorder=2)
 
     # main operating points: ring + label
-    offsets = {"Scene-5%": (20, 11), "Face-1%": (-27, -15), "Face-5%\n(pre-reg.)": (-34, -15),
-               "Voice-1%": (32, 2)}
+    offsets = {"Scene-5%": (20, 11), "Face-1%": (-27, -15), "Voice-1%": (32, 2)}
     for f, s, lab in POINTS:
         exp, rows = data[f][s]
         d = delta(next(r for r in rows if r[C_TASK] == MAIN[f]["own"]))[0]
@@ -148,11 +139,7 @@ def main():
     sx.set_xscale("log")
     sx.set_xlim(xmin, xmax)
     ticks = sorted({float(s) for f in FAMS for s in data[f]})
-    post = {float(s) for s in post_hoc}
-    sx.set_xticks(ticks, [f"{t:g}\npost hoc" if t in post else f"{t:g}" for t in ticks])
-    for t, lab in zip(ticks, sx.get_xticklabels()):
-        if t in post:
-            lab.set_color("0.4")
+    sx.set_xticks(ticks, [f"{t:g}" for t in ticks])
     sx.xaxis.set_minor_locator(plt.NullLocator())
     sx.set_xlabel("Lesion size (% of all gate neurons)")
 

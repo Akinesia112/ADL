@@ -1,7 +1,7 @@
-\section{Method}
+\section{Digital Lesions at Media Tokens}
 \label{sec:method}
 
-\paragraph{Intervention (Fig.~\ref{fig:framework}).}
+\paragraph{Lesions (Fig.~\ref{fig:framework}).}
 The Thinker of \model{}~\cite{xu2025qwen25omni} is a causal decoder with $L=28$ layers.
 Each layer has a SwiGLU MLP that maps the hidden state $x_t$ at token position $t$ to
 \begin{equation}
@@ -10,55 +10,50 @@ Each layer has a SwiGLU MLP that maps the hidden state $x_t$ at token position $
 \end{equation}
 with 18,944 intermediate units per layer, 530,432 in total.
 We call unit $i$ a gate neuron and write $g_{i,t}$ for its gate pre-activation, the $i$-th entry of $W_{\mathrm{gate}}x_t$.
-Lesioning a mask $M$ at a position set $T$ sets $g_{i,t}=0$ for $i\in M$, $t\in T$.
-Because $\mathrm{SiLU}(0)=0$, the unit then contributes nothing to the MLP output at those positions.
-$T$ is either all positions, including generated tokens, or the media positions: the image, video, or audio tokens produced by the encoders.
+A lesion of a mask $M$ at a position set $T$ sets $g_{i,t}=0$ for $i\in M$, $t\in T$; since $\mathrm{SiLU}(0)=0$, the unit then contributes nothing to the MLP output at those positions.
 
-The user turn holds the media first, then the question and numbered options.
-Since attention is causal, hidden states at media positions do not depend on the question; reading it and producing the answer happen later.
+\paragraph{Media tokens.}
+Each prompt holds the media first, then the question and its numbered options.
+Since attention is causal, hidden states at the \emph{media tokens}, the image, video, or audio tokens from the encoders, do not depend on the question: they hold the model's perception of the input, while the question is read and answered at later positions.
+Our lesions use $T=\{$media tokens$\}$ (both spans for audio-visual input).
 
-\paragraph{Activation contrast.}
-Our first localizer follows prior work~\cite{honarmand2025dyslexia}: under a fixed ``describe'' prompt, we average each unit's gate pre-activation over the tokens of an item and compute Welch's $t$ between target and control items: scenes \vs objects, and emotional \vs neutral faces or voices.
-The mask keeps the top $r\%$ of units by $t$ over all layers.
-
-\paragraph{Per-item attribution.}
-For an item whose correct option has index $k^\star$, let $m = z_{k^\star} - \log \sum_{k=1}^{K}\exp z_{k}$ be the log-probability of $k^\star$ among the $K$ valid indices at the answer position, where $z_k$ is the logit of the token for index $k$ (Appendix~\ref{app:attribution} treats $K>9$).
+\paragraph{Media-token attribution.}
+For an item whose correct option has index $k^\star$, let $m = z_{k^\star} - \log \sum_{k=1}^{K}\exp z_{k}$ be the log-probability of $k^\star$ among the $K$ option indices at the answer position, where $z_k$ is the logit of the token for index $k$.
 The attribution of unit $i$ in a group $P$ of positions is
 \begin{equation}
   a_i^{P} = \sum_{t\in P} g_{i,t}\,\frac{\partial m}{\partial g_{i,t}} ,
   \label{eq:attr}
 \end{equation}
-so $-a_i^P$ is a first-order estimate of the change in $m$ when unit $i$ is zeroed at $P$.
-This is activation $\times$ gradient with a zero baseline, the linearization used in attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp}.
-In our implementation the gradient is not propagated through the gate pre-activations of later layers, which are held at their observed values (Appendix~\ref{app:attribution}).
-We record $a_i^P$ for three groups, the positions before, at, and after the media, and average over the items of the localization split.
-Our second localizer keeps the top $r\%$ of units by the sum over groups and lesions them at all positions.
+so $-a_i^P$ is a first-order estimate of the change in $m$ when unit $i$ is zeroed at $P$, as in attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp}.
+The gradient is not propagated through the gate pre-activations of later layers (Appendix~\ref{app:attribution}).
+We compute $a_i^P$ separately for the positions before, at, and after the media, and average over the items of a localization split.
+Our masks use only the media group: $\bar a^{k}_i$ denotes the mean media attribution of unit $i$ for task $k$.
 
-\paragraph{Final lesions.}
-The final lesions select by the media attribution alone and zero the units only at media positions (both spans for audio-visual inputs).
-Let $\bar a^{k}_i$ be the mean media attribution of unit $i$ for task $k$.
-For the \LA{} lesion we contrast scenes with objects, $s_i = \bar a_i^{\mathrm{scn}}/\sigma_{\mathrm{scn}} - \bar a_i^{\mathrm{obj}}/\sigma_{\mathrm{obj}}$, with $\sigma$ the standard deviation over units, and keep the top $r\%$.
-For \LB{}, the same contrast with vocal emotion changed the vocal task (Appendix~\ref{app:masks}), so for \LB{} and \LC{} we exclude instead: for each ability $k$ in a set $\mathcal{S}$ we remove the top 10\% of units by $|\bar a^{k}_i|$ and keep the $r\%$ of all units with the largest own attribution among the rest,
+\paragraph{Making a mask specific.}
+The units with the largest $\bar a^{k}$ include units that other tasks rely on as well, so we add one of two steps.
+For the \LA{} lesion we contrast scenes with objects, $s_i = \bar a_i^{\mathrm{scn}}/\sigma_{\mathrm{scn}} - \bar a_i^{\mathrm{obj}}/\sigma_{\mathrm{obj}}$, with $\sigma$ the standard deviation over units, and keep the top $r\%$ of units.
+For \LB{}, the same contrast with vocal emotion selects units whose removal changes vocal emotion (Appendix~\ref{app:masks}), so for \LB{} and \LC{} we exclude instead.
+For each ability $k$ in a set $\mathcal{S}$ of abilities to be spared, we remove the top 10\% of units by $|\bar a^{k}_i|$ and keep the $r\%$ of all units with the largest own attribution among the rest:
 \begin{equation}
   M = \operatorname{top}_{r\%}\Bigl\{\bar a_i^{\mathrm{own}} : i\notin \textstyle\bigcup_{k\in\mathcal{S}} \operatorname{top}_{10\%}\bigl|\bar a^{k}\bigr|\Bigr\}.
   \label{eq:excl}
 \end{equation}
 For \LB{}, $\mathcal{S}$ is vocal emotion.
-For \LC{}, $\mathcal{S}$ is facial emotion, voice sex, voice age, and answering the voice-age question at all (the log-odds of an option index as the next token), added because an earlier \LC{} mask made the model decline that question.
-Since $\mathcal{S}$ names tasks that the criterion checks, part of their sparing is built into the selection.
+For \LC{}, $\mathcal{S}$ is facial emotion, voice sex, voice age, and the ability to answer the voice-age question at all (Appendix~\ref{app:masks}).
+Exclusion thus enforces part of the sparing of the tasks in $\mathcal{S}$; the criterion below tests whether it carries over to unseen actors and to tasks outside $\mathcal{S}$.
 
-\paragraph{Controls and criterion.}
+\paragraph{Selectivity criterion.}
 For each mask $M$ we draw three random masks $R_0,R_1,R_2$ with the same number of units in every layer and lesion them at the same positions.
 For each task,
 \begin{equation}
   \D = \mathrm{Acc}(M) - \tfrac13 \textstyle\sum_{s=0}^{2} \mathrm{Acc}(R_s)
   \label{eq:delta}
 \end{equation}
-in percentage points; negative means the lesion hurts more than random ones.
-The 95\% interval is the percentile interval of 2,000 bootstrap resamples of actors (CREMA-D), images, or videos.
+in percentage points; negative means that the lesion hurts more than random ones.
+The 95\% interval is the percentile interval of 2,000 bootstrap resamples of actors, images, or videos.
 A lesion is \emph{selective} if its own task has $\D\le-5$ with an interval excluding 0, and each of the other eight tasks has $|\D|\le5$ or an interval containing 0.
 
 \paragraph{Bias-robust readout.}
-Accuracy also falls when a lesion merely shifts answers toward one option, so we also score each option by the logit $l_k$ of its index at the first answer step.
-With $q_k = l_k - \frac{1}{K-1}\sum_{j\neq k} l_j$ for the option labeled $k$, we compute for each label the AUROC of $q_k$ between items of that label and all others, and average over labels; a constant added to one label's score on every item leaves it unchanged.
-$\Dauc$ is this macro AUROC under the lesion minus its mean under the random lesions (0--1 scale, same bootstrap); it is descriptive.
+Accuracy also falls when a lesion merely shifts answers toward one option.
+We therefore score each option by the logit of its index at the first answer step, relative to the other options, and compute a one-vs-rest AUROC per label, averaged over labels (Appendix~\ref{app:auroc}); a constant added to one label's score leaves it unchanged.
+$\Dauc$ is this macro AUROC under the lesion minus its mean under the random lesions (0--1 scale).

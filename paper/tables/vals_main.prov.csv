@@ -1,16 +1,19 @@
 key,printed,source,line,note
 main.A.d,$-$6.4,results/tables/cells.csv,271,
 main.A.ci,"[$-$9.4, $-$3.9]",results/tables/cells.csv,271,
+main.A.dabs,6.4,results/tables/cells.csv,271,own-task Delta without sign
 main.A.base,86.0,results/tables/cells.csv,271,
 main.A.acc,79.0,results/tables/cells.csv,271,
 main.A.maxoff,1.5,results/tables/cells.csv,273,largest |Delta| among the other eight tasks: face_emotion
 main.B.d,$-$16.2,results/tables/cells.csv,661,
 main.B.ci,"[$-$19.2, $-$13.2]",results/tables/cells.csv,661,
+main.B.dabs,16.2,results/tables/cells.csv,661,own-task Delta without sign
 main.B.base,37.7,results/tables/cells.csv,661,
 main.B.acc,21.3,results/tables/cells.csv,661,
 main.B.maxoff,1.3,results/tables/cells.csv,667,largest |Delta| among the other eight tasks: voice_age
 main.C.d,$-$13.9,results/tables/cells.csv,337,
 main.C.ci,"[$-$17.3, $-$10.4]",results/tables/cells.csv,337,
+main.C.dabs,13.9,results/tables/cells.csv,337,own-task Delta without sign
 main.C.base,42.3,results/tables/cells.csv,337,
 main.C.acc,27.7,results/tables/cells.csv,337,
 main.C.maxoff,3.1,results/tables/cells.csv,342,largest |Delta| among the other eight tasks: voice_age

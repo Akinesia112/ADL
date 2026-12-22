@@ -4,28 +4,26 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_framework}
-  \caption{\textbf{Method.}
+  \caption{\textbf{Digital lesions at media tokens.}
   (a)~The log-probability $m$ of the correct option is attributed to every gate neuron, separately before, at, and after the media.
   (b, c)~The mean attribution at media tokens is made specific by a contrast (\LA{}) or by excluding neurons that matter for the abilities to be spared (\LB{}, \LC{}).
   (d)~The chosen neurons are zeroed only at media tokens and compared with random lesions.
-  (e)~Criterion (schematic).}
+  (e)~Selectivity criterion (schematic).}
   \label{fig:framework}
 \end{figure*}
 
 \paragraph{Lesion studies of language models.}
 Neuroscience-style localizers contrast unit activations between conditions and ablate the most selective units.
-Ablating language-selective units in LLMs, but not random units, impairs language tasks~\cite{alkhamissi2025language}, and ablating visual-word-form-selective gate units in a vision-language model impairs reading while sparing general abilities~\cite{honarmand2025dyslexia}; lesioned models have also been compared with aphasia~\cite{yang2026aphasia,wang2026aphasia,roll2026aphasias}.
-In vision networks, lesioning category-selective units yields dissociable deficits~\cite{dobs2022brainlike,prince2024contrastive}.
-Multimodal~\cite{goh2021multimodal,schwettmann2023multimodal,pan2024multimodal}, modality-specific~\cite{huang2024miner}, emotion-sensitive~\cite{zhao2026emotion}, and audio-text concept neurons~\cite{lin2026crossmodal} have been reported.
-These studies mostly report one deficit against spared general abilities.
+Ablating language-selective units impairs language in LLMs~\cite{alkhamissi2025language}, ablating visual-word-form units impairs reading in a vision-language model~\cite{honarmand2025dyslexia}, and lesioned models have been compared with aphasia~\cite{yang2026aphasia,wang2026aphasia,roll2026aphasias}; in vision networks, category-selective units yield dissociable deficits~\cite{dobs2022brainlike,prince2024contrastive}.
+These studies mostly report one deficit against spared general abilities; we test two abilities against each other and against other abilities on the same inputs.
 
-\paragraph{Attribution, controls, and response bias.}
-Activation $\times$ gradient gives a first-order estimate of the effect of zeroing a unit, as in attribution patching~\cite{nanda2023attribution,syed2023attribution,kramar2024atp} and related attribution methods~\cite{sundararajan2017ig,dai2022knowledge}.
-Zeroing creates out-of-distribution activations~\cite{hase2021ood,chan2022scrubbing,zhang2024patching}.
-Lesion studies already compare against random units~\cite{alkhamissi2025language,zhao2026emotion,wang2026aphasia}, also matched per layer~\cite{honarmand2025dyslexia}.
-Multiple-choice readouts add a confound: LLMs prefer some options regardless of content~\cite{zheng2024selectors,pezeshkpour2024order,zhao2021calibrate}.
-We add three things: control tasks on the same inputs (sex and age of the same actors), a criterion fixed in advance, and an AUROC from option logits.
+\paragraph{Neurons in multimodal models.}
+Multimodal~\cite{goh2021multimodal,schwettmann2023multimodal,pan2024multimodal}, modality-specific~\cite{huang2024miner}, and audio-text concept neurons~\cite{lin2026crossmodal} have been reported.
+Closest to us, emotion-sensitive neurons were found in audio-language models~\cite{zhao2026emotion}, and acoustic and visual emotion neurons of \model{} were found to transfer across modalities when recorded and ablated at all positions~\cite{zhao2026shared}.
+We show that restricting the lesion to media tokens separates the two.
+Audio-visual LLMs favor visual over audio evidence~\cite{selvakumar2026avllm}, pass media information on to later positions~\cite{suharitdamrong2026senses}, and handle conflicting emotional cues poorly~\cite{han2025camer}; we probe fusion by lesioning one sense.
 
-\paragraph{Double dissociation and emotion.}
-Deficits for facial and vocal expressions need not co-occur~\cite{hornak1996face}, though some patients show both~\cite{sheppard2021aprosodia,scott1997dr,calder2000nk}; scene and object perception also dissociate~\cite{robin2017scene}.
-We produce the facial--vocal pair in one model and compare behavior only.
+\paragraph{Attribution and controls.}
+Activation $\times$ gradient estimates the effect of zeroing a unit to first order~\cite{nanda2023attribution,syed2023attribution,kramar2024atp,sundararajan2017ig,dai2022knowledge}; zeroing moves activations off-distribution~\cite{hase2021ood,chan2022scrubbing,zhang2024patching}.
+Lesion studies compare against random units~\cite{alkhamissi2025language,zhao2026emotion,wang2026aphasia}, also matched per layer~\cite{honarmand2025dyslexia}.
+Since multiple-choice readouts carry option preferences~\cite{zheng2024selectors,pezeshkpour2024order,zhao2021calibrate}, we add control tasks on the same inputs and a bias-robust AUROC.

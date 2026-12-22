@@ -17,12 +17,12 @@ tab_app_shared_t26,(a) MELD (EN),E,"$-$2.4 \ci{[$-$7.1, 2.7]}",-2.4 -7.1 2.7,res
 tab_app_shared_t26,(a) MELD (EN),D1,"$-$3.2 \ci{[$-$7.5, 1.0]}",-3.2 -7.5 1.0,results/tables/text_and_shared.csv,264,target - random [CI]
 tab_app_shared_t26,(a) MELD (EN),B,"$-$2.2 \ci{[$-$6.4, 2.4]}",-2.2 -6.4 2.4,results/tables/text_and_shared.csv,266,target - random [CI]
 tab_app_shared_t26,(a) MELD (EN),C,"$-$1.0 \ci{[$-$4.2, 2.5]}",-1.0 -4.2 2.5,results/tables/text_and_shared.csv,268,target - random [CI]
-tab_app_shared_t26,(a) CPED (ZH)$^\ast$,n,200,200,results/tables/text_and_shared.csv,270,
-tab_app_shared_t26,(a) CPED (ZH)$^\ast$,Intact,41.0,41.0,results/tables/text_and_shared.csv,270,
-tab_app_shared_t26,(a) CPED (ZH)$^\ast$,E,"+0.8 \ci{[$-$3.7, 5.3]}",+0.8 -3.7 5.3,results/tables/text_and_shared.csv,270,target - random [CI]
-tab_app_shared_t26,(a) CPED (ZH)$^\ast$,D1,"$-$1.2 \ci{[$-$5.2, 2.6]}",-1.2 -5.2 2.6,results/tables/text_and_shared.csv,272,target - random [CI]
-tab_app_shared_t26,(a) CPED (ZH)$^\ast$,B,"$-$0.3 \ci{[$-$3.3, 2.5]}",-0.3 -3.3 2.5,results/tables/text_and_shared.csv,274,target - random [CI]
-tab_app_shared_t26,(a) CPED (ZH)$^\ast$,C,"0.0 \ci{[$-$2.8, 2.8]}",0.0 -2.8 2.8,results/tables/text_and_shared.csv,276,target - random [CI]
+tab_app_shared_t26,(a) CPED (ZH),n,200,200,results/tables/text_and_shared.csv,270,
+tab_app_shared_t26,(a) CPED (ZH),Intact,41.0,41.0,results/tables/text_and_shared.csv,270,
+tab_app_shared_t26,(a) CPED (ZH),E,"+0.8 \ci{[$-$3.7, 5.3]}",+0.8 -3.7 5.3,results/tables/text_and_shared.csv,270,target - random [CI]
+tab_app_shared_t26,(a) CPED (ZH),D1,"$-$1.2 \ci{[$-$5.2, 2.6]}",-1.2 -5.2 2.6,results/tables/text_and_shared.csv,272,target - random [CI]
+tab_app_shared_t26,(a) CPED (ZH),B,"$-$0.3 \ci{[$-$3.3, 2.5]}",-0.3 -3.3 2.5,results/tables/text_and_shared.csv,274,target - random [CI]
+tab_app_shared_t26,(a) CPED (ZH),C,"0.0 \ci{[$-$2.8, 2.8]}",0.0 -2.8 2.8,results/tables/text_and_shared.csv,276,target - random [CI]
 tab_app_shared_t26,(b) Face,n,200,200,results/tables/text_and_shared.csv,278,
 tab_app_shared_t26,(b) Face,Intact,\textcolor{ceilgray}{51.5},51.5,results/tables/text_and_shared.csv,278,
 tab_app_shared_t26,(b) Face,E,"\textcolor{ceilgray}{+0.7 \ci{[0.0, 1.9]}}",+0.7 0.0 1.9,results/tables/text_and_shared.csv,278,target - random [CI]; grey = not interpretable (intact below floor)
@@ -41,12 +41,12 @@ tab_app_shared_t26,(b) MELD (EN),E,"\textcolor{ceilgray}{$-$1.5 \ci{[$-$4.0, 1.1
 tab_app_shared_t26,(b) MELD (EN),D1,"\textcolor{ceilgray}{+1.3 \ci{[$-$0.7, 3.2]}}",+1.3 -0.7 3.2,results/tables/text_and_shared.csv,289,target - random [CI]; grey = not interpretable (intact below floor)
 tab_app_shared_t26,(b) MELD (EN),B,"\textcolor{ceilgray}{+0.8 \ci{[$-$2.3, 4.1]}}",+0.8 -2.3 4.1,results/tables/text_and_shared.csv,290,target - random [CI]; grey = not interpretable (intact below floor)
 tab_app_shared_t26,(b) MELD (EN),C,"\textcolor{ceilgray}{$-$1.3 \ci{[$-$4.9, 2.4]}}",-1.3 -4.9 2.4,results/tables/text_and_shared.csv,291,target - random [CI]; grey = not interpretable (intact below floor)
-tab_app_shared_t26,(b) CPED (ZH)$^\ast$,n,200,200,results/tables/text_and_shared.csv,293,
-tab_app_shared_t26,(b) CPED (ZH)$^\ast$,Intact,\textcolor{ceilgray}{55.0},55.0,results/tables/text_and_shared.csv,293,
-tab_app_shared_t26,(b) CPED (ZH)$^\ast$,E,"\textcolor{ceilgray}{+1.2 \ci{[$-$4.3, 6.9]}}",+1.2 -4.3 6.9,results/tables/text_and_shared.csv,293,target - random [CI]; grey = not interpretable (intact below floor)
-tab_app_shared_t26,(b) CPED (ZH)$^\ast$,D1,"\textcolor{ceilgray}{$-$0.8 \ci{[$-$4.1, 2.6]}}",-0.8 -4.1 2.6,results/tables/text_and_shared.csv,294,target - random [CI]; grey = not interpretable (intact below floor)
-tab_app_shared_t26,(b) CPED (ZH)$^\ast$,B,"\textcolor{ceilgray}{$-$0.7 \ci{[$-$5.2, 4.1]}}",-0.7 -5.2 4.1,results/tables/text_and_shared.csv,295,target - random [CI]; grey = not interpretable (intact below floor)
-tab_app_shared_t26,(b) CPED (ZH)$^\ast$,C,"\textcolor{ceilgray}{+3.0 \ci{[$-$0.3, 6.5]}}",+3.0 -0.3 6.5,results/tables/text_and_shared.csv,296,target - random [CI]; grey = not interpretable (intact below floor)
+tab_app_shared_t26,(b) CPED (ZH),n,200,200,results/tables/text_and_shared.csv,293,
+tab_app_shared_t26,(b) CPED (ZH),Intact,\textcolor{ceilgray}{55.0},55.0,results/tables/text_and_shared.csv,293,
+tab_app_shared_t26,(b) CPED (ZH),E,"\textcolor{ceilgray}{+1.2 \ci{[$-$4.3, 6.9]}}",+1.2 -4.3 6.9,results/tables/text_and_shared.csv,293,target - random [CI]; grey = not interpretable (intact below floor)
+tab_app_shared_t26,(b) CPED (ZH),D1,"\textcolor{ceilgray}{$-$0.8 \ci{[$-$4.1, 2.6]}}",-0.8 -4.1 2.6,results/tables/text_and_shared.csv,294,target - random [CI]; grey = not interpretable (intact below floor)
+tab_app_shared_t26,(b) CPED (ZH),B,"\textcolor{ceilgray}{$-$0.7 \ci{[$-$5.2, 4.1]}}",-0.7 -5.2 4.1,results/tables/text_and_shared.csv,295,target - random [CI]; grey = not interpretable (intact below floor)
+tab_app_shared_t26,(b) CPED (ZH),C,"\textcolor{ceilgray}{+3.0 \ci{[$-$0.3, 6.5]}}",+3.0 -0.3 6.5,results/tables/text_and_shared.csv,296,target - random [CI]; grey = not interpretable (intact below floor)
 tab_app_shared_t26,(c) Same person (face),n,200,200,results/tables/text_and_shared.csv,298,
 tab_app_shared_t26,(c) Same person (face),Intact,\textcolor{ceilgray}{39.0},39.0,results/tables/text_and_shared.csv,298,
 tab_app_shared_t26,(c) Same person (face),E,"\textcolor{ceilgray}{+0.3 \ci{[$-$0.3, 1.1]}}",+0.3 -0.3 1.1,results/tables/text_and_shared.csv,298,target - random [CI]; grey = not interpretable (intact below floor)
@@ -73,7 +73,7 @@ tab_app_shared_t26,(c) Same answer type (TREC),B,"+1.8 \ci{[$-$3.2, 6.7]}",+1.8 
 tab_app_shared_t26,(c) Same answer type (TREC),C,"+2.0 \ci{[$-$1.3, 5.5]}",+2.0 -1.3 5.5,results/tables/text_and_shared.csv,316,target - random [CI]
 tab_app_shared_t26,criterion 1,E,$\times$,,results/tables/text_and_shared.csv,246;254;262,
 tab_app_shared_t26,criterion 1,D1,$\times$,,results/tables/text_and_shared.csv,248;256;264,
-tab_app_shared_t26,criterion 2,E,n/i,,results/tables/text_and_shared.csv,278;283;288,
-tab_app_shared_t26,criterion 2,D1,n/i,,results/tables/text_and_shared.csv,279;284;289,
+tab_app_shared_t26,criterion 2,E,\textendash,,results/tables/text_and_shared.csv,278;283;288,
+tab_app_shared_t26,criterion 2,D1,\textendash,,results/tables/text_and_shared.csv,279;284;289,
 tab_app_shared_t26,criterion 3,E,\checkmark,,results/tables/text_and_shared.csv,298;303;308;313,
 tab_app_shared_t26,criterion 3,D1,\checkmark,,results/tables/text_and_shared.csv,299;304;309;314,

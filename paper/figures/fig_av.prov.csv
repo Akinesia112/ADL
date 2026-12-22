@@ -12,6 +12,8 @@ fig_av,cremad,voice,Voice-1% lesion: lesion,voice_emotion,27.6700,T18,results/ta
 fig_av,cremad,av,Face-1% lesion: random mean,av_emotion,42.0000,T21,results/tables/cells.csv,403
 fig_av,cremad,av,Face-1% lesion: lesion,av_emotion,22.0000,T21,results/tables/cells.csv,403
 fig_av,cremad,av,intact,av_emotion,42.0000,T21,results/tables/cells.csv,403
+fig_av,cremad,av,"Face-1%, video tokens only: random mean",av_emotion,42.2200,T29,results/tables/cells.csv,885
+fig_av,cremad,av,"Face-1%, video tokens only: lesion",av_emotion,22.3300,T29,results/tables/cells.csv,885
 fig_av,cremad,av,Voice-1% lesion: random mean,av_emotion,42.0600,T21,results/tables/cells.csv,405
 fig_av,cremad,av,Voice-1% lesion: lesion,av_emotion,38.3300,T21,results/tables/cells.csv,405
 fig_av,ravdess,face,Face-1% lesion: random mean,rav_face_emotion,55.4400,T20,results/tables/cells.csv,378
@@ -27,5 +29,7 @@ fig_av,ravdess,voice,Voice-1% lesion: lesion,rav_voice_emotion,32.9900,T20,resul
 fig_av,ravdess,av,Face-1% lesion: random mean,rav_av_emotion,65.6800,T20,results/tables/cells.csv,385
 fig_av,ravdess,av,Face-1% lesion: lesion,rav_av_emotion,36.8100,T20,results/tables/cells.csv,385
 fig_av,ravdess,av,intact,rav_av_emotion,65.6200,T20,results/tables/cells.csv,385
+fig_av,ravdess,av,"Face-1%, video tokens only: random mean",rav_av_emotion,66.4400,T29,results/tables/cells.csv,884
+fig_av,ravdess,av,"Face-1%, video tokens only: lesion",rav_av_emotion,38.1900,T29,results/tables/cells.csv,884
 fig_av,ravdess,av,Voice-1% lesion: random mean,rav_av_emotion,65.9100,T20,results/tables/cells.csv,401
 fig_av,ravdess,av,Voice-1% lesion: lesion,rav_av_emotion,63.5400,T20,results/tables/cells.csv,401

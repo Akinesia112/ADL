@@ -6,19 +6,23 @@ We run the Thinker of \model{}~\cite{xu2025qwen25omni} in bfloat16; video is giv
 Nine multiple-choice tasks cover the three target abilities and six others.
 Scene recognition uses 20 Places365 classes~\cite{zhou2017places} and object recognition 20 man-made Caltech-101 classes~\cite{feifei2004caltech101}.
 Seven tasks use CREMA-D~\cite{cao2014cremad}: facial emotion from silent video and vocal emotion from audio (anger, disgust, fear, happiness, neutral, sadness), sex from face and from voice, the spoken sentence (twelve options), and age group from face and from voice (three).
-Test sets are balanced over classes, and CREMA-D tasks share actors but not necessarily clips (Appendices~\ref{app:data} and~\ref{app:prompts}).
+The last five are controls on the same faces and voices as the emotion tasks.
+Test sets are balanced over classes; we decode greedily, and the order of options is shuffled per item, identically across conditions (Appendices~\ref{app:data} and~\ref{app:prompts}).
 
 \paragraph{Splits.}
 CREMA-D is split by actor into localization (46 actors), validation (23), and test (\val{setup.actors.test}) sets; images are split 50/25/25 per class.
-Attribution and activation contrasts use only the localization split, and validation selects sizes.
-Appendix~\ref{app:log} lists every test evaluation, including the failed candidates whose results informed later designs.
+All masks are computed on the localization split, and all results are on the test split unless marked.
 
-\paragraph{Additional data.}
-RAVDESS~\cite{livingstone2018ravdess} adds 24 new actors with the emotion, sex, and sentence questions; it has no age labels.
-Daily-Omni~\cite{zhou2025dailyomni} tests general audio-visual understanding (1,197 questions).
-For text emotion we use MELD~\cite{poria2019meld} and CPED~\cite{chen2022cped} and lesion the tokens of the quoted utterance.
+\paragraph{Baselines.}
+\emph{Activation contrast}~\cite{honarmand2025dyslexia,alkhamissi2025language}: the top $r\%$ of units by Welch's $t$ of their mean gate pre-activation between target and control items (scenes \vs objects; emotional \vs neutral faces or voices; Appendix~\ref{app:welch}).
+\emph{Whole-prompt attribution}: the top $r\%$ of units by Eq.~\ref{eq:attr} summed over all positions, with or without a scene--object contrast.
+Both are zeroed at all positions.
+As ablations, we drop our contrast or exclusion step, or zero our masks at all positions.
 
-\paragraph{Scoring and pre-registration.}
-We decode greedily and parse the option index; the order of options is shuffled per item, identically across conditions.
-Pre-registered here means that the criterion and the analysis were committed to the repository's test plan before the result was read; it is not an entry in a public registry.
-A choice is post hoc if it was made after a related result was read; descriptive and exploratory analyses have no pass criterion fixed in the plan.
+\paragraph{Lesion sizes.}
+We vary $r$ from 0.01\% to 50\% of all gate neurons (Sec.~\ref{sec:robust}) and report \LB{} and \LC{} at 1\% and \LA{} at 5\%: \LBs{1}, \LCs{1}, \LAs{5}.
+
+\paragraph{Further data.}
+RAVDESS~\cite{livingstone2018ravdess} provides 24 unseen actors with the emotion, sex, and sentence questions.
+Both datasets also give \emph{audio-visual} emotion items: the silent video followed by its audio track.
+Daily-Omni~\cite{zhou2025dailyomni} tests general audio-visual understanding (1,197 questions); MELD~\cite{poria2019meld} and CPED~\cite{chen2022cped} test emotion from text.

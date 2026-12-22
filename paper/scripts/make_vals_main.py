@@ -25,6 +25,9 @@ def add_lesion(key, m):
     d, lo, hi = delta(r)
     v.add(f"{key}.d", signed(d), r)
     v.add(f"{key}.ci", fmt_ci(lo, hi), r)
+    if key in MAIN:  # magnitude for prose ("lowers face emotion by 16.2 points")
+        assert d < 0, (key, d)
+        v.add(f"{key}.dabs", num(abs(d)), r, note="own-task Delta without sign")
     v.add(f"{key}.base", f"{acc(r, C_BASE):.1f}", r)
     v.add(f"{key}.acc", f"{acc(r):.1f}", r)
     others = [x for x in rows if x[C_TASK] != m["own"]]

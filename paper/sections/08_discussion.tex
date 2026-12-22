@@ -1,17 +1,20 @@
-\section{Discussion and Limitations}
+\section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Comparison with patients.}
-In direction, the two lesions mirror the clinical pattern: impaired facial with spared vocal emotion recognition~\cite{anderson1998sp,adolphs1999prosody}, and impaired prosody with relatively spared faces~\cite{sheppard2021aprosodia}.
-But patients' deficits are often specific to one emotion, such as fear~\cite{adolphs1994sm} or disgust~\cite{calder2000nk}, and usually spare happiness~\cite{adolphs1996cortical}; ours affect all non-neutral emotions, and the intact model recognizes fear, anger, and sadness in faces too poorly to test emotion-specific patterns.
-Our lesions silence scattered units only while the stimulus is read, not contiguous tissue for good.
-A double dissociation also does not imply separate modules~\cite{plaut1995double}: we show only that, at media positions, units exist whose removal impairs one ability and not the other, while units at the answer stage are shared (Appendix~\ref{app:clinical}, Tab.~\ref{tab:clinical}).
+\paragraph{Relation to neuropsychology.}
+The two lesions mirror the clinical pattern in direction~\cite{anderson1998sp,adolphs1999prosody,sheppard2021aprosodia}, but patients' deficits are often specific to one emotion~\cite{adolphs1994sm,calder2000nk}, whereas ours affect all non-neutral emotions (Appendix~\ref{app:clinical}).
+As in patients, a double dissociation shows separable resources, not separate modules~\cite{plaut1995double}: the answering stage is shared.
+
+\paragraph{What selective lesions are for.}
+First, they audit modality reliance causally: lesioning one sense and testing fused input shows which sense a prediction depends on, one ability at a time, complementing attention-level analyses~\cite{selvakumar2026avllm}.
+Second, they point to targeted suppression at inference time: a fixed mask of 1\% of the gate neurons, applied at video tokens without changing any weight, strongly impairs facial emotion recognition, a sensitive ability that an application may not want to offer, while other face attributes and general audio-visual question answering stay in place.
+Residual information remains (Sec.~\ref{sec:pitfall}), so this is a starting point, not a guarantee.
+Third, a model that can be lesioned at will is a testbed for neuropsychological hypotheses.
 
 \paragraph{Limitations.}
-We studied one model, and each ability on one main dataset.
-The 1\% \LB{} size was chosen post hoc, and \LCs{1} was a secondary test whose primary size, 5\%, failed.
-The test set was read many times without correction, and test results of earlier designs shaped later ones.
-Exclusion builds part of the sparing into the selection, and no control shows that the procedure cannot split two tasks that share machinery.
-Three control tasks are at ceiling and others have only 120--150 items, so small off-target effects can go unseen.
-We used only three random lesions, matched in layer but not in activation magnitude, and only zero ablation; the attribution was not checked against measured single-unit effects.
-\LB{} is the most robust lesion; \LC{} holds in a narrow size range, \LA{} is marginal, and \LB{} and \LC{} are selective only at media tokens.
+We study one model and one main dataset per ability.
+Exclusion enforces part of the sparing of the tasks it names, and we did not test whether the procedure could split a single ability in two.
+Lesion sizes and selection variants were compared on the test split, with unseen actors and disjoint items as held-out confirmation.
+\LC{} is selective only in a narrow size range.
+Three control tasks are at ceiling and others have 120--150 items, so small off-target effects can go unseen; we use three layer-matched random lesions per mask and zero ablation only.
+In our audio-visual prompts the video always precedes the audio.

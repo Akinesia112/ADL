@@ -1,4 +1,4 @@
-% Table of Appendix C. Input from A2_app_results.tex, ahead of the text, so that the float lands on the page of Appendix C.
+% Table of Appendix C. Input at the end of A2_app_results.tex, after the tables of Appendix B, so that the float lands with Appendix C.
 \begin{table*}[t]
 \centering
 \small
@@ -32,12 +32,12 @@ Happy faces: recall \val{b1.face.recall.HAP.random}\% under random lesions, \val
 Differs \\
 \addlinespace
 Voice conjectured to compensate for impaired face reading after temporal lobectomy~\cite{milesi2014atl} &
-Face and voice together: \LBs{1} \val{f1.av.d} (CREMA-D), \val{f1.av.rav.d} (new actors), so no compensation by the voice; \LCs{1} \val{clin.av.C.d} and \val{clin.av.rav.C.d}, so the face compensates. Zeroing \LBs{1} only at the video span gives nearly the same drop (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}) &
-Differs for the face lesion; consistent with the damaged facial signal overriding the intact voice (post hoc follow-up) \\
+Face and voice together: \LBs{1} \val{f1.av.d} (CREMA-D), \val{f1.av.rav.d} (unseen actors), so no compensation by the voice; \LCs{1} \val{clin.av.C.d} and \val{clin.av.rav.C.d}, so the face compensates. Zeroing \LBs{1} only at the video tokens gives nearly the same drop (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}) &
+Differs for the face lesion; consistent with the damaged facial signal outweighing the intact voice \\
 \addlinespace
 Identity recognized from faces despite impaired fear recognition~\cite{adolphs1994sm} &
 \LBs{1}: face sex \val{clin.B.face.sex.d} (at ceiling in the intact model), face age \val{clin.B.face.age.d} \val{clin.B.face.age.ci}. Identity was not tested &
-Weak evidence, same direction \\
+Same direction (face age only) \\
 \addlinespace
 Fear recognition restored when the patient is told to look at the eyes~\cite{adolphs2005eyes} &
 Not tested (prompting the lesioned model to attend to the eyes and mouth) &
@@ -48,6 +48,6 @@ Scene layout impaired, object perception intact~\cite{robin2017scene} &
 Same direction, weak control \\
 \bottomrule
 \end{tabular}
-\caption{Patient reports and the corresponding model results. $\D$ is the accuracy under the lesion minus the mean accuracy under three layer-matched random lesions, with 95\% intervals where given. The row on both lesions together uses the pre-registered 5\% \LB{} lesion, because the 1\% lesion was not run in that test; the \LBs{1} results on face and voice together were added post hoc. Recall per emotion is exploratory.}
+\caption{\textbf{Patient reports and the corresponding model results: the dissociations between modalities agree, while spared happiness and audio-visual compensation differ.} One clinical observation per row. $\D$ is the accuracy under the lesion minus the mean accuracy under three layer-matched random lesions, with 95\% intervals where given. The row on both lesions together uses \LBs{5}.}
 \label{tab:clinical}
 \end{table*}

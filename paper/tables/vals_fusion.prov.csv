@@ -1,0 +1,51 @@
+key,printed,source,line,note
+fus.cd.intact.face,37.7,results/tables/cells.csv,661,"intact accuracy %, face_emotion"
+fus.cd.B.face.acc,21.3,results/tables/cells.csv,661,"Face-1% lesion: accuracy %, face_emotion (T27d)"
+fus.cd.B.face.rnd,37.5,results/tables/cells.csv,661,Face-1% lesion: mean accuracy % of its three layer-matched random masks (T27d)
+fus.cd.C.face.acc,37.3,results/tables/cells.csv,336,"Voice-1% lesion: accuracy %, face_emotion (T18)"
+fus.cd.C.face.rnd,38.4,results/tables/cells.csv,336,Voice-1% lesion: mean accuracy % of its three layer-matched random masks (T18)
+fus.cd.intact.voice,42.3,results/tables/cells.csv,662,"intact accuracy %, voice_emotion"
+fus.cd.B.voice.acc,41.3,results/tables/cells.csv,662,"Face-1% lesion: accuracy %, voice_emotion (T27d)"
+fus.cd.B.voice.rnd,42.2,results/tables/cells.csv,662,Face-1% lesion: mean accuracy % of its three layer-matched random masks (T27d)
+fus.cd.C.voice.acc,27.7,results/tables/cells.csv,337,"Voice-1% lesion: accuracy %, voice_emotion (T18)"
+fus.cd.C.voice.rnd,41.6,results/tables/cells.csv,337,Voice-1% lesion: mean accuracy % of its three layer-matched random masks (T18)
+fus.cd.intact.av,42.0,results/tables/cells.csv,403,"intact accuracy %, av_emotion"
+fus.cd.B.av.acc,22.0,results/tables/cells.csv,403,"Face-1% lesion: accuracy %, av_emotion (T21)"
+fus.cd.B.av.rnd,42.0,results/tables/cells.csv,403,Face-1% lesion: mean accuracy % of its three layer-matched random masks (T21)
+fus.cd.B.av.neu,93.0,results/tables/cells.csv,403,"Face-1% lesion: share of 'neutral' answers %, audio-visual emotion (T21)"
+fus.cd.Bv.av.acc,22.3,results/tables/cells.csv,885,"Face-1%, video tokens only: accuracy %, av_emotion (T29)"
+fus.cd.Bv.av.rnd,42.2,results/tables/cells.csv,885,"Face-1%, video tokens only: mean accuracy % of its three layer-matched random masks (T29)"
+fus.cd.Bv.av.neu,92.3,results/tables/cells.csv,885,"Face-1%, video tokens only: share of 'neutral' answers %, audio-visual emotion (T29)"
+fus.cd.C.av.acc,38.3,results/tables/cells.csv,405,"Voice-1% lesion: accuracy %, av_emotion (T21)"
+fus.cd.C.av.rnd,42.1,results/tables/cells.csv,405,Voice-1% lesion: mean accuracy % of its three layer-matched random masks (T21)
+fus.cd.intact.av.neu,53.5,results/tables/cells.csv,403,"intact model: share of 'neutral' answers %, audio-visual emotion"
+fus.rav.intact.face,55.0,results/tables/cells.csv,378,"intact accuracy %, rav_face_emotion"
+fus.rav.B.face.acc,30.7,results/tables/cells.csv,378,"Face-1% lesion: accuracy %, rav_face_emotion (T20)"
+fus.rav.B.face.rnd,55.4,results/tables/cells.csv,378,Face-1% lesion: mean accuracy % of its three layer-matched random masks (T20)
+fus.rav.C.face.acc,55.0,results/tables/cells.csv,394,"Voice-1% lesion: accuracy %, rav_face_emotion (T20)"
+fus.rav.C.face.rnd,54.7,results/tables/cells.csv,394,Voice-1% lesion: mean accuracy % of its three layer-matched random masks (T20)
+fus.rav.intact.voice,46.0,results/tables/cells.csv,379,"intact accuracy %, rav_voice_emotion"
+fus.rav.B.voice.acc,45.1,results/tables/cells.csv,379,"Face-1% lesion: accuracy %, rav_voice_emotion (T20)"
+fus.rav.B.voice.rnd,45.8,results/tables/cells.csv,379,Face-1% lesion: mean accuracy % of its three layer-matched random masks (T20)
+fus.rav.C.voice.acc,33.0,results/tables/cells.csv,395,"Voice-1% lesion: accuracy %, rav_voice_emotion (T20)"
+fus.rav.C.voice.rnd,45.8,results/tables/cells.csv,395,Voice-1% lesion: mean accuracy % of its three layer-matched random masks (T20)
+fus.rav.intact.av,65.6,results/tables/cells.csv,385,"intact accuracy %, rav_av_emotion"
+fus.rav.B.av.acc,36.8,results/tables/cells.csv,385,"Face-1% lesion: accuracy %, rav_av_emotion (T20)"
+fus.rav.B.av.rnd,65.7,results/tables/cells.csv,385,Face-1% lesion: mean accuracy % of its three layer-matched random masks (T20)
+fus.rav.B.av.neu,67.5,results/tables/cells.csv,385,"Face-1% lesion: share of 'neutral' answers %, audio-visual emotion (T20)"
+fus.rav.Bv.av.acc,38.2,results/tables/cells.csv,884,"Face-1%, video tokens only: accuracy %, rav_av_emotion (T29)"
+fus.rav.Bv.av.rnd,66.4,results/tables/cells.csv,884,"Face-1%, video tokens only: mean accuracy % of its three layer-matched random masks (T29)"
+fus.rav.Bv.av.neu,65.3,results/tables/cells.csv,884,"Face-1%, video tokens only: share of 'neutral' answers %, audio-visual emotion (T29)"
+fus.rav.C.av.acc,63.5,results/tables/cells.csv,401,"Voice-1% lesion: accuracy %, rav_av_emotion (T20)"
+fus.rav.C.av.rnd,65.9,results/tables/cells.csv,401,Voice-1% lesion: mean accuracy % of its three layer-matched random masks (T20)
+fus.rav.intact.av.neu,28.0,results/tables/cells.csv,385,"intact model: share of 'neutral' answers %, audio-visual emotion"
+fus.cd.shared.n,215,results/runs/t14_test_media_B_media_excl_target_1/voice_emotion.test.jsonl & results/runs/t21_test_media_B_media_excl_target_1/av_emotion.test.jsonl,,"clips present in both the voice-only and the audio-visual item set, matched by manifest id"
+fus.cd.B.shared.av,26.5,results/runs/t21_test_media_B_media_excl_target_1/av_emotion.test.jsonl,,"Face-1% accuracy % on the 215 shared clips, audio-visual"
+fus.cd.B.shared.voice,44.7,results/runs/t14_test_media_B_media_excl_target_1/voice_emotion.test.jsonl,,"Face-1% accuracy % on the 215 shared clips, voice only"
+fus.cd.intact.shared.voice,46.5,results/runs/baseline/voice_emotion.test.jsonl,,"intact accuracy % on the same 215 shared clips, voice_emotion"
+fus.cd.intact.shared.av,45.6,results/runs/t21_test_baseline/av_emotion.test.jsonl,,"intact accuracy % on the same 215 shared clips, av_emotion"
+fus.rav.shared.n,342,results/runs/t20_rav_media_B_media_excl_target_1/rav_voice_emotion.test.jsonl & results/runs/t20_rav_media_B_media_excl_target_1/rav_av_emotion.test.jsonl,,"clips present in both the voice-only and the audio-visual item set, matched by manifest id"
+fus.rav.B.shared.av,44.4,results/runs/t20_rav_media_B_media_excl_target_1/rav_av_emotion.test.jsonl,,"Face-1% accuracy % on the 342 shared clips, audio-visual"
+fus.rav.B.shared.voice,51.2,results/runs/t20_rav_media_B_media_excl_target_1/rav_voice_emotion.test.jsonl,,"Face-1% accuracy % on the 342 shared clips, voice only"
+fus.rav.intact.shared.voice,51.5,results/runs/t20_rav_baseline/rav_voice_emotion.test.jsonl,,"intact accuracy % on the same 342 shared clips, rav_voice_emotion"
+fus.rav.intact.shared.av,71.1,results/runs/t20_rav_baseline/rav_av_emotion.test.jsonl,,"intact accuracy % on the same 342 shared clips, rav_av_emotion"

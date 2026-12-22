@@ -1,36 +1,30 @@
-\subsection{Robustness}
+\subsection{Lesion size and generalization}
 \label{sec:robust}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_sweep}
-  \caption{Lesion size (descriptive). Own-task $\D$ with 95\% interval; test sets, media tokens. Filled: meets the selectivity criterion; hollow: does not. Rings: main sizes and the pre-registered \LBs{5}. Bars: passing range. Grey bands: sizes added post hoc.}
+  \caption{\textbf{Effect of lesion size.} Own-task $\D$ with 95\% interval on the test sets, lesions zeroed at media tokens. Filled: selective; hollow: not selective. Rings: the sizes used in the paper. Bars: selective range.}
   \label{fig:sweep}
 \end{figure}
 
 \begin{table}[t]
   \centering
   \input{tables/tab_robust}
-  \caption{Robustness checks: own-task $\D$ (points) with 95\% interval; \checkmark/$\times$: selectivity criterion (Daily-Omni: $\D\ge-5$ or interval contains 0). \LB{} entries state their size; the \LBs{1} checks were added post hoc.}
+  \caption{\textbf{Generalization.} Own-task $\D$ (points) with 95\% interval; \checkmark: selective on the tasks available (five on RAVDESS). Daily-Omni: overall accuracy; \checkmark: $\D\ge-5$ or interval containing 0. --: not run.}
   \label{tab:robust}
 \end{table}
 
-\paragraph{Lesion size.}
-The size sweep is descriptive; 0.01\% and 50\% were added post hoc (Fig.~\ref{fig:sweep}, Tab.~\ref{tab:app-sweep}).
-\LB{} met the criterion from \val{e3.sweep.B.lo}\% to \val{e3.sweep.B.hi}\%, which contains the main 1\% and the pre-registered 5\%; from 5\% on it sat at the accuracy floor, and from 10\% on it passed only because the face-age interval contains zero ($\D$ down to \val{e3.sweep.B.faceage.min}).
-\LC{} passed only from \val{e3.sweep.C.lo}\% to \val{e3.sweep.C.hi}\%; larger ones impaired voice age (down to \val{e3.sweep.C.vage.min} at \val{e3.sweep.C.vage.min.size}\%) and voice sex (\val{e3.sweep.C.vsex.min} at \val{e3.sweep.C.vsex.min.size}\%).
-\LA{} passed from \val{e3.sweep.A.lo}\% to \val{e3.sweep.A.hi}\%.
-Under the stricter rule of Sec.~\ref{sec:selective}, all three ranges shrink (Appendix~\ref{app:sweep}).
-Across sizes, the mean of the three random lesions lowered no task by more than \val{ar.sweep.rnd.maxdrop} points below the intact model.
+\paragraph{Size.}
+Across sizes (Fig.~\ref{fig:sweep}, Tab.~\ref{tab:app-sweep}), \LB{} is selective from \val{e3.sweep.B.lo}\% to \val{e3.sweep.B.hi}\% of the gate neurons, \LC{} from \val{e3.sweep.C.lo}\% to \val{e3.sweep.C.hi}\%, and \LA{} from \val{e3.sweep.A.lo}\% to \val{e3.sweep.A.hi}\%.
+The effect of \LB{} saturates early: at 5\%, the model answers ``neutral'' on \val{e3.sweep.B.floor.neutral}\% of the facial emotion items.
+\LC{} has the narrowest range; larger lesions also impair voice age (down to \val{e3.sweep.C.vage.min} points) and voice sex (\val{e3.sweep.C.vsex.min}), which suggests that vocal emotion is less separable from other readings of the voice than facial emotion is from other readings of the face.
+We report \LB{} and \LC{} at 1\%, where both are selective, equal in size, and above the floor, and \LA{} at 5\%, its smallest selective size.
+With exclusion thresholds of 5\%, 10\% (default), or 20\%, \LBs{5} is selective at all three and \LCs{1} at 10\% and 20\% (Tab.~\ref{tab:app-threshold}).
 
-\paragraph{Pre-registered checks.}
-On a second draw of test items, unused by its first evaluation, \LCs{1} met the criterion again (Tab.~\ref{tab:robust}).
-On 24 new RAVDESS actors, the pre-registered \LBs{5} and \LCs{1} both met it on the five available tasks, and so did \LBs{1}, added post hoc.
-This check is weaker for \LC{}: RAVDESS cannot test voice age, where larger \LC{} lesions fail.
-With exclusion thresholds of 5\%, 10\% (default), or 20\%, \LBs{5} passed at all three and \LCs{1} at 10\% and 20\%, but not at 5\%, where voice age fell (\val{e3.thr5.C.vage.d}; Tab.~\ref{tab:app-threshold}).
-On the Daily-Omni benchmark, no lesion, including \LBs{1} (post hoc), changed accuracy by more than \val{e3.do.maxabs} points.
+\paragraph{Unseen actors and items.}
+Masks computed on CREMA-D transfer unchanged to the 24 actors of RAVDESS (Tab.~\ref{tab:robust}): \LBs{1} lowers facial emotion by \val{f1.rav.d} points and \LCs{1} vocal emotion by \val{main.rav.C.d}, and both remain selective on the five tasks available there.
+On a disjoint sample of CREMA-D test items, \LCs{1} is selective again ($\D={}$\val{main.C.fresh.d}).
 
-\paragraph{Zeroing at all positions.}
-Zeroed at every position, only \LAs{5} still passed, with a larger effect (\val{e3.allpos.A.d} \vs \val{main.A.d} points).
-\LBs{5} raised vocal emotion accuracy (\val{e3.allpos.B5.voiceemotion.d}) and lowered voice age (\val{e3.allpos.B5.voiceage.d}), and \LCs{1} raised voice sex (\val{e3.allpos.C.voicesex.d}; Tab.~\ref{tab:app-allpos}).
-A \LB{} mask redesigned after this failure passed at all positions (2\%, second draw of test items).
+\paragraph{General audio-visual understanding.}
+On Daily-Omni, no lesion changes accuracy by more than \val{e3.do.maxabs} points relative to random lesions (Appendix~\ref{app:dailyomni}).

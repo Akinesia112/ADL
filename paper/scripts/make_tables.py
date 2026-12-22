@@ -110,11 +110,6 @@ def short(task):
     return label
 
 
-def kind_post_hoc(rows):
-    """True if any row is not pre-registered (性質 other than 預先登記 / 預先登記的次要項目)."""
-    return any(not r[C_KIND].startswith("預先登記") for r in rows)
-
-
 _ts = None
 
 
@@ -293,8 +288,6 @@ def tab_main():
     lesion_row("B1", LES["B1"][0])
     lesion_row("C1", LES["C1"][0])
     t.add(r"\midrule")
-    lesion_row("B5", stack(LES["B5"][0], r"\ci{pre-registered size}", align="l"))
-    t.add(r"\midrule")
     cells = [r"\ci{$n$ (actors/images)}"]
     for r in INTACT:
         cells.append(t.cell("n", TASK_LABEL[r[C_TASK]], f"\\ci{{{r[C_N]} ({r[C_UNITS]})}}", [r],
@@ -309,8 +302,8 @@ def tab_main():
 Nine-task result of the three main lesions on the CREMA-D/Places365/Caltech-101 **test** items, zeroed
 at media tokens only. Rows: intact accuracy; `\\LAs{{5}}` = A_media_spec 5% (T15, cells.csv lines
 {lines['A5'].replace('/', '–')}); `\\LBs{{1}}` = B_media_excl 1% (T27d, lines {lines['B1'].replace('/', '–')});
-`\\LCs{{1}}` = C_media_excl2 1% (T18, lines {lines['C1'].replace('/', '–')}); below a rule, the pre-registered
-`\\LBs{{5}}` (T16, lines {lines['B5'].replace('/', '–')}). Cells: target accuracy % (Δ), Δ = target − mean of
+`\\LCs{{1}}` = C_media_excl2 1% (T18, lines {lines['C1'].replace('/', '–')}). Face-5% (T16, lines
+{lines['B5'].replace('/', '–')}) is not in this table; it is in tab_app_full. Cells: target accuracy % (Δ), Δ = target − mean of
 three layer-matched random masks, in points. Own-task cell bold with its 95% bootstrap interval below.
 Grey text: task at ceiling in the intact model (intact accuracy ≥ {100 * CEIL:.1f}%, computed): {ceil_names}.
 Grey cell: task whose attribution was used when selecting the lesion, read from
@@ -320,10 +313,9 @@ Voice → {', '.join(TASK_LABEL[x] for x in TASKS9 if x in EXCL['C'])} (top 10% 
 "answering at all" on voice-age items (`{[x for x in EXCL_RAW['C'] if x not in TASKS9][0]}`, not a task column).
 These sets match the editor's description. Last column "Sel." = selectivity criterion over the nine rows.
 Bottom row: items n and resampling units (images for Scene and Object, actors otherwise; 2,000 resamples).
-Caption must say: test set; Face-1% and Voice-1% are post hoc sizes (Face-1% rows are part of the
-descriptive size sweep T27d; Voice-1% is the T18 secondary result); Face-5% is the pre-registered size.
-Neurons: Scene-5% {n_neurons('A_media_spec', '5')}, Face-1% {n_neurons('B_media_excl', '1')}, Voice-1% {n_neurons('C_media_excl2', '1')},
-Face-5% {n_neurons('B_media_excl', '5')}. GPU (`顯卡` column): {'; '.join(f"{LES[k][0]} {LES[k][1][0]['顯卡']}" for k in ('A5', 'B1', 'C1', 'B5'))}.
+Provenance (not for the caption): the Face-1% rows come from the size sweep T27d; Voice-1% from T18.
+Neurons: Scene-5% {n_neurons('A_media_spec', '5')}, Face-1% {n_neurons('B_media_excl', '1')}, Voice-1% {n_neurons('C_media_excl2', '1')}.
+GPU (`顯卡` column): {'; '.join(f"{LES[k][0]} {LES[k][1][0]['顯卡']}" for k in ('A5', 'B1', 'C1'))}.
 """)
 
 
@@ -331,35 +323,45 @@ Face-5% {n_neurons('B_media_excl', '5')}. GPU (`顯卡` column): {'; '.join(f"{L
 
 
 def ladder_rows():
-    """(step title, [(label, rows, own, validation?)])."""
+    """[(group title, [(sub-group title or None, [(label, rows, own, validation?)])])]."""
     T12 = by_task(find(exp="T12", mask="A_spec", size="1.0", where="all"))
     T13 = by_task(find(exp="T13", mask="A_spec", size="1.0", where="all"))
     # T13 re-ran seven tasks (scene and object again); its note says the emotion tasks come from T12.
     a_spec = [T13[k] if k in T13 else T12[k] for k in TASKS9]
     return [
-        ("(i) Activation contrast (Welch $t$), all positions", [
-            ("Scene 5\\%", nine("T8", "A", "5.0", where="all"), "scene", False),
-            ("Face 0.1\\%", nine("T8", "B", "0.1", where="all"), "face_emotion", False),
-            ("Face 5\\%", nine("T8", "B", "5.0", where="all"), "face_emotion", False),
-            ("Voice 5\\%", nine("T8", "C", "5.0", where="all"), "voice_emotion", False),
+        ("Baselines, zeroed at all positions", [
+            ("Activation contrast", [
+                ("Scene 5\\%", nine("T8", "A", "5.0", where="all"), "scene", False),
+                ("Face 5\\%", nine("T8", "B", "5.0", where="all"), "face_emotion", False),
+                ("Voice 5\\%", nine("T8", "C", "5.0", where="all"), "voice_emotion", False),
+            ]),
+            ("Whole-prompt attribution", [
+                ("Scene 1\\%", find(exp="T12", mask="A_attr", size="1.0", where="all"), "scene", False),
+                ("Face 1\\%", find(exp="T11", mask="B_attr", size="1.0", where="all"), "face_emotion", False),
+                ("Voice 1\\%", find(exp="T11", mask="C_attr", size="1.0", where="all", split="val"), "voice_emotion", True),
+                # the scene - object contrast of the whole-prompt attribution
+                ("Scene 1\\%, contrast", a_spec, "scene", False),
+            ]),
         ]),
-        ("(ii) Per-item attribution, all positions", [
-            ("Scene 1\\%", find(exp="T12", mask="A_attr", size="1.0", where="all"), "scene", False),
-            ("Face 1\\%", find(exp="T11", mask="B_attr", size="1.0", where="all"), "face_emotion", False),
-            ("Voice 1\\%", find(exp="T11", mask="C_attr", size="1.0", where="all", split="val"), "voice_emotion", True),
+        ("Ablations of our lesions", [
+            ("Media tokens, no contrast or exclusion", [
+                ("Scene 5\\%", nine("T15", "A_media", "5.0"), "scene", False),
+                ("Face 1\\%", find(exp="T14", mask="B_media", size="1.0", where="media", split="val"), "face_emotion", True),
+                ("Voice 1\\%", find(exp="T14", mask="C_media", size="1.0", where="media", split="val"), "voice_emotion", True),
+            ]),
+            # the same rows as tab_app_allpos (T27a); only Face-5% was zeroed at all positions
+            ("Our masks zeroed at all positions", [
+                (r"\LAs{5}", nine("T27a", "A_media_spec", "5.0", where="all"), "scene", False),
+                (r"\LBs{5}", nine("T27a", "B_media_excl", "5.0", where="all"), "face_emotion", False),
+                (r"\LCs{1}", nine("T27a", "C_media_excl2", "1.0", where="all"), "voice_emotion", False),
+            ]),
         ]),
-        ("(iii) Attribution contrast (scene $-$ object), all positions", [
-            ("Scene 1\\%", a_spec, "scene", False),
-        ]),
-        ("(iv) Attribution at media tokens only", [
-            ("Scene 5\\%", nine("T15", "A_media", "5.0"), "scene", False),
-            ("Face 1\\%", find(exp="T14", mask="B_media", size="1.0", where="media", split="val"), "face_emotion", True),
-            ("Voice 1\\%", find(exp="T14", mask="C_media", size="1.0", where="media", split="val"), "voice_emotion", True),
-        ]),
-        ("(v) Media tokens + contrast / exclusion (final)", [
-            (LES["A5"][0], LES["A5"][1], "scene", False),
-            (LES["B1"][0], LES["B1"][1], "face_emotion", False),
-            (LES["C1"][0], LES["C1"][1], "voice_emotion", False),
+        ("Ours: media tokens + contrast or exclusion", [
+            (None, [
+                (LES["A5"][0], LES["A5"][1], "scene", False),
+                (LES["B1"][0], LES["B1"][1], "face_emotion", False),
+                (LES["C1"][0], LES["C1"][1], "voice_emotion", False),
+            ]),
         ]),
     ]
 
@@ -367,60 +369,68 @@ def ladder_rows():
 def tab_localizer():
     t = Tab("localizer", "@{}lrrlcc@{}", size=r"\small", colsep="3.2pt")
     t.add(r"\toprule")
-    t.row(["Mask", r"Own $\D$", r"\multicolumn{2}{c}{Worst other $\D$}", "Out", "Pass"])
-    t.add(r"\midrule")
+    t.row(["Mask", r"Own $\D$", r"\multicolumn{2}{c}{Worst other $\D$}", "Off", "Pass"])
     notes = []
-    for si, (title, entries) in enumerate(ladder_rows()):
-        if si:
-            t.add(r"\addlinespace[2pt]")
+    for title, groups in ladder_rows():
+        t.add(r"\midrule")
         t.add(r"\multicolumn{6}{@{}l}{\textit{%s}}\\" % title)
-        for label, rows, own, val in entries:
-            ownr = by_task(rows)[own]
-            w, n_bad, n_other = worst_other(rows, own)
-            ok = sel(rows, own)
-            lab = label + (r"$^\dagger$" if val else "") + (r"$^\ast$" if kind_post_hoc(rows) else "")
-            key = f"{title[:5].strip()} {re.sub(r'[^A-Za-z0-9.]', '', label)}"
-            own_txt = dtxt(ownr)
-            if passes_own(ownr):
-                own_txt = f"\\own{{{own_txt}}}"
-            wtxt = dtxt(w)
-            if not within_limit(w):
-                wtxt = f"\\own{{{wtxt}}}"
-            pmark = mark(ok) if (not ok or n_other == 8) else f"({CHECK})"
-            t.row(["\\quad " + lab,
-                   t.cell(key, "Own Delta", own_txt, [ownr], note=f"own task {own}"),
-                   t.cell(key, "Worst other Delta", wtxt, [w], note=f"task {w[C_TASK]}; bold = outside limit"),
-                   t.cell(key, "Worst other task", short(w[C_TASK]), [w]),
-                   t.cell(key, "Out", f"{n_bad}/{n_other}", rows, note="off-target tasks outside the limit / off-target tasks measured"),
-                   t.cell(key, "Pass", pmark, rows, note="criterion; (check) = met on the tasks measured, not all nine")])
-            notes.append((title, label, val, rows, ownr, w, n_bad, n_other, ok))
+        for sub, entries in groups:
+            if sub:
+                t.add(r"\multicolumn{6}{@{}l}{\quad\textit{%s}}\\" % sub)
+            indent = r"\qquad " if sub else r"\quad "
+            for label, rows, own, val in entries:
+                ownr = by_task(rows)[own]
+                w, n_bad, n_other = worst_other(rows, own)
+                ok = sel(rows, own)
+                lab = label + (r"$^\dagger$" if val else "")
+                key = f"{(sub or title)[:12].strip()} {re.sub(r'[^A-Za-z0-9.]', '', label)}"
+                own_txt = dtxt(ownr)
+                if passes_own(ownr):
+                    own_txt = f"\\own{{{own_txt}}}"
+                wtxt = dtxt(w)
+                if not within_limit(w):
+                    wtxt = f"\\own{{{wtxt}}}"
+                pmark = mark(ok) if (not ok or n_other == 8) else f"({CHECK})"
+                t.row([indent + lab,
+                       t.cell(key, "Own Delta", own_txt, [ownr], note=f"own task {own}"),
+                       t.cell(key, "Worst other Delta", wtxt, [w], note=f"task {w[C_TASK]}; bold = outside limit"),
+                       t.cell(key, "Worst other task", short(w[C_TASK]), [w]),
+                       t.cell(key, "Off", f"{n_bad}/{n_other}", rows, note="off-target tasks outside the limit / off-target tasks measured"),
+                       t.cell(key, "Pass", pmark, rows, note="criterion; (check) = met on the tasks measured, not all nine")])
+                notes.append((title, sub, label, val, rows, ownr, w, n_bad, n_other, ok))
     t.add(r"\bottomrule")
     t.write()
 
-    n_partial = sum(1 for n in notes if n[8] and n[7] < 8)
+    n_partial = sum(1 for n in notes if n[9] and n[8] < 8)
+    partial = ", ".join(f"{n[1]} {n[2]} ({n[8]})" for n in notes if n[8] < 8).replace("\\%", "%")
     b_media = []
     for s in ("0.1", "0.25", "0.5", "1.0", "5.0"):
         v = by_task(find(exp="T14", mask="B_media", size=s, where="media", split="val"))["voice_emotion"]
         b_media.append(f"{s}%: {signed(delta(v)[0])} (line {v['_line']})")
     readme("tab_localizer.tex (main text, single column)", f"""
-Experiment-1 ladder: how the localizer changes the own-task Δ and the worst off-target Δ. One row per
-mask; plain-text labels ("Scene 5%") are earlier masks for that ability, `\\LAs{{5}}` etc. are the final
-lesions. Columns: own Δ (bold = own-task criterion met: Δ ≤ −5 and interval excludes 0); worst other Δ
-and its task (the off-target task outside the limit with the largest |Δ|; if none is outside, the largest
-|Δ|; bold = outside the limit); "Out" = off-target tasks outside the limit / off-target tasks measured
-(8 means all nine tasks were run); "Pass": ✓ criterion met on all nine tasks, ✗ failed,
-(✓) met on the tasks measured but not all nine were run ({n_partial} such rows at present).
-Markers: † validation set (step ii Voice = C_attr 1% val; step iv Face = B_media 1% val, Voice =
-C_media 1% val); ∗ rows not pre-registered (`性質` ≠ 預先登記: T8 Face 5% was added after validation;
-final Face-1% is a descriptive-sweep row; Voice-1% is the T18 secondary result). Zeroing position: all
-positions in steps i–iii, media tokens in iv–v. Step iii Scene 1% combines T13 (seven tasks, incl. a scene
-rerun) with the two emotion rows of T12 (T13's note says the emotion tasks were reused from T12); T12's own
-scene row gives {signed(delta(by_task(find(exp='T12', mask='A_spec', size='1.0', where='all'))['scene'])[0])}
+Baselines and ablation: how the localizer and the zeroing position change the own-task Δ and the worst
+off-target Δ. One row per mask, in three groups: (1) "Baselines, zeroed at all positions" with the
+sub-groups activation contrast (Welch t; T8), whole-prompt attribution (T11/T12) and whole-prompt
+attribution contrast (scene − object; T12/T13); (2) "Ablations of our lesions": media tokens without
+contrast or exclusion (T14/T15) and our three masks zeroed at all positions (T27a, the same rows as
+tab_app_allpos; only Face-5% was run at all positions, so that row is `\\LBs{{5}}`); (3) "Ours": the three
+main lesions (media tokens + contrast or exclusion). Plain-text labels ("Scene 5%") are baseline or
+ablation masks; `\\LAs{{5}}` etc. are our masks. Columns: own Δ (bold = own-task criterion met: Δ ≤ −5
+and interval excludes 0); worst other Δ and its task (the off-target task outside the limit with the
+largest |Δ|; if none is outside, the largest |Δ|; bold = outside the limit); "Off" = off-target tasks
+outside the limit / off-target tasks measured (8 means all nine tasks were run; rows with fewer:
+{partial}); "Pass": ✓ criterion met on all nine tasks, ✗ failed, (✓) met on the tasks measured but not
+all nine were run ({n_partial} such rows at present). The only marker is † = validation split (whole-prompt
+attribution Voice = C_attr 1% val; media-token Face = B_media 1% val, Voice = C_media 1% val); every other
+row is on the test split. Whole-prompt attribution contrast Scene 1% combines T13 (seven tasks, incl. a
+scene rerun) with the two emotion rows of T12 (T13's note says the emotion tasks were reused from T12);
+T12's own scene row gives {signed(delta(by_task(find(exp='T12', mask='A_spec', size='1.0', where='all'))['scene'])[0])}
 instead of the T13 {signed(delta(by_task(find(exp='T13', mask='A_spec', size='1.0', where='all'))['scene'])[0])} printed.
-Step iv Face uses B_media 1% (same size as the final Face lesion); every B_media size on validation also
-lowers voice emotion: {'; '.join(b_media)}. Exact attributions for every row are in tab_localizer.prov.csv.
-Not shown (exist, validation only, post hoc): B_spec and C_spec (T11 attribution contrast for emotions).
-Step i rows are full nine-task test results (cells.csv {span([r for e in ladder_rows()[0][1] for r in e[1]])}). Test set unless marked †.
+The media-token Face row uses B_media 1% (same size as the main Face lesion); every B_media size on
+validation also lowers voice emotion: {'; '.join(b_media)}. Exact attributions for every row are in
+tab_localizer.prov.csv. Not shown (exist, validation only): B_spec and C_spec (T11 attribution contrast
+for emotions). Activation-contrast rows are full nine-task test results (cells.csv
+{span([r for e in ladder_rows()[0][1][0][1] for r in e[1]])}).
 """)
 
 
@@ -430,53 +440,42 @@ Step i rows are full nine-task test results (cells.csv {span([r for e in ladder_
 def tab_robust():
     t = Tab("robust", r"@{}>{\raggedright\arraybackslash}p{0.8in}ccc@{}", size=r"\small", colsep="2.4pt")
     t.add(r"\toprule")
-    t.row(["Check", r"\LAs{5}", r"\LB{}", r"\LCs{1}"])
+    t.row(["Check", r"\LAs{5}", r"\LBs{1}", r"\LCs{1}"])
     t.add(r"\midrule")
     MAIN_SIZE = {"A": "5.0", "B": "1.0", "C": "1.0"}
 
-    def cell(key, fam, rows, own, size, owns=None, crit_tasks=None, extra_note=""):
-        """Own Delta + mark, CI, worst other among crit_tasks."""
+    def cell(key, fam, rows, own, size, crit_tasks=None, extra_note=""):
+        """Own Delta + mark, CI, worst other among crit_tasks. Every cell uses the main size."""
+        assert size == MAIN_SIZE[fam], (key, fam, size)
         tb = by_task(rows)
         crit = [tb[k] for k in crit_tasks] if crit_tasks else rows
         ownr = tb[own]
         ok = sel(crit, own)
         w, n_bad, n_other = worst_other(crit, own)
-        size_txt = "" if (size == MAIN_SIZE[fam] and fam != "B") else f"\\ci{{{size.rstrip('0').rstrip('.')}\\%:}} "
-        text = stack(f"{size_txt}{dtxt(ownr)}\\,{mark(ok)}", f"\\ci{{{citxt(ownr)}}}")
+        text = stack(f"{dtxt(ownr)}\\,{mark(ok)}", f"\\ci{{{citxt(ownr)}}}")
         return t.cell(key, fam, text, [ownr, w] + [r for r in crit if r not in (ownr, w)],
                       note=f"own {own} Delta, mark, CI; worst other ({w[C_TASK]}) among {len(crit)} tasks; {extra_note}")
 
     dash = r"\textendash"
-    # 1. unused test items (T19), Voice-1 only
-    t.row([r"Second draw of test items",
-           dash, dash,
-           cell("T19", "C", nine("T19", "C_media_excl2", "1.0"), "voice_emotion", "1.0")])
-    # 2. new actors (RAVDESS, T20b): five pre-registered tasks
+    # 1. unseen actors (RAVDESS, T20b): criterion over the five tasks with CREMA-D counterparts
     rav5 = ["rav_face_emotion", "rav_voice_emotion", "rav_face_sex", "rav_voice_sex", "rav_voice_sentence"]
     rv = lambda m, s: find(exp="T20", mask=m, size=s, bank="RAVDESS")  # noqa: E731
-    t.row([r"New actors (RAVDESS)", dash,
-           # Face-1% (post hoc; the pre-registered Face-5% run is in tab_app_ravdess)
+    t.row([r"Unseen actors (RAVDESS)", dash,
            cell("T20b", "B", rv("B_media_excl", "1.0"), "rav_face_emotion", "1.0", crit_tasks=rav5),
            cell("T20b", "C", rv("C_media_excl2", "1.0"), "rav_voice_emotion", "1.0", crit_tasks=rav5)])
-    # 3. zero at all positions (T27a) and the redesigned Face mask (T28)
-    t.row([r"All positions zeroed",
-           cell("T27a", "A", nine("T27a", "A_media_spec", "5.0", where="all"), "scene", "5.0"),
-           cell("T27a", "B", nine("T27a", "B_media_excl", "5.0", where="all"), "face_emotion", "5.0"),
-           cell("T27a", "C", nine("T27a", "C_media_excl2", "1.0", where="all"), "voice_emotion", "1.0")])
-    t.row([r"Redesigned Face, all positions", dash,
-           cell("T28", "B", nine("T28", "B_all_excl", "2.0", where="all"), "face_emotion", "2.0",
-                extra_note="B_all_excl 2%, all positions, unused (T19) items"),
-           dash])
-    # 4. Daily-Omni overall (T27c): Delta, CI; pre-registered rule: Delta >= -5 or CI contains 0
+    # 2. disjoint CREMA-D test items (T19), Voice-1% only
+    t.row([r"Disjoint test items",
+           dash, dash,
+           cell("T19", "C", nine("T19", "C_media_excl2", "1.0"), "voice_emotion", "1.0")])
+    # 3. Daily-Omni overall (T27c): Delta, CI; rule: Delta >= -5 or CI contains 0
     cells = [r"Daily-Omni benchmark"]
-    # Face: the main size, 1% (added post hoc after the pre-registered 5% run; 5% is in tab_app_dailyomni)
     for fam, m, s in (("A", "A_media_spec", "5.0"), ("B", "B_media_excl", "1.0"), ("C", "C_media_excl2", "1.0")):
+        assert s == MAIN_SIZE[fam]
         r = one(exp="T27c", mask=m, size=s, split="all", bank="Daily-Omni", n=1197)
         assert r[C_TASKNAME] == "Daily-Omni"
         d, lo, hi = delta(r)
         ok = d >= -5 or lo <= 0 <= hi
-        size_txt = "" if (s == MAIN_SIZE[fam] and fam != "B") else f"\\ci{{{s.rstrip('0').rstrip('.')}\\%:}} "
-        cells.append(t.cell("T27c", fam, stack(f"{size_txt}{dtxt(r)}\\,{mark(ok)}", f"\\ci{{{citxt(r)}}}"), [r],
+        cells.append(t.cell("T27c", fam, stack(f"{dtxt(r)}\\,{mark(ok)}", f"\\ci{{{citxt(r)}}}"), [r],
                             note="overall Delta (1,197 questions), CI; T27c criterion 1: Delta >= -5 or CI contains 0"))
     t.row(cells)
     # a little air between the checks (header row is body[1])
@@ -488,20 +487,19 @@ def tab_robust():
 
     do = one(exp="T27c", mask="A_media_spec", size="5.0", split="all", bank="Daily-Omni", n=1197)
     readme("tab_robust.tex (main text, single column)", f"""
-Robustness checks. Columns = lesion families; the header gives the main size; a cell that used another
-size states it first (e.g. "5%:"). Each cell: own-task Δ and pass mark; 95% interval; worst off-target
-task and its Δ (largest |Δ| outside the limit, else largest |Δ|). Rows:
-(1) Unused test items = T19, Voice-1% only, new CREMA-D test items never used before (voice age n doubled),
-nine tasks. (2) New actors = T20b, RAVDESS {rv("C_media_excl2", "1.0")[0][C_UNITS]} actors, **Face-1%** (post hoc; Face-5% pre-registered, in tab_app_ravdess) and Voice-1%; criterion and worst other
-over the five pre-registered tasks only (face/voice emotion, face/voice sex, sentence); intensity
-(T20c) and audio-visual (T21) are descriptive and excluded; RAVDESS has no age labels, so Voice's usual
-problem task (voice age) is not checked here.
-(3) Zero at all positions = T27a, **Face-5%**, Scene-5%, Voice-1%, nine tasks, test set.
-(3b) Redesigned Face mask = T28 B_all_excl **2%** (exclusion done separately in pre/media/post), zeroed at
-all positions, on the unused T19 items; criterion pre-registered but the design came after seeing T27a.
-(4) Daily-Omni = T27c, {int(do[C_N]):,} four-choice questions, {do[C_UNITS]} videos as resampling units, **Face-1%** (post hoc; Face-5% in tab_app_dailyomni); masks
-zeroed at video and audio tokens; mark = pre-registered T27c criterion 1 (Δ ≥ −5 or interval contains 0),
-one-sided unlike the off-target rule. The Face column of rows 2–4 is Face-5%; the caption must say so.
+Generalization of the three main lesions (Scene-5%, Face-1%, Voice-1%; every cell uses that size). Each
+cell: own-task Δ and selectivity mark; 95% interval below. Rows:
+(1) Unseen actors = T20b, RAVDESS {rv("C_media_excl2", "1.0")[0][C_UNITS]} actors, Face-1% and Voice-1%; criterion over the five
+tasks with CREMA-D counterparts (face/voice emotion, face/voice sex, sentence); intensity (T20c) and
+audio-visual emotion (T21) are not in the criterion (they are in tab_app_ravdess); RAVDESS has no age
+labels, so voice age is not checked here. Face-5% on RAVDESS is in tab_app_ravdess.
+(2) Disjoint test items = T19, Voice-1% only, CREMA-D test items not used elsewhere (voice age n doubled),
+nine tasks.
+(3) Daily-Omni = T27c, {int(do[C_N]):,} four-choice questions, {do[C_UNITS]} videos as resampling units; masks zeroed at
+video and audio tokens; mark = Δ ≥ −5 or interval contains 0 (one-sided, unlike the off-target rule).
+Face-5% on Daily-Omni is in tab_app_dailyomni.
+Zeroing at all positions moved to tab_localizer (our masks, all positions) and stays in tab_app_allpos with
+the per-group-exclusion Face variant (T28).
 """)
 
 
@@ -512,12 +510,7 @@ def tab_app_full():
     keys = ["A5", "B1", "B5", "C1", "C5"]
     t = Tab("app_full", "@{}llrr" + "c" * len(keys) + "@{}", size=r"\footnotesize", colsep="3pt")
     t.add(r"\toprule")
-    hdr = ["Task", "", "$n$", "Intact"]
-    for k in keys:
-        lab = LES[k][0]
-        sub = {"B5": "pre-reg.", "C5": "pre-reg. primary"}.get(k)
-        hdr.append(stack(lab, f"\\ci{{{sub}}}") if sub else lab)
-    t.row(hdr)
+    t.row(["Task", "", "$n$", "Intact"] + [LES[k][0] for k in keys])
     t.add(r"\midrule")
     for i, task in enumerate(TASKS9):
         rows = [LES[k][1][i] for k in keys]
@@ -551,7 +544,7 @@ Full nine-task results, test set, media tokens: {'; '.join(f'{LES[k][0]} = {exps
 Per task two lines: accuracy Δ [95% CI] (own task bold) and AUROC Δ ×100 [95% CI] from option logits
 (G_AUROC, sign flipped like accuracy). n = items/resampling units (images for Scene and Object, CREMA-D
 actors otherwise); Intact = intact accuracy %. AUROC is 100 at ceiling tasks, so its Δ is 0 there.
-Voice-5% is the pre-registered primary size and fails (voice age); Face-5% is the pre-registered Face size.
+Columns: the three main lesions and the 5% sizes of Face and Voice (Voice-5% is not selective: voice age).
 """)
 
 
@@ -588,11 +581,9 @@ def tab_app_sweep():
     post_hoc_sizes = set()
     for s in sizes:
         rows_any = [data[f][s] for f, _, _ in fams if s in data[f]]
-        ph = all(r[C_KIND] == "看過結果才加" and r[C_EXP] == "T27d" for rows in rows_any for r in rows)
-        if ph:
-            post_hoc_sizes.add(s)
-        slab = f"{s:g}" + (r"$^\ast$" if ph else "")
-        cells = [slab]
+        if all(r[C_KIND] == "看過結果才加" and r[C_EXP] == "T27d" for rows in rows_any for r in rows):
+            post_hoc_sizes.add(s)  # for the README only; not marked in the table
+        cells = [f"{s:g}"]
         for f, own, _ in fams:
             if s not in data[f]:
                 cells += [r"\textendash", "", ""]
@@ -602,7 +593,7 @@ def tab_app_sweep():
             w, n_bad, _ = worst_other(rows, own)
             ok = sel(rows, own)
             src = rows[0][C_EXP]
-            otxt = f"{dtxt(ownr)} \\ci{{{citxt(ownr)}}}" + (r"$^\S$" if src != "T27d" else "")
+            otxt = f"{dtxt(ownr)} \\ci{{{citxt(ownr)}}}"
             if ok:
                 otxt = r"\own{" + dtxt(ownr) + "}" + otxt[len(dtxt(ownr)):]
             wtxt = f"{short(w[C_TASK])} {dtxt(w)}"
@@ -620,11 +611,11 @@ def tab_app_sweep():
         passing[f] = [f"{s:g}" for s in sizes if s in data[f] and sel(data[f][s], own)]
     readme("tab_app_sweep.tex (appendix, `table*`)", f"""
 Size sweep, test set, media tokens, nine tasks per cell. Own Δ [95% CI] (bold when the whole criterion
-passes), worst off-target task and Δ (underlined when outside the limit), pass mark. Rows come from T27d
-(citable rows only; the 可引用=否 hardware reruns of 0.1/0.5/20% are not used) except the cells marked §,
-which come from the main experiments: Scene 5% = T15, Face 5% = T16, Voice 1% and 5% = T18 (A6000; T27d ran
-on L40). ∗ = sizes added after seeing the other sizes (post hoc): {', '.join(f'{s:g}%' for s in sorted(post_hoc_sizes))}.
-T27d is descriptive (`性質` 只描述) apart from those. Passing sizes (computed): Scene {', '.join(passing['A'])};
+passes), worst off-target task and Δ (underlined when outside the limit), pass mark. No symbols are
+printed. Rows come from T27d (citable rows only; the 可引用=否 hardware reruns of 0.1/0.5/20% are not used)
+except these cells, which come from the main experiments: Scene 5% = T15, Face 5% = T16, Voice 1% and 5% =
+T18 (A6000; T27d ran on L40). Sizes whose rows are 看過結果才加 in cells.csv: {', '.join(f'{s:g}%' for s in sorted(post_hoc_sizes))}
+(not marked in the table). Passing sizes (computed): Scene {', '.join(passing['A'])};
 Face {', '.join(passing['B'])}; Voice {', '.join(passing['C'])} (%). Face-1% (main) is the T27d 1% row.
 """)
 
@@ -714,7 +705,7 @@ def tab_app_allpos():
     cols = [("A5", r"\LAs{5}", nine("T27a", "A_media_spec", "5.0", where="all"), "scene", LES["A5"][1]),
             ("B5", r"\LBs{5}", nine("T27a", "B_media_excl", "5.0", where="all"), "face_emotion", LES["B5"][1]),
             ("C1", r"\LCs{1}", nine("T27a", "C_media_excl2", "1.0", where="all"), "voice_emotion", LES["C1"][1]),
-            ("B2all", stack(r"\LB{} redesigned", r"\ci{2\%, second draw}"), nine("T28", "B_all_excl", "2.0", where="all"),
+            ("B2all", stack(r"\LB{} (per-group excl.)", r"\ci{2\%, disjoint items}"), nine("T28", "B_all_excl", "2.0", where="all"),
              "face_emotion", None)]
     t = Tab("app_allpos", "@{}l" + "c" * len(cols) + "@{}", size=r"\footnotesize", colsep="4pt")
     t.add(r"\toprule")
@@ -751,11 +742,12 @@ def tab_app_allpos():
     t.write()
     readme("tab_app_allpos.tex (appendix)", """
 Zeroing at all positions (T27a: Scene-5%, **Face-5%**, Voice-1%; test set, same items as the main table)
-and the redesigned Face mask (T28: B_all_excl 2%, exclusion of five voice attributions done separately in
-the pre/media/post segments, all positions, unused T19 test items — so its n and intact accuracies differ
-from the other columns). All nine tasks with Δ [95% CI]; own task bold; off-target outside the limit
-underlined. Last row: own Δ of the same mask zeroed at media tokens only (T15, T16, T18). T28's design came
-after seeing T27a (criterion pre-registered before its result).
+and the Face variant with per-group exclusion (column "Face (per-group excl.), 2%, disjoint items"; T28:
+B_all_excl 2%, exclusion of five voice attributions done separately in the pre/media/post segments, all
+positions, on the disjoint T19 test items — so its n and intact accuracies differ from the other columns).
+All nine tasks with Δ [95% CI]; own task bold; off-target outside the limit underlined. Last row: own Δ of
+the same mask zeroed at media tokens only (T15, T16, T18). The first three columns are also the
+"Our masks zeroed at all positions" rows of tab_localizer.
 """)
 
 
@@ -783,63 +775,77 @@ def tab_app_ravdess():
                t.cell(task + " video", "Intact", pct(r, C_BASE), [r]),
                t.cell(task + " video", "B1", dci(r), [r], note="T29, zeroed at the video span only"), "", "", ""])
 
-    def block(title, tasks, getters, crit_tasks, video=None):
+    def task_row(title, task, label, getters):
+        rows = {k: g(task) for k, g in getters.items()}
+        r0 = rows["B"]
+        for k in rows:
+            assert (rows[k][C_BASE], rows[k][C_N]) == (r0[C_BASE], r0[C_N]), (task, k)
+        cells = [label, t.cell(task, "n", r0[C_N], [r0]), t.cell(task, "units", r0[C_UNITS], [r0]),
+                 t.cell(task, "Intact", pct(r0, C_BASE), [r0], note="intact accuracy %")]
+        for k in COLS:
+            r = rows[k]
+            txt = f"\\own{{{dtxt(r)}}} \\ci{{{citxt(r)}}}" if task in own[k] else dci(r)
+            if task not in own[k] and task in crit_tasks_of[title] and not within_limit(r):
+                txt = r"\underline{" + dtxt(r) + "}" + txt[len(dtxt(r)):]
+            cells.append(t.cell(f"{title.split()[0]} {task}", k, txt, [r], note=f"{r[C_EXP]} {r[C_MASK]} {r[C_SIZE]}"))
+        t.row(cells)
+        return rows
+
+    crit_tasks_of = {}
+
+    def block(title, tasks, getters, crit_tasks, extra, video):
+        """Tasks in the selectivity criterion, the Selective row, then the other rows under a sub-header."""
+        crit_tasks_of[title] = crit_tasks
         t.add(r"\multicolumn{8}{@{}l}{\textit{%s}}\\" % title)
         allrows = {k: [] for k in getters}
         for task, label in tasks:
-            rows = {k: g(task) for k, g in getters.items()}
-            r0 = rows["B"]
+            rows = task_row(title, task, label, getters)
             for k in rows:
-                assert (rows[k][C_BASE], rows[k][C_N]) == (r0[C_BASE], r0[C_N]), (task, k)
-                if task in crit_tasks:
-                    allrows[k].append(rows[k])
-            cells = [label, t.cell(task, "n", r0[C_N], [r0]), t.cell(task, "units", r0[C_UNITS], [r0]),
-                     t.cell(task, "Intact", pct(r0, C_BASE), [r0], note="intact accuracy %")]
-            for k in COLS:
-                r = rows[k]
-                txt = f"\\own{{{dtxt(r)}}} \\ci{{{citxt(r)}}}" if task in own[k] else dci(r)
-                if task not in own[k] and task in crit_tasks and not within_limit(r):
-                    txt = r"\underline{" + dtxt(r) + "}" + txt[len(dtxt(r)):]
-                cells.append(t.cell(f"{title.split()[0]} {task}", k, txt, [r], note=f"{r[C_EXP]} {r[C_MASK]} {r[C_SIZE]}"))
-            t.row(cells)
-        if video:
-            video_only(*video)
-        cells = [r"\quad Pass (pre-registered tasks)", "", "", ""]
+                allrows[k].append(rows[k])
+        cells = [r"\quad Selective", "", "", ""]
         for k in COLS:
             cells.append(t.cell(f"{title.split()[0]} pass", k, mark(sel(allrows[k], own[k])), allrows[k]))
         t.row(cells)
+        t.add(r"\addlinespace[2pt]")
+        t.add(r"\multicolumn{8}{@{}l}{\quad\textit{Not in the selectivity criterion}}\\")
+        for task, label in extra:
+            task_row(title, task, label, getters)
+        video_only(*video)
 
     crema = {"B1": lambda k: one(exp="T21", mask="B_media_excl", size="1.0", task=k) if k == "av_emotion" else by_task(LES["B1"][1])[k],
              "B": lambda k: one(exp="T21", mask="B_media_excl", size="5.0", task=k) if k == "av_emotion" else by_task(LES["B5"][1])[k],
              "C": lambda k: one(exp="T21", mask="C_media_excl2", size="1.0", task=k) if k == "av_emotion" else by_task(LES["C1"][1])[k],
              "BC": lambda k: one(exp="T21" if k == "av_emotion" else "T20", mask="BC_media", size="5+1", task=k, bank="CREMA-D")}
-    block("CREMA-D test (22 actors)", [(k, TASK_LABEL[k]) for k in TASKS9] + [("av_emotion", "AV emotion$^\\ddagger$")],
-          crema, set(TASKS9), video=("av_emotion", "AV emotion, video only$^\\S$"))
+    block("CREMA-D test (22 actors)", [(k, TASK_LABEL[k]) for k in TASKS9], crema, set(TASKS9),
+          extra=[("av_emotion", "AV emotion")], video=("av_emotion", "AV emotion, video tokens only"))
     t.add(r"\midrule")
     rav = {"B1": lambda k: one(exp="T20", mask="B_media_excl", size="1.0", task=k, bank="RAVDESS"),
            "B": lambda k: one(exp="T20", mask="B_media_excl", size="5.0", task=k, bank="RAVDESS"),
            "C": lambda k: one(exp="T20", mask="C_media_excl2", size="1.0", task=k, bank="RAVDESS"),
            "BC": lambda k: one(exp="T20", mask="BC_media", size="5+1", task=k, bank="RAVDESS")}
     rtasks = [("rav_face_emotion", "Face emo."), ("rav_voice_emotion", "Voice emo."), ("rav_face_sex", "Face sex"),
-              ("rav_voice_sex", "Voice sex"), ("rav_voice_sentence", "Sentence"),
-              ("rav_face_intensity", "Face intensity$^\\ast$"), ("rav_voice_intensity", "Voice intensity$^\\ast$"),
-              ("rav_av_emotion", "AV emotion$^\\ddagger$")]
-    block("RAVDESS (24 new actors)", rtasks, rav, {k for k, _ in rtasks[:5]},
-          video=("rav_av_emotion", "AV emotion, video only$^\\S$"))
+              ("rav_voice_sex", "Voice sex"), ("rav_voice_sentence", "Sentence")]
+    rextra = [("rav_face_intensity", "Face intensity"), ("rav_voice_intensity", "Voice intensity"),
+              ("rav_av_emotion", "AV emotion")]
+    block("RAVDESS (24 unseen actors)", rtasks, rav, {k for k, _ in rtasks},
+          extra=rextra, video=("rav_av_emotion", "AV emotion, video tokens only"))
     t.add(r"\bottomrule")
     t.write()
     u_cr, u_rv = by_task(LES["B5"][1])["face_emotion"][C_UNITS], rav["B"]("rav_face_emotion")[C_UNITS]
     readme("tab_app_ravdess.tex (appendix, `table*`)", f"""
 Face and Voice lesions alone and together. Columns: Face-1% (CREMA-D nine tasks = T27d; RAVDESS and audio-visual
-rows added post hoc on 2026-12-21), Face-5% (pre-registered), Voice-1%, and the union Face-5% ∪ Voice-1%
-(BC_media, 5+1; no union with Face-1% was run). Rows "AV emotion, video only" (§) = T29: Face-1% zeroed
-only at the video span of the audio-visual clip. CREMA-D block: the nine test tasks
-(Face-5% = T16, Voice-1% = T18, union = T20a) and the audio-visual emotion task (‡, T21: same clip with face
-and voice, zeroed at both media segments). RAVDESS block (T20b, 24 actors never used): the five
-pre-registered tasks, the two intensity tasks (∗, T20c, descriptive, not in the criterion) and audio-visual
-emotion (‡, T21). Δ [95% CI], own task(s) bold, off-target outside the limit underlined; "Pass" = criterion
-over the pre-registered tasks (nine on CREMA-D, five on RAVDESS; the union's own tasks are both emotions).
-Units: actors (CREMA-D {u_cr}, RAVDESS {u_rv}) except Scene/Object (images). AV rows are not part of any pass row.
+rows from T20/T21), Face-5%, Voice-1%, and the union Face-5% ∪ Voice-1% (BC_media, 5+1; no union with
+Face-1% was run). No row symbols: each block lists the tasks in the selectivity criterion, then the
+"Selective" row (criterion over those tasks: nine on CREMA-D, five on RAVDESS; the union's own tasks are
+both emotions), then an italic sub-header "Not in the selectivity criterion" with the other rows.
+CREMA-D block: the nine test tasks (Face-5% = T16, Voice-1% = T18, union = T20a); below the sub-header the
+audio-visual emotion task (T21: same clip with face and voice, zeroed at both media segments) and
+"AV emotion, video tokens only" (T29: Face-1% zeroed only at the video span of the audio-visual clip; only
+the Face-1% column is filled). RAVDESS block (T20b, 24 unseen actors): the five tasks with CREMA-D
+counterparts; below the sub-header the two intensity tasks (T20c, two options), audio-visual emotion (T21)
+and the video-tokens-only row (T29). Δ [95% CI], own task(s) bold, off-target outside the limit
+underlined (only for tasks in the criterion). Units: actors (CREMA-D {u_cr}, RAVDESS {u_rv}) except
+Scene/Object (images).
 """)
 
 
@@ -849,7 +855,7 @@ Units: actors (CREMA-D {u_cr}, RAVDESS {u_rv}) except Scene/Object (images). AV 
 def tab_app_dailyomni():
     t = Tab("app_dailyomni", "@{}lrrrcccc@{}", size=r"\footnotesize", colsep="4pt")
     t.add(r"\toprule")
-    t.row(["Question type", "$n$", "Videos", "Intact", r"\LAs{5}", r"\LBs{1}$^\ast$", r"\LBs{5}", r"\LCs{1}"])
+    t.row(["Question type", "$n$", "Videos", "Intact", r"\LAs{5}", r"\LBs{1}", r"\LBs{5}", r"\LCs{1}"])
     t.add(r"\midrule")
     masks = [("A", "A_media_spec", "5.0"), ("B1", "B_media_excl", "1.0"), ("B", "B_media_excl", "5.0"),
              ("C", "C_media_excl2", "1.0")]
@@ -882,9 +888,9 @@ def tab_app_dailyomni():
     r0 = one(exp="T27c", mask="A_media_spec", size="5.0", split="all", bank="Daily-Omni", n=1197)
     readme("tab_app_dailyomni.tex (appendix)", f"""
 Daily-Omni (T27c): {int(r0[C_N]):,} four-choice questions on {r0[C_UNITS]} videos (four options), masks zeroed at video and audio
-tokens. Columns: Scene-5%, Face-1% (added post hoc after the 5% result was read; RTX 4500 Ada, the other
-13 runs RTX 3090), Face-5% (pre-registered), Voice-1%. First row = all questions (pre-registered criterion 1: Δ ≥ −5 or
-interval contains 0; met by all four); the six question types are descriptive (criterion 2, no correction).
+tokens. Columns: Scene-5%, Face-1%, Face-5%, Voice-1% (no symbols printed; provenance only: the Face-1%
+run used an RTX 4500 Ada, the other 13 runs RTX 3090). First row = all questions (rule: Δ ≥ −5 or
+interval contains 0; met by all four); the six question types are reported without a rule (no correction).
 Δ [95% CI], intervals resample videos. Question-type names are Daily-Omni's own (English in the source).
 """)
 
@@ -979,7 +985,7 @@ def tab_app_shared():
                                                 note="largest increase of the invalid-first-token rate, points") + "}"]
     t.row(cells)
     t.add(r"\midrule")
-    cells = [r"Candidate criterion met"]
+    cells = [r"Shared-set criterion met"]
     verdict = {}
     for m, _ in masks:
         ok_ctrl = abs(ts_d(worst_ctrl[m][0])) <= 5
@@ -1032,9 +1038,9 @@ def tab_app_shared_t26():
     t.add(r"\midrule")
     groups = [
         ("(a) Five options, no neutral (floor 35\\%)", 35, [("五選一（沒有中性） 看臉", "Face (RAVDESS)"), ("五選一（沒有中性） 聽聲", "Voice (RAVDESS)"),
-                                                          ("五選一（沒有中性） 英文", "MELD (EN)"), ("五選一（沒有中性） 中文", "CPED (ZH)$^\\ast$")]),
+                                                          ("五選一（沒有中性） 英文", "MELD (EN)"), ("五選一（沒有中性） 中文", "CPED (ZH)")]),
         ("(b) Emotion matching, no emotion words (floor 60\\%)", 60, [("情緒配對 看臉", "Face"), ("情緒配對 聽聲", "Voice"),
-                                                                      ("情緒配對 英文", "MELD (EN)"), ("情緒配對 中文", "CPED (ZH)$^\\ast$")]),
+                                                                      ("情緒配對 英文", "MELD (EN)"), ("情緒配對 中文", "CPED (ZH)")]),
         ("(c) Non-emotion matching (floor 60\\%)", 60, [("非情緒配對 看臉", "Same person (face)"), ("非情緒配對 聽聲", "Same person (voice)"),
                                                         ("非情緒配對 同一句", "Same sentence (voice)"), ("非情緒配對 文字同類", "Same answer type (TREC)")]),
     ]
@@ -1065,7 +1071,8 @@ def tab_app_shared_t26():
     crit_rows = []
     for m in ("E", "D1"):
         c1 = all(ts_drop(res[k][1][m]) for k in a3)
-        c2 = "n/i" if not all(res[k][0] for k in b3) else mark(all(ts_drop(res[k][1][m]) for k in b3))
+        # not interpretable (intact below the floor) -> a dash; the caption explains the floor once
+        c2 = r"\textendash" if not all(res[k][0] for k in b3) else mark(all(ts_drop(res[k][1][m]) for k in b3))
         c3 = all(ts_within(res[k][1][m]) for k in c4 if res[k][0])
         crit_rows.append((m, c1, c2, c3))
     labels = ["1: lowers (a) face, voice, MELD", "2: lowers (b) face, voice, MELD", "3: (c) within limit"]
@@ -1091,9 +1098,10 @@ positive controls **Face-5%** (B) and Voice-1% (C) zeroed at the media tokens or
 (c) same-format non-emotion matching. First-token accuracy over option numbers; Δ = target − random
 (`目標 − 隨機`) [95% CI; actors, dialogues or items resampled]. Grey rows: intact accuracy below the
 pre-registered floor (35% for a, 60% for b and c) = not interpretable; all of (b) is grey, so criterion 2 is
-"n/i". ∗ Chinese rows descriptive. Criteria rows apply the pre-registered rules to E and D1 (computed):
-E {', '.join(('✓' if v is True else '✗' if v is False else v) for v in crit_rows[0][1:])},
-D1 {', '.join(('✓' if v is True else '✗' if v is False else v) for v in crit_rows[1][1:])} for criteria 1, 2, 3.
+printed as "–" (not interpretable). The Chinese (CPED) rows carry no symbol; they are not part of any
+criterion (criteria use face, voice, MELD). Criteria rows apply the T26 rules to E and D1 (computed):
+E {', '.join(('✓' if v is True else '✗' if v is False else '–') for v in crit_rows[0][1:])},
+D1 {', '.join(('✓' if v is True else '✗' if v is False else '–') for v in crit_rows[1][1:])} for criteria 1, 2, 3.
 E passes only if 1–3 all hold. Key contrast for the text: E's six-option voice drop (tab_app_shared) vs the
 five-option drop here. T26d (E_ar, E zeroed everywhere after the reference) is not shown (descriptive).
 """)

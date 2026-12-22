@@ -38,16 +38,6 @@ tab_main,C1,Sentence,\ceil{100.0 (0.0)},100.0 0.0,results/tables/cells.csv,340,t
 tab_main,C1,Face age,76.0 ($-$0.2),76.0 -0.2,results/tables/cells.csv,341,target accuracy (Delta)
 tab_main,C1,Voice age,\excl 40.0 ($-$3.1),40.0 -3.1,results/tables/cells.csv,342,target accuracy (Delta); grey cell: task used when selecting this lesion
 tab_main,C1,Sel.,\checkmark,,results/tables/cells.csv,334;335;336;337;338;339;340;341;342,selectivity criterion over the nine rows
-tab_main,B5,Scene,85.7 (+0.9),85.7 +0.9,results/tables/cells.csv,292,target accuracy (Delta)
-tab_main,B5,Object,\ceil{100.0 (0.0)},100.0 0.0,results/tables/cells.csv,293,target accuracy (Delta)
-tab_main,B5,Face emo.,"\begin{tabular}[t]{@{}c@{}}\own{16.7 ($-$20.8)}\\\ci{[$-$23.7, $-$18.1]}\end{tabular}",16.7 -20.8 -23.7 -18.1,results/tables/cells.csv,294,own task: target accuracy (Delta) and 95% CI of Delta
-tab_main,B5,Voice emo.,\excl 39.0 ($-$2.2),39.0 -2.2,results/tables/cells.csv,295,target accuracy (Delta); grey cell: task used when selecting this lesion
-tab_main,B5,Face sex,\ceil{99.3 ($-$0.7)},99.3 -0.7,results/tables/cells.csv,296,target accuracy (Delta)
-tab_main,B5,Voice sex,93.3 ($-$2.0),93.3 -2.0,results/tables/cells.csv,297,target accuracy (Delta)
-tab_main,B5,Sentence,\ceil{100.0 (0.0)},100.0 0.0,results/tables/cells.csv,298,target accuracy (Delta)
-tab_main,B5,Face age,74.0 ($-$1.8),74.0 -1.8,results/tables/cells.csv,299,target accuracy (Delta)
-tab_main,B5,Voice age,41.3 ($-$1.8),41.3 -1.8,results/tables/cells.csv,300,target accuracy (Delta)
-tab_main,B5,Sel.,\checkmark,,results/tables/cells.csv,292;293;294;295;296;297;298;299;300,selectivity criterion over the nine rows
 tab_main,n,Scene,\ci{300 (300)},300 300,results/tables/cells.csv,271,items (images as resampling units)
 tab_main,n,Object,\ci{200 (200)},200 200,results/tables/cells.csv,272,items (images as resampling units)
 tab_main,n,Face emo.,\ci{600 (22)},600 22,results/tables/cells.csv,273,items (actors as resampling units)

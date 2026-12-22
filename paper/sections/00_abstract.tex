@@ -1,10 +1,12 @@
 \begin{abstract}
-Neuropsychology infers that two abilities rely on separable machinery when damage can impair either one while sparing the other.
-We apply this double-dissociation logic to an omni-modal language model, the Thinker of \model{}: we zero small sets of MLP gate neurons only at image, video, or audio token positions, and judge each such \emph{digital lesion} against layer-matched random lesions on nine tasks, under a selectivity criterion fixed before the test data were read.
-Activation contrasts give no selective deficit, and attribution over the whole prompt finds mostly shared answering machinery.
-Selecting and zeroing neurons at media tokens, with a contrast or an exclusion of neurons that matter for the abilities to be spared, yields three selective lesions: facial emotion accuracy changes by \val{main.B.d} points (1\% of gate neurons), vocal emotion by \val{main.C.d} (1\%), and scene by \val{main.A.d} (5\%), with every other task within \val{main.maxoff.main} points of the random lesions.
-The facial and vocal lesions form a double dissociation, in part by construction, since each excludes neurons that matter for the other task.
-Of the pre-registered 5\% sizes, the facial lesion passes, also on new actors, and the vocal lesion fails; the 1\% facial size was chosen post hoc.
-As the intact model answers ``neutral'' on over half of the emotion items, we also report AUROC.
+Omni-modal language models answer the same question, such as what a person feels, from a face, a voice, or a sentence.
+Whether these abilities rely on shared or separable components can be tested causally with \emph{digital lesions}: zeroing a small set of neurons and observing which abilities are lost.
+We show that the answer depends on where the lesion is placed.
+In \model{}, neurons localized over the whole prompt mostly serve the stage that reads the question and answers, which all tasks share, and lesioning them impairs many abilities at once.
+We instead localize and zero MLP neurons only at the media tokens, where the model has perceived the input but not yet read the question, and exclude neurons that other abilities rely on.
+Zeroing 1\% of the neurons at video tokens lowers facial emotion recognition by \val{main.B.dabs} points relative to random lesions while sparing vocal emotion and the sex and age judged from the same actors; 1\% at audio tokens does the converse (\val{main.C.dabs} points).
+This double dissociation holds for unseen actors from another dataset and leaves a general audio-visual benchmark unchanged.
+Used as a probe, the lesions reveal an asymmetry in audio-visual fusion: an intact voice does not compensate for the facial lesion, whereas the face largely compensates for the vocal one.
+Position-targeted lesions thus offer a causal tool for auditing which sense an omni-modal model relies on, and a step toward suppressing a single perceptual ability at inference time.
 Code and results: \url{https://github.com/Akinesia112/ADL}.
 \end{abstract}

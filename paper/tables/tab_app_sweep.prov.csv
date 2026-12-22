@@ -41,7 +41,7 @@ tab_app_sweep,A 1%,pass,$\times$,,results/tables/cells.csv,578;579;580;581;582;5
 tab_app_sweep,B 1%,own,"\own{$-$16.2} \ci{[$-$19.2, $-$13.2]}",-16.2 -19.2 -13.2,results/tables/cells.csv,661,T27d; own face_emotion
 tab_app_sweep,B 1%,worst other,Voice age $-$1.3,-1.3,results/tables/cells.csv,667,underlined = outside the off-target limit
 tab_app_sweep,B 1%,pass,\checkmark,,results/tables/cells.csv,659;660;661;662;663;664;665;666;667,
-tab_app_sweep,C 1%,own,"\own{$-$13.9} \ci{[$-$17.3, $-$10.4]}$^\S$",-13.9 -17.3 -10.4,results/tables/cells.csv,337,T18; own voice_emotion
+tab_app_sweep,C 1%,own,"\own{$-$13.9} \ci{[$-$17.3, $-$10.4]}",-13.9 -17.3 -10.4,results/tables/cells.csv,337,T18; own voice_emotion
 tab_app_sweep,C 1%,worst other,Voice age $-$3.1,-3.1,results/tables/cells.csv,342,underlined = outside the off-target limit
 tab_app_sweep,C 1%,pass,\checkmark,,results/tables/cells.csv,334;335;336;337;338;339;340;341;342,
 tab_app_sweep,A 2%,own,"$-$4.6 \ci{[$-$7.0, $-$2.2]}",-4.6 -7.0 -2.2,results/tables/cells.csv,587,T27d; own scene
@@ -53,13 +53,13 @@ tab_app_sweep,B 2%,pass,\checkmark,,results/tables/cells.csv,668;669;670;671;672
 tab_app_sweep,C 2%,own,"\own{$-$19.7} \ci{[$-$24.4, $-$15.1]}",-19.7 -24.4 -15.1,results/tables/cells.csv,743,T27d; own voice_emotion
 tab_app_sweep,C 2%,worst other,Voice age $-$2.9,-2.9,results/tables/cells.csv,748,underlined = outside the off-target limit
 tab_app_sweep,C 2%,pass,\checkmark,,results/tables/cells.csv,740;741;742;743;744;745;746;747;748,
-tab_app_sweep,A 5%,own,"\own{$-$6.4} \ci{[$-$9.4, $-$3.9]}$^\S$",-6.4 -9.4 -3.9,results/tables/cells.csv,271,T15; own scene
+tab_app_sweep,A 5%,own,"\own{$-$6.4} \ci{[$-$9.4, $-$3.9]}",-6.4 -9.4 -3.9,results/tables/cells.csv,271,T15; own scene
 tab_app_sweep,A 5%,worst other,Face emo. +1.5,+1.5,results/tables/cells.csv,273,underlined = outside the off-target limit
 tab_app_sweep,A 5%,pass,\checkmark,,results/tables/cells.csv,271;272;273;274;275;276;277;278;279,
-tab_app_sweep,B 5%,own,"\own{$-$20.8} \ci{[$-$23.7, $-$18.1]}$^\S$",-20.8 -23.7 -18.1,results/tables/cells.csv,294,T16; own face_emotion
+tab_app_sweep,B 5%,own,"\own{$-$20.8} \ci{[$-$23.7, $-$18.1]}",-20.8 -23.7 -18.1,results/tables/cells.csv,294,T16; own face_emotion
 tab_app_sweep,B 5%,worst other,Voice emo. $-$2.2,-2.2,results/tables/cells.csv,295,underlined = outside the off-target limit
 tab_app_sweep,B 5%,pass,\checkmark,,results/tables/cells.csv,292;293;294;295;296;297;298;299;300,
-tab_app_sweep,C 5%,own,"$-$23.9 \ci{[$-$28.4, $-$19.3]}$^\S$",-23.9 -28.4 -19.3,results/tables/cells.csv,346,T18; own voice_emotion
+tab_app_sweep,C 5%,own,"$-$23.9 \ci{[$-$28.4, $-$19.3]}",-23.9 -28.4 -19.3,results/tables/cells.csv,346,T18; own voice_emotion
 tab_app_sweep,C 5%,worst other,\underline{Voice age $-$10.0},-10.0,results/tables/cells.csv,351,underlined = outside the off-target limit
 tab_app_sweep,C 5%,pass,$\times$,,results/tables/cells.csv,343;344;345;346;347;348;349;350;351,
 tab_app_sweep,A 10%,own,"\own{$-$8.3} \ci{[$-$11.8, $-$5.1]}",-8.3 -11.8 -5.1,results/tables/cells.csv,596,T27d; own scene

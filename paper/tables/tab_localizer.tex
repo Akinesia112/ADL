@@ -4,31 +4,33 @@
 \setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}lrrlcc@{}}
 \toprule
-Mask & Own $\D$ & \multicolumn{2}{c}{Worst other $\D$} & Out & Pass \\
+Mask & Own $\D$ & \multicolumn{2}{c}{Worst other $\D$} & Off & Pass \\
 \midrule
-\multicolumn{6}{@{}l}{\textit{(i) Activation contrast (Welch $t$), all positions}}\\
-\quad Scene 5\% & $-$1.3 & +6.2 & Voice age & 0/8 & $\times$ \\
-\quad Face 0.1\% & $-$1.2 & $-$1.2 & Voice emo. & 0/8 & $\times$ \\
-\quad Face 5\%$^\ast$ & $-$0.2 & \own{$-$9.3} & Voice emo. & 1/8 & $\times$ \\
-\quad Voice 5\% & \own{$-$10.3} & \own{$-$9.3} & Voice age & 1/8 & $\times$ \\
-\addlinespace[2pt]
-\multicolumn{6}{@{}l}{\textit{(ii) Per-item attribution, all positions}}\\
-\quad Scene 1\% & \own{$-$56.7} & \own{$-$30.0} & Object & 1/3 & $\times$ \\
-\quad Face 1\% & \own{$-$21.1} & \own{$-$26.3} & Voice emo. & 2/2 & $\times$ \\
-\quad Voice 1\%$^\dagger$ & \own{$-$29.7} & \own{$-$26.6} & Face emo. & 1/2 & $\times$ \\
-\addlinespace[2pt]
-\multicolumn{6}{@{}l}{\textit{(iii) Attribution contrast (scene $-$ object), all positions}}\\
-\quad Scene 1\% & \own{$-$23.7} & \own{$-$7.5} & Sentence & 2/8 & $\times$ \\
-\addlinespace[2pt]
-\multicolumn{6}{@{}l}{\textit{(iv) Attribution at media tokens only}}\\
-\quad Scene 5\% & \own{$-$12.8} & \own{$-$5.3} & Face age & 1/8 & $\times$ \\
-\quad Face 1\%$^\dagger$ & \own{$-$25.8} & \own{$-$9.8} & Voice emo. & 1/2 & $\times$ \\
-\quad Voice 1\%$^\dagger$ & \own{$-$30.0} & \own{$-$8.4} & Voice sex & 1/5 & $\times$ \\
-\addlinespace[2pt]
-\multicolumn{6}{@{}l}{\textit{(v) Media tokens + contrast / exclusion (final)}}\\
+\multicolumn{6}{@{}l}{\textit{Baselines, zeroed at all positions}}\\
+\multicolumn{6}{@{}l}{\quad\textit{Activation contrast}}\\
+\qquad Scene 5\% & $-$1.3 & +6.2 & Voice age & 0/8 & $\times$ \\
+\qquad Face 5\% & $-$0.2 & \own{$-$9.3} & Voice emo. & 1/8 & $\times$ \\
+\qquad Voice 5\% & \own{$-$10.3} & \own{$-$9.3} & Voice age & 1/8 & $\times$ \\
+\multicolumn{6}{@{}l}{\quad\textit{Whole-prompt attribution}}\\
+\qquad Scene 1\% & \own{$-$56.7} & \own{$-$30.0} & Object & 1/3 & $\times$ \\
+\qquad Face 1\% & \own{$-$21.1} & \own{$-$26.3} & Voice emo. & 2/2 & $\times$ \\
+\qquad Voice 1\%$^\dagger$ & \own{$-$29.7} & \own{$-$26.6} & Face emo. & 1/2 & $\times$ \\
+\qquad Scene 1\%, contrast & \own{$-$23.7} & \own{$-$7.5} & Sentence & 2/8 & $\times$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Ablations of our lesions}}\\
+\multicolumn{6}{@{}l}{\quad\textit{Media tokens, no contrast or exclusion}}\\
+\qquad Scene 5\% & \own{$-$12.8} & \own{$-$5.3} & Face age & 1/8 & $\times$ \\
+\qquad Face 1\%$^\dagger$ & \own{$-$25.8} & \own{$-$9.8} & Voice emo. & 1/2 & $\times$ \\
+\qquad Voice 1\%$^\dagger$ & \own{$-$30.0} & \own{$-$8.4} & Voice sex & 1/5 & $\times$ \\
+\multicolumn{6}{@{}l}{\quad\textit{Our masks zeroed at all positions}}\\
+\qquad \LAs{5} & \own{$-$11.9} & +5.3 & Voice age & 0/8 & \checkmark \\
+\qquad \LBs{5} & \own{$-$18.7} & \own{$-$10.9} & Voice age & 2/8 & $\times$ \\
+\qquad \LCs{1} & \own{$-$13.1} & \own{+5.8} & Voice sex & 1/8 & $\times$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Ours: media tokens + contrast or exclusion}}\\
 \quad \LAs{5} & \own{$-$6.4} & +1.5 & Face emo. & 0/8 & \checkmark \\
-\quad \LBs{1}$^\ast$ & \own{$-$16.2} & $-$1.3 & Voice age & 0/8 & \checkmark \\
-\quad \LCs{1}$^\ast$ & \own{$-$13.9} & $-$3.1 & Voice age & 0/8 & \checkmark \\
+\quad \LBs{1} & \own{$-$16.2} & $-$1.3 & Voice age & 0/8 & \checkmark \\
+\quad \LCs{1} & \own{$-$13.9} & $-$3.1 & Voice age & 0/8 & \checkmark \\
 \bottomrule
 \end{tabular}
 }

@@ -1,37 +1,40 @@
-\subsection{What the lesions break}
+\subsection{Lesions as a probe of audio-visual fusion}
 \label{sec:breaks}
 
-\paragraph{Emotions.}
-Under \LBs{1}, the model still recognized happiness at a reduced rate (recall \val{b1.face.recall.HAP.target}\% \vs \val{b1.face.recall.HAP.random}\% under random lesions; exploratory, Appendix~\ref{app:peremotion}), while recall of the other non-neutral emotions fell to at most \val{e45.b1.face.recall.other.max}\%.
-\LCs{1} lowered all five non-neutral vocal emotions.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_av}
+  \caption{\textbf{Fusion is asymmetric.} Emotion accuracy from the face, the voice, or both. Groups: input given to the model. With both, \LBs{1} is not compensated by the intact voice, also when zeroed at the video tokens only; \LCs{1} is largely compensated by the face. Grey marks: random lesions; dotted: chance.}
+  \label{fig:av}
+\end{figure}
 
-\paragraph{Face and voice together.}
-We predicted that each intact modality would compensate for the other; this held in one direction only (Appendix~\ref{app:ravdess}).
-On audio-visual clips, $\D$ under \LCs{1} was \val{main.av.C.d} on CREMA-D and \val{e45.av.rav.C.d} on RAVDESS: the face compensated almost fully.
-Under \LBs{1} it was \val{f1.av.d} and \val{f1.av.rav.d} (post hoc): the voice did not compensate.
-A follow-up designed after the \LBs{5} result zeroed \LBs{1} at the video span only: the drop was nearly the same (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}), so, by a rule fixed beforehand, it stems from the damaged facial signal, not from the mask at audio tokens.
-Zeroed on quoted text, \LBs{5} and \LCs{1} largely spared text emotion (exploratory; largest $\Dauc={}$\val{e45.text.dauc.max}; Tab.~\ref{tab:app-text}).
+When face and voice are presented together and one pathway is lesioned, does the other take over?
+It does in one direction only (Fig.~\ref{fig:av}, Appendix~\ref{app:ravdess}).
+Under \LCs{1}, audio-visual emotion accuracy changes by only \val{main.av.C.d} points on CREMA-D and \val{e45.av.rav.C.d} on RAVDESS: the face largely compensates for the lesioned voice.
+Under \LBs{1} it falls by \val{f1.av.d} and \val{f1.av.rav.d} points, at least as much as for the face alone.
+On CREMA-D the lesioned model reaches \val{fus.cd.B.av.acc}\% with face and voice, well below the \val{fus.cd.B.voice.acc}\% it reaches from the voice alone (\val{fus.cd.B.shared.av}\% \vs \val{fus.cd.B.shared.voice}\% on the \val{fus.cd.shared.n} clips present in both test sets), and it answers ``neutral'' on \val{fus.cd.B.av.neu}\% of the clips.
+Zeroing the \LB{} mask only at the video tokens gives nearly the same drop (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}), so the loss is not caused by the mask acting at the audio tokens.
+The model thus does not fall back on an intact voice when its reading of the face is damaged: its audio-visual judgment follows the face, in line with the visual bias reported for audio-visual LLMs~\cite{selvakumar2026avllm}.
 
-\subsection{An evaluation pitfall, and a negative result}
+\subsection{What a lesion removes}
 \label{sec:pitfall}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_bias.pdf}
-  \caption{Accuracy, share of ``neutral'' answers, and macro AUROC, each lesion on its own task (CREMA-D test). Ticks: intact; crosses: random lesions; dotted: chance, or the true share of neutral items. \LCs{5} fails the criterion and only illustrates the floor.}
+  \caption{\textbf{Lesions shift answers to ``neutral'' and also remove information.} Accuracy, share of ``neutral'' answers, and macro AUROC of each lesion on its own task (CREMA-D test). Ticks: intact model; crosses: random lesions; dotted: chance, or the true share of neutral items.}
   \label{fig:bias}
 \end{figure}
 
-Although one sixth of the items are neutral, the intact model answered ``neutral'' on \val{b1.face.neutral.intact}\% of facial and \val{c1.voice.neutral.intact}\% of vocal items, and the lesions raised this to \val{b1.face.neutral.target}\% (\LBs{1}), \val{b5.face.neutral.target}\% (\LBs{5}), and \val{c1.voice.neutral.target}\% (\LCs{1}; Fig.~\ref{fig:bias}).
-Accuracy thus confounds a shift toward ``neutral'' with lost information; the analyses below are exploratory.
+\paragraph{A default answer, and lost information.}
+A lesioned model does not guess: it answers ``neutral''.
+The intact model already does so on \val{b1.face.neutral.intact}\% of the facial and \val{c1.voice.neutral.intact}\% of the vocal items, of which one sixth are neutral; \LBs{1} raises this to \val{b1.face.neutral.target}\% and \LCs{1} to \val{c1.voice.neutral.target}\% (Fig.~\ref{fig:bias}).
+Accuracy alone cannot tell a shifted default from lost information; the bias-robust readout can.
+Under \LBs{1}, macro AUROC falls from \val{b1.face.auc.intact} to \val{b1.face.auc.target} ($\Dauc={}$\val{rev.B.dauc} \val{rev.B.dauc.ci}), and under \LCs{1} from \val{c1.voice.auc.intact} to \val{c1.voice.auc.target}; restricted to non-neutral items and options, $\Dauc$ is still \val{b1.face.five.dauc} and \val{c1.voice.five.dauc}.
+The lesions thus remove emotional information and push the model to its default (bias-corrected accuracy: Appendix~\ref{app:bias}).
+\LBs{1} leaves some recognition of happiness (recall \val{b1.face.recall.HAP.target}\% \vs \val{b1.face.recall.HAP.random}\% under random lesions) and almost none of the other emotions (Appendix~\ref{app:peremotion}).
 
-\paragraph{AUROC.}
-Under \LBs{1}, macro AUROC fell from \val{b1.face.auc.intact} to \val{b1.face.auc.target} (random lesions \val{b1.face.auc.random}; $\Dauc={}$\val{rev.B.dauc} \val{rev.B.dauc.ci}); $\Dauc$ was \val{b5.face.dauc} under \LBs{5} and \val{c1.voice.dauc} under \LCs{1}.
-Restricted to non-neutral items and options, $\Dauc$ was still \val{b1.face.five.dauc} (\LBs{1}) and \val{c1.voice.five.dauc} (\LCs{1}).
-With per-option offsets cross-fitted across actors, \LBs{1} accuracy at the first answer step rose from \val{b1.face.cf.acc.target}\% to \val{b1.face.cf.adj.target}\% but stayed \val{b1.face.cf.gap.adj} points from equally corrected random lesions: the lesions cause both a bias shift and a loss of information.
-
-\paragraph{Negative result.}
-Three candidate sets for a cross-modal ``emotion judgment'' stage, zeroed after the stimulus, lowered accuracy on faces, voices, and text and raised ``neutral'' answers on faces and voices by \val{e45.shared.neu.min} to \val{e45.shared.neu.max} points, but none met the thresholds fixed in advance (Tab.~\ref{tab:app-shared}).
-Without a ``neutral'' option, the larger retested set still lowered facial (\val{ar.t26.D1.face.d}) and vocal emotion (\val{ar.t26.D1.voice.d}) but not text emotion (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}; Tab.~\ref{tab:app-shared-nn}).
-A shared audio-visual stage thus remains possible; one that also covers text is not supported, though accuracy alone would have suggested it.
-The main lesions kept their dissociation without that option (\LBs{5}: \val{ar.t26.B5.face.d} on faces; \LCs{1}: \val{ar.t26.C.voice.d} on voices).
+\paragraph{Is there a shared emotion stage?}
+Zeroed on a quoted utterance, \LBs{5} and \LCs{1} leave emotion recognition from text nearly unchanged (largest $\Dauc={}$\val{e45.text.dauc.max}; Tab.~\ref{tab:app-text}).
+Neuron sets selected for emotion across face, voice, and text and zeroed after the stimulus lower accuracy on all three, largely by raising ``neutral'' answers; without a ``neutral'' option they still lower facial (\val{ar.t26.D1.face.d}) and vocal emotion (\val{ar.t26.D1.voice.d}) but not text emotion (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}; Appendix~\ref{app:shared}).
+A stage shared by face and voice after the media is thus possible; one that extends to text is not supported.

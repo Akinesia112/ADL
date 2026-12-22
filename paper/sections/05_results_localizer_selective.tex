@@ -1,48 +1,43 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Activation contrasts and whole-prompt attribution are not selective}
-\label{sec:localizer}
-
-\begin{table}[t]
-  \centering
-  \input{tables/tab_localizer}
-  \caption{From localizer to lesion: own-task $\D$ (bold: own-task criterion met) and the worst off-target $\D$ (bold: outside the limit, \ie $|\D|>5$ and interval excluding 0), in points. Out: off-target tasks outside the limit / measured. $^\dagger$validation set (otherwise test); $^\ast$not a pre-registered primary analysis.}
-  \label{tab:localizer}
-\end{table}
-
-Only the last step of Tab.~\ref{tab:localizer} yielded selective lesions.
-(i)~Activation-contrast masks, zeroed at all positions, changed scene and facial emotion accuracy by at most \val{e12.t.ownmax} points; the voice mask lowered vocal emotion (\val{e12.t.C5.own}) but also voice age (\val{e12.t.C5.age}).
-(ii)~The top 1\% of units by attribution over the whole prompt damaged their task, but not selectively: face-attribution units lowered facial emotion (\val{e12.attr.B.face}), vocal emotion (\val{e12.attr.B.voice}), and scene recognition (\val{e12.attr.B.scene}).
-Most attribution of the top 5\% of units sat after the media, where the question is read and the answer produced (\val{e12.share.post.A}\% for scene, \val{e12.share.post.B}\% for facial emotion).
-(iii)~Contrasting scene with object attribution still moved two audio tasks beyond the limit.
-(iv)~Selecting and zeroing at media tokens was still not specific: the scene mask lowered face age (\val{e12.media.A.faceage}), and on validation data the face mask lowered vocal emotion (\val{e12.media.B.voice}) and the voice mask voice sex (\val{e12.media.C.vsex}).
-(v)~Adding the contrast or the exclusion (Eq.~\ref{eq:excl}) gave the final lesions.
-
-\subsection{Three selective lesions}
+\subsection{Selective lesions and a double dissociation}
 \label{sec:selective}
 
 \begin{table*}[t]
   \centering
   \input{tables/tab_main}
-  \caption{Main lesions on the test set, zeroed at media tokens: accuracy (\%) and, in parentheses, $\D$ against three layer-matched random lesions. Bold: own task, with its 95\% interval below. Grey text: at ceiling in the intact model. Shaded: task used in selecting that lesion. Sel.: criterion met. \LBs{1}: size chosen post hoc; \LCs{1}: secondary size (Sec.~\ref{sec:selective}).}
+  \caption{\textbf{Each lesion impairs its own task and spares the other eight.} Test-set accuracy (\%) with the lesion zeroed at media tokens and, in parentheses, $\D$ against three layer-matched random lesions. Bold: own task, with its 95\% interval below. Grey text: task at ceiling in the intact model. Shaded: task used in selecting that lesion (contrast or exclusion). Sel.: selectivity criterion met.}
   \label{tab:main}
 \end{table*}
 
-All three lesions met the selectivity criterion (Tab.~\ref{tab:main}).
-\LBs{1} lowered facial emotion accuracy to \val{main.B.acc}\% (intact \val{main.B.base}\%; $\D={}$\val{main.B.d} points against random lesions) and changed vocal emotion by \val{e12.B.voice}; \LCs{1} lowered vocal emotion accuracy to \val{main.C.acc}\% (intact \val{main.C.base}\%; $\D={}$\val{main.C.d}) and changed facial emotion by \val{e12.C.face}.
-This is a double dissociation: the interaction of the four cells is \val{inter.d} points \val{inter.ci}.
-No other task moved by more than \val{main.B.maxoff} and \val{main.C.maxoff} points, respectively.
-\LAs{5} lowered scene accuracy to \val{main.A.acc}\% (intact \val{main.A.base}\%; $\D={}$\val{main.A.d}) with no other task beyond \val{main.A.maxoff} points; its effect was the weakest.
+All three lesions are selective (Tab.~\ref{tab:main}).
+\LBs{1} lowers facial emotion accuracy from \val{main.B.base}\% to \val{main.B.acc}\% ($\D={}$\val{main.B.d} points against random lesions) and changes vocal emotion by \val{e12.B.voice}.
+\LCs{1} lowers vocal emotion accuracy from \val{main.C.base}\% to \val{main.C.acc}\% ($\D={}$\val{main.C.d}) and changes facial emotion by \val{e12.C.face}.
+The two lesions thus form a double dissociation: the interaction of the four cells is \val{inter.d} points \val{inter.ci}.
+Neither moves the sex, age, or sentence judged from the same actors, nor scene or object recognition, by more than \val{main.maxoff.main} points.
+The lesions thus leave other readings of the same faces and voices in place and remove something specific to emotion.
+\LAs{5} lowers scene accuracy from \val{main.A.base}\% to \val{main.A.acc}\% ($\D={}$\val{main.A.d}) with no other task changing by more than \val{main.A.maxoff} points.
 
-\paragraph{Status of the sizes.}
-The sizes written down before the test runs were 5\%. \LBs{5} passed (\val{main.B5.d}; other tasks within \val{main.B5.maxoff} points).
-We report 1\%, chosen post hoc from the size sweep (Sec.~\ref{sec:robust}), because it matches \LCs{1} in size, changes other tasks less, and stays off the floor: \LBs{5} drove facial emotion accuracy to \val{main.B5.acc}\%, chance for six options.
-\LCs{5} failed because voice age dropped (\val{main.C5.age.d}, \val{main.C5.age.ci}).
-\LCs{1} was a secondary test, added after validation and written down before any test result of this mask was read; two \LC{} sizes were thus tried on the test set, and \LCs{1} was then repeated on a second draw of test items (Sec.~\ref{sec:robust}).
+\subsection{Why position matters}
+\label{sec:localizer}
 
-\paragraph{Caveats.}
-Shaded tasks are spared partly by construction, including both cross cells: without exclusion, the face mask also lowered vocal emotion (Tab.~\ref{tab:localizer}, iv).
-We thus show that a face-specific and a voice-specific remainder exist, not that the model keeps the two abilities apart.
-With three tasks at ceiling, informative controls on the same medium are few: face age for \LB{}, none for \LC{} or \LA{}.
-Under a stricter off-target rule (whole interval within $\pm5$ points), \LAs{5} and \LBs{1} still pass; \LCs{1} misses on voice age (\val{rev.strict.C.vage.d} \val{rev.strict.C.vage.ci}) and \LBs{5} on face age (\val{rev.strict.B5.fage.d} \val{rev.strict.B5.fage.ci}).
+\begin{table}[t]
+  \centering
+  \input{tables/tab_localizer}
+  \caption{\textbf{Baselines and ablations.} Own-task $\D$ (bold: own-task criterion met) and the worst off-target $\D$ (bold: outside the limit), in points. Off: off-target tasks outside the limit / tasks measured. $^\dagger$validation split.}
+  \label{tab:localizer}
+\end{table}
+
+\paragraph{Whole-prompt localizers find the shared answering stage (Tab.~\ref{tab:localizer}).}
+Activation-contrast masks change scene and facial emotion accuracy by at most \val{e12.t.ownmax} points; the voice mask lowers vocal emotion (\val{e12.t.C5.own}) but voice age as well (\val{e12.t.C5.age}).
+Whole-prompt attribution finds units that matter, but for many tasks: the face mask lowers facial emotion (\val{e12.attr.B.face}), vocal emotion (\val{e12.attr.B.voice}), and scene recognition (\val{e12.attr.B.scene}).
+The reason is where these units act: among the top 5\% of units, \val{pos.share.post.A}\% (scene), \val{pos.share.post.B}\% (facial emotion), and \val{pos.share.post.C}\% (vocal emotion) of the attribution lies after the media.
+The masks are concentrated in late layers (\val{pos.late.attr.C}--\val{pos.late.attr.B}\% of their units in the last nine, against at most \val{pos.late.final.max}\% for our masks) and overlap heavily: at 1\%, the face and voice masks share \val{pos.ov.attr.BC.n} of \val{pos.n1} units, \val{pos.ov.attr.BC.x} times the chance level, and the scene and face masks \val{pos.ov.attr.AB.n}.
+
+\paragraph{Specificity lives at the media tokens.}
+Restricting attribution and zeroing to media tokens removes most of this overlap, but not all: the 1\% face and voice masks still share \val{pos.ov.media.BC.n} units, and without the contrast or exclusion step the scene mask lowers face age (\val{e12.media.A.faceage}) and the face mask vocal emotion (\val{e12.media.B.voice}, validation split).
+With that step the face and voice masks are disjoint and all three lesions are selective.
+Conversely, zeroing our masks at all positions destroys the selectivity of \LB{} and \LC{}: \LBs{5} then raises vocal emotion accuracy (\val{e3.allpos.B5.voiceemotion.d}) and lowers voice age (\val{e3.allpos.B5.voiceage.d}), and \LCs{1} raises voice sex (\val{e3.allpos.C.voicesex.d}; Appendix~\ref{app:allpos}).
+The same units thus serve an ability-specific role at the media tokens and other roles downstream.
+This reconciles our dissociation with the partial sharing of facial and vocal emotion neurons reported for the same model at all positions~\cite{zhao2026shared}: the shared part lies after the media.

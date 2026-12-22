@@ -2,7 +2,7 @@
 answer "neutral"; accuracy floors at chance (1/6) while macro AUROC from the option logits shows how much
 discrimination is left.
 
-Rows of cells.csv (test set, media tokens): Face-1% T27d, Face-5% T16, Voice-1% T18, Voice-5% T18.
+Rows of cells.csv (test set, media tokens): the two main emotion lesions, Face-1% (T27d) and Voice-1% (T18).
 The intact model's AUROC is not in cells.csv; it comes from the T22 rows of text_and_shared.csv.
 Output: figures/fig_bias.pdf + .prov.csv.
     python3 paper/scripts/make_fig_bias.py      (or from paper/: python3 scripts/make_fig_bias.py)
@@ -12,18 +12,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adlpaper import (B5, C_AUC_R, C_AUC_T, C_BASE, C_NEU_B, C_NEU_R, C_NEU_T, C_RND, C_TGT, COL_W, MAIN,
+from adlpaper import (C_AUC_R, C_AUC_T, C_BASE, C_NEU_B, C_NEU_R, C_NEU_T, C_RND, C_TGT, COL_W, MAIN,
                       OUT_FIGS, STYLE, TABLES, TASK_LABEL, one, setup_mpl)
 
 NAME = "fig_bias"
 N_OPTIONS = 6          # CREMA-D emotion options (adl/tasks.py EMOTIONS); chance accuracy = 1/6
-# (label, family for style, row spec); grouped by the task each lesion targets.
+# (label, family for style, row spec): each main emotion lesion on its own task.
 ROWS = [
     ("Face-1%", "B", dict(exp=MAIN["B"]["exp"], mask=MAIN["B"]["mask"], size=MAIN["B"]["size"], task="face_emotion")),
-    ("Face-5%", "B", dict(exp=B5["exp"], mask=B5["mask"], size=B5["size"], task="face_emotion")),
     ("Voice-1%", "C", dict(exp=MAIN["C"]["exp"], mask=MAIN["C"]["mask"], size=MAIN["C"]["size"], task="voice_emotion")),
-    ("Voice-5%", "C", dict(exp="T18", mask=MAIN["C"]["mask"], size="5.0", task="voice_emotion")),
 ]
+TICK = {"Face-1%": "Face-1%\n(face emo.)", "Voice-1%": "Voice-1%\n(voice emo.)"}
 TS_TASK = {"face_emotion": "看臉情緒", "voice_emotion": "聽聲情緒"}   # T22 row names in text_and_shared.csv
 
 
@@ -42,9 +41,9 @@ def main():
     plt.rcParams["savefig.bbox"] = "standard"  # keep the exact final size; axes are placed in inches
     from matplotlib.lines import Line2D
 
-    W, H = COL_W, 1.72
+    W, H = COL_W, 1.25
     fig = plt.figure(figsize=(W, H))
-    L, R, B, T, gap = 0.74, 0.05, 0.42, 0.25, 0.12
+    L, R, B, T, gap = 0.62, 0.05, 0.40, 0.17, 0.12
     pw = (W - L - R - 2 * gap) / 3
     axes = [fig.add_axes([(L + k * (pw + gap)) / W, B / H, pw / W, (H - B - T) / H]) for k in range(3)]
     prov = []
@@ -53,7 +52,8 @@ def main():
         prov.append(dict(figure=NAME, series=series, task=task, quantity=quantity, value=f"{value:.4f}",
                          source=source, line=line))
 
-    ys = {lab: y for lab, y in zip([r[0] for r in ROWS], [3.25, 2.25, 0.75, -0.25])}
+    ys = {lab: y for lab, y in zip([r[0] for r in ROWS], [1.0, 0.0])}
+    YTOP = 1.75   # y of the reference-line labels above the rows
     for lab, fam, spec in ROWS:
         r = one(**spec)
         st = STYLE[fam]
@@ -80,11 +80,11 @@ def main():
 
     chance_acc = 100 / N_OPTIONS
     axes[0].axvline(chance_acc, color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)
-    axes[0].text(chance_acc + 1, 4.05, "chance", fontsize=7, color="0.3", ha="left", va="center")
+    axes[0].text(chance_acc + 1, YTOP, "chance", fontsize=7, color="0.3", ha="left", va="center")
     axes[2].axvline(0.5, color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)
     axes[1].axvline(chance_acc, color="0.35", lw=0.6, ls=(0, (1.5, 1.5)), zorder=1)  # one sixth of the items are neutral
-    axes[1].text(chance_acc + 3, 4.05, "true share", fontsize=7, color="0.3", ha="left", va="center")
-    axes[2].text(0.51, 4.05, "chance", fontsize=7, color="0.3", ha="left", va="center")
+    axes[1].text(chance_acc + 3, YTOP, "true share", fontsize=7, color="0.3", ha="left", va="center")
+    axes[2].text(0.51, YTOP, "chance", fontsize=7, color="0.3", ha="left", va="center")
 
     axes[0].set_xlim(10, 47)
     axes[0].set_xticks([chance_acc, 30, 40], [f"{chance_acc:.1f}", "30", "40"])
@@ -94,16 +94,14 @@ def main():
     axes[2].set_xticks([0.5, 0.6, 0.7, 0.8], ["0.5", "0.6", "0.7", "0.8"])
     for a, t in zip(axes, ["Accuracy\n(%)", "\u201cNeutral\u201d\nanswers (%)", "Macro\nAUROC"]):
         a.set_xlabel(t, labelpad=2, linespacing=1.0)
-        a.set_ylim(-0.75, 4.35)
+        a.set_ylim(-0.5, 2.05)
         a.tick_params(axis="y", length=0)
         a.spines["left"].set_visible(False)
-        a.axhline(1.5, color="0.8", lw=0.5)
+        a.axhline(0.5, color="0.8", lw=0.5)
         a.set_yticks([])
-    axes[0].set_yticks(list(ys.values()), list(ys))
-    fig.text(0.02 / W, (B + (H - B - T) * (2.75 + 0.75) / 5.1) / H, "Face emo.\ntask", fontsize=7,
-             ha="left", va="center", rotation=90, linespacing=0.9)
-    fig.text(0.02 / W, (B + (H - B - T) * (0.25 + 0.75) / 5.1) / H, "Voice emo.\ntask", fontsize=7,
-             ha="left", va="center", rotation=90, linespacing=0.9)
+    axes[0].set_yticks(list(ys.values()), [TICK[k] for k in ys])
+    for lab in axes[0].get_yticklabels():
+        lab.set_linespacing(0.95)
 
     handles = [Line2D([], [], marker="|", ms=7, mew=1.3, color="black", ls="none", label="Intact"),
                Line2D([], [], marker="x", ms=4, mew=0.9, color="0.45", ls="none", label="Random mean"),
