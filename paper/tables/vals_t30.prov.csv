@@ -178,4 +178,71 @@ t30.alone4.face,31.0,results/runs/t30_report.json,t30.alone400/face,"intact mode
 t30.alone4.voice,34.0,results/runs/t30_report.json,t30.alone400/voice,"intact model on the two clips of a conflict item, each alone"
 t30.alone4.both,10.8,results/runs/t30_report.json,t30.alone400/both,"intact model on the two clips of a conflict item, each alone"
 t30.X.max,1.0,results/runs/t30_report.json,t30.five/est/X_B,"largest share of invalid answers, five and six options"
+t31.n,600,results/runs/t30_report.json,t31.order/n,
+t31.vf.acc,42.2,results/runs/t30_report.json,t31.order/est/acc_vf,
+t31.vf.B.d,$-$19.8,results/runs/t30_report.json,t31.order/est/G_B_vf,Delta = -G
+t31.vf.B.ci,"[$-$24.0, $-$16.3]",results/runs/t30_report.json,t31.order/ci/G_B_vf,Delta = -G
+t31.vf.C.d,$-$4.1,results/runs/t30_report.json,t31.order/est/G_C_vf,Delta = -G
+t31.vf.C.ci,"[$-$6.1, $-$2.4]",results/runs/t30_report.json,t31.order/ci/G_C_vf,Delta = -G
+t31.vf.asym.d,$-$15.7,results/runs/t30_report.json,t31.order/est/asym_vf,Delta(Face) - Delta(Voice) = -(G(B) - G(C))
+t31.vf.asym.ci,"[$-$19.0, $-$12.8]",results/runs/t30_report.json,t31.order/ci/asym_vf,Delta(Face) - Delta(Voice) = -(G(B) - G(C))
+t31.af.acc,44.0,results/runs/t30_report.json,t31.order/est/acc_af,
+t31.af.B.d,$-$17.4,results/runs/t30_report.json,t31.order/est/G_B_af,Delta = -G
+t31.af.B.ci,"[$-$22.4, $-$13.2]",results/runs/t30_report.json,t31.order/ci/G_B_af,Delta = -G
+t31.af.C.d,$-$3.0,results/runs/t30_report.json,t31.order/est/G_C_af,Delta = -G
+t31.af.C.ci,"[$-$4.7, $-$1.5]",results/runs/t30_report.json,t31.order/ci/G_C_af,Delta = -G
+t31.af.asym.d,$-$14.4,results/runs/t30_report.json,t31.order/est/asym_af,Delta(Face) - Delta(Voice) = -(G(B) - G(C))
+t31.af.asym.ci,"[$-$18.5, $-$10.7]",results/runs/t30_report.json,t31.order/ci/asym_af,Delta(Face) - Delta(Voice) = -(G(B) - G(C))
+t31.shift.B.d,+2.3,results/runs/t30_report.json,t31.order/est/dG_B,Delta audio first - Delta video first
+t31.shift.B.ci,"[$-$0.5, 5.1]",results/runs/t30_report.json,t31.order/ci/dG_B,Delta audio first - Delta video first
+t31.shift.C.d,+1.1,results/runs/t30_report.json,t31.order/est/dG_C,Delta audio first - Delta video first
+t31.shift.C.ci,"[0.2, 2.2]",results/runs/t30_report.json,t31.order/ci/dG_C,Delta audio first - Delta video first
+t31.shift.acc.d,+1.8,results/runs/t30_report.json,t31.order/est/d_acc,"intact accuracy, audio first - video first"
+t31.shift.acc.ci,"[$-$0.7, 4.5]",results/runs/t30_report.json,t31.order/ci/d_acc,"intact accuracy, audio first - video first"
+t31.six.n,400,results/runs/t30_report.json,t31.six400/n,
+t31.six.actors,22,results/runs/t30_report.json,t31.six400/units,
+t31.six.F.intact,30.5,results/runs/t30_report.json,t31.six400/est/F_intact,
+t31.six.V.intact,11.2,results/runs/t30_report.json,t31.six400/est/V_intact,
+t31.six.N.intact,40.8,results/runs/t30_report.json,t31.six400/est/N_intact,
+t31.six.O.intact,17.5,results/runs/t30_report.json,t31.six400/est/O_intact,
+t31.six.D.d,+19.2,results/runs/t30_report.json,t31.six400/est/D,"F - V, intact model"
+t31.six.D.ci,"[13.4, 25.1]",results/runs/t30_report.json,t31.six400/ci/D,"F - V, intact model"
+t31.six.B.F.t,9.8,results/runs/t30_report.json,t31.six400/est/F_B,
+t31.six.B.F.r,30.2,results/runs/t30_report.json,t31.six400/est/Fr_B,
+t31.six.B.dF.d,$-$20.5,results/runs/t30_report.json,t31.six400/est/dF_B,
+t31.six.B.dF.ci,"[$-$24.1, $-$17.3]",results/runs/t30_report.json,t31.six400/ci/dF_B,
+t31.six.B.V.t,4.8,results/runs/t30_report.json,t31.six400/est/V_B,
+t31.six.B.V.r,11.1,results/runs/t30_report.json,t31.six400/est/Vr_B,
+t31.six.B.dV.d,$-$6.3,results/runs/t30_report.json,t31.six400/est/dV_B,
+t31.six.B.dV.ci,"[$-$8.7, $-$3.9]",results/runs/t30_report.json,t31.six400/ci/dV_B,
+t31.six.B.N.t,82.0,results/runs/t30_report.json,t31.six400/est/N_B,
+t31.six.B.N.r,42.2,results/runs/t30_report.json,t31.six400/est/Nr_B,
+t31.six.B.dN.d,+39.8,results/runs/t30_report.json,t31.six400/est/dN_B,
+t31.six.B.dN.ci,"[34.1, 45.8]",results/runs/t30_report.json,t31.six400/ci/dN_B,
+t31.six.B.O.t,3.5,results/runs/t30_report.json,t31.six400/est/O_B,
+t31.six.B.O.r,16.5,results/runs/t30_report.json,t31.six400/est/Or_B,
+t31.six.B.dO.d,$-$13.0,results/runs/t30_report.json,t31.six400/est/dO_B,
+t31.six.B.dO.ci,"[$-$16.5, $-$9.5]",results/runs/t30_report.json,t31.six400/ci/dO_B,
+t31.six.C.F.t,28.5,results/runs/t30_report.json,t31.six400/est/F_C,
+t31.six.C.F.r,31.5,results/runs/t30_report.json,t31.six400/est/Fr_C,
+t31.six.C.dF.d,$-$3.0,results/runs/t30_report.json,t31.six400/est/dF_C,
+t31.six.C.dF.ci,"[$-$5.8, $-$0.7]",results/runs/t30_report.json,t31.six400/ci/dF_C,
+t31.six.C.V.t,8.5,results/runs/t30_report.json,t31.six400/est/V_C,
+t31.six.C.V.r,11.4,results/runs/t30_report.json,t31.six400/est/Vr_C,
+t31.six.C.dV.d,$-$2.9,results/runs/t30_report.json,t31.six400/est/dV_C,
+t31.six.C.dV.ci,"[$-$4.5, $-$1.5]",results/runs/t30_report.json,t31.six400/ci/dV_C,
+t31.six.C.N.t,48.8,results/runs/t30_report.json,t31.six400/est/N_C,
+t31.six.C.N.r,40.8,results/runs/t30_report.json,t31.six400/est/Nr_C,
+t31.six.C.dN.d,+8.0,results/runs/t30_report.json,t31.six400/est/dN_C,
+t31.six.C.dN.ci,"[5.2, 11.2]",results/runs/t30_report.json,t31.six400/ci/dN_C,
+t31.six.C.O.t,14.2,results/runs/t30_report.json,t31.six400/est/O_C,
+t31.six.C.O.r,16.3,results/runs/t30_report.json,t31.six400/est/Or_C,
+t31.six.C.dO.d,$-$2.1,results/runs/t30_report.json,t31.six400/est/dO_C,
+t31.six.C.dO.ci,"[$-$4.0, $-$0.2]",results/runs/t30_report.json,t31.six400/ci/dO_C,
+t31.six.rB.d,$-$31,results/runs/t30_report.json,t31.six400/est/r_B,
+t31.six.rB.ci,"[$-$45, $-$18]",results/runs/t30_report.json,t31.six400/ci/r_B,
+t31.six.rC.d,$-$103,results/runs/t30_report.json,t31.six400/est/r_C,
+t31.six.rC.ci,"[$-$241, $-$25]",results/runs/t30_report.json,t31.six400/ci/r_C,
+t31.six.rho.d,$-$72,results/runs/t30_report.json,t31.six400/est/rho,
+t31.six.rho.ci,"[$-$210, 4]",results/runs/t30_report.json,t31.six400/ci/rho,
 t30.cards,RTX A6000,results/runs/t30_report.json,cards,

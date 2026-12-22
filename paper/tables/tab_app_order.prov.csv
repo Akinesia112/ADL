@@ -1,0 +1,15 @@
+table,row,column,printed,values,source,line,note
+tab_app_order,vf,Intact,42.2,42.2,results/runs/t30_report.json,t31.order/est/acc_vf,
+tab_app_order,vf,Face,$-$19.8,-19.8,results/runs/t30_report.json,t31.order/est/G_B_vf,Delta = -G
+tab_app_order,vf ci,Face,"\ci{[$-$24.0, $-$16.3]}",-24.0 -16.3,results/runs/t30_report.json,t31.order/ci/G_B_vf,Delta = -G
+tab_app_order,vf,Voice,$-$4.1,-4.1,results/runs/t30_report.json,t31.order/est/G_C_vf,Delta = -G
+tab_app_order,vf ci,Voice,"\ci{[$-$6.1, $-$2.4]}",-6.1 -2.4,results/runs/t30_report.json,t31.order/ci/G_C_vf,Delta = -G
+tab_app_order,vf,Difference,$-$15.7,-15.7,results/runs/t30_report.json,t31.order/est/asym_vf,Delta = -G
+tab_app_order,vf ci,Difference,"\ci{[$-$19.0, $-$12.8]}",-19.0 -12.8,results/runs/t30_report.json,t31.order/ci/asym_vf,Delta = -G
+tab_app_order,af,Intact,44.0,44.0,results/runs/t30_report.json,t31.order/est/acc_af,
+tab_app_order,af,Face,$-$17.4,-17.4,results/runs/t30_report.json,t31.order/est/G_B_af,Delta = -G
+tab_app_order,af ci,Face,"\ci{[$-$22.4, $-$13.2]}",-22.4 -13.2,results/runs/t30_report.json,t31.order/ci/G_B_af,Delta = -G
+tab_app_order,af,Voice,$-$3.0,-3.0,results/runs/t30_report.json,t31.order/est/G_C_af,Delta = -G
+tab_app_order,af ci,Voice,"\ci{[$-$4.7, $-$1.5]}",-4.7 -1.5,results/runs/t30_report.json,t31.order/ci/G_C_af,Delta = -G
+tab_app_order,af,Difference,$-$14.4,-14.4,results/runs/t30_report.json,t31.order/est/asym_af,Delta = -G
+tab_app_order,af ci,Difference,"\ci{[$-$18.5, $-$10.7]}",-18.5 -10.7,results/runs/t30_report.json,t31.order/ci/asym_af,Delta = -G

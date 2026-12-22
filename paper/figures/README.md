@@ -13,7 +13,7 @@ Sizes below are read with `pdfinfo`. All figures except `fig_per_emotion` are sa
 | `fig_sweep.pdf` | 3.25 × 2.25 | `make_fig_sweep.py` | body, Sec. 5.3, `\linewidth` | `fig:sweep` (Fig. 3) |
 | `fig_av.pdf` | 3.25 × 1.65 | `make_fig_av.py` | body, Sec. 5.4, `\linewidth` | `fig:av` (Fig. 4) |
 | `fig_bias.pdf` | 3.25 × 1.25 | `make_fig_bias.py` | body, Sec. 5.5, `\linewidth` | `fig:bias` (Fig. 5) |
-| `fig_per_emotion.pdf` | 3.23 × 1.89 | `make_fig_per_emotion.py` | appendix B.8, `\linewidth` | `fig:peremotion` (Fig. 6) |
+| `fig_per_emotion.pdf` | 3.23 × 1.89 | `make_fig_per_emotion.py` | appendix B.10, `\linewidth` | `fig:peremotion` (Fig. 6) |
 
 ## fig_teaser
 
@@ -45,6 +45,9 @@ Rows: T27d for every size it ran, plus T15 (Scene 5%), T16 (Face 5%) and T18 (Vo
 
 ## fig_av
 
+Caption: "Audio-visual answers rest on the face." With both inputs, the Face-1% lesion is not compensated by
+the intact voice, also when zeroed at the video tokens only; the Voice-1% lesion changes little. The
+face + voice prompts have the video first; the audio-first run is in Tab. 13 (`tab_app_order`), not here.
 Emotion accuracy (%) from the face only, the voice only, and face + voice, in two panels: CREMA-D test set
 and RAVDESS (unseen actors). Bars per group: intact (white), Face-1% lesion, Voice-1% lesion; in the
 face + voice group one more bar, Face-1% zeroed at the video tokens only. A dark horizontal line on each

@@ -1,12 +1,13 @@
 # Generated tables and values
 
 This file is maintained by hand. `paper/scripts/make_tables.py` writes the tables and their provenance
-files, not this file.
+files, not this file; `make_tab_conflict.py` and `make_tab_order.py` write one table each.
 
 Each `tab_*.tex` is a bare `tabular`; the caption and the `table`/`table*` wrapper are in `sections/`.
 Each `tab_*.prov.csv` has one line per printed cell: `table, row, column, printed, values, source, line,
 note`. Lines are 1-based file lines of `results/tables/cells.csv` (header = line 1) or of
-`results/tables/text_and_shared.csv` (`T&S`). Δ = target − mean of three layer-matched random masks, in
+`results/tables/text_and_shared.csv` (`T&S`); for `tab_app_conflict` and `tab_app_order` they are JSON paths
+in `results/runs/t30_report.json`. Δ = target − mean of three layer-matched random masks, in
 points (`adlpaper.delta()`); negative = the lesion hurts more. Own-task rule: Δ ≤ −5 and the interval
 excludes 0. Off-target limit: |Δ| ≤ 5 or the interval contains 0. Selective = own-task rule and every other
 task within the limit. Intervals: 95%, 2,000 bootstrap resamples. Cells print `Δ [95% CI]` unless stated.
@@ -97,21 +98,36 @@ criterion".
 Symbols: bold = own task (both emotions for the union); underline = off-target outside the limit, only for
 criterion tasks (none at present); ✓ / ×; empty cells in the video-only rows (only Face-1% was run).
 
+### tab_app_conflict.tex
+Tab. 12, `tab:app-conflict`, App. B.6 (`table*`). Script `make_tab_conflict.py`.
+Rows: Intact; then for `\LBs{1}` and `\LCs{1}` the lesion, the mean of its three random lesions, the shift Δ and
+its interval. Columns: share of answers (%) that follow the face, the voice, or another emotion with five
+options (no "neutral"); face, voice, "neutral", other with six options. No symbols. Intervals resample actors.
+Source: `results/runs/t30_report.json`, sections `t30.five` and `t30.six400` (T30, 400 conflict items without a
+neutral face or voice, 22 actors, video first). The shifts are stored in the paper's sign.
+
+### tab_app_order.tex
+Tab. 13, `tab:app-order`, App. B.7 (`table`, one column). Script `make_tab_order.py`.
+Rows: video first, audio first, each with its intervals below. Columns: Intact (accuracy %), Δ under `\LBs{1}`,
+Δ under `\LCs{1}`, and their difference (Face minus Voice). No symbols. Intervals resample actors.
+Source: `results/runs/t30_report.json`, section `t31.order` (T31, 600 audio-visual items in both orders, 22
+actors); it stores G, so the script flips the sign and the interval.
+
 ### tab_app_dailyomni.tex
-Tab. 12, `tab:app-dailyomni`, App. B.6 (`table*`). Function `tab_app_dailyomni()`.
+Tab. 14, `tab:app-dailyomni`, App. B.8 (`table*`). Function `tab_app_dailyomni()`.
 Columns: Question type, n, Videos, Intact, `\LAs{5}`, `\LBs{1}`, `\LBs{5}`, `\LCs{1}`. Rows: All questions,
 then the six Daily-Omni question types. No symbols. Intervals resample videos.
 Sources: T27c 514–520, 521–527, 528–534, 535–541. Intact accuracies are formatted from
 `results/runs/t27_intact/daily_omni.summary.json` and checked against `cells.csv`.
 
 ### tab_app_text.tex
-Tab. 13, `tab:app-text`, App. B.7 (`table*`). Function `tab_app_text()`.
+Tab. 15, `tab:app-text`, App. B.9 (`table*`). Function `tab_app_text()`.
 Rows: MELD (EN), CPED (ZH), TREC (control), each zeroed on the quote or the whole prompt. Columns: n,
 Units, Intact accuracy and AUROC ×100, then Δ accuracy and Δ AUROC ×100 for `\LBs{5}` and `\LCs{1}`.
 No symbols. Source: `T&S` T23 rows 82–140, column `目標 − 隨機` with `下界`/`上界` (asserted equal to −G).
 
 ### tab_app_shared.tex
-Tab. 14, `tab:app-shared`, App. B.10 (`table*`). Function `tab_app_shared()`.
+Tab. 16, `tab:app-shared`, App. B.12 (`table*`). Function `tab_app_shared()`.
 Columns: `\SFVa` (530), `\SFVb` (5,304), `\SFVT` (530), each with Δ accuracy, Δ AUROC ×100 [CI], Δ
 neutral-answer rate. Rows: Face emo., Voice emo., MELD (EN), CPED (ZH); largest control |Δ| accuracy over
 eight non-emotion controls (task in parentheses); largest rise in invalid answers (task); Shared-set
@@ -121,7 +137,7 @@ Symbols: × = criterion not met (all three sets). Criterion as coded: Δ AUROC �
 Sources: `T&S` T24 rows 98–193 (`\SFVa`, `\SFVb`), T25 rows 206–240 (`\SFVT`).
 
 ### tab_app_shared_t26.tex
-Tab. 15, `tab:app-shared-nn`, App. B.10 (`table*`). Function `tab_app_shared_t26()`.
+Tab. 17, `tab:app-shared-nn`, App. B.12 (`table*`). Function `tab_app_shared_t26()`.
 Columns: Task group, n, Intact, `\SFVT`, `\SFVb`, `\LBs{5}`, `\LCs{1}`. Groups: (a) five options without
 neutral (floor 35%), (b) emotion matching without emotion words (floor 60%), (c) non-emotion matching
 (floor 60%). Last rows: criteria 1–3 for `\SFVT` and `\SFVb`.
@@ -132,12 +148,12 @@ Source: `T&S` T26 rows 246–316.
 ### Tables written by hand
 Not generated: `tab:items` (Tab. 4, `A1_app_method.tex`, typed counts), `tab:masks` (Tab. 5,
 `A1_app_method.tex`, `\val{pos.*}` and `\val{e3.sweep.*}`), `tab:app-pos` (Tab. 10,
-`sections/A2_tab_pos.tex`, `\val{pos.*}`), `tab:clinical` (Tab. 16, `sections/A3_tab_clinical.tex`,
+`sections/A2_tab_pos.tex`, `\val{pos.*}`), `tab:clinical` (Tab. 18, `sections/A3_tab_clinical.tex`,
 `\val{clin.*}`, `b1.*`, `b5.*`, `c1.*`, `f1.*`).
 
 ## Value files
 
-`\val{key}` prints a value from `vals_<name>.tex`; `main.tex` loads all fourteen with `\inputvals{}`. Each
+`\val{key}` prints a value from `vals_<name>.tex`; `main.tex` loads all fifteen with `\inputvals{}`. Each
 `vals_<name>.prov.csv` lists `key, printed, source, line, note`. Script = `paper/scripts/make_vals_<name>.py`.
 
 | File | Keys | Holds | Sources |
@@ -156,5 +172,6 @@ Not generated: `tab:items` (Tab. 4, `A1_app_method.tex`, typed counts), `tab:mas
 | `vals_f1` | `f1.*` | Face-1% on RAVDESS, audio-visual, video tokens only | `cells.csv`, `results/runs/t29_report.txt` |
 | `vals_pos` | `pos.*` | position shares of whole-prompt attribution, mask overlaps, late-layer shares, split-half stability, excluded counts | `results/runs/masks/*/masks.json`, `target_*.npy`, `score.npy` |
 | `vals_fusion` | `fus.*` | face / voice / audio-visual accuracies and neutral share under Face-1% and Voice-1%, shared-clip comparison | `cells.csv`; shared clips from `results/runs/<run>/<task>.test.jsonl` |
+| `vals_t30` | `t30.*`, `t31.*` | conflict clips (T30: answer shares, shifts, single-clip accuracies) and input order (T31: audio-visual Δ per order, shifts between orders, audio-first conflict clips) | `results/runs/t30_report.json` (the `line` column holds the JSON path) |
 
 `make_a_offline_b1.py` writes `paper/analysis/` and runs first in `make gen` (scripts run in sorted order).

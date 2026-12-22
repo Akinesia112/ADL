@@ -134,7 +134,7 @@ Each lesion also lowers the judgment of expression intensity in its own modality
 Zeroing \LBs{5} and \LCs{1} together reproduces each single lesion on its own task: on CREMA-D, $\D$ under the union is \val{ar.rav.union.face.d} on facial and \val{ar.rav.union.voice.d} on vocal emotion, against \val{main.B5.d} and \val{main.C.d} for the single lesions.
 
 \paragraph{Face and voice together.}
-In the audio-visual task the silent video and its audio track are given in one prompt; in these prompts the video precedes the audio.
+In the audio-visual task the silent video and its audio track are given in one prompt; in these prompts the video precedes the audio (Appendix~\ref{app:order} reverses the order).
 Both masks are zeroed at the video and the audio tokens (Fig.~\ref{fig:av} and the audio-visual rows of Tab.~\ref{tab:app-ravdess}).
 The intact voice does not compensate for the Face lesion: under \LBs{1}, $\D$ is \val{f1.av.d} on CREMA-D and \val{f1.av.rav.d} on RAVDESS, against \val{main.B.d} and \val{f1.rav.d} with the face only; under \LBs{5} it is \val{main.av.B5.d} and \val{ar.rav.av.B5.d}.
 On the \val{fus.cd.shared.n} CREMA-D clips that are in both the voice-only and the audio-visual test set, the model under \LBs{1} reaches \val{fus.cd.B.shared.av}\% with face and voice against \val{fus.cd.B.shared.voice}\% from the voice alone.
@@ -181,6 +181,35 @@ Under \LCs{1}, the five-option answers change little (voice \val{t30.C.dV.d} \va
 Answers on these clips thus rest more on the face than on the voice.
 Under the Face lesion they move to ``neutral'' if that option exists, and only partly to the voice if it does not.
 Because \LCs{1} hardly reduces the answers that follow the voice, these clips do not test whether the face compensates for a lesioned voice.
+
+\begin{table}[t]
+\centering
+\input{tables/tab_app_order}
+\caption{\textbf{With either input order, the Face lesion lowers audio-visual emotion accuracy much more than the Voice lesion.}
+Rows: order of the two inputs in the prompt, on the same \val{t31.n} CREMA-D test items (22 actors).
+Masks zeroed at video and audio tokens; random lesions likewise.
+Intact: accuracy (\%).
+$\D$ [95\% CI]: lesion minus the mean of three layer-matched random lesions, in points.
+Difference: $\D$ under \LBs{1} minus $\D$ under \LCs{1}.}
+\label{tab:app-order}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Input order of audio and video}
+\label{app:order}
+
+The audio-visual prompts above place the video before the audio.
+Tab.~\ref{tab:app-order} repeats the audio-visual emotion task on the same \val{t31.n} CREMA-D items with the audio before the video and the question unchanged.
+The video-first prompts were rerun on the same GPU type as the audio-first ones, and the two orders are compared on paired items; the rerun differs slightly from the values in Tab.~\ref{tab:app-ravdess}.
+In both orders, accuracy drops strongly under \LBs{1} (video first \val{t31.vf.B.d} \val{t31.vf.B.ci}, audio first \val{t31.af.B.d} \val{t31.af.B.ci}) and only slightly under \LCs{1} (\val{t31.vf.C.d} \val{t31.vf.C.ci} and \val{t31.af.C.d} \val{t31.af.C.ci}).
+The estimated shifts between the orders are small.
+From video first to audio first, $\D$ under \LBs{1} shifts by \val{t31.shift.B.d} points \val{t31.shift.B.ci} and intact accuracy by \val{t31.shift.acc.d} \val{t31.shift.acc.ci}; both intervals contain 0.
+$\D$ under \LCs{1} shifts by \val{t31.shift.C.d} \val{t31.shift.C.ci}: the small drop is about one point smaller with the audio first.
+
+We also ran the conflict clips of Appendix~\ref{app:conflict} with the audio first, with six options only; the five-option version was run with the video first only.
+On the \val{t31.six.n} items without a neutral face or voice, the intact model again answers more often with the face's emotion (\val{t31.six.F.intact}\%) than with the voice's (\val{t31.six.V.intact}\%; difference \val{t31.six.D.d} \val{t31.six.D.ci}).
+Under \LBs{1}, \val{t31.six.B.N.t}\% of the answers are ``neutral'', and answers that follow the voice do not rise but fall (\val{t31.six.B.dV.d} \val{t31.six.B.dV.ci}), as with the video first (Tab.~\ref{tab:app-conflict}, six options).
+\LCs{1} changes the shares less: answers that follow the face change by \val{t31.six.C.dF.d} \val{t31.six.C.dF.ci}, those that follow the voice by \val{t31.six.C.dV.d} \val{t31.six.C.dV.ci}, and ``neutral'' answers by \val{t31.six.C.dN.d} \val{t31.six.C.dN.ci}.
 
 \begin{table*}[t]
 \centering

@@ -14,11 +14,12 @@ Under \LCs{1}, audio-visual emotion accuracy changes by only \val{main.av.C.d} p
 Under \LBs{1}, $\D$ is \val{f1.av.d} and \val{f1.av.rav.d} points, at least as large as for the face alone.
 On CREMA-D the lesioned model reaches \val{fus.cd.B.av.acc}\%, well below the \val{fus.cd.B.voice.acc}\% it reaches from the voice alone, and answers ``neutral'' on \val{fus.cd.B.av.neu}\% of the clips.
 Zeroing the \LB{} mask only at the video tokens gives nearly the same drop (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}), so the loss is not caused by the mask acting at the audio tokens.
-Clips whose face and voice disagree show this directly: we pair the video of one clip with the audio of another clip of the same actor and sentence with a different emotion (\val{t30.n} pairs, five options without ``neutral''; Appendix~\ref{app:conflict}).
+With the audio before the video, $\D$ is \val{t31.af.B.d} \val{t31.af.B.ci} under \LBs{1} and \val{t31.af.C.d} under \LCs{1} (Appendix~\ref{app:order}).
+Clips whose face and voice disagree show this reliance directly: we pair the video of one clip with the audio of another clip of the same actor and sentence with a different emotion (\val{t30.n} pairs, five options without ``neutral''; Appendix~\ref{app:conflict}).
 The intact model answers with the face's emotion on \val{t30.F.intact}\% and the voice's on \val{t30.V.intact}\% (difference \val{t30.D.d} \val{t30.D.ci}), although each clip alone is recognized about equally often.
 \LBs{1} removes answers that follow the face ($\D={}$\val{t30.B.dF.d} \val{t30.B.dF.ci}); those that follow the voice rise by only \val{t30.B.dV.d} \val{t30.B.dV.ci}, and with a ``neutral'' option \val{t30.six.B.N.t}\% of the answers are ``neutral''.
-\LCs{1} changes the answers little (voice: \val{t30.C.dV.d} \val{t30.C.dV.ci}).
-The answer rests mainly on the face, and an intact voice is at best a weak fallback, in line with the visual bias of audio-visual LLMs~\cite{selvakumar2026avllm}.
+With five options, \LCs{1} changes the answers little (voice: \val{t30.C.dV.d} \val{t30.C.dV.ci}).
+An intact voice is thus at best a weak fallback, in line with the visual bias of audio-visual LLMs~\cite{selvakumar2026avllm}.
 
 \subsection{What a lesion removes}
 \label{sec:pitfall}
