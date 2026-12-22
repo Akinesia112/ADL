@@ -76,8 +76,9 @@ def media_item(media, path):
 
 
 def encode(thinker, processor, media, path, text):
-    """media is 'image', 'audio', 'video' or 'video+audio' (path is then a (video, audio) pair, given as two
-    items in that order: T21). Video is passed as frames, without its audio track."""
+    """media is 'image', 'audio', 'video', or two of them joined by '+' (path is then a pair, given as two
+    items in that order: 'video+audio' in T21, 'audio+video' in T31). Video is passed as frames, without its
+    audio track."""
     items = [media_item(m, p) for m, p in zip(media.split("+"), path)] if "+" in media else [media_item(media, path)]
     conv = [{"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
             {"role": "user", "content": [*items, {"type": "text", "text": text}]}]

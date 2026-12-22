@@ -38,12 +38,19 @@ NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", 
 @dataclass(frozen=True)
 class Task:
     name: str
-    media: str                       # row key of the input path: image, audio, video; video+audio = both
+    media: str                       # row key of the input path: image, audio, video; video+audio or
+                                     # audio+video = both, given to the model in that order
     label: str                       # key in row["labels"]
     question: str
     choices: dict = field(default_factory=dict)  # label value -> option text; empty = taken from the rows
     numbered: bool = True            # False = free answer: HBA one-word format, or a localizer prompt
     manifest: str = ""               # data/manifests/<manifest>.jsonl; empty = chosen by media
+    same_items_as: str = ""          # task whose item sample and option orders this task reuses (T31)
+
+    @property
+    def key(self):
+        """Seed name for the item sample and the option order."""
+        return self.same_items_as or self.name
 
     def options(self, rows):
         if self.choices:
@@ -53,10 +60,10 @@ class Task:
 
     def manifest_name(self):
         return self.manifest or {"image": "places", "audio": "cremad", "video": "cremad",
-                                 "video+audio": "cremad"}[self.media]
+                                 "video+audio": "cremad", "audio+video": "cremad"}[self.media]
 
     def path(self, row):
-        """The input path, or for video+audio the (video, audio) pair of the same clip."""
+        """The input path, or for two media the pair of paths in the order the task names them."""
         return tuple(row[m] for m in self.media.split("+")) if "+" in self.media else row[self.media]
 
     def n_media(self):
@@ -103,6 +110,25 @@ TASKS["av_emotion"] = Task("av_emotion", "video+audio", "emotion",
                            "Watch the video of the person's face, listen to the speech, and choose the emotion "
                            "the person is expressing:", EMOTIONS)
 TASKS["rav_av_emotion"] = replace(TASKS["av_emotion"], name="rav_av_emotion", manifest="ravdess")
+# T30: conflict clips (adl.conflict): the silent video of one clip with the audio of another clip of the same
+# actor and sentence, spoken with a different emotion. The label is the emotion of the face; the report reads
+# both emotions from the item id. conflict_emotion5 drops the neutral option and the neutral clips.
+# conflict_face_only / conflict_voice_only show one of the two clips alone (intact model only): is each
+# clip recognised by itself?
+EMOTIONS5 = {k: v for k, v in EMOTIONS.items() if k != "NEU"}
+TASKS["conflict_emotion"] = replace(TASKS["av_emotion"], name="conflict_emotion", label="face_emotion",
+                                    manifest="cremad_conflict")
+TASKS["conflict_emotion5"] = replace(TASKS["conflict_emotion"], name="conflict_emotion5", choices=EMOTIONS5,
+                                     manifest="cremad_conflict5")
+TASKS["conflict_face_only"] = replace(TASKS["face_emotion"], name="conflict_face_only", label="face_emotion",
+                                      manifest="cremad_conflict")
+TASKS["conflict_voice_only"] = replace(TASKS["voice_emotion"], name="conflict_voice_only", label="voice_emotion",
+                                       manifest="cremad_conflict")
+# T31: the audio before the video, on the same items and option orders as the video-first task.
+TASKS["av_emotion_af"] = replace(TASKS["av_emotion"], name="av_emotion_af", media="audio+video",
+                                 same_items_as="av_emotion")
+TASKS["conflict_emotion_af"] = replace(TASKS["conflict_emotion"], name="conflict_emotion_af", media="audio+video",
+                                       same_items_as="conflict_emotion")
 TASKS["rav_voice_sentence"] = replace(TASKS["voice_sentence"], name="rav_voice_sentence", manifest="ravdess",
                                       choices=RAV_SENTENCES)
 
@@ -116,7 +142,7 @@ def scene_text(category):
 
 def option_order(task, row_id, values):
     """Per-item shuffled option order. Seeded by task and item, so every condition sees the same order."""
-    return random.Random(f"{task.name}|{row_id}").sample(sorted(values), len(values))
+    return random.Random(f"{task.key}|{row_id}").sample(sorted(values), len(values))
 
 
 def prompt(task, row, options, order):

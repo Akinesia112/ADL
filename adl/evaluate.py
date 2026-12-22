@@ -40,7 +40,7 @@ def load_rows(all_rows, split, task, per_class, skip=0):
     picked = []
     for value in sorted(groups):
         g = sorted(groups[value], key=lambda r: r["id"])
-        random.Random(f"{task.name}|{value}").shuffle(g)
+        random.Random(f"{task.key}|{value}").shuffle(g)
         picked += g[skip:skip + per_class]
     return picked
 
@@ -87,6 +87,7 @@ def run_task(thinker, processor, task, rows, options, out, digit_ids, hooks=None
             else:
                 rec.update(pred=parse(task, text, options, order), raw=text, n_new=len(new),
                            n_input=batch["input_ids"].shape[1], sec=time.time() - t0,
+                           gpu=torch.cuda.get_device_name(0),
                            peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
                 if task.numbered and len(order) <= 9:
                     opt = logits[digit_ids[:len(order)]]
