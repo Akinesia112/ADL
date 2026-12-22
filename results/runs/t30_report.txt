@@ -99,10 +99,36 @@
   A = dF(C) - dV(B)            +5.4 [  -6.2,  +14.6]  (described only)
 
 # T31 audio before video
-== congruent clips: runs missing
+== congruent clips (av_emotion / av_emotion_af), n=600, 22 actors
+  video first: intact accuracy 42.2% (answers NEU 53%)   G(B)  +19.8 [ +16.3,  +24.0]   G(C)   +4.1 [  +2.4,   +6.1]   G(B) - G(C)  +15.7 [ +12.8,  +19.0]
+  audio first: intact accuracy 44.0% (answers NEU 46%)   G(B)  +17.4 [ +13.2,  +22.4]   G(C)   +3.0 [  +1.5,   +4.7]   G(B) - G(C)  +14.4 [ +10.7,  +18.5]
+  audio first minus video first: intact accuracy   +1.8 [  -0.7,   +4.5]   G(B)   -2.3 [  -5.1,   +0.5]   G(C)   -1.1 [  -2.2,   -0.2]
+  verdict: 1 不對稱和順序無關：先聲音時關 B 仍掉分，而且掉得比關 C 多。
 == conflict_emotion_af: six options, audio first, the 400 items without neutral (described)
-  runs missing
+  n=400, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  30.5  V  11.2  N  40.8  O  17.5  X   0.0  M +0.91
+    B 1% target   F   9.8  V   4.8  N  82.0  O   3.5  X   0.0  M +0.55
+    B 3 random    F  30.2  V  11.1  N  42.2  O  16.5  X   0.0  M +0.92
+    C 1% target   F  28.5  V   8.5  N  48.8  O  14.2  X   0.0  M +1.02
+    C 3 random    F  31.5  V  11.4  N  40.8  O  16.3  X   0.0  M +0.93
+  D = F - V, intact           +19.2 [ +13.4,  +25.1]
+  B: dF  -20.5 [ -24.1,  -17.3]   dV   -6.3 [  -8.7,   -3.9]   dN  +39.8 [ +34.1,  +45.8]   dO  -13.0 [ -16.5,   -9.5]   dM -0.37 [-0.45, -0.30]
+  C: dF   -3.0 [  -5.8,   -0.7]   dV   -2.9 [  -4.5,   -1.5]   dN   +8.0 [  +5.2,  +11.2]   dO   -2.1 [  -4.0,   -0.2]   dM +0.10 [+0.06, +0.14]
+  moved to the other sense: r_B = dV(B)/-dF(B)   -31% [  -45%,   -18%]   r_C = dF(C)/-dV(C)  -103% [ -241%,   -25%]
+  rho = r_C - r_B              -72% [ -210%,    +4%]   (0 of 2000 draws left out)
+  A = dF(C) - dV(B)            +3.3 [  +0.0,   +6.3]  (described only)
 == conflict_emotion_af: six options, audio first, all 600 items (described)
-  runs missing
+  n=600, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  39.3  V  15.5  N  27.2  O  18.0  X   0.0  M +0.95
+    B 1% target   F  24.8  V  17.0  N  54.7  O   3.5  X   0.0  M +0.59
+    B 3 random    F  39.7  V  15.1  N  28.1  O  17.1  X   0.0  M +0.95
+    C 1% target   F  39.8  V  13.3  N  32.5  O  14.3  X   0.0  M +1.08
+    C 3 random    F  40.3  V  15.4  N  27.2  O  17.1  X   0.0  M +0.95
+  D = F - V, intact           +23.8 [ +19.2,  +29.3]
+  B: dF  -14.9 [ -17.8,  -12.5]   dV   +1.9 [  +0.2,   +3.7]   dN  +26.6 [ +22.7,  +30.6]   dO  -13.6 [ -17.4,   -9.9]   dM -0.36 [-0.43, -0.28]
+  C: dF   -0.4 [  -3.2,   +1.9]   dV   -2.1 [  -3.7,   -0.6]   dN   +5.3 [  +3.5,   +7.4]   dO   -2.8 [  -4.6,   -1.1]   dM +0.12 [+0.09, +0.16]
+  moved to the other sense: r_B = dV(B)/-dF(B)   +13% [   +1%,   +25%]   r_C = dF(C)/-dV(C)   -21% [ -347%,   +74%]
+  rho = r_C - r_B              -34% [ -358%,   +60%]   (8 of 2000 draws left out)
+  A = dF(C) - dV(B)            -2.3 [  -5.4,   +0.4]  (described only)
 
 cards used: ['NVIDIA RTX A6000']
