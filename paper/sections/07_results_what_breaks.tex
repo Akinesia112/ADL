@@ -4,17 +4,21 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_av}
-  \caption{\textbf{Fusion is asymmetric.} Emotion accuracy from the face, the voice, or both. Groups: input given to the model. With both, \LBs{1} is not compensated by the intact voice, also when zeroed at the video tokens only; \LCs{1} is largely compensated by the face. Grey marks: random lesions; dotted: chance.}
+  \caption{\textbf{Audio-visual answers rest on the face.} Emotion accuracy from the face, the voice, or both. Groups: input given to the model. With both, \LBs{1} is not compensated by the intact voice, also when zeroed at the video tokens only; \LCs{1} changes little. Grey marks: random lesions; dotted: chance.}
   \label{fig:av}
 \end{figure}
 
-When face and voice are presented together and one pathway is lesioned, does the other take over?
-It does in one direction only (Fig.~\ref{fig:av}, Appendix~\ref{app:ravdess}).
-Under \LCs{1}, audio-visual emotion accuracy changes by only \val{main.av.C.d} points on CREMA-D and \val{e45.av.rav.C.d} on RAVDESS: the face largely compensates for the lesioned voice.
+When face and voice are presented together, which of them does the answer rest on?
+Lesioning one at a time shows that it is the face (Fig.~\ref{fig:av}, Appendix~\ref{app:ravdess}).
+Under \LCs{1}, audio-visual emotion accuracy changes by only \val{main.av.C.d} points on CREMA-D and \val{e45.av.rav.C.d} on RAVDESS.
 Under \LBs{1}, $\D$ is \val{f1.av.d} and \val{f1.av.rav.d} points, at least as large as for the face alone.
-On CREMA-D the lesioned model reaches \val{fus.cd.B.av.acc}\% with face and voice, well below the \val{fus.cd.B.voice.acc}\% it reaches from the voice alone (\val{fus.cd.B.shared.av}\% \vs \val{fus.cd.B.shared.voice}\% on the \val{fus.cd.shared.n} clips present in both test sets), and it answers ``neutral'' on \val{fus.cd.B.av.neu}\% of the clips.
+On CREMA-D the lesioned model reaches \val{fus.cd.B.av.acc}\%, well below the \val{fus.cd.B.voice.acc}\% it reaches from the voice alone, and answers ``neutral'' on \val{fus.cd.B.av.neu}\% of the clips.
 Zeroing the \LB{} mask only at the video tokens gives nearly the same drop (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}), so the loss is not caused by the mask acting at the audio tokens.
-The model thus does not fall back on an intact voice when its reading of the face is damaged, in line with the visual bias reported for audio-visual LLMs~\cite{selvakumar2026avllm}.
+Clips whose face and voice disagree show this directly: we pair the video of one clip with the audio of another clip of the same actor and sentence with a different emotion (\val{t30.n} pairs, five options without ``neutral''; Appendix~\ref{app:conflict}).
+The intact model answers with the face's emotion on \val{t30.F.intact}\% and the voice's on \val{t30.V.intact}\% (difference \val{t30.D.d} \val{t30.D.ci}), although each clip alone is recognized about equally often.
+\LBs{1} removes answers that follow the face ($\D={}$\val{t30.B.dF.d} \val{t30.B.dF.ci}); those that follow the voice rise by only \val{t30.B.dV.d} \val{t30.B.dV.ci}, and with a ``neutral'' option \val{t30.six.B.N.t}\% of the answers are ``neutral''.
+\LCs{1} changes the answers little (voice: \val{t30.C.dV.d} \val{t30.C.dV.ci}).
+The answer rests mainly on the face, and an intact voice is at best a weak fallback, in line with the visual bias of audio-visual LLMs~\cite{selvakumar2026avllm}.
 
 \subsection{What a lesion removes}
 \label{sec:pitfall}
@@ -37,5 +41,5 @@ The lesions thus remove emotional information and push the model to its default 
 \paragraph{Is there a shared emotion stage?}
 Zeroed on a quoted utterance, \LBs{5} and \LCs{1} leave emotion recognition from text nearly unchanged (largest $\Dauc={}$\val{e45.text.dauc.max}; Tab.~\ref{tab:app-text}).
 Neuron sets selected after the stimulus, on face and voice or on face, voice, and text, lower accuracy on all three, largely by raising ``neutral'' answers.
-Without a ``neutral'' option, the face--voice set still lowers facial (\val{ar.t26.D1.face.d}) and vocal emotion (\val{ar.t26.D1.voice.d}) but not text emotion (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}), and the set selected on all three keeps only a facial drop (Appendix~\ref{app:shared}).
-A stage shared by face and voice after the media is thus possible; one extending to text is not supported.
+Without a ``neutral'' option, the face--voice set still lowers facial (\val{ar.t26.D1.face.d}) and vocal emotion (\val{ar.t26.D1.voice.d}) but not text emotion (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}; Appendix~\ref{app:shared}).
+A stage shared by face and voice after the media is possible; one extending to text is not supported.

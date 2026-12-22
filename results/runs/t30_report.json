@@ -1477,6 +1477,12 @@
   "voice": 41.666667,
   "both": 16.333333
  },
+ "t30.alone400": {
+  "n": 400,
+  "face": 31.0,
+  "voice": 34.0,
+  "both": 10.75
+ },
  "t30.five.known": {
   "title": "conflict_emotion5: items whose face clip and voice clip are both recognised alone (described)",
   "n": 43,

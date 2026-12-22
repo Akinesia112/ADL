@@ -250,6 +250,12 @@ def main(runs):
         print(f"== each clip alone, intact model, {n} items: face clip recognised {100 * len(hit['face']) / n:.1f}%, "
               f"voice clip recognised {100 * len(hit['voice']) / len(got['voice']):.1f}%, "
               f"both {100 * len(hit['face'] & hit['voice']) / n:.1f}%")
+        ids4 = [i for i in got["face"] if no_neutral(i)]
+        SAVED["t30.alone400"] = {"n": len(ids4), "face": 100 * len(hit["face"] & set(ids4)) / len(ids4),
+                                 "voice": 100 * len(hit["voice"] & set(ids4)) / len(ids4),
+                                 "both": 100 * len(hit["face"] & hit["voice"] & set(ids4)) / len(ids4)}
+        print("   the {n} items without a neutral face or voice: face clip {face:.1f}%, voice clip {voice:.1f}%, "
+              "both {both:.1f}%".format(**SAVED["t30.alone400"]))
         known = lambda i: i in hit["face"] and i in hit["voice"]
         show_conflict("t30.five.known", "conflict_emotion5: items whose face clip and voice clip are both recognised alone (described)",
                       conflict(runs, T30, "conflict_emotion5", rng(), known))

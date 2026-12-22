@@ -137,11 +137,50 @@ Zeroing \LBs{5} and \LCs{1} together reproduces each single lesion on its own ta
 In the audio-visual task the silent video and its audio track are given in one prompt; in these prompts the video precedes the audio.
 Both masks are zeroed at the video and the audio tokens (Fig.~\ref{fig:av} and the audio-visual rows of Tab.~\ref{tab:app-ravdess}).
 The intact voice does not compensate for the Face lesion: under \LBs{1}, $\D$ is \val{f1.av.d} on CREMA-D and \val{f1.av.rav.d} on RAVDESS, against \val{main.B.d} and \val{f1.rav.d} with the face only; under \LBs{5} it is \val{main.av.B5.d} and \val{ar.rav.av.B5.d}.
-The face, in contrast, largely compensates for the Voice lesion: under \LCs{1}, $\D$ is \val{main.av.C.d} on CREMA-D and \val{ar.rav.av.C.d} on RAVDESS, against \val{main.C.d} and \val{main.rav.C.d} with the voice only.
+On the \val{fus.cd.shared.n} CREMA-D clips that are in both the voice-only and the audio-visual test set, the model under \LBs{1} reaches \val{fus.cd.B.shared.av}\% with face and voice against \val{fus.cd.B.shared.voice}\% from the voice alone.
+The Voice lesion, in contrast, changes audio-visual accuracy only slightly: under \LCs{1}, $\D$ is \val{main.av.C.d} on CREMA-D and \val{ar.rav.av.C.d} on RAVDESS, against \val{main.C.d} and \val{main.rav.C.d} with the voice only.
+Appendix~\ref{app:conflict} uses clips in which face and voice disagree.
 Zeroing \LBs{1} only at the video tokens, with the audio tokens intact, gives nearly the same drop as zeroing it at both spans.
 On CREMA-D, $\D$ is \val{f1.vid.d} \val{f1.vid.ci} with the video tokens only and \val{f1.av.d} \val{f1.av.ci} with both spans; the paired difference (both spans minus video tokens only) is \val{f1.vid.diff.d} \val{f1.vid.diff.ci}.
 On RAVDESS the two are \val{f1.vid.rav.d} and \val{f1.av.rav.d}, with a difference of \val{f1.vid.rav.diff.d} \val{f1.vid.rav.diff.ci}.
 The audio-visual drop therefore does not come from the Face mask acting at the audio tokens: the damaged facial signal outweighs the intact voice.
+
+\begin{table*}[t]
+\centering
+\input{tables/tab_app_conflict}
+\caption{\textbf{With conflicting face and voice, the Face lesion moves answers away from the face; the Voice lesion changes them much less.}
+Share of answers (\%) equal to the emotion of the face, of the voice, ``neutral'', or another emotion, on the 400 conflict items without a neutral face or voice (22 CREMA-D test actors).
+Masks zeroed at video and audio tokens; random lesions likewise.
+$\D$ [95\% CI]: lesion minus the mean of three layer-matched random lesions, in points, computed before rounding; negative values mean fewer such answers.
+Invalid answers (at most \val{t30.X.max}\%) are not shown.}
+\label{tab:app-conflict}
+\end{table*}
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Conflicting face and voice}
+\label{app:conflict}
+
+To see which input an answer follows, we pair the silent video of one CREMA-D clip with the audio of another clip in which the same actor speaks the same sentence with a different emotion.
+Each of the 30 ordered emotion pairs has 20 items from 20 different actors: 600 items from the 22 test actors.
+The items are artificial: lip movements and audio are not synchronized.
+As in the audio-visual task, the video precedes the audio, and each mask is zeroed at both.
+
+Tab.~\ref{tab:app-conflict} gives the share of answers that name the emotion of the face, of the voice, ``neutral'', or another emotion.
+The main analysis uses the 400 items without a neutral face or voice and drops the ``neutral'' option, which the intact model otherwise chooses on \val{t30.six.N.intact}\% of them.
+
+\paragraph{Intact model.}
+With five options, \val{t30.F.intact}\% of the answers follow the face and \val{t30.V.intact}\% the voice (difference \val{t30.D.d} \val{t30.D.ci}).
+The face clips are not easier: alone (six options), \val{t30.alone4.face}\% of the face clips and \val{t30.alone4.voice}\% of the voice clips are recognized.
+On the \val{t30.known.n} items with both clips recognized alone, the difference has the same sign, but its interval reaches 0 (\val{t30.known.D.d} \val{t30.known.D.ci}).
+
+\paragraph{Lesions.}
+Under \LBs{1}, fewer answers follow the face ($\D={}$\val{t30.B.dF.d} \val{t30.B.dF.ci}) and somewhat more follow the voice (\val{t30.B.dV.d} \val{t30.B.dV.ci}).
+With six options, ``neutral'' answers rise to \val{t30.six.B.N.t}\% (\val{t30.six.B.dN.d} \val{t30.six.B.dN.ci}), and answers that follow the voice also fall (\val{t30.six.B.dV.d} \val{t30.six.B.dV.ci}).
+Under \LCs{1}, the five-option answers change little (voice \val{t30.C.dV.d} \val{t30.C.dV.ci}, face \val{t30.C.dF.d} \val{t30.C.dF.ci}); with six options, ``neutral'' answers rise (\val{t30.six.C.dN.d} \val{t30.six.C.dN.ci}).
+
+Answers on these clips thus rest more on the face than on the voice.
+Under the Face lesion they move to ``neutral'' if that option exists, and only partly to the voice if it does not.
+Because \LCs{1} hardly reduces the answers that follow the voice, these clips do not test whether the face compensates for a lesioned voice.
 
 \begin{table*}[t]
 \centering
