@@ -34,8 +34,13 @@ RAV = ["face_emotion", "voice_emotion", "face_sex", "voice_sex", "voice_sentence
 NAME = {"scene": "場景", "object": "物體", "face_emotion": "看臉情緒", "voice_emotion": "聽聲情緒",
         "face_sex": "看臉性別", "voice_sex": "聽聲性別", "voice_sentence": "聽句子", "face_age": "看臉年齡",
         "voice_age": "聽聲年齡", "face_intensity": "看臉強度", "voice_intensity": "聽聲強度",
-        "av_emotion": "影音情緒", "daily_omni": "Daily-Omni", "voice_emotion_hba": "聽聲情緒（HBA 格式）"}
-COLS = [t for t in NAME if t != "voice_emotion_hba"]
+        "av_emotion": "影音情緒", "daily_omni": "Daily-Omni", "voice_emotion_hba": "聽聲情緒（HBA 格式）",
+        "av_emotion_af": "影音情緒（聲音在前）", "conflict_emotion5": "衝突片段答臉的情緒（五選一）",
+        "conflict_emotion": "衝突片段答臉的情緒（六選一）",
+        "conflict_emotion_af": "衝突片段答臉的情緒（六選一，聲音在前）",
+        "conflict_face_only": "衝突片段只看臉", "conflict_voice_only": "衝突片段只聽聲"}
+T30_TASKS = [t for t in NAME if t.startswith("conflict") or t.endswith("_af")]  # judged in adl.t30_report
+COLS = [t for t in NAME if t != "voice_emotion_hba" and t not in T30_TASKS]
 OWN = {"A": ["scene"], "B": ["face_emotion"], "C": ["voice_emotion"], "BC": ["face_emotion", "voice_emotion"]}
 WHERE = {None: "所有位置", "all": "所有位置", "media": "媒體 token", "video": "只關影片 token", "post": "媒體之後"}
 SPLIT = {"test": "測試集", "val": "驗證集", "loc": "定位集", "all": "全部題目"}
@@ -110,6 +115,9 @@ RULES = [
     (r"t27\|.*", "T27c", PRE, RAY, True, "影片和聲音的 token 都關"),
     (r"t28_val_all\|.*", "T28", PRE, JT, True, "看過 T27a 測試集才設計"),
     (r"t28_test_fresh_all\|.*", "T28", PRE, JT, True, "看過 T27a 測試集才設計，用 T19 的新題目"),
+    (r"t30_test_media\|.*", "T30", PRE, RAY, True,
+     "臉和聲音情緒不同的拼接片段。正確率是「答臉的情緒」的比例，G 是這個比例比隨機少幾點；答聲音的比例和判定看 t30_report.txt"),
+    (r"t31_test_media\|.*", "T31", PRE, RAY, True, "聲音放在影片前面，和同一張卡上重跑的先影片比較；判定看 t30_report.txt"),
 ]
 OTHER = {  # runs that are not <prefix>_<mask>_{target,random}_<size>
     "baseline": ("T3", "原模型", ""), "logit_val_baseline": ("T10", "原模型", "加存選項分數"),
@@ -118,10 +126,13 @@ OTHER = {  # runs that are not <prefix>_<mask>_{target,random}_<size>
     "t19_test_fresh_baseline": ("T19", "原模型", ""), "t20_rav_baseline": ("T20", "原模型", ""),
     "t21_test_baseline": ("T21", "原模型", ""), "t27_intact": ("T27c", "原模型", ""),
     "t13smoke_target_1": ("T13", "試跑", "勿引用：只有少數題目的試跑"),
+    "t30_test_baseline": ("T30", "原模型", "衝突片段的正確率是「答臉的情緒」的比例；只看臉、只聽聲兩題是拆開的單一片段"),
+    "t31_test_baseline": ("T31", "原模型", ""),
 }
 BASE = {"t19_test_fresh": "t19_test_fresh_baseline", "t28_test_fresh_all": "t19_test_fresh_baseline",
         "t20_rav_media": "t20_rav_baseline", "t21_test_media": "t21_test_baseline", "t27": "t27_intact",
-        "t29_test_video": "t21_test_baseline", "t29_rav_video": "t20_rav_baseline"}
+        "t29_test_video": "t21_test_baseline", "t29_rav_video": "t20_rav_baseline",
+        "t30_test_media": "t30_test_baseline", "t31_test_media": "t31_test_baseline"}
 
 
 def parse(run):
@@ -289,6 +300,8 @@ def verdict(mask, cells):
     """(verdict text, tasks out of range) from {plain task: cell}; the T8 rule, or T20b's and T27c's version of it."""
     if "daily_omni" in cells:
         return ("沒有整體變笨" if within(cells["daily_omni"]) else "有下降"), []
+    if any(t in T30_TASKS for t in cells):
+        return "不適用（看 t30_report.txt）", []
     if any("G" not in c for c in cells.values()):
         return "沒有隨機對照", []
     if set(cells) == {"av_emotion"}:
@@ -326,9 +339,12 @@ def tables(runs, cells):
         where = " / ".join(sorted({WHERE[s.get("where")] for s in used}))
         cards = " / ".join(sorted({card(s.get("gpu")) for s in used}))
         rav = any(c["task"].startswith("rav_") for c in group)
-        data = "Daily-Omni" if "daily_omni" in main else "RAVDESS" if rav else "CREMA-D、Places365、Caltech-101"
+        data = "Daily-Omni" if "daily_omni" in main else "RAVDESS" if rav else \
+            "CREMA-D（含臉和聲音來自不同片段的題目）" if any(t.startswith("conflict") for t in main) else \
+            "CREMA-D、Places365、Caltech-101"
         text, bad = verdict(mask, main)
-        own = [t for t in OWN[family(mask)] if t in main] or [t for t in ("daily_omni", "av_emotion") if t in main]
+        own = [t for t in OWN[family(mask)] if t in main] or \
+            [t for t in ("daily_omni", "av_emotion", "av_emotion_af") if t in main]
         first = main[own[0]] if own else {}
         npy = RUNS / "masks" / mask / f"target_{size}.npy"
         head = {"實驗": exp, "可引用": "是" if cite else "否", "性質": kind, "負責人": owner, "遮罩": mask, "大小 %": num(size)}
@@ -343,7 +359,8 @@ def tables(runs, cells):
                      "目標遮罩資料夾": target, "連結": URL + target})
         for c in group:
             t = plain(c["task"])
-            state = "" if "G" not in c else ("有意義的下降" if dropped(c) else "不到 5 點或區間含 0") if t in own and \
+            state = "" if "G" not in c else "不適用" if t.startswith("conflict") else \
+                ("有意義的下降" if dropped(c) else "不到 5 點或區間含 0") if t in own and \
                 t != "daily_omni" else ("在範圍內" if within(c) else "超出範圍")
             long.append({**head, "歸零位置": where, "切分": SPLIT[split], "題庫": data,
                          "任務": NAME[t] + (f"：{c['kind']}" if c["kind"] else ""), "任務代號": c["task"],

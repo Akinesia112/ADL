@@ -1,0 +1,348 @@
+{
+ "pass": true,
+ "checks": {
+  "same_items_av": true,
+  "same_items_conflict": true,
+  "n_items": true,
+  "av_emotion|cremad/1001_TIE_ANG_XX|two_spans_in_order": true,
+  "av_emotion|cremad/1001_TIE_ANG_XX|media_zeroes_both_spans": true,
+  "av_emotion|cremad/1001_TIE_ANG_XX|video_zeroes_visual_span": true,
+  "av_emotion|cremad/1001_TIE_ANG_XX|answers_with_an_option": true,
+  "av_emotion|cremad/1050_DFA_ANG_XX|two_spans_in_order": true,
+  "av_emotion|cremad/1050_DFA_ANG_XX|media_zeroes_both_spans": true,
+  "av_emotion|cremad/1050_DFA_ANG_XX|video_zeroes_visual_span": true,
+  "av_emotion|cremad/1050_DFA_ANG_XX|answers_with_an_option": true,
+  "av_emotion_af|cremad/1001_TIE_ANG_XX|two_spans_in_order": true,
+  "av_emotion_af|cremad/1001_TIE_ANG_XX|media_zeroes_both_spans": true,
+  "av_emotion_af|cremad/1001_TIE_ANG_XX|video_zeroes_visual_span": true,
+  "av_emotion_af|cremad/1001_TIE_ANG_XX|answers_with_an_option": true,
+  "av_emotion_af|cremad/1050_DFA_ANG_XX|two_spans_in_order": true,
+  "av_emotion_af|cremad/1050_DFA_ANG_XX|media_zeroes_both_spans": true,
+  "av_emotion_af|cremad/1050_DFA_ANG_XX|video_zeroes_visual_span": true,
+  "av_emotion_af|cremad/1050_DFA_ANG_XX|answers_with_an_option": true,
+  "conflict_emotion|cremad/1027_ITS_vANG_aDIS|two_spans_in_order": true,
+  "conflict_emotion|cremad/1027_ITS_vANG_aDIS|media_zeroes_both_spans": true,
+  "conflict_emotion|cremad/1027_ITS_vANG_aDIS|video_zeroes_visual_span": true,
+  "conflict_emotion|cremad/1027_ITS_vANG_aDIS|answers_with_an_option": true,
+  "conflict_emotion|cremad/1027_ITS_vANG_aDIS|two_clips_same_actor_sentence": true,
+  "conflict_emotion|cremad/1073_ITS_vANG_aDIS|two_spans_in_order": true,
+  "conflict_emotion|cremad/1073_ITS_vANG_aDIS|media_zeroes_both_spans": true,
+  "conflict_emotion|cremad/1073_ITS_vANG_aDIS|video_zeroes_visual_span": true,
+  "conflict_emotion|cremad/1073_ITS_vANG_aDIS|answers_with_an_option": true,
+  "conflict_emotion|cremad/1073_ITS_vANG_aDIS|two_clips_same_actor_sentence": true,
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS|two_spans_in_order": true,
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS|media_zeroes_both_spans": true,
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS|video_zeroes_visual_span": true,
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS|answers_with_an_option": true,
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS|two_clips_same_actor_sentence": true,
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS|two_spans_in_order": true,
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS|media_zeroes_both_spans": true,
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS|video_zeroes_visual_span": true,
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS|answers_with_an_option": true,
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS|two_clips_same_actor_sentence": true,
+  "conflict_emotion5|cremad/1027_ITS_vANG_aDIS|two_spans_in_order": true,
+  "conflict_emotion5|cremad/1027_ITS_vANG_aDIS|media_zeroes_both_spans": true,
+  "conflict_emotion5|cremad/1027_ITS_vANG_aDIS|video_zeroes_visual_span": true,
+  "conflict_emotion5|cremad/1027_ITS_vANG_aDIS|answers_with_an_option": true,
+  "conflict_emotion5|cremad/1027_ITS_vANG_aDIS|two_clips_same_actor_sentence": true,
+  "conflict_emotion5|cremad/1073_ITS_vANG_aDIS|two_spans_in_order": true,
+  "conflict_emotion5|cremad/1073_ITS_vANG_aDIS|media_zeroes_both_spans": true,
+  "conflict_emotion5|cremad/1073_ITS_vANG_aDIS|video_zeroes_visual_span": true,
+  "conflict_emotion5|cremad/1073_ITS_vANG_aDIS|answers_with_an_option": true,
+  "conflict_emotion5|cremad/1073_ITS_vANG_aDIS|two_clips_same_actor_sentence": true,
+  "av_emotion_af|cremad/1001_TIE_ANG_XX|same_token_counts_as_video_first": true,
+  "av_emotion_af|cremad/1050_DFA_ANG_XX|same_token_counts_as_video_first": true,
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS|same_token_counts_as_video_first": true,
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS|same_token_counts_as_video_first": true
+ },
+ "report": {
+  "av_emotion": {
+   "n_items": 600,
+   "options": 6
+  },
+  "av_emotion_af": {
+   "n_items": 600,
+   "options": 6
+  },
+  "conflict_emotion": {
+   "n_items": 600,
+   "options": 6
+  },
+  "conflict_emotion_af": {
+   "n_items": 600,
+   "options": 6
+  },
+  "conflict_emotion5": {
+   "n_items": 400,
+   "options": 5
+  },
+  "av_emotion|cremad/1001_TIE_ANG_XX": {
+   "n_input": 1048,
+   "spans": [
+    [
+     44,
+     908
+    ],
+    [
+     910,
+     988
+    ]
+   ],
+   "kinds": [
+    "video",
+    "audio"
+   ],
+   "raw": "2.",
+   "pred": "NEU",
+   "order": [
+    "FEA",
+    "NEU",
+    "ANG",
+    "DIS",
+    "SAD",
+    "HAP"
+   ]
+  },
+  "av_emotion|cremad/1050_DFA_ANG_XX": {
+   "n_input": 817,
+   "spans": [
+    [
+     44,
+     692
+    ],
+    [
+     694,
+     757
+    ]
+   ],
+   "kinds": [
+    "video",
+    "audio"
+   ],
+   "raw": "1.",
+   "pred": "ANG",
+   "order": [
+    "ANG",
+    "FEA",
+    "HAP",
+    "DIS",
+    "NEU",
+    "SAD"
+   ]
+  },
+  "av_emotion_af|cremad/1001_TIE_ANG_XX": {
+   "n_input": 1048,
+   "spans": [
+    [
+     44,
+     122
+    ],
+    [
+     124,
+     988
+    ]
+   ],
+   "kinds": [
+    "audio",
+    "video"
+   ],
+   "raw": "2.",
+   "pred": "NEU",
+   "order": [
+    "FEA",
+    "NEU",
+    "ANG",
+    "DIS",
+    "SAD",
+    "HAP"
+   ]
+  },
+  "av_emotion_af|cremad/1050_DFA_ANG_XX": {
+   "n_input": 817,
+   "spans": [
+    [
+     44,
+     107
+    ],
+    [
+     109,
+     757
+    ]
+   ],
+   "kinds": [
+    "audio",
+    "video"
+   ],
+   "raw": "1.",
+   "pred": "ANG",
+   "order": [
+    "ANG",
+    "FEA",
+    "HAP",
+    "DIS",
+    "NEU",
+    "SAD"
+   ]
+  },
+  "conflict_emotion|cremad/1027_ITS_vANG_aDIS": {
+   "n_input": 825,
+   "spans": [
+    [
+     44,
+     692
+    ],
+    [
+     694,
+     765
+    ]
+   ],
+   "kinds": [
+    "video",
+    "audio"
+   ],
+   "raw": "1.",
+   "pred": "DIS",
+   "order": [
+    "DIS",
+    "ANG",
+    "SAD",
+    "FEA",
+    "NEU",
+    "HAP"
+   ]
+  },
+  "conflict_emotion|cremad/1073_ITS_vANG_aDIS": {
+   "n_input": 825,
+   "spans": [
+    [
+     44,
+     692
+    ],
+    [
+     694,
+     765
+    ]
+   ],
+   "kinds": [
+    "video",
+    "audio"
+   ],
+   "raw": "2.",
+   "pred": "DIS",
+   "order": [
+    "SAD",
+    "DIS",
+    "FEA",
+    "ANG",
+    "HAP",
+    "NEU"
+   ]
+  },
+  "conflict_emotion_af|cremad/1027_ITS_vANG_aDIS": {
+   "n_input": 825,
+   "spans": [
+    [
+     44,
+     115
+    ],
+    [
+     117,
+     765
+    ]
+   ],
+   "kinds": [
+    "audio",
+    "video"
+   ],
+   "raw": "1.",
+   "pred": "DIS",
+   "order": [
+    "DIS",
+    "ANG",
+    "SAD",
+    "FEA",
+    "NEU",
+    "HAP"
+   ]
+  },
+  "conflict_emotion_af|cremad/1073_ITS_vANG_aDIS": {
+   "n_input": 825,
+   "spans": [
+    [
+     44,
+     115
+    ],
+    [
+     117,
+     765
+    ]
+   ],
+   "kinds": [
+    "audio",
+    "video"
+   ],
+   "raw": "2.",
+   "pred": "DIS",
+   "order": [
+    "SAD",
+    "DIS",
+    "FEA",
+    "ANG",
+    "HAP",
+    "NEU"
+   ]
+  },
+  "conflict_emotion5|cremad/1027_ITS_vANG_aDIS": {
+   "n_input": 821,
+   "spans": [
+    [
+     44,
+     692
+    ],
+    [
+     694,
+     765
+    ]
+   ],
+   "kinds": [
+    "video",
+    "audio"
+   ],
+   "raw": "3.",
+   "pred": "DIS",
+   "order": [
+    "FEA",
+    "HAP",
+    "DIS",
+    "ANG",
+    "SAD"
+   ]
+  },
+  "conflict_emotion5|cremad/1073_ITS_vANG_aDIS": {
+   "n_input": 821,
+   "spans": [
+    [
+     44,
+     692
+    ],
+    [
+     694,
+     765
+    ]
+   ],
+   "kinds": [
+    "video",
+    "audio"
+   ],
+   "raw": "2.",
+   "pred": "DIS",
+   "order": [
+    "SAD",
+    "DIS",
+    "ANG",
+    "FEA",
+    "HAP"
+   ]
+  }
+ }
+}

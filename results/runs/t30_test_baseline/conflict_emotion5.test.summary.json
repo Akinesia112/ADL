@@ -1,0 +1,25 @@
+{
+ "n": 400,
+ "accuracy": 0.39,
+ "balanced_accuracy": 0.39,
+ "per_class": {
+  "ANG": 0.15,
+  "DIS": 0.525,
+  "FEA": 0.325,
+  "HAP": 0.7625,
+  "SAD": 0.1875
+ },
+ "invalid_rate": 0.0,
+ "errors": 0,
+ "chance": 0.2,
+ "p_above_chance": 2.0479994358181616e-18,
+ "sec_per_item": 4.879036024808884,
+ "peak_mem_gb": 19.37,
+ "logit_accuracy": 0.39,
+ "task": "conflict_emotion5",
+ "split": "test",
+ "tag": "t30_test_baseline",
+ "mask": null,
+ "where": null,
+ "gpu": "NVIDIA RTX A6000"
+}

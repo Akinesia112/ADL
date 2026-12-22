@@ -15,6 +15,8 @@ T31, audio before video: G(B), G(C) (points, positive = drop, as in adl.av_repor
 95% CIs: 2,000 draws over actors; every difference comes from the same draws.
 The verdicts apply the rules in docs/test-plan.md "T30" and "T31".
     python -m adl.t30_report results/runs > results/runs/t30_report.txt
+Also writes results/runs/t30_report.json: every estimate and interval printed here, by section, at full
+precision (read by paper/scripts/make_vals_t30.py).
 """
 import json
 import sys
@@ -32,6 +34,7 @@ T31 = "t31_test"
 
 
 GPUS = set()
+SAVED = {}   # section key -> what was printed, for t30_report.json
 
 
 def preds(path, margin=False):
@@ -116,11 +119,12 @@ def conflict(runs, prefix, task, rng, subset=None):
     return {"n": len(ids), "units": len(np.unique(units)), "est": est, "ci": ci}
 
 
-def show_conflict(title, res):
+def show_conflict(key, title, res):
     print(f"== {title}")
     if res is None:
         print("  runs missing")
         return
+    SAVED[key] = {"title": title, **res}
     e, c = res["est"], res["ci"]
     print(f"  n={res['n']}, {res['units']} actors. Share of answers (%): face F / voice V / neutral N / "
           "other emotion O / invalid X; M = mean logit(face option) - logit(voice option)")
@@ -221,18 +225,19 @@ def main(runs):
     no_neutral = lambda i: "NEU" not in both(i)
     print("# T30 conflict clips (video first)")
     five = conflict(runs, T30, "conflict_emotion5", rng())
-    show_conflict("conflict_emotion5: five options, no neutral (primary)", five)
+    show_conflict("t30.five", "conflict_emotion5: five options, no neutral (primary)", five)
     if five:
-        for line in verdict_t30(five):
+        SAVED["t30.verdict"] = verdict_t30(five)
+        for line in SAVED["t30.verdict"]:
             print("  verdict: " + line)
-    show_conflict("conflict_emotion: six options, the 400 items without a neutral face or voice (described)",
+    show_conflict("t30.six400", "conflict_emotion: six options, the 400 items without a neutral face or voice (described)",
                   conflict(runs, T30, "conflict_emotion", rng(), no_neutral))
-    show_conflict("conflict_emotion: six options, all 600 items (described)",
+    show_conflict("t30.six600", "conflict_emotion: six options, all 600 items (described)",
                   conflict(runs, T30, "conflict_emotion", rng()))
-    show_conflict("conflict_emotion: six options, neutral face + emotional voice (described; here F is the "
+    show_conflict("t30.neuface", "conflict_emotion: six options, neutral face + emotional voice (described; here F is the "
                   "neutral answer, so dF must not be read as following the face)",
                   conflict(runs, T30, "conflict_emotion", rng(), lambda i: both(i)[0] == "NEU"))
-    show_conflict("conflict_emotion: six options, emotional face + neutral voice (described; here V is the "
+    show_conflict("t30.neuvoice", "conflict_emotion: six options, emotional face + neutral voice (described; here V is the "
                   "neutral answer, so dV must not be read as following the voice)",
                   conflict(runs, T30, "conflict_emotion", rng(), lambda i: both(i)[1] == "NEU"))
     alone = {s: runs / f"{T30}_baseline" / f"conflict_{s}_only.test.jsonl" for s in ("face", "voice")}
@@ -240,13 +245,15 @@ def main(runs):
         got = {s: preds(p) for s, p in alone.items()}
         hit = {s: {i for i, p in got[s].items() if p == both(i)[0 if s == "face" else 1]} for s in got}
         n = len(got["face"])
+        SAVED["t30.alone"] = {"n": n, "face": 100 * len(hit["face"]) / n, "voice": 100 * len(hit["voice"]) / n,
+                              "both": 100 * len(hit["face"] & hit["voice"]) / n}
         print(f"== each clip alone, intact model, {n} items: face clip recognised {100 * len(hit['face']) / n:.1f}%, "
               f"voice clip recognised {100 * len(hit['voice']) / len(got['voice']):.1f}%, "
               f"both {100 * len(hit['face'] & hit['voice']) / n:.1f}%")
         known = lambda i: i in hit["face"] and i in hit["voice"]
-        show_conflict("conflict_emotion5: items whose face clip and voice clip are both recognised alone (described)",
+        show_conflict("t30.five.known", "conflict_emotion5: items whose face clip and voice clip are both recognised alone (described)",
                       conflict(runs, T30, "conflict_emotion5", rng(), known))
-        show_conflict("conflict_emotion: six options, items without neutral whose two clips are both recognised "
+        show_conflict("t30.six400.known", "conflict_emotion: six options, items without neutral whose two clips are both recognised "
                       "alone (described)",
                       conflict(runs, T30, "conflict_emotion", rng(), lambda i: known(i) and no_neutral(i)))
     print("\n# T31 audio before video")
@@ -263,11 +270,25 @@ def main(runs):
         print(f"  audio first minus video first: intact accuracy {fmt(e, c, 'd_acc')}   "
               f"G(B) {fmt(e, c, 'dG_B')}   G(C) {fmt(e, c, 'dG_C')}")
         print("  verdict: " + verdict_t31(res))
-    show_conflict("conflict_emotion_af: six options, audio first, the 400 items without neutral (described)",
+        SAVED["t31.order"], SAVED["t31.verdict"] = res, verdict_t31(res)
+    show_conflict("t31.six400", "conflict_emotion_af: six options, audio first, the 400 items without neutral (described)",
                   conflict(runs, T31, "conflict_emotion_af", rng(), no_neutral))
-    show_conflict("conflict_emotion_af: six options, audio first, all 600 items (described)",
+    show_conflict("t31.six600", "conflict_emotion_af: six options, audio first, all 600 items (described)",
                   conflict(runs, T31, "conflict_emotion_af", rng()))
     print(f"\ncards used: {sorted(GPUS)}" + ("" if len(GPUS) == 1 else "  (more than one: paired comparisons mix cards)"))
+    SAVED["cards"] = sorted(GPUS)
+    (runs / "t30_report.json").write_text(json.dumps(plain(SAVED), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def plain(x):
+    """JSON types only; nan becomes null."""
+    if isinstance(x, dict):
+        return {k: plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [plain(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return None if np.isnan(x) else round(float(x), 6)
+    return int(x) if isinstance(x, np.integer) else x
 
 
 if __name__ == "__main__":

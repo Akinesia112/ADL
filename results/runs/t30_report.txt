@@ -1,0 +1,107 @@
+# T30 conflict clips (video first)
+== conflict_emotion5: five options, no neutral (primary)
+  n=400, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  39.0  V  26.8  N   0.0  O  34.2  X   0.0  M +0.62
+    B 1% target   F  30.5  V  29.2  N   0.0  O  39.2  X   1.0  M +0.27
+    B 3 random    F  38.9  V  25.7  N   0.0  O  35.3  X   0.1  M +0.63
+    C 1% target   F  40.0  V  24.2  N   0.0  O  35.5  X   0.2  M +0.72
+    C 3 random    F  39.6  V  26.1  N   0.0  O  34.1  X   0.2  M +0.65
+  D = F - V, intact           +12.2 [  +2.8,  +21.5]
+  B: dF   -8.4 [ -11.2,   -5.4]   dV   +3.6 [  +0.4,   +6.9]   dN   +0.0 [  +0.0,   +0.0]   dO   +3.9 [  -0.9,   +8.6]   dM -0.36 [-0.44, -0.28]
+  C: dF   +0.4 [  -1.4,   +2.6]   dV   -1.8 [  -4.0,   +0.3]   dN   +0.0 [  +0.0,   +0.0]   dO   +1.4 [  -0.5,   +3.4]   dM +0.07 [+0.04, +0.10]
+  moved to the other sense: r_B = dV(B)/-dF(B)   +43% [   +5%,   +96%]   r_C = dF(C)/-dV(C)   +23% [ -228%,  +137%]
+  rho = r_C - r_B              -20% [ -279%,  +110%]   (91 of 2000 draws left out)
+  A = dF(C) - dV(B)            -3.2 [  -7.6,   +1.3]  (described only)
+  verdict: 1 B：跟著臉的答案有達到門檻（  -8.4 [ -11.2,   -5.4]）
+  verdict: 2 B：沒有改靠另一邊（  +3.6 [  +0.4,   +6.9]；改靠比例 43%，只描述）
+  verdict: 1 C：跟著聲音的答案沒有達到門檻（  -1.8 [  -4.0,   +0.3]），這個遮罩不下結論
+  verdict: 3 不下結論：第 1 條沒有對 B 和 C 都成立。
+  verdict: 4 原模型偏臉（只描述）。
+== conflict_emotion: six options, the 400 items without a neutral face or voice (described)
+  n=400, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  26.2  V  13.0  N  49.2  O  11.5  X   0.0  M +0.69
+    B 1% target   F   3.2  V   1.8  N  94.2  O   0.8  X   0.0  M +0.24
+    B 3 random    F  27.3  V  12.9  N  48.8  O  11.0  X   0.0  M +0.70
+    C 1% target   F  24.0  V   8.8  N  58.8  O   8.5  X   0.0  M +0.76
+    C 3 random    F  27.8  V  12.3  N  48.6  O  11.3  X   0.0  M +0.72
+  D = F - V, intact           +13.2 [  +6.2,  +20.3]
+  B: dF  -24.1 [ -28.3,  -20.1]   dV  -11.2 [ -14.9,   -8.0]   dN  +45.5 [ +39.8,  +51.6]   dO  -10.2 [ -13.1,   -7.8]   dM -0.45 [-0.56, -0.35]
+  C: dF   -3.8 [  -5.5,   -2.1]   dV   -3.6 [  -5.4,   -2.0]   dN  +10.2 [  +6.8,  +13.8]   dO   -2.8 [  -4.8,   -1.1]   dM +0.04 [+0.00, +0.07]
+  moved to the other sense: r_B = dV(B)/-dF(B)   -46% [  -68%,   -31%]   r_C = dF(C)/-dV(C)  -105% [ -213%,   -56%]
+  rho = r_C - r_B              -58% [ -168%,    -4%]   (0 of 2000 draws left out)
+  A = dF(C) - dV(B)            +7.4 [  +4.7,  +10.6]  (described only)
+== conflict_emotion: six options, all 600 items (described)
+  n=600, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  37.3  V  18.7  N  32.8  O  11.2  X   0.0  M +0.71
+    B 1% target   F  19.5  V  17.0  N  62.8  O   0.7  X   0.0  M +0.23
+    B 3 random    F  38.1  V  18.3  N  32.5  O  11.1  X   0.0  M +0.72
+    C 1% target   F  36.0  V  16.5  N  39.2  O   8.3  X   0.0  M +0.79
+    C 3 random    F  38.2  V  17.9  N  32.4  O  11.4  X   0.0  M +0.74
+  D = F - V, intact           +18.7 [ +13.0,  +25.1]
+  B: dF  -18.6 [ -22.4,  -15.1]   dV   -1.3 [  -3.9,   +1.4]   dN  +30.3 [ +26.4,  +34.5]   dO  -10.4 [ -13.7,   -7.6]   dM -0.50 [-0.60, -0.39]
+  C: dF   -2.2 [  -3.6,   -0.9]   dV   -1.4 [  -2.6,   -0.3]   dN   +6.8 [  +4.5,   +9.2]   dO   -3.1 [  -4.7,   -1.7]   dM +0.05 [+0.02, +0.08]
+  moved to the other sense: r_B = dV(B)/-dF(B)    -7% [  -23%,    +7%]   r_C = dF(C)/-dV(C)  -154% [ -783%,   -44%]
+  rho = r_C - r_B             -147% [ -786%,   -34%]   (22 of 2000 draws left out)
+  A = dF(C) - dV(B)            -0.9 [  -3.8,   +1.8]  (described only)
+== conflict_emotion: six options, neutral face + emotional voice (described; here F is the neutral answer, so dF must not be read as following the face)
+  n=100, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  86.0  V   8.0  N   0.0  O   6.0  X   0.0  M +2.36
+    B 1% target   F 100.0  V   0.0  N   0.0  O   0.0  X   0.0  M +4.16
+    B 3 random    F  85.3  V   6.7  N   0.0  O   8.0  X   0.0  M +2.40
+    C 1% target   F  93.0  V   2.0  N   0.0  O   5.0  X   0.0  M +2.91
+    C 3 random    F  86.0  V   6.0  N   0.0  O   8.0  X   0.0  M +2.40
+  D = F - V, intact           +78.0 [ +66.3,  +87.9]
+  B: dF  +14.7 [  +8.4,  +21.5]   dV   -6.7 [ -11.3,   -2.6]   dN   +0.0 [  +0.0,   +0.0]   dO   -8.0 [ -13.5,   -3.2]   dM +1.76 [+1.54, +2.01]
+  C: dF   +7.0 [  +1.6,  +13.8]   dV   -4.0 [  -7.7,   -1.0]   dN   +0.0 [  +0.0,   +0.0]   dO   -3.0 [  -6.2,   -0.3]   dM +0.50 [+0.43, +0.59]
+  moved to the other sense: r_B = dV(B)/-dF(B)  +nan% [ +nan%,  +nan%]   r_C = dF(C)/-dV(C)  +175% [ +129%,  +222%]
+  rho = r_C - r_B             +nan% [ +nan%,  +nan%]   (2000 of 2000 draws left out)
+  A = dF(C) - dV(B)           +13.7 [  +5.3,  +24.0]  (described only)
+== conflict_emotion: six options, emotional face + neutral voice (described; here V is the neutral answer, so dV must not be read as following the voice)
+  n=100, 22 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  33.0  V  52.0  N   0.0  O  15.0  X   0.0  M -0.84
+    B 1% target   F   4.0  V  95.0  N   0.0  O   1.0  X   0.0  M -3.78
+    B 3 random    F  34.0  V  51.3  N   0.0  O  14.7  X   0.0  M -0.86
+    C 1% target   F  27.0  V  62.0  N   0.0  O  11.0  X   0.0  M -1.19
+    C 3 random    F  32.3  V  52.3  N   0.0  O  15.3  X   0.0  M -0.83
+  D = F - V, intact           -19.0 [ -37.8,   +0.0]
+  B: dF  -30.0 [ -38.5,  -21.6]   dV  +43.7 [ +33.7,  +54.4]   dN   +0.0 [  +0.0,   +0.0]   dO  -13.7 [ -21.1,   -7.5]   dM -2.92 [-3.25, -2.56]
+  C: dF   -5.3 [ -11.1,   -0.3]   dV   +9.7 [  +4.6,  +15.3]   dN   +0.0 [  +0.0,   +0.0]   dO   -4.3 [  -7.7,   -1.3]   dM -0.36 [-0.42, -0.29]
+  moved to the other sense: r_B = dV(B)/-dF(B)  +146% [ +123%,  +178%]   r_C = dF(C)/-dV(C)  +nan% [ +nan%,  +nan%]
+  rho = r_C - r_B             +nan% [ +nan%,  +nan%]   (2000 of 2000 draws left out)
+  A = dF(C) - dV(B)           -49.0 [ -60.3,  -37.6]  (described only)
+== each clip alone, intact model, 600 items: face clip recognised 41.5%, voice clip recognised 41.7%, both 16.3%
+== conflict_emotion5: items whose face clip and voice clip are both recognised alone (described)
+  n=43, 17 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  60.5  V  30.2  N   0.0  O   9.3  X   0.0  M +1.32
+    B 1% target   F  48.8  V  30.2  N   0.0  O  20.9  X   0.0  M +0.91
+    B 3 random    F  65.9  V  24.8  N   0.0  O   9.3  X   0.0  M +1.37
+    C 1% target   F  60.5  V  30.2  N   0.0  O   9.3  X   0.0  M +1.55
+    C 3 random    F  63.6  V  28.7  N   0.0  O   7.8  X   0.0  M +1.42
+  D = F - V, intact           +30.2 [  -0.0,  +61.1]
+  B: dF  -17.1 [ -31.9,   -4.9]   dV   +5.4 [  -3.6,  +15.7]   dN   +0.0 [  +0.0,   +0.0]   dO  +11.6 [  -3.8,  +29.7]   dM -0.46 [-0.86, -0.06]
+  C: dF   -3.1 [  -8.5,   +1.6]   dV   +1.6 [  -1.7,   +5.3]   dN   +0.0 [  +0.0,   +0.0]   dO   +1.6 [  -0.0,   +4.8]   dM +0.12 [+0.04, +0.22]
+  moved to the other sense: r_B = dV(B)/-dF(B)   +32% [  -25%,  +150%]   r_C = dF(C)/-dV(C)  +nan% [-74145146926426944%,  +100%]
+  rho = r_C - r_B             +nan% [-74145146926426976%,  +140%]   (1715 of 2000 draws left out)
+  A = dF(C) - dV(B)            -8.5 [ -20.8,   +2.8]  (described only)
+== conflict_emotion: six options, items without neutral whose two clips are both recognised alone (described)
+  n=43, 17 actors. Share of answers (%): face F / voice V / neutral N / other emotion O / invalid X; M = mean logit(face option) - logit(voice option)
+    intact        F  62.8  V  23.3  N   7.0  O   7.0  X   0.0  M +1.74
+    B 1% target   F   9.3  V   7.0  N  83.7  O   0.0  X   0.0  M +0.98
+    B 3 random    F  67.4  V  20.9  N   5.4  O   6.2  X   0.0  M +1.80
+    C 1% target   F  58.1  V  14.0  N  23.3  O   4.7  X   0.0  M +1.95
+    C 3 random    F  66.7  V  20.9  N   5.4  O   7.0  X   0.0  M +1.87
+  D = F - V, intact           +39.5 [ +15.9,  +65.6]
+  B: dF  -58.1 [ -72.3,  -45.0]   dV  -14.0 [ -25.6,   -1.2]   dN  +78.3 [ +60.2,  +92.5]   dO   -6.2 [ -11.9,   -0.8]   dM -0.81 [-1.24, -0.39]
+  C: dF   -8.5 [ -15.9,   -2.2]   dV   -7.0 [ -14.1,   -0.7]   dN  +17.8 [  +6.1,  +31.3]   dO   -2.3 [  -8.0,   +3.5]   dM +0.08 [+0.00, +0.15]
+  moved to the other sense: r_B = dV(B)/-dF(B)   -24% [  -50%,    -2%]   r_C = dF(C)/-dV(C)  -122% [ -650%,   -32%]
+  rho = r_C - r_B              -98% [ -630%,    -9%]   (43 of 2000 draws left out)
+  A = dF(C) - dV(B)            +5.4 [  -6.2,  +14.6]  (described only)
+
+# T31 audio before video
+== congruent clips: runs missing
+== conflict_emotion_af: six options, audio first, the 400 items without neutral (described)
+  runs missing
+== conflict_emotion_af: six options, audio first, all 600 items (described)
+  runs missing
+
+cards used: ['NVIDIA RTX A6000']
