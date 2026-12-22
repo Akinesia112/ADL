@@ -1,5 +1,5 @@
 """Figure: size sweep 0.01%-50%. Own-task Delta (95% CI) per lesion family, which sizes pass the
-selectivity criterion (filled = selective, hollow = not), the passing range, and the three operating points.
+selectivity criterion (filled = selective, hollow = not), the passing range, and the three reported sizes.
 
 Rows: T27d (test set, media tokens) for every size it ran; T15 (Scene 5%), T16 (Face 5%) and
 T18 (Voice 1%, 5%) for the sizes T27d did not rerun. Output: figures/fig_sweep.pdf + .prov.csv.

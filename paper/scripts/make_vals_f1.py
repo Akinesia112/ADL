@@ -26,7 +26,7 @@ def add_d(key, r, **kw):
     v.add(f"f1.{key}.ci", fmt_ci(lo, hi), r, **kw)
 
 
-# ---- new actors (RAVDESS): the five pre-registered tasks -------------------------------------------
+# ---- new actors (RAVDESS): the five tasks available there -------------------------------------------
 RAV5 = ["rav_face_emotion", "rav_voice_emotion", "rav_face_sex", "rav_voice_sex", "rav_voice_sentence"]
 rav = {r[C_TASK]: r for r in find(exp="T20", mask=B, size="1.0", bank="RAVDESS")}
 five = [rav[k] for k in RAV5]

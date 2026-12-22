@@ -21,7 +21,7 @@ In a network, such lesions are exact and reversible.
 Recent studies localize units by an activation contrast and show that ablating them degrades a target ability more than ablating random units, for language in LLMs~\cite{alkhamissi2025language}, reading in vision-language models~\cite{honarmand2025dyslexia}, and emotion in audio-language models~\cite{zhao2026emotion}.
 For \model{}, a study that records and ablates neurons at all token positions concluded that facial and vocal emotion neurons are partly shared~\cite{zhao2026shared}.
 
-We show that this conclusion depends on \emph{where} one looks.
+We find that the answer depends on \emph{where} one looks.
 Units that a localizer finds over the whole prompt act mostly \emph{after} the media: among the top units by gradient attribution, \val{pos.share.post.C}--\val{pos.share.post.A}\% of the attribution lies at the positions where the model reads the question and produces the answer.
 This stage is shared by every task, so the ``facial emotion'' and ``vocal emotion'' units overlap by \val{pos.ov.attr.BC.pct}\%, and lesioning the facial set also impairs vocal emotion.
 

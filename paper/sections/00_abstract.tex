@@ -7,6 +7,6 @@ We instead localize and zero MLP neurons only at the media tokens, where the mod
 Zeroing 1\% of the neurons at video tokens lowers facial emotion recognition by \val{main.B.dabs} points relative to random lesions while sparing vocal emotion and the sex and age judged from the same actors; 1\% at audio tokens does the converse (\val{main.C.dabs} points).
 This double dissociation holds for unseen actors from another dataset and leaves a general audio-visual benchmark unchanged.
 Used as a probe, the lesions reveal an asymmetry in audio-visual fusion: an intact voice does not compensate for the facial lesion, whereas the face largely compensates for the vocal one.
-Position-targeted lesions thus offer a causal tool for auditing which sense an omni-modal model relies on, and a step toward suppressing a single perceptual ability at inference time.
+Position-targeted lesions thus offer a causal probe of which sense an omni-modal model relies on, and a step toward suppressing a single perceptual ability at inference time.
 Code and results: \url{https://github.com/Akinesia112/ADL}.
 \end{abstract}

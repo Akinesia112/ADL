@@ -191,6 +191,7 @@ README = []
 
 
 def readme(title, text):
+    """Builder note, kept for the count printed by main(); not written to disk (see tables/README.md)."""
     README.append(f"## {title}\n\n{text.strip().replace('$-$', '−')}\n")
 
 
@@ -1123,13 +1124,7 @@ def main():
     tab_app_text()
     tab_app_shared()
     tab_app_shared_t26()
-    head = ("# Generated tables\n\nWritten by `paper/scripts/make_tables.py`; do not edit by hand (rerun the script).\n"
-            "Each `tab_*.tex` is a bare `tabular` (wrap it in `table`/`table*` and caption it); each\n"
-            "`tab_*.prov.csv` lists every printed cell with its source file and line (cells.csv lines are\n"
-            "1-based file lines, the header is line 1). Δ = target − mean of three layer-matched random masks,\n"
-            "in points; negative = the lesion hurts more than random. Off-target limit: |Δ| ≤ 5 or the 95%\n"
-            "interval contains 0. Own-task rule: Δ ≤ −5 and the interval excludes 0.\n")
-    (OUT_TABLES / "README.md").write_text(head + "\n" + "\n".join(README), encoding="utf-8")
+    # tables/README.md is maintained by hand; the readme() notes stay next to each builder as comments.
     print(f"wrote {len(README)} tables to {OUT_TABLES}")
 
 

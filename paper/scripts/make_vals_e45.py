@@ -7,7 +7,7 @@ Sources: results/tables/cells.csv (through adlpaper), results/tables/text_and_sh
 read directly; 'line' = 1-based file line), paper/analysis/{per_emotion.csv, confusion.csv}.
 Sign: Delta = target - mean random (negative = worse than random). In text_and_shared.csv this is the
 column '目標 − 隨機' (the 'G' column there is its negative and is not used).
-Face here is Face-5% wherever RAVDESS, audio-visual or text data are used: no Face-1% runs exist for them.
+Face here is Face-5% wherever RAVDESS, audio-visual or text data are used: the text-emotion and union analyses exist at Face-5% only; Face-1% on RAVDESS and audio-visual clips is in make_vals_f1.py.
 """
 import csv
 import sys

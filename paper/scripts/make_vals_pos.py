@@ -4,7 +4,7 @@ different abilities overlap, and in which layers their units sit.
     python3 paper/scripts/make_vals_pos.py   ->  paper/tables/vals_pos.tex, vals_pos.prov.csv
 
 Sources (all under results/runs/masks/<family>/):
-  masks.json  field top5_share_by_position = share of the summed |attribution| of the top 5% of units
+  masks.json  field top5_share_by_position = share of the summed (signed) attribution of the top 5% of units
               (by whole-prompt attribution score) that falls before, at and after the media tokens;
   target_<size>.npy = boolean mask, shape (layers, gate neurons) = (28, 18,944).
 Families: A_attr, B_attr, C_attr = whole-prompt attribution (Scene, Face, Voice); B_media, C_media =

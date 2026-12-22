@@ -41,14 +41,14 @@ C_NOTE = "備註"
 WHERE = {"media": "媒體 token", "all": "所有位置", "post": "媒體之後"}
 SPLIT = {"test": "測試集", "val": "驗證集", "all": "全部題目"}
 
-# The paper's three main lesions (owner decision, 2026-12-21) and the pre-registered B size.
+# The paper's three main lesions, and Face at 5% for the analyses that exist only at that size.
 # name -> (mask family in cells.csv, size %, experiment whose test rows are the nine-task result, own task)
 MAIN = {
     "A": dict(mask="A_media_spec", size="5.0", exp="T15", own="scene"),
     "B": dict(mask="B_media_excl", size="1.0", exp="T27d", own="face_emotion"),
     "C": dict(mask="C_media_excl2", size="1.0", exp="T18", own="voice_emotion"),
 }
-B5 = dict(mask="B_media_excl", size="5.0", exp="T16", own="face_emotion")  # pre-registered size
+B5 = dict(mask="B_media_excl", size="5.0", exp="T16", own="face_emotion")  # Face-5%
 
 TASKS9 = ["scene", "object", "face_emotion", "voice_emotion", "face_sex", "voice_sex",
           "voice_sentence", "face_age", "voice_age"]

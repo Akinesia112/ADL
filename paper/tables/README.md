@@ -1,180 +1,160 @@
-# Generated tables
+# Generated tables and values
 
-Written by `paper/scripts/make_tables.py`; do not edit by hand (rerun the script).
-Each `tab_*.tex` is a bare `tabular` (wrap it in `table`/`table*` and caption it); each
-`tab_*.prov.csv` lists every printed cell with its source file and line (cells.csv lines are
-1-based file lines, the header is line 1). Δ = target − mean of three layer-matched random masks,
-in points; negative = the lesion hurts more than random. Off-target limit: |Δ| ≤ 5 or the 95%
-interval contains 0. Own-task rule: Δ ≤ −5 and the interval excludes 0.
+This file is maintained by hand. `paper/scripts/make_tables.py` writes the tables and their provenance
+files, not this file.
 
-## tab_main.tex (main text, `table*`)
+Each `tab_*.tex` is a bare `tabular`; the caption and the `table`/`table*` wrapper are in `sections/`.
+Each `tab_*.prov.csv` has one line per printed cell: `table, row, column, printed, values, source, line,
+note`. Lines are 1-based file lines of `results/tables/cells.csv` (header = line 1) or of
+`results/tables/text_and_shared.csv` (`T&S`). Δ = target − mean of three layer-matched random masks, in
+points (`adlpaper.delta()`); negative = the lesion hurts more. Own-task rule: Δ ≤ −5 and the interval
+excludes 0. Off-target limit: |Δ| ≤ 5 or the interval contains 0. Selective = own-task rule and every other
+task within the limit. Intervals: 95%, 2,000 bootstrap resamples. Cells print `Δ [95% CI]` unless stated.
 
-Nine-task result of the three main lesions on the CREMA-D/Places365/Caltech-101 **test** items, zeroed
-at media tokens only. Rows: intact accuracy; `\LAs{5}` = A_media_spec 5% (T15, cells.csv lines
-271–279); `\LBs{1}` = B_media_excl 1% (T27d, lines 659–667);
-`\LCs{1}` = C_media_excl2 1% (T18, lines 334–342). Face-5% (T16, lines
-292–300) is not in this table; it is in tab_app_full. Cells: target accuracy % (Δ), Δ = target − mean of
-three layer-matched random masks, in points. Own-task cell bold with its 95% bootstrap interval below.
-Grey text: task at ceiling in the intact model (intact accuracy ≥ 99.5%, computed): Object, Face sex, Sentence.
-Grey cell: task whose attribution was used when selecting the lesion, read from
-`results/runs/masks/*/masks.json`: Scene → Object (subtracted);
-Face → Voice emo. (top 10% excluded);
-Voice → Face emo., Voice sex, Voice age (top 10% excluded) plus
-"answering at all" on voice-age items (`voice_age_answers`, not a task column).
-These sets match the editor's description. Last column "Sel." = selectivity criterion over the nine rows.
-Bottom row: items n and resampling units (images for Scene and Object, actors otherwise; 2,000 resamples).
-Provenance (not for the caption): the Face-1% rows come from the size sweep T27d; Voice-1% from T18.
-Neurons: Scene-5% 26,522, Face-1% 5,304, Voice-1% 5,304.
-GPU (`顯卡` column): \LAs{5} RTX A6000; \LBs{1} L40; \LCs{1} RTX A6000.
+## Tables
 
-## tab_localizer.tex (main text, single column)
+### tab_main.tex
+Tab. 1, `tab:main`, Sec. 5.1 (`table*`). Function `tab_main()`.
+Rows: Intact (accuracy %), `\LAs{5}`, `\LBs{1}`, `\LCs{1}`, and a last row with n items (resampling units).
+Columns: the nine tasks, then Sel. Lesion cells: accuracy % (Δ).
+Symbols: bold = own task, with its interval below; grey text (`\ceil`) = intact accuracy ≥ 99.5% (Object,
+Face sex, Sentence); shaded cell (`\excl`) = task whose attribution was used to select the lesion, read
+from `results/runs/masks/*/masks.json` (Scene: Object; Face: Voice emo.; Voice: Face emo., Voice sex, Voice
+age, plus `voice_age_answers`, which has no column); ✓ = selective.
+Sources: T15 `A_media_spec` 5% lines 271–279; T27d `B_media_excl` 1% 659–667; T18 `C_media_excl2` 1% 334–342.
 
-Baselines and ablation: how the localizer and the zeroing position change the own-task Δ and the worst
-off-target Δ. One row per mask, in three groups: (1) "Baselines, zeroed at all positions" with the
-sub-groups activation contrast (Welch t; T8), whole-prompt attribution (T11/T12) and whole-prompt
-attribution contrast (scene − object; T12/T13); (2) "Ablations of our lesions": media tokens without
-contrast or exclusion (T14/T15) and our three masks zeroed at all positions (T27a, the same rows as
-tab_app_allpos; only Face-5% was run at all positions, so that row is `\LBs{5}`); (3) "Ours": the three
-main lesions (media tokens + contrast or exclusion). Plain-text labels ("Scene 5%") are baseline or
-ablation masks; `\LAs{5}` etc. are our masks. Columns: own Δ (bold = own-task criterion met: Δ ≤ −5
-and interval excludes 0); worst other Δ and its task (the off-target task outside the limit with the
-largest |Δ|; if none is outside, the largest |Δ|; bold = outside the limit); "Off" = off-target tasks
-outside the limit / off-target tasks measured (8 means all nine tasks were run; rows with fewer:
-Whole-prompt attribution Scene 1% (3), Whole-prompt attribution Face 1% (2), Whole-prompt attribution Voice 1% (2), Media tokens, no contrast or exclusion Face 1% (2), Media tokens, no contrast or exclusion Voice 1% (5)); "Pass": ✓ criterion met on all nine tasks, ✗ failed, (✓) met on the tasks measured but not
-all nine were run (0 such rows at present). The only marker is † = validation split (whole-prompt
-attribution Voice = C_attr 1% val; media-token Face = B_media 1% val, Voice = C_media 1% val); every other
-row is on the test split. Whole-prompt attribution contrast Scene 1% combines T13 (seven tasks, incl. a
-scene rerun) with the two emotion rows of T12 (T13's note says the emotion tasks were reused from T12);
-T12's own scene row gives −22.8
-instead of the T13 −23.7 printed.
-The media-token Face row uses B_media 1% (same size as the main Face lesion); every B_media size on
-validation also lowers voice emotion: 0.1%: −5.8 (line 217); 0.25%: −5.7 (line 219); 0.5%: −7.1 (line 221); 1.0%: −9.8 (line 224); 5.0%: −14.2 (line 227). Exact attributions for every row are in
-tab_localizer.prov.csv. Not shown (exist, validation only): B_spec and C_spec (T11 attribution contrast
-for emotions). Activation-contrast rows are full nine-task test results (cells.csv
-65–100).
+### tab_localizer.tex
+Tab. 2, `tab:localizer`, Sec. 5.2. Functions `tab_localizer()`, `ladder_rows()`.
+Rows, in three groups:
+- *Baselines, zeroed at all positions.* Activation contrast (T8): Scene 5% (65–73), Face 5% (83–91),
+  Voice 5% (92–100). Whole-prompt attribution: Scene 1% (T12 `A_attr`, 185–188), Face 1% (T11 `B_attr`,
+  155–157), Voice 1%† (T11 `C_attr`, validation, 143–145), and "Scene 1%, contrast" (`A_spec`: T13 rows
+  201–207 plus the two emotion rows of T12, 195–196).
+- *Ablations of our lesions.* Media tokens, no contrast or exclusion: Scene 5% (T15 `A_media`, 262–270),
+  Face 1%† (T14 `B_media`, validation, 222–224), Voice 1%† (T14 `C_media`, validation, 228–233). Our masks
+  zeroed at all positions (T27a): `\LAs{5}` (406–414), `\LBs{5}` (415–423), `\LCs{1}` (424–432).
+- *Ours: media tokens + contrast or exclusion.* `\LAs{5}` (271–279), `\LBs{1}` (659–667), `\LCs{1}` (334–342).
 
-## tab_robust.tex (main text, single column)
+Columns: Own Δ; worst other Δ and its task (the off-target task outside the limit with the largest |Δ|; if
+none is outside, the largest |Δ|); Off = off-target tasks outside the limit / off-target tasks measured;
+Pass. Rows that did not run all nine tasks: whole-prompt Scene (3 measured), Face (2), Voice† (2);
+media-token Face† (2), Voice† (5).
+Symbols: bold in Own = own-task rule met; bold in Worst other = outside the limit; † = validation split
+(all other rows: test); ✓ / × = criterion met / not met. The code can print (✓) for a row that passes on
+fewer than nine tasks; no row prints it now.
 
-Generalization of the three main lesions (Scene-5%, Face-1%, Voice-1%; every cell uses that size). Each
-cell: own-task Δ and selectivity mark; 95% interval below. Rows:
-(1) Unseen actors = T20b, RAVDESS 24 actors, Face-1% and Voice-1%; criterion over the five
-tasks with CREMA-D counterparts (face/voice emotion, face/voice sex, sentence); intensity (T20c) and
-audio-visual emotion (T21) are not in the criterion (they are in tab_app_ravdess); RAVDESS has no age
-labels, so voice age is not checked here. Face-5% on RAVDESS is in tab_app_ravdess.
-(2) Disjoint test items = T19, Voice-1% only, CREMA-D test items not used elsewhere (voice age n doubled),
-nine tasks.
-(3) Daily-Omni = T27c, 1,197 four-choice questions, 684 videos as resampling units; masks zeroed at
-video and audio tokens; mark = Δ ≥ −5 or interval contains 0 (one-sided, unlike the off-target rule).
-Face-5% on Daily-Omni is in tab_app_dailyomni.
-Zeroing at all positions moved to tab_localizer (our masks, all positions) and stays in tab_app_allpos with
-the per-group-exclusion Face variant (T28).
+### tab_robust.tex
+Tab. 3, `tab:robust`, Sec. 5.3. Function `tab_robust()`.
+Columns: `\LAs{5}`, `\LBs{1}`, `\LCs{1}`. Each cell: own-task Δ and a mark, interval below.
+Rows: Unseen actors (RAVDESS) = T20, criterion over five tasks (face and voice emotion, face and voice sex,
+sentence): Face-1% 378–382, Voice-1% 394–398. Disjoint test items = T19 Voice-1%, nine tasks, 352–360.
+Daily-Omni benchmark = T27c overall accuracy, 514 (Scene-5%), 521 (Face-1%), 535 (Voice-1%).
+Symbols: ✓ = selective on the tasks available; for Daily-Omni ✓ = Δ ≥ −5 or the interval contains 0;
+– = not evaluated.
 
-## tab_app_full.tex (appendix, `table*`)
+### tab_app_full.tex
+Tab. 6, `tab:app-full`, App. B.1 (`table*`). Function `tab_app_full()`.
+Columns: Task, line type, n (items/units), Intact (%), `\LAs{5}`, `\LBs{1}`, `\LBs{5}`, `\LCs{1}`,
+`\LCs{5}`. Two lines per task: accuracy Δ, and AUROC Δ ×100 from the `G_AUROC` columns. Last row:
+Selective.
+Symbols: bold = own task; underline = off-target outside the limit (only Voice-5%, voice age); ✓ / ×.
+Sources: T15 271–279; T27d 659–667; T16 `B_media_excl` 5% 292–300; T18 334–342 and 343–351 (Voice-5%).
 
-Full nine-task results, test set, media tokens: \LAs{5} = T15 A_media_spec 5.0% lines 271–279; \LBs{1} = T27d B_media_excl 1.0% lines 659–667; \LBs{5} = T16 B_media_excl 5.0% lines 292–300; \LCs{1} = T18 C_media_excl2 1.0% lines 334–342; \LCs{5} = T18 C_media_excl2 5.0% lines 343–351.
-Per task two lines: accuracy Δ [95% CI] (own task bold) and AUROC Δ ×100 [95% CI] from option logits
-(G_AUROC, sign flipped like accuracy). n = items/resampling units (images for Scene and Object, CREMA-D
-actors otherwise); Intact = intact accuracy %. AUROC is 100 at ceiling tasks, so its Δ is 0 there.
-Columns: the three main lesions and the 5% sizes of Face and Voice (Voice-5% is not selective: voice age).
+### tab_app_sweep.tex
+Tab. 7, `tab:app-sweep`, App. B.2 (`table*`). Functions `tab_app_sweep()`, `sweep_rows()`.
+Rows: sizes 0.01, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50 (% of gate neurons). Per family three columns: own Δ,
+worst other task and Δ, pass mark.
+Symbols: bold own Δ = the whole criterion holds; underline = worst other task outside the limit; ✓ / ×.
+Sources: T27d citable rows, Scene 542–622, Face 623–703, Voice 704–775; the sizes T27d did not run come from
+T15 (Scene 5%, 271–279), T16 (Face 5%, 292–300) and T18 (Voice 1% and 5%, 334–351).
 
-## tab_app_sweep.tex (appendix, `table*`)
+### tab_app_threshold.tex
+Tab. 8, `tab:app-threshold`, App. B.3 (`table*`). Function `tab_app_threshold()`.
+Columns: exclusion threshold 5%, 10%, 20%. Rows per lesion: own task (labelled "(own)", not bold), the
+critical off-target task (Voice emo. for `\LBs{5}`, Voice age for `\LCs{1}`), worst other, Pass.
+Symbols: underline = critical task outside the limit; ✓ / ×.
+Sources: `\LBs{5}`: T27b `B_media_excl_top5` 469–477, T16 292–300, T27b `B_media_excl_top20` 460–468.
+`\LCs{1}`: T27b `C_media_excl2_top5` 496–504, the T27b rerun of the main mask 442–450 (`可引用` = 否), T27b
+`C_media_excl2_top20` 478–486.
 
-Size sweep, test set, media tokens, nine tasks per cell. Own Δ [95% CI] (bold when the whole criterion
-passes), worst off-target task and Δ (underlined when outside the limit), pass mark. No symbols are
-printed. Rows come from T27d (citable rows only; the 可引用=否 hardware reruns of 0.1/0.5/20% are not used)
-except these cells, which come from the main experiments: Scene 5% = T15, Face 5% = T16, Voice 1% and 5% =
-T18 (A6000; T27d ran on L40). Sizes whose rows are 看過結果才加 in cells.csv: 0.01%, 50%
-(not marked in the table). Passing sizes (computed): Scene 5, 10, 20;
-Face 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50; Voice 0.25, 0.5, 1, 2 (%). Face-1% (main) is the T27d 1% row.
+### tab_app_allpos.tex
+Tab. 9, `tab:app-allpos`, App. B.4 (`table*`). Function `tab_app_allpos()`.
+Columns: `\LAs{5}`, `\LBs{5}`, `\LCs{1}` zeroed at all positions (T27a, 406–414, 415–423, 424–432), and the
+Face variant with per-group exclusion, 2%, disjoint test items (T28 `B_all_excl`, 875–883). Rows: nine
+tasks, Pass, and the own Δ of the same mask zeroed at media tokens only (cells.csv 271, 294, 337).
+Symbols: bold = own task; underline = off-target outside the limit; ✓ / ×; – = no media-only run.
 
-## tab_app_threshold.tex (appendix)
+### tab_app_ravdess.tex
+Tab. 11, `tab:app-ravdess`, App. B.5 (`table*`). Function `tab_app_ravdess()`.
+Columns: Task, n, Units, Intact, `\LBs{1}`, `\LBs{5}`, `\LCs{1}`, union `\LBs{5} ∪ \LCs{1}` (`BC_media`
+5+1). Two blocks, each with the criterion tasks, a Selective row, then rows under "Not in the selectivity
+criterion".
+- CREMA-D test: nine tasks (T27d 659–667, T16 292–300, T18 334–342, union T20 within 361–377); AV emotion
+  (T21, 402–405); AV emotion, video tokens only (T29, 885; Face-1% column only).
+- RAVDESS: five tasks (T20: Face-1% 378–382, Face-5% 386–390, Voice-1% 394–398, union within 361–377);
+  face and voice intensity and AV emotion (T20, e.g. Face-1% 383–385); video tokens only (T29, 884).
 
-Exclusion threshold (top fraction of the other task's |attribution| that is never picked): 5/10/20%,
-test set, media tokens, nine tasks. **Face is Face-5%** (only size run in T27b); Voice is Voice-1%.
-Rows per lesion: own Δ [CI]; the critical off-target task (voice emotion for Face, voice age for Voice;
-underlined when outside the limit); worst off-target task; pass. 5% and 20% columns = T27b (citable);
-10% column = the citable T16 row for Face and, for Voice, the T27b rerun of the main mask and its random
-masks on RTX 3090 (the GPU type of the 5% and 20% columns), as the T27b plan fixed. T27b also re-ran the 10% masks
-on another machine (cml27; cells.csv lines 433–441 for Face-5%, 442–450 for Voice-1%, 可引用 = 否).
-The Face-5% rerun rows store only target accuracy (no G or interval); its target accuracies differ from T16 by
-at most 0.7 points. The Voice-1% rerun differs from T18 by at most 0.9 points in Δ over the
-nine tasks (voice emotion −14.5 vs −13.9;
-voice age −2.4 vs −3.1). The T27b report
-(`docs/test-plan.md`) compares Voice thresholds against the rerun, not T18; verdicts are the same either way.
-Voice-5% at 5/20% (T27b secondary, lines 487–513) is not in this table.
+Symbols: bold = own task (both emotions for the union); underline = off-target outside the limit, only for
+criterion tasks (none at present); ✓ / ×; empty cells in the video-only rows (only Face-1% was run).
 
-## tab_app_allpos.tex (appendix)
+### tab_app_dailyomni.tex
+Tab. 12, `tab:app-dailyomni`, App. B.6 (`table*`). Function `tab_app_dailyomni()`.
+Columns: Question type, n, Videos, Intact, `\LAs{5}`, `\LBs{1}`, `\LBs{5}`, `\LCs{1}`. Rows: All questions,
+then the six Daily-Omni question types. No symbols. Intervals resample videos.
+Sources: T27c 514–520, 521–527, 528–534, 535–541. Intact accuracies are formatted from
+`results/runs/t27_intact/daily_omni.summary.json` and checked against `cells.csv`.
 
-Zeroing at all positions (T27a: Scene-5%, **Face-5%**, Voice-1%; test set, same items as the main table)
-and the Face variant with per-group exclusion (column "Face (per-group excl.), 2%, disjoint items"; T28:
-B_all_excl 2%, exclusion of five voice attributions done separately in the pre/media/post segments, all
-positions, on the disjoint T19 test items — so its n and intact accuracies differ from the other columns).
-All nine tasks with Δ [95% CI]; own task bold; off-target outside the limit underlined. Last row: own Δ of
-the same mask zeroed at media tokens only (T15, T16, T18). The first three columns are also the
-"Our masks zeroed at all positions" rows of tab_localizer.
+### tab_app_text.tex
+Tab. 13, `tab:app-text`, App. B.7 (`table*`). Function `tab_app_text()`.
+Rows: MELD (EN), CPED (ZH), TREC (control), each zeroed on the quote or the whole prompt. Columns: n,
+Units, Intact accuracy and AUROC ×100, then Δ accuracy and Δ AUROC ×100 for `\LBs{5}` and `\LCs{1}`.
+No symbols. Source: `T&S` T23 rows 82–140, column `目標 − 隨機` with `下界`/`上界` (asserted equal to −G).
 
-## tab_app_ravdess.tex (appendix, `table*`)
+### tab_app_shared.tex
+Tab. 14, `tab:app-shared`, App. B.10 (`table*`). Function `tab_app_shared()`.
+Columns: `\SFVa` (530), `\SFVb` (5,304), `\SFVT` (530), each with Δ accuracy, Δ AUROC ×100 [CI], Δ
+neutral-answer rate. Rows: Face emo., Voice emo., MELD (EN), CPED (ZH); largest control |Δ| accuracy over
+eight non-emotion controls (task in parentheses); largest rise in invalid answers (task); Shared-set
+criterion met.
+Symbols: × = criterion not met (all three sets). Criterion as coded: Δ AUROC ×100 ≤ −5 with upper bound
+< 0 on face, voice and MELD; control |Δ| ≤ 5; invalid-answer rise < 5.
+Sources: `T&S` T24 rows 98–193 (`\SFVa`, `\SFVb`), T25 rows 206–240 (`\SFVT`).
 
-Face and Voice lesions alone and together. Columns: Face-1% (CREMA-D nine tasks = T27d; RAVDESS and audio-visual
-rows from T20/T21), Face-5%, Voice-1%, and the union Face-5% ∪ Voice-1% (BC_media, 5+1; no union with
-Face-1% was run). No row symbols: each block lists the tasks in the selectivity criterion, then the
-"Selective" row (criterion over those tasks: nine on CREMA-D, five on RAVDESS; the union's own tasks are
-both emotions), then an italic sub-header "Not in the selectivity criterion" with the other rows.
-CREMA-D block: the nine test tasks (Face-5% = T16, Voice-1% = T18, union = T20a); below the sub-header the
-audio-visual emotion task (T21: same clip with face and voice, zeroed at both media segments) and
-"AV emotion, video tokens only" (T29: Face-1% zeroed only at the video span of the audio-visual clip; only
-the Face-1% column is filled). RAVDESS block (T20b, 24 unseen actors): the five tasks with CREMA-D
-counterparts; below the sub-header the two intensity tasks (T20c, two options), audio-visual emotion (T21)
-and the video-tokens-only row (T29). Δ [95% CI], own task(s) bold, off-target outside the limit
-underlined (only for tasks in the criterion). Units: actors (CREMA-D 22, RAVDESS 24) except
-Scene/Object (images).
+### tab_app_shared_t26.tex
+Tab. 15, `tab:app-shared-nn`, App. B.10 (`table*`). Function `tab_app_shared_t26()`.
+Columns: Task group, n, Intact, `\SFVT`, `\SFVb`, `\LBs{5}`, `\LCs{1}`. Groups: (a) five options without
+neutral (floor 35%), (b) emotion matching without emotion words (floor 60%), (c) non-emotion matching
+(floor 60%). Last rows: criteria 1–3 for `\SFVT` and `\SFVb`.
+Symbols: grey text = intact accuracy below the floor, not interpreted; ✓ / × in the criterion rows;
+– = criterion 2 cannot be evaluated (all of (b) is below the floor).
+Source: `T&S` T26 rows 246–316.
 
-## tab_app_dailyomni.tex (appendix)
+### Tables written by hand
+Not generated: `tab:items` (Tab. 4, `A1_app_method.tex`, typed counts), `tab:masks` (Tab. 5,
+`A1_app_method.tex`, `\val{pos.*}` and `\val{e3.sweep.*}`), `tab:app-pos` (Tab. 10,
+`sections/A2_tab_pos.tex`, `\val{pos.*}`), `tab:clinical` (Tab. 16, `sections/A3_tab_clinical.tex`,
+`\val{clin.*}`, `b1.*`, `b5.*`, `c1.*`, `f1.*`).
 
-Daily-Omni (T27c): 1,197 four-choice questions on 684 videos (four options), masks zeroed at video and audio
-tokens. Columns: Scene-5%, Face-1%, Face-5%, Voice-1% (no symbols printed; provenance only: the Face-1%
-run used an RTX 4500 Ada, the other 13 runs RTX 3090). First row = all questions (rule: Δ ≥ −5 or
-interval contains 0; met by all four); the six question types are reported without a rule (no correction).
-Δ [95% CI], intervals resample videos. Question-type names are Daily-Omni's own (English in the source).
+## Value files
 
-## tab_app_text.tex (appendix, `table*`)
+`\val{key}` prints a value from `vals_<name>.tex`; `main.tex` loads all fourteen with `\inputvals{}`. Each
+`vals_<name>.prov.csv` lists `key, printed, source, line, note`. Script = `paper/scripts/make_vals_<name>.py`.
 
-Text emotion (T23, exploratory): MELD (English, 300 utterances, 165 dialogues as units), CPED (Chinese,
-600, 488 dialogues) and TREC question classification (500, non-emotion control). Same neurons as
-the paper's **Face-5%** (26,522) and Voice-1% (5,304), zeroed on the quoted sentence ("quote") or on the whole prompt
-(stress test). Δ = target − mean random from the `目標 − 隨機` column of text_and_shared.csv (checked equal to
-−G); intervals are that column's 下界/上界. AUROC ×100, six-class one-vs-rest on option logits. Accuracy
-here is first-token accuracy restricted to option numbers (as in T24–T26), not the generated accuracy of
-the main table.
+| File | Keys | Holds | Sources |
+|---|---|---|---|
+| `vals_main` | `main.*` | own-task Δ, accuracies and max off-target of the main lesions and Face-5%; neutral rates; total gate neurons; disjoint items, RAVDESS, Daily-Omni, AV and all-position values used in the text | `cells.csv`; one constant |
+| `vals_setup` | `setup.*` | test item counts, test actors | `cells.csv` |
+| `vals_e12` | `e12.*` | baselines and ablations (activation contrast, whole-prompt attribution, media tokens without the specificity step), cross cells and Δ_AUC of the main lesions | `cells.csv`; two keys from `masks/{A,B}_attr/masks.json` |
+| `vals_e3` | `e3.*` | size sweep (ranges, saturation, failures), disjoint items, RAVDESS, threshold, all positions, Daily-Omni | `cells.csv` |
+| `vals_e45` | `e45.*` | intensity, audio-visual, text emotion, shared sets, per-emotion confusion | `cells.csv`, `T&S`, `paper/analysis/`, one constant |
+| `vals_b1` | `b1.*`, `b5.*`, `c1.*` | offline AUROC, neutral rates, five-way AUROC, per-emotion recall, cross-fitted bias correction | `paper/analysis/b1_auc.json`, `b1_bias.json`, `per_emotion.csv` (the `line` column holds the JSON path or CSV key) |
+| `vals_app` | `app.*` | mask rebuild Jaccard, repeat-run check on voice age | mask `.npy` files, prediction files |
+| `vals_ar` | `ar.*` | results appendix B | `cells.csv`, `T&S`, `paper/analysis/`, `doc/codex/bias.json`, `doc/codex/ranking.tsv`, mask `.npy` files |
+| `vals_clin` | `clin.*` | patient comparison table | `cells.csv` |
+| `vals_inter` | `inter.*` | lesion × task interaction | saved test predictions under `results/runs/` |
+| `vals_rev` | `rev.*` | stricter off-target rule, spread of the random lesions, threshold rerun, Face-1% Δ_AUC | `cells.csv`, `results/tables/runs.csv` |
+| `vals_f1` | `f1.*` | Face-1% on RAVDESS, audio-visual, video tokens only | `cells.csv`, `results/runs/t29_report.txt` |
+| `vals_pos` | `pos.*` | position shares of whole-prompt attribution, mask overlaps, late-layer shares, split-half stability, excluded counts | `results/runs/masks/*/masks.json`, `target_*.npy`, `score.npy` |
+| `vals_fusion` | `fus.*` | face / voice / audio-visual accuracies and neutral share under Face-1% and Voice-1%, shared-clip comparison | `cells.csv`; shared clips from `results/runs/<run>/<task>.test.jsonl` |
 
-## tab_app_shared.tex (appendix, `table*`)
-
-Cross-modal "shared emotion" candidates, T24 (D: 530 neurons, D1: 5,304; localized jointly on face and voice)
-and T25 (E: 530; face, voice and MELD-train text). Exploratory (Codex, checked by rayhuang). Zeroed at all
-positions after the stimulus. Six-option first-token accuracy restricted to option numbers (not the main
-table's generated accuracy). Per mask: Δ accuracy, Δ AUROC ×100 [95% CI], Δ neutral-answer rate (points);
-all target − mean of three layer-matched random masks (`目標 − 隨機`). CREMA-D rows use 300 items per task
-(22 actors), MELD 300 (165 dialogues), CPED 600 (488). Bottom: largest control |Δ| over the eight non-emotion
-controls (TREC, face/voice sex, face/voice age, sentence, scene, object) and largest rise in invalid first
-tokens, then the pre-registered T24 candidate criterion (`doc/codex/plan.md`: AUROC drop ≥ 5 points with
-upper bound < 0 on face, voice and MELD; controls within ±5; invalid-answer rise < 5), which E inherits:
-D fails on AUROC drop on Face emo., MELD (EN); D1 fails on AUROC drop on MELD (EN), invalid answers; E fails on AUROC drop on MELD (EN). Neutral-rate rises on face and voice range from +14.0 to
-+42.3 points: the "shift toward neutral" pattern. E's intact reference is its own batch (intact
-accuracy differs from D/D1 by at most 0.7 points on the four emotion inputs; see shared.md).
-T26 is in tab_app_shared_t26.tex.
-
-## tab_app_shared_t26.tex (appendix)
-
-T26: is E an "emotion judgement" set? Pre-registered in docs/test-plan.md ("T26"). New data never used for
-localizing E (RAVDESS, MELD dev, CPED valid, TREC test). E and D1 zeroed after the stimulus;
-positive controls **Face-5%** (B) and Voice-1% (C) zeroed at the media tokens or the quoted sentence.
-(a) five options without "neutral"; (b) matching a reference by felt emotion with no emotion words;
-(c) same-format non-emotion matching. First-token accuracy over option numbers; Δ = target − random
-(`目標 − 隨機`) [95% CI; actors, dialogues or items resampled]. Grey rows: intact accuracy below the
-pre-registered floor (35% for a, 60% for b and c) = not interpretable; all of (b) is grey, so criterion 2 is
-printed as "–" (not interpretable). The Chinese (CPED) rows carry no symbol; they are not part of any
-criterion (criteria use face, voice, MELD). Criteria rows apply the T26 rules to E and D1 (computed):
-E ✗, –, ✓,
-D1 ✗, –, ✓ for criteria 1, 2, 3.
-E passes only if 1–3 all hold. Key contrast for the text: E's six-option voice drop (tab_app_shared) vs the
-five-option drop here. T26d (E_ar, E zeroed everywhere after the reference) is not shown (descriptive).
+`make_a_offline_b1.py` writes `paper/analysis/` and runs first in `make gen` (scripts run in sorted order).
