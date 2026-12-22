@@ -109,7 +109,7 @@ def main():
     handles = [Line2D([], [], color="0.2", marker="s", ls="none", ms=4, mfc="0.2", label="passes criterion"),
                 Line2D([], [], color="0.2", marker="s", ls="none", ms=4, mfc="white", label="fails"),
                 Line2D([], [], color="black", marker="o", ls="none", ms=8, mfc="none", mew=0.7,
-                       label="operating point")]
+                       label="reported size")]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=7,
               handlelength=2.0, columnspacing=0.9, handletextpad=0.4, borderaxespad=0.1, labelspacing=0.2)
 

@@ -117,7 +117,7 @@ def main():
     text_icon(cv, x0 + cw / 2, ty - 0.13, "text")
     text_icon(cv, gx1 - cw, ty - 0.13, "question")
     # lesion labels above the spans
-    for k, lab in (("B", "Face lesion\nat video"), ("C", "Voice lesion\nat audio")):
+    for k, lab in (("B", "Face lesion\n(video tokens)"), ("C", "Voice lesion\n(audio tokens)")):
         cv.text(centers[k], layers_y[-1] + 0.08, lab, fontsize=7, ha="center", va="bottom",
                 color="black", linespacing=0.9)
 

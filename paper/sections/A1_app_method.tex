@@ -86,7 +86,7 @@ Of the 7,442 clips, 58 have a video and an audio track whose durations differ by
 This leaves 3,733 localization, 1,870 validation, and 1,781 test clips.
 Age groups are 20--29, 30--44, and 45 years or older.
 Facial tasks see the silent video (Flash video decoded with PyAV, frames kept at 2 fps); vocal tasks see the WAV file.
-All masks are selected on the localization split; the validation split compares lesion sizes and selection variants, and all reported numbers are on the test split unless marked as validation.
+All masks are selected on the localization split; the validation split compares the selection variants at 1\% and 5\%, the size ablation uses the test split, and all reported numbers are on the test split unless marked as validation.
 
 \paragraph{Images.}
 The 20 scene classes are drawn from the 365 Places365 categories with a fixed seed (seed 0), and their 100 validation images per class are split 50/25/25 (1,000/500/500 images).
@@ -107,7 +107,7 @@ Tab.~\ref{tab:items} lists the per-class numbers.
 \paragraph{Disjoint test sample.}
 A second sample of test items skips, in each class, the items of the main test sample and takes the next ones, with 10 scene, 5 object, and 100 voice-age items per class and the numbers of Tab.~\ref{tab:items} for the other tasks.
 It shares no item with the main test sample.
-Its facial- and vocal-emotion items are used in no other evaluation; most of its items for the other tasks, and half of its voice-age items, also appear in other test evaluations.
+Its facial- and vocal-emotion items are used in no other evaluation; all of its items for the other tasks, and half of its voice-age items, also appear in the test evaluation of the baselines.
 It is used to repeat the \LCs{1} lesion and to evaluate the Face variant with per-group exclusion (App.~\ref{app:masks}).
 
 \begin{table}[t]
@@ -170,21 +170,20 @@ All masks are built from the saved attribution scores (\texttt{python -m adl.sel
 Excluded units receive a score of $-\infty$, so the size refers to all units, not to the remainder.
 Tab.~\ref{tab:masks} summarizes the three lesions.
 
-% TODO-EDITOR: need value keys for the split-half J cells (0.13/0.15, 0.55/0.55, 0.39/0.45 and their random baselines) and for the excluded counts 53,043 and 132,685 of Tab. masks; source: selection tool output (adl.select), currently typed by hand.
 \begin{table*}[t]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.3cm}cc@{}}
 \toprule
-Lesion & Own attribution (loc.) & Specificity step & Excluded & Split-half $J$ 1\%/5\% & Op.\ point & Sel.\ range \\
+Lesion & Own attribution (loc.) & Specificity step & Excluded & Split-half $J$ 1\%/5\% & Size & Sel.\ range \\
 \midrule
-\LA{} & scene, 300 images (15/class) & minus object attribution (300 images, 15/class), each divided by its s.d.\ over all units & -- & 0.13 / 0.15 (rand.\ 0.01 / 0.06) & 5\% & \val{e3.sweep.A.lo}--\val{e3.sweep.A.hi}\% \\
-\LB{} & facial emotion, 300 clips (50/class), 46 actors & exclude top 10\% of $|a|$ for vocal emotion (300 clips) & 53,043 (10.0\%) & 0.55 / 0.55 (rand.\ 0.01 / 0.05) & 1\% & \val{e3.sweep.B.lo}--\val{e3.sweep.B.hi}\% \\
-\LC{} & vocal emotion, 300 clips (50/class), 46 actors & exclude top 10\% of $|a|$ for facial emotion (300 clips), voice sex (150), voice age (150), and voice-age answering (150) & 132,685 (25.0\%) & 0.39 / 0.45 (rand.\ 0.01 / 0.04) & 1\% & \val{e3.sweep.C.lo}--\val{e3.sweep.C.hi}\% \\
+\LA{} & scene, 300 images (15/class) & minus object attribution (300 images, 15/class), each divided by its s.d.\ over all units & -- & \val{pos.sh.A.1} / \val{pos.sh.A.5} (rand.\ \val{pos.shrnd.A.1} / \val{pos.shrnd.A.5}) & 5\% & \val{e3.sweep.A.lo}--\val{e3.sweep.A.hi}\% \\
+\LB{} & facial emotion, 300 clips (50/class), 46 actors & exclude top 10\% of $|a|$ for vocal emotion (300 clips) & \val{pos.excl.B.n} (\val{pos.excl.B.pct}\%) & \val{pos.sh.B.1} / \val{pos.sh.B.5} (rand.\ \val{pos.shrnd.B.1} / \val{pos.shrnd.B.5}) & 1\% & \val{e3.sweep.B.lo}--\val{e3.sweep.B.hi}\% \\
+\LC{} & vocal emotion, 300 clips (50/class), 46 actors & exclude top 10\% of $|a|$ for facial emotion (300 clips), voice sex (150), voice age (150), and voice-age answering (150) & \val{pos.excl.C.n} (\val{pos.excl.C.pct}\%) & \val{pos.sh.C.1} / \val{pos.sh.C.5} (rand.\ \val{pos.shrnd.C.1} / \val{pos.shrnd.C.5}) & 1\% & \val{e3.sweep.C.lo}--\val{e3.sweep.C.hi}\% \\
 \bottomrule
 \end{tabular}
-\caption{Construction of the three lesions. All attributions are media attributions on the localization split, each at the media tokens of its own task. ``Excluded'' counts the units removed before ranking. Split-half $J$: Jaccard index of masks selected on two halves of the items, with two independent layer-matched random masks in parentheses. Op.\ point: size used in the main results. Sel.\ range: sizes at which the selectivity criterion holds in the size ablation (Fig.~\ref{fig:sweep}).}
+\caption{Construction of the three lesions. All attributions are media attributions on the localization split, each at the media tokens of its own task. ``Excluded'' counts the units removed before ranking. Split-half $J$: Jaccard index of masks selected on two halves of the items, with two independent layer-matched random masks in parentheses. Size: size used in the main results. Sel.\ range: sizes at which the selectivity criterion holds in the size ablation (Fig.~\ref{fig:sweep}).}
 \label{tab:masks}
 \end{table*}
 
@@ -199,15 +198,14 @@ scene, object, vocal emotion, sentence, and voice sex for \LA{} (10, 10, 50, 10,
 facial emotion, vocal emotion, and scene for \LB{} (50, 50, 10);
 and vocal emotion, facial emotion, scene, voice sex, sentence, and voice age for \LC{} (50, 50, 10, 75, 10, 50).
 The comparison uses the own-task $\D$ and the off-target $\D$ of the selectivity criterion.
-The operating points are 5\% for \LA{} and 1\% for \LB{} and \LC{}.
-Each lies inside the selective range that the size ablation gives on the test split (Fig.~\ref{fig:sweep}, App.~\ref{app:sweep}): \val{e3.sweep.A.lo}--\val{e3.sweep.A.hi}\% for \LA{}, \val{e3.sweep.B.lo}--\val{e3.sweep.B.hi}\% for \LB{}, and \val{e3.sweep.C.lo}--\val{e3.sweep.C.hi}\% for \LC{}.
+We report \LA{} at 5\% and \LB{} and \LC{} at 1\%; each lies inside the selective range that the size ablation gives on the test split (Fig.~\ref{fig:sweep}, App.~\ref{app:sweep}): \val{e3.sweep.A.lo}--\val{e3.sweep.A.hi}\% for \LA{}, \val{e3.sweep.B.lo}--\val{e3.sweep.B.hi}\% for \LB{}, and \val{e3.sweep.C.lo}--\val{e3.sweep.C.hi}\% for \LC{}.
 
 \paragraph{Exclusion instead of contrast for \LB{} and \LC{}.}
 On media tokens, facial and vocal attributions are almost uncorrelated in sign but related in magnitude: many units with large facial attribution also have large vocal attribution of either sign.
 A contrast score ($z_{\text{face}}-z_{\text{voice}}$) therefore favors units with strongly negative vocal attribution; in the 1\% contrast mask most units lie in the top 10\% of vocal $|a|$.
 On validation this mask changes vocal emotion accuracy beyond the 5-point bound (in the direction of improvement), so it is not selective.
 Excluding by magnitude removes such units in both directions.
-\LC{} uses exclusion as well; a voice-minus-face contrast at media tokens is not evaluated.
+\LC{} uses exclusion as well.
 
 \paragraph{Exclusion sets.}
 Exclusion removes, before ranking, the units with large attribution magnitude for the tasks listed in Tab.~\ref{tab:masks}; these tasks are among those the criterion checks, so their sparing is partly enforced by the selection.
@@ -219,7 +217,7 @@ Without it, the Voice lesion makes the model decline the voice-age question more
 The exclusion-threshold variants (App.~\ref{app:threshold}) build \LBs{5} and \LCs{1} with the same commands, removing the top 5\% or 20\% of units by $|a|$ for each excluded task instead of 10\%; their random masks are drawn anew because the number of units per layer changes.
 The Face variant with per-group exclusion (App.~\ref{app:allpos}) is designed to be lesioned at all positions.
 It ranks units by the same facial-emotion media attribution as \LB{}, and excludes a unit if it lies in the top 10\% of $|a^P|$ in any of the three position groups $P$ (before, at, and after the media) for any of five vocal attributions: vocal emotion, vocal-emotion answering, voice sex, voice age, and voice-age answering (50, 50, 75, 50, and 50 localization items per class).
-Its size, 2\% (\val{ar.t28.n} units), is chosen on validation between 2\% and 5\% by the selectivity criterion with all nine tasks, and it is evaluated on the disjoint test sample (App.~\ref{app:data}).
+Its size is 2\% (\val{ar.t28.n} units), at which it is selective on the validation split over all nine tasks, and it is evaluated on the disjoint test sample (App.~\ref{app:data}).
 For audio-visual input, masks are zeroed at both media spans unless a table states that only the video span is zeroed.
 
 \subsection{Random lesions, bootstrap, and the selectivity criterion}
@@ -265,7 +263,7 @@ Activations are captured in one forward pass of the describe prompt on the local
 For each item and unit, the statistic is the mean gate pre-activation over the valid prompt positions: all non-special tokens plus the media tokens.
 The target and control groups are: \LA{}, all 1,000 localization scene images against all 743 localization object images; \LB{}, 300 silent videos per emotion, the 1,500 emotional against the 300 neutral ones; \LC{}, the same design on audio, with its own sample of 300 clips per emotion.
 Welch's $t$ is computed per unit, with sample variances, and the top $r\%$ of units by $t$ (largest positive values) are ranked over all layers together.
-Sizes 0.1, 0.25, 0.5, 1, 2, 5, and 10\% are compared on validation against one random mask each; for each lesion we report the size with the largest own-task drop among those at which every restriction task (facial and vocal emotion for \LA{}; scene for \LB{} and \LC{}) changes by at most 5 points, which gives 5\% for \LA{}, 0.1\% for \LB{}, and 5\% for \LC{}, and in addition \LB{} at 5\% to match the size of the other two.
+Sizes 0.1, 0.25, 0.5, 1, 2, 5, and 10\% are compared on validation against one random mask each; for each lesion we report the size with the largest own-task drop among those at which every restriction task (facial and vocal emotion for \LA{}; scene for \LB{} and \LC{}) changes by at most 5 points, which gives 5\% for \LA{}, 0.1\% for \LB{}, and 5\% for \LC{}; Tab.~\ref{tab:localizer} shows all three at 5\%; \LB{} at 0.1\% changes facial emotion by \val{e12.t.B01.own} points.
 On test, each mask is lesioned at all positions and compared with three random masks on the nine tasks.
 
 \paragraph{Whole-prompt attribution.}
@@ -276,7 +274,7 @@ The top 1\% of units are lesioned at all positions.
 For scene, the whole-prompt scene attribution minus the whole-prompt object attribution, each divided by its standard deviation over units, as for \LA{}; the top 1\% are lesioned at all positions.
 
 \paragraph{Media attribution without a specificity step.}
-The own-task media attribution alone, ranked over all units at the operating size of each lesion (5\% for Scene, 1\% for Face and Voice) and zeroed at media tokens.
+The own-task media attribution alone, ranked over all units at the reported size of each lesion (5\% for Scene, 1\% for Face and Voice) and zeroed at media tokens.
 Our lesions add the contrast (\LA{}) or the exclusion (\LB{}, \LC{}) of App.~\ref{app:masks} to this baseline.
 
 \subsection{Reproducibility}

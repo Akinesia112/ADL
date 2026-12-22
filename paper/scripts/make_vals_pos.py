@@ -110,6 +110,30 @@ v.add("pos.late.final.max", f"{late_max:.1f}",
       note="largest % of units in layers 20-28 over our three masks: "
            + ", ".join(f"{f} {s}% {x:.2f}" for x, f, s in finals))
 
+v.add("pos.late.uniform", f"{100 * 9 / 28:.0f}", source="(constant)",
+      note="% of units in the last nine of 28 layers if units were spread evenly = 100*9/28 = 32.14")
+
+# ---- 4. our three masks: split-half stability and number of excluded units (Tab. masks) --------------
+for fam in ("A", "B", "C"):
+    fm = MAIN[fam]["mask"]
+    info = json.loads((MASKS / fm / "masks.json").read_text())
+    for size in ("1", "5"):
+        f = info["fracs"][size]
+        v.add(f"pos.sh.{fam}.{size}", f"{f['split_half_jaccard']:.2f}", source=src(fm, "masks.json"),
+              note=f"fracs[{size}].split_half_jaccard = {f['split_half_jaccard']:.4f}: Jaccard index of the "
+                   f"{size}% masks selected on two halves of the localization items")
+        v.add(f"pos.shrnd.{fam}.{size}", f"{f['random_jaccard']:.2f}", source=src(fm, "masks.json"),
+              note=f"fracs[{size}].random_jaccard = {f['random_jaccard']:.4f}: two independent layer-matched "
+                   f"random masks of the same size")
+    if fam in ("B", "C"):
+        score = np.load(MASKS / fm / "score.npy")
+        n_ex = int(np.isneginf(score).sum())
+        assert score.size == N and n_ex > 0, (fm, score.shape, n_ex)
+        v.add(f"pos.excl.{fam}.n", thousands(n_ex), source=src(fm, "score.npy"),
+              note="units removed before ranking = entries of the score array equal to -inf")
+        v.add(f"pos.excl.{fam}.pct", f"{100 * n_ex / N:.1f}", source=src(fm, "score.npy"),
+              note=f"excluded units as % of all {N:,} gate neurons")
+
 v.write()
 for it in v.items:
     print(it[0], it[1])

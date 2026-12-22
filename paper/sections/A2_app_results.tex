@@ -15,7 +15,7 @@ A 1\% mask has \val{ar.n.r1} neurons and a 5\% mask \val{ar.n.r5}.
 \input{tables/tab_app_full}
 \caption{\textbf{Each lesion impairs its own task and spares the other eight; at 5\%, the Voice lesion also lowers voice age.}
 All nine tasks, test split, zeroed at media tokens.
-\LAs{5}, \LBs{1}, and \LCs{1} are the operating points; \LBs{5} and \LCs{5} are the 5\% sizes of the size ablation (App.~\ref{app:sweep}).
+\LAs{5}, \LBs{1}, and \LCs{1} are the lesions of the main text; \LBs{5} and \LCs{5} are the 5\% sizes of the size ablation (App.~\ref{app:sweep}).
 For each task the first line is the accuracy $\D$ [95\% CI] and the second line $\Dauc$ $\times100$ [95\% CI] from the option logits, both lesion minus the mean of three layer-matched random lesions; negative values mean the lesion hurts more.
 $n$: items/resampling units (images for Scene and Object, CREMA-D actors otherwise).
 Intact: accuracy (\%) of the unlesioned model.
@@ -50,7 +50,7 @@ The cells at Scene 5\%, Face 1\% and 5\%, and Voice 1\% and 5\% are the runs of 
 
 Tab.~\ref{tab:app-sweep} lists the runs behind Fig.~\ref{fig:sweep}, in which the mask size varies from 0.01\% to 50\% of the gate neurons.
 The criterion holds for \LA{} at \val{ar.sweep.A.range}\%, for \LB{} at \val{ar.sweep.B.range}\%, and for \LC{} at \val{ar.sweep.C.range}\%.
-The operating points, Scene 5\%, Face 1\%, and Voice 1\%, lie inside these ranges.
+The sizes of the main text, Scene 5\%, Face 1\%, and Voice 1\%, lie inside these ranges.
 \LB{} stays selective at 10--50\% although face age moves by up to \val{ar.sweep.B.faceage.max} points, because those intervals contain 0.
 From 5\% upward, the Face lesion answers ``neutral'' to at least \val{e3.sweep.B.floor.neutral}\% of the facial-emotion items, and its accuracy is at most \val{e3.sweep.B.floor.acc}\%, the share of neutral items, so its own-task drop no longer grows with size.
 From 5\% upward, \LC{} also lowers voice age or voice sex (largest $|\D|$ \val{ar.sweep.C.failmax}); at 5\% the off-target deficit is on voice age ($\D={}$\val{main.C5.age.d}), so the selective range of Voice ends at 2\%.
@@ -66,7 +66,7 @@ Test split, zeroed at media tokens, nine tasks.
 The threshold is the share of units with the largest $|$attribution$|$ for each spared ability that is removed before ranking; our lesions use 10\%.
 Face is evaluated at 5\% (\LBs{5}) and Voice at 1\% (\LCs{1}).
 Rows per lesion: own-task $\D$ [95\% CI]; the critical off-target task (vocal emotion for Face, voice age for Voice), underlined when outside the limit; the worst off-target task; and whether the criterion holds.
-The 10\% column of \LBs{5} is the run of Tab.~\ref{tab:app-full}; for \LCs{1} the three columns were run together on one hardware configuration, so its 10\% column differs slightly from the run of Tab.~\ref{tab:app-full} (\val{main.C.d} \val{main.C.ci}; App.~\ref{app:repro}).}
+The 10\% column of \LBs{5} is the run of Tab.~\ref{tab:app-full}; for \LCs{1} the three columns come from a separate evaluation of the three thresholds, so its 10\% column differs slightly from Tab.~\ref{tab:app-full} (\val{main.C.d} \val{main.C.ci}; App.~\ref{app:repro}).}
 \label{tab:app-threshold}
 \end{table*}
 
@@ -96,10 +96,10 @@ Last row: own-task $\D$ of the same mask zeroed at media tokens only.}
 \subsection{Position ablation: zeroing at all positions}
 \label{app:allpos}
 
-Tab.~\ref{tab:app-allpos} zeroes the same neurons at every position instead of only at media tokens.
+Tab.~\ref{tab:app-allpos} zeroes the same neurons at every position instead of only at media tokens. \input{sections/A2_tab_pos}
 \LAs{5} stays selective, and its scene drop grows from \val{main.A.d} to \val{main.allpos.A.d} \val{main.allpos.A.ci}.
 \LBs{5} still lowers facial emotion but changes off-target tasks in both directions: vocal emotion improves (\val{ar.allpos.B5.voice.d} \val{ar.allpos.B5.voice.ci}; accuracy \val{ar.allpos.B5.voice.base}\% intact, \val{ar.allpos.B5.voice.acc}\% lesioned) and voice age drops (\val{ar.allpos.B5.age.d} \val{ar.allpos.B5.age.ci}).
-\LCs{1} is not selective because of voice sex (\val{ar.allpos.C.sex.d} \val{ar.allpos.C.sex.ci}); there the lesioned model is above the intact one (\val{ar.allpos.C.sex.acc}\% against \val{ar.allpos.C.sex.base}\%), and the difference comes from the random lesions, at \val{ar.allpos.C.sex.rnd}\%.
+\LCs{1} is not selective because of voice sex (\val{ar.allpos.C.sex.d} \val{ar.allpos.C.sex.ci}); there the lesioned model is above the intact one (\val{ar.allpos.C.sex.acc}\% against \val{ar.allpos.C.sex.base}\%), and about half of the difference comes from the random lesions, at \val{ar.allpos.C.sex.rnd}\%.
 The same units are thus selective for Face and Voice when zeroed at media tokens and not when zeroed at every position, which supports the view that their specificity lies at the media tokens (Sec.~\ref{sec:localizer}).
 A Face variant whose exclusion is applied separately to the positions before, at, and after the media is selective at all positions, on a disjoint sample of test items (facial emotion \val{ar.t28.face.d} \val{ar.t28.face.ci}, all other $|\D|\le\val{ar.t28.maxoff}$).
 As at media tokens, most of its drop is a shift to ``neutral'', from \val{ar.t28.neutral.base}\% to \val{ar.t28.neutral.target}\% of answers.
@@ -240,28 +240,28 @@ In both analyses a fixed per-option offset recovers part of the lost accuracy bu
 \centering
 \input{tables/tab_app_shared}
 \caption{\textbf{No neuron set impairs emotion across face, voice, and text.}
-Sets D (\val{ar.sh.n.D} units) and D1 (\val{ar.sh.n.D1}), selected jointly on facial and vocal attribution, and E (\val{ar.sh.n.E}), selected on facial, vocal, and MELD-training-set text attribution (App.~\ref{app:shared}); all zeroed at the positions after the stimulus.
+Sets \SFVa{} (\val{ar.sh.n.D} units) and \SFVb{} (\val{ar.sh.n.D1}), selected jointly on facial and vocal attribution, and \SFVT{} (\val{ar.sh.n.E}), selected on facial, vocal, and MELD-training-set text attribution (App.~\ref{app:shared}); all zeroed at the positions after the stimulus.
 Inputs: CREMA-D facial and vocal emotion (300 items each, 22 actors), MELD (300 utterances, 165 dialogues), CPED (600 utterances, 488 dialogues).
 Accuracy is the first-step choice among the six option indices, not the generated answer of the main tables.
 Per set: $\D$ accuracy, $\Dauc$ $\times100$ [95\% CI], and $\D$ in the share of ``neutral'' answers (points), each the set minus the mean of three layer-matched random sets.
 Bottom: the largest $|\D|$ in accuracy over eight non-emotion controls (TREC, face and voice sex, face and voice age, sentence, scene, object) and the largest rise in invalid first tokens, with the task in parentheses; last row: whether the set meets the criterion of App.~\ref{app:shared}.
-E is compared with intact and random runs evaluated together with it.}
+}
 \label{tab:app-shared}
 \end{table*}
 
 \begin{table*}[t]
 \centering
 \input{tables/tab_app_shared_t26}
-\caption{\textbf{Without the ``neutral'' option, neither D1 nor E lowers text emotion, while the Face and Voice lesions keep their dissociation.}
+\caption{\textbf{Without the ``neutral'' option, neither \SFVb{} nor \SFVT{} lowers text emotion, while the Face and Voice lesions keep their dissociation.}
 All data are disjoint from the data used to select the sets: RAVDESS, MELD development, CPED validation, and TREC test.
-E and D1 are zeroed after the stimulus; \LBs{5} and \LCs{1}, as positive controls, are zeroed at the media tokens or the quoted utterance.
+\SFVT{} and \SFVb{} are zeroed after the stimulus; \LBs{5} and \LCs{1}, as positive controls, are zeroed at the media tokens or the quoted utterance.
 (a) Five emotion options without ``neutral''.
 (b) Which of two items expresses the same feeling as a reference, with no emotion words.
 (c) The same format with non-emotion questions (same person, same sentence, same answer type).
 First-step accuracy over the option indices; $\D$ [95\% CI], set minus the mean of three layer-matched random sets, resampling actors, dialogues, or questions.
 Grey: intact accuracy below the floor (35\% for a, 60\% for b and c); such rows are not interpreted, and since all of (b) is grey, criterion 2 cannot be evaluated.
 The CPED (Chinese) rows are not part of the criteria.
-The criterion rows apply the rules of App.~\ref{app:shared} to E and D1; a set would count as an emotion-judgment set only if criteria 1--3 all held.}
+The criterion rows apply the rules of App.~\ref{app:shared} to \SFVT{} and \SFVb{}; a set would count as an emotion-judgment set only if criteria 1--3 all held.}
 \label{tab:app-shared-nn}
 \end{table*}
 
@@ -276,10 +276,10 @@ None of the three neuron sets we construct does so; most of their effect is a sh
 \paragraph{Neuron sets.}
 Unlike our lesions, these sets are selected by the attribution at the positions after the stimulus (question, options, and answer header; Eq.~\ref{eq:attr}) and are zeroed at all positions after the stimulus, where the model has seen the whole input and chooses an answer.
 Attribution uses the localization split.
-For sets D and D1, the facial-emotion and vocal-emotion attributions are each divided by their standard deviation over all units, and a unit's score is the smaller of the two, so that only units important for both rank high.
+For sets \SFVa{} and \SFVb{}, the facial-emotion and vocal-emotion attributions are each divided by their standard deviation over all units, and a unit's score is the smaller of the two, so that only units important for both rank high.
 Units in the top 10\% of $|$attribution$|$ for any of five controls (scene, object, voice sex, voice age, and answering the voice-age question at all) are removed.
-D is the top 0.1\% (\val{ar.sh.n.D} units) and D1 the top 1\% (\val{ar.sh.n.D1}); D is contained in D1, so the two are not independent tests.
-Set E (\val{ar.sh.n.E} units) targets text explicitly: its score is the smallest of the standardized facial, vocal, and MELD-training-set attributions minus the largest standardized absolute control attribution, and it keeps the top 0.1\% among positive scores.
+\SFVa{} is the top 0.1\% (\val{ar.sh.n.D} units) and \SFVb{} the top 1\% (\val{ar.sh.n.D1}); \SFVa{} is contained in \SFVb{}, so the two are not independent tests.
+Set \SFVT{} (\val{ar.sh.n.E} units) targets text explicitly: its score is the smallest of the standardized facial, vocal, and MELD-training-set attributions minus the largest standardized absolute control attribution, and it keeps the top 0.1\% among positive scores.
 Each set is compared with three layer-matched random sets zeroed at the same positions.
 
 \paragraph{Criterion.}
@@ -287,14 +287,14 @@ A set counts as a shared emotion-judgment set if macro AUROC falls by at least 0
 
 \paragraph{Result.}
 No set meets the criterion (Tab.~\ref{tab:app-shared}).
-D lowers AUROC too little on facial emotion and MELD; D1 falls short on MELD ($\Dauc={}$\val{ar.sh.D1.meld.auc.d} \val{ar.sh.D1.meld.auc.ci}) and raises invalid answers on voice age (\val{ar.sh.D1.invalid.d} \val{ar.sh.D1.invalid.ci} points); E falls short on MELD.
+\SFVa{} lowers AUROC too little on facial emotion and MELD; \SFVb{} falls short on MELD ($\Dauc={}$\val{ar.sh.D1.meld.auc.d} \val{ar.sh.D1.meld.auc.ci}) and raises invalid answers on voice age (\val{ar.sh.D1.invalid.d} \val{ar.sh.D1.invalid.ci} points); \SFVT{} falls short on MELD.
 All three sets raise the share of ``neutral'' answers on facial and vocal emotion, by \val{ar.sh.neu.min} to \val{ar.sh.neu.max} points.
 
 \paragraph{Without the neutral option.}
-To test whether D1 and E do more than shift answers toward ``neutral'', we evaluate them on data not used for selection, with three question formats (Tab.~\ref{tab:app-shared-nn}).
+To test whether \SFVb{} and \SFVT{} do more than shift answers toward ``neutral'', we evaluate them on data not used for selection, with three question formats (Tab.~\ref{tab:app-shared-nn}).
 A set would count as an emotion-judgment set only if it lowered five-option emotion questions without a neutral option (criterion 1) and emotion matching without emotion words (criterion 2) on face, voice, and MELD by at least 5 points with intervals below 0, while non-emotion matching stayed within the limit (criterion 3).
-Without the neutral option, most of E's effect disappears: its $\D$ is \val{ar.sh.E.voice.d} for six-option vocal emotion on CREMA-D and \val{ar.sh.E.meld.d} on MELD (Tab.~\ref{tab:app-shared}), but \val{ar.t26.E.voice.d} \val{ar.t26.E.voice.ci} for five-option vocal emotion on RAVDESS and \val{ar.t26.E.meld.d} \val{ar.t26.E.meld.ci} on MELD; only facial emotion keeps a drop (\val{ar.t26.E.face.d} \val{ar.t26.E.face.ci}).
-D1 keeps its drops on face (\val{ar.t26.D1.face.d}) and voice (\val{ar.t26.D1.voice.d}) but not on MELD (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}); it shares \val{ar.sh.D1.B5.overlap} units with \LBs{5}, which may account for its facial effect.
+Without the neutral option, most of \SFVT{}'s effect disappears: its $\D$ is \val{ar.sh.E.voice.d} for six-option vocal emotion on CREMA-D and \val{ar.sh.E.meld.d} on MELD (Tab.~\ref{tab:app-shared}), but \val{ar.t26.E.voice.d} \val{ar.t26.E.voice.ci} for five-option vocal emotion on RAVDESS and \val{ar.t26.E.meld.d} \val{ar.t26.E.meld.ci} on MELD; only facial emotion keeps a drop (\val{ar.t26.E.face.d} \val{ar.t26.E.face.ci}).
+\SFVb{} keeps its drops on face (\val{ar.t26.D1.face.d}) and voice (\val{ar.t26.D1.voice.d}) but not on MELD (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}); it shares \val{ar.sh.D1.B5.overlap} units with \LBs{5}, which may account for its facial effect.
 Criterion 2 cannot be evaluated: the intact model matched emotions at \val{ar.t26.b.intact.min}--\val{ar.t26.b.intact.max}\%, below the floor of 60\% required for interpretation.
 The Face and Voice lesions, in contrast, keep their dissociation without the neutral option: \LBs{5} lowers five-option facial emotion ($\D={}$\val{ar.t26.B5.face.d} \val{ar.t26.B5.face.ci}) and not vocal emotion (\val{ar.t26.B5.voice.d}), and \LCs{1} lowers vocal emotion ($\D={}$\val{ar.t26.C.voice.d} \val{ar.t26.C.voice.ci}) and not facial emotion (\val{ar.t26.C.face.d}).
 

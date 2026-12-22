@@ -11,10 +11,10 @@
 When face and voice are presented together and one pathway is lesioned, does the other take over?
 It does in one direction only (Fig.~\ref{fig:av}, Appendix~\ref{app:ravdess}).
 Under \LCs{1}, audio-visual emotion accuracy changes by only \val{main.av.C.d} points on CREMA-D and \val{e45.av.rav.C.d} on RAVDESS: the face largely compensates for the lesioned voice.
-Under \LBs{1} it falls by \val{f1.av.d} and \val{f1.av.rav.d} points, at least as much as for the face alone.
+Under \LBs{1}, $\D$ is \val{f1.av.d} and \val{f1.av.rav.d} points, at least as large as for the face alone.
 On CREMA-D the lesioned model reaches \val{fus.cd.B.av.acc}\% with face and voice, well below the \val{fus.cd.B.voice.acc}\% it reaches from the voice alone (\val{fus.cd.B.shared.av}\% \vs \val{fus.cd.B.shared.voice}\% on the \val{fus.cd.shared.n} clips present in both test sets), and it answers ``neutral'' on \val{fus.cd.B.av.neu}\% of the clips.
 Zeroing the \LB{} mask only at the video tokens gives nearly the same drop (\val{f1.vid.d}; difference \val{f1.vid.diff.d} \val{f1.vid.diff.ci}), so the loss is not caused by the mask acting at the audio tokens.
-The model thus does not fall back on an intact voice when its reading of the face is damaged: its audio-visual judgment follows the face, in line with the visual bias reported for audio-visual LLMs~\cite{selvakumar2026avllm}.
+The model thus does not fall back on an intact voice when its reading of the face is damaged, in line with the visual bias reported for audio-visual LLMs~\cite{selvakumar2026avllm}.
 
 \subsection{What a lesion removes}
 \label{sec:pitfall}
@@ -36,5 +36,6 @@ The lesions thus remove emotional information and push the model to its default 
 
 \paragraph{Is there a shared emotion stage?}
 Zeroed on a quoted utterance, \LBs{5} and \LCs{1} leave emotion recognition from text nearly unchanged (largest $\Dauc={}$\val{e45.text.dauc.max}; Tab.~\ref{tab:app-text}).
-Neuron sets selected for emotion across face, voice, and text and zeroed after the stimulus lower accuracy on all three, largely by raising ``neutral'' answers; without a ``neutral'' option they still lower facial (\val{ar.t26.D1.face.d}) and vocal emotion (\val{ar.t26.D1.voice.d}) but not text emotion (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}; Appendix~\ref{app:shared}).
-A stage shared by face and voice after the media is thus possible; one that extends to text is not supported.
+Neuron sets selected after the stimulus, on face and voice or on face, voice, and text, lower accuracy on all three, largely by raising ``neutral'' answers.
+Without a ``neutral'' option, the face--voice set still lowers facial (\val{ar.t26.D1.face.d}) and vocal emotion (\val{ar.t26.D1.voice.d}) but not text emotion (\val{ar.t26.D1.meld.d} \val{ar.t26.D1.meld.ci}), and the set selected on all three keeps only a facial drop (Appendix~\ref{app:shared}).
+A stage shared by face and voice after the media is thus possible; one extending to text is not supported.

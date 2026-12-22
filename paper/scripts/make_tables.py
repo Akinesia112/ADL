@@ -940,7 +940,7 @@ the main table.
 
 
 def tab_app_shared():
-    masks = [("D", "D (530)"), ("D1", "D1 (5,304)"), ("E", "E (530)")]
+    masks = [("D", r"\SFVa{} (530)"), ("D1", r"\SFVb{} (5,304)"), ("E", r"\SFVT{} (530)")]
     exp_of = {"D": "T24", "D1": "T24", "E": "T25"}
     t = Tab("app_shared", "@{}l" + "rcr" * 3 + "@{}", size=r"\footnotesize", colsep="2.6pt")
     t.add(r"\toprule")
@@ -1030,7 +1030,7 @@ T26 is in tab_app_shared_t26.tex.
 
 
 def tab_app_shared_t26():
-    masks = [("E", "E"), ("D1", "D1"), ("B", r"\LBs{5}"), ("C", r"\LCs{1}")]
+    masks = [("E", r"\SFVT"), ("D1", r"\SFVb"), ("B", r"\LBs{5}"), ("C", r"\LCs{1}")]
     where = {"E": "刺激之後", "D1": "刺激之後", "B": "媒體或引句", "C": "媒體或引句"}
     t = Tab("app_shared_t26", "@{}lrr" + "c" * len(masks) + "@{}", size=r"\footnotesize", colsep="3.5pt")
     t.add(r"\toprule")

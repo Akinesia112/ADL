@@ -24,3 +24,20 @@ pos.late.attr.A,33,results/runs/masks/A_attr/target_1.npy,,% of the 1% mask's un
 pos.late.attr.B,36,results/runs/masks/B_attr/target_1.npy,,% of the 1% mask's units in layers 20-28 of 28 (index 19-27) = 36.46
 pos.late.attr.C,26,results/runs/masks/C_attr/target_1.npy,,% of the 1% mask's units in layers 20-28 of 28 (index 19-27) = 25.87
 pos.late.final.max,0.7,results/runs/masks/A_media_spec/target_5.npy & results/runs/masks/B_media_excl/target_1.npy & results/runs/masks/C_media_excl2/target_1.npy,,"largest % of units in layers 20-28 over our three masks: A_media_spec 5% 0.66, B_media_excl 1% 0.32, C_media_excl2 1% 0.02"
+pos.late.uniform,32,(constant),,% of units in the last nine of 28 layers if units were spread evenly = 100*9/28 = 32.14
+pos.sh.A.1,0.13,results/runs/masks/A_media_spec/masks.json,,fracs[1].split_half_jaccard = 0.1297: Jaccard index of the 1% masks selected on two halves of the localization items
+pos.shrnd.A.1,0.01,results/runs/masks/A_media_spec/masks.json,,fracs[1].random_jaccard = 0.0132: two independent layer-matched random masks of the same size
+pos.sh.A.5,0.15,results/runs/masks/A_media_spec/masks.json,,fracs[5].split_half_jaccard = 0.1484: Jaccard index of the 5% masks selected on two halves of the localization items
+pos.shrnd.A.5,0.06,results/runs/masks/A_media_spec/masks.json,,fracs[5].random_jaccard = 0.0550: two independent layer-matched random masks of the same size
+pos.sh.B.1,0.55,results/runs/masks/B_media_excl/masks.json,,fracs[1].split_half_jaccard = 0.5509: Jaccard index of the 1% masks selected on two halves of the localization items
+pos.shrnd.B.1,0.01,results/runs/masks/B_media_excl/masks.json,,fracs[1].random_jaccard = 0.0115: two independent layer-matched random masks of the same size
+pos.sh.B.5,0.55,results/runs/masks/B_media_excl/masks.json,,fracs[5].split_half_jaccard = 0.5520: Jaccard index of the 5% masks selected on two halves of the localization items
+pos.shrnd.B.5,0.05,results/runs/masks/B_media_excl/masks.json,,fracs[5].random_jaccard = 0.0473: two independent layer-matched random masks of the same size
+pos.excl.B.n,"53{,}043",results/runs/masks/B_media_excl/score.npy,,units removed before ranking = entries of the score array equal to -inf
+pos.excl.B.pct,10.0,results/runs/masks/B_media_excl/score.npy,,"excluded units as % of all 530,432 gate neurons"
+pos.sh.C.1,0.39,results/runs/masks/C_media_excl2/masks.json,,fracs[1].split_half_jaccard = 0.3876: Jaccard index of the 1% masks selected on two halves of the localization items
+pos.shrnd.C.1,0.01,results/runs/masks/C_media_excl2/masks.json,,fracs[1].random_jaccard = 0.0086: two independent layer-matched random masks of the same size
+pos.sh.C.5,0.45,results/runs/masks/C_media_excl2/masks.json,,fracs[5].split_half_jaccard = 0.4482: Jaccard index of the 5% masks selected on two halves of the localization items
+pos.shrnd.C.5,0.04,results/runs/masks/C_media_excl2/masks.json,,fracs[5].random_jaccard = 0.0439: two independent layer-matched random masks of the same size
+pos.excl.C.n,"132{,}685",results/runs/masks/C_media_excl2/score.npy,,units removed before ranking = entries of the score array equal to -inf
+pos.excl.C.pct,25.0,results/runs/masks/C_media_excl2/score.npy,,"excluded units as % of all 530,432 gate neurons"

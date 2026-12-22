@@ -11,20 +11,20 @@
 \begin{table}[t]
   \centering
   \input{tables/tab_robust}
-  \caption{\textbf{Generalization.} Own-task $\D$ (points) with 95\% interval; \checkmark: selective on the tasks available (five on RAVDESS). Daily-Omni: overall accuracy; \checkmark: $\D\ge-5$ or interval containing 0. --: not run.}
+  \caption{\textbf{Generalization.} Own-task $\D$ (points) with 95\% interval; \checkmark: selective on the tasks available (five on RAVDESS). Daily-Omni: overall accuracy; \checkmark: $\D\ge-5$ or interval containing 0. --: not evaluated.}
   \label{tab:robust}
 \end{table}
 
 \paragraph{Size.}
 Across sizes (Fig.~\ref{fig:sweep}, Tab.~\ref{tab:app-sweep}), \LB{} is selective from \val{e3.sweep.B.lo}\% to \val{e3.sweep.B.hi}\% of the gate neurons, \LC{} from \val{e3.sweep.C.lo}\% to \val{e3.sweep.C.hi}\%, and \LA{} from \val{e3.sweep.A.lo}\% to \val{e3.sweep.A.hi}\%.
 The effect of \LB{} saturates early: at 5\%, the model answers ``neutral'' on \val{e3.sweep.B.floor.neutral}\% of the facial emotion items.
-\LC{} has the narrowest range; larger lesions also impair voice age (down to \val{e3.sweep.C.vage.min} points) and voice sex (\val{e3.sweep.C.vsex.min}), which suggests that vocal emotion is less separable from other readings of the voice than facial emotion is from other readings of the face.
-We report \LB{} and \LC{} at 1\%, where both are selective, equal in size, and above the floor, and \LA{} at 5\%, its smallest selective size.
+\LC{} stops being selective first: from 5\% upward it also impairs voice age (down to \val{e3.sweep.C.vage.min} points) and voice sex (\val{e3.sweep.C.vsex.min}), which suggests that vocal emotion is less separable from other readings of the voice.
+We report \LB{} and \LC{} at 1\%, where both are selective, equal in size, and not yet saturated, and \LA{} at 5\%, its smallest selective size.
 With exclusion thresholds of 5\%, 10\% (default), or 20\%, \LBs{5} is selective at all three and \LCs{1} at 10\% and 20\% (Tab.~\ref{tab:app-threshold}).
 
 \paragraph{Unseen actors and items.}
-Masks computed on CREMA-D transfer unchanged to the 24 actors of RAVDESS (Tab.~\ref{tab:robust}): \LBs{1} lowers facial emotion by \val{f1.rav.d} points and \LCs{1} vocal emotion by \val{main.rav.C.d}, and both remain selective on the five tasks available there.
-On a disjoint sample of CREMA-D test items, \LCs{1} is selective again ($\D={}$\val{main.C.fresh.d}).
+Applied without modification to the 24 actors of RAVDESS (Tab.~\ref{tab:robust}), the masks computed on CREMA-D transfer: \LBs{1} lowers facial emotion ($\D={}$\val{f1.rav.d}) and \LCs{1} vocal emotion (\val{main.rav.C.d}), and both remain selective on the five tasks available there.
+On a disjoint sample of CREMA-D test items, \LCs{1} remains selective ($\D={}$\val{main.C.fresh.d}).
 
 \paragraph{General audio-visual understanding.}
 On Daily-Omni, no lesion changes accuracy by more than \val{e3.do.maxabs} points relative to random lesions (Appendix~\ref{app:dailyomni}).

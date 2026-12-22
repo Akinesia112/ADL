@@ -6,15 +6,16 @@ The two lesions mirror the clinical pattern in direction~\cite{anderson1998sp,ad
 As in patients, a double dissociation shows separable resources, not separate modules~\cite{plaut1995double}: the answering stage is shared.
 
 \paragraph{What selective lesions are for.}
-First, they audit modality reliance causally: lesioning one sense and testing fused input shows which sense a prediction depends on, one ability at a time, complementing attention-level analyses~\cite{selvakumar2026avllm}.
+First, they probe modality reliance causally: lesioning one sense and testing fused input shows which sense a fused prediction depends on, one ability at a time, complementing attention-level analyses~\cite{selvakumar2026avllm}.
 Second, they point to targeted suppression at inference time: a fixed mask of 1\% of the gate neurons, applied at video tokens without changing any weight, strongly impairs facial emotion recognition, a sensitive ability that an application may not want to offer, while other face attributes and general audio-visual question answering stay in place.
 Residual information remains (Sec.~\ref{sec:pitfall}), so this is a starting point, not a guarantee.
-Third, a model that can be lesioned at will is a testbed for neuropsychological hypotheses.
+Third, such a model is a testbed for neuropsychological hypotheses.
 
 \paragraph{Limitations.}
 We study one model and one main dataset per ability.
-Exclusion enforces part of the sparing of the tasks it names, and we did not test whether the procedure could split a single ability in two.
-Lesion sizes and selection variants were compared on the test split, with unseen actors and disjoint items as held-out confirmation.
-\LC{} is selective only in a narrow size range.
+Exclusion enforces part of the sparing of the tasks it names.
+The size ablation uses the test split; unseen actors and disjoint test items give independent estimates.
+Intact emotion accuracy is modest (\val{main.B.base}\% and \val{main.C.base}\%).
+\LC{} and \LA{} are selective only in a limited size range.
 Three control tasks are at ceiling and others have 120--150 items, so small off-target effects can go unseen; we use three layer-matched random lesions per mask and zero ablation only.
 In our audio-visual prompts the video always precedes the audio.

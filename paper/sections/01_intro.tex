@@ -23,23 +23,23 @@ For \model{}, a study that records and ablates neurons at all token positions co
 
 We show that this conclusion depends on \emph{where} one looks.
 Units that a localizer finds over the whole prompt act mostly \emph{after} the media: among the top units by gradient attribution, \val{pos.share.post.C}--\val{pos.share.post.A}\% of the attribution lies at the positions where the model reads the question and produces the answer.
-This stage is shared by every task, so the ``facial emotion'' and ``vocal emotion'' units overlap by \val{pos.ov.attr.BC.pct}\%, and lesioning either set also impairs the other ability.
+This stage is shared by every task, so the ``facial emotion'' and ``vocal emotion'' units overlap by \val{pos.ov.attr.BC.pct}\%, and lesioning the facial set also impairs vocal emotion.
 
 At the media tokens the picture differs (Fig.~\ref{fig:framework}).
 Because attention is causal, the hidden states at image, video, and audio tokens are computed before the model has seen the question: they hold what the model perceived, not what it is asked.
 We therefore attribute and zero neurons only at these positions, and exclude neurons that other abilities rely on.
-A lesion counts as \emph{selective} if its own task drops at least 5 points more than under layer-matched random lesions while eight other tasks are unaffected, among them the sex, age, and spoken sentence of the same actors.
+A lesion counts as \emph{selective} if its own task drops at least 5 points more than under layer-matched random lesions while none of eight other tasks changes reliably by more than 5 points, among them the sex, age, and spoken sentence of the same actors.
 
 Three lesions meet this criterion (Fig.~\ref{fig:teaser}).
-Zeroing 1\% of the \val{main.n.total} gate neurons at video tokens lowers facial emotion accuracy by \val{main.B.dabs} points and leaves vocal emotion unchanged; 1\% at audio tokens lowers vocal emotion by \val{main.C.dabs} points and leaves facial emotion unchanged; a 5\% lesion at image tokens lowers scene recognition by \val{main.A.dabs} points.
+Zeroing 1\% of the \val{main.n.total} gate neurons at video tokens lowers facial emotion accuracy by \val{main.B.dabs} points and spares vocal emotion; 1\% at audio tokens lowers vocal emotion by \val{main.C.dabs} points and spares facial emotion; a 5\% lesion at image tokens lowers scene recognition by \val{main.A.dabs} points.
 The facial--vocal dissociation holds for unseen actors from another dataset, and no lesion changes a general audio-visual benchmark by more than one point.
 
 \paragraph{Contributions.}
 \textbf{(1)~Specificity is a matter of position.}
 Whole-prompt localizers select units of an answering stage shared across tasks; restricting attribution and zeroing to media tokens, with an exclusion step, yields selective lesions.
-This explains why facial and vocal emotion units look shared when studied at all positions.
+Our whole-prompt localizers reproduce the sharing of facial and vocal emotion units reported at all positions, which suggests where it arises.
 \textbf{(2)~A double dissociation inside one model.}
 Facial and vocal emotion recognition can each be impaired by zeroing 1\% of the gate neurons, sparing the other and further attributes of the same faces and voices, on two datasets.
 \textbf{(3)~Lesions as a probe of fusion.}
-With face and voice together, the model does not fall back on an intact voice when its facial pathway is lesioned, whereas the face compensates for a vocal lesion; lesioned models default to ``neutral'' and also lose information.
-We discuss how such lesions can audit modality reliance and suppress a single ability at inference time.
+With face and voice together, the model does not fall back on an intact voice when its facial pathway is lesioned, whereas the face compensates for a vocal lesion.
+We discuss how such lesions can probe modality reliance and suppress a single ability at inference time.

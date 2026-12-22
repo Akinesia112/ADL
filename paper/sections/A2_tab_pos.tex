@@ -1,0 +1,27 @@
+% Position statistics of the localizers. Every number is a generated value (tables/vals_pos.tex).
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textit{Whole-prompt attribution}}\\
+ & Scene & Face & Voice \\
+\midrule
+After the media (\%) & \val{pos.share.post.A} & \val{pos.share.post.B} & \val{pos.share.post.C} \\
+At the media (\%) & \val{pos.share.media.A} & \val{pos.share.media.B} & \val{pos.share.media.C} \\
+Last nine layers (\%) & \val{pos.late.attr.A} & \val{pos.late.attr.B} & \val{pos.late.attr.C} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Units shared by two 1\% masks}}\\
+ & Face/Voice & Scene/Face & Scene/Voice \\
+\midrule
+Whole prompt & \val{pos.ov.attr.BC.n} & \val{pos.ov.attr.AB.n} & \val{pos.ov.attr.AC.n} \\
+Media, no exclusion & \val{pos.ov.media.BC.n} & -- & -- \\
+Ours & \val{pos.ov.final.BC.n} & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Whole-prompt attribution lies after the media, extends through the late layers, and selects shared units.}
+Top: share of the summed attribution of the top 5\% of units that lies after and at the media tokens, and share of the units of the 1\% mask that lie in the last nine of 28 layers (an even spread gives \val{pos.late.uniform}\%; our three lesions have at most \val{pos.late.final.max}\%).
+Bottom: units in both masks, of \val{pos.n1} each; two independent masks share \val{pos.ov.chance} by chance. --: not applicable (different media).}
+\label{tab:app-pos}
+\end{table}
